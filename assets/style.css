@@ -661,3 +661,8 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg
 .match.best{background:rgba(255,252,246,.68)!important}
 .match .miss{background:rgba(255,255,255,.6)!important;color:#6B3A12!important}
 .match .miss.ok{background:rgba(234,241,224,.72)!important;color:#3F5A27!important}
+
+/* v2.3: هيدر صفحات البحث/الأقسام شفاف عشان العنوان الفاتح يبان */
+.page-head,.search-head,.page-head.has-img{background:transparent!important}
+.page-head h1,.search-head h1{color:#FFF8EC!important;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.page-head p,.search-head p,.page-head .crumb,.page-head .crumb a{color:#F7E2C6!important;text-shadow:0 1px 7px rgba(0,0,0,.75)}
