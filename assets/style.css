@@ -562,3 +562,27 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
 .dlinks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:5px}.dlinks a{display:inline-block;background:#e0ebcf;color:#304623;border-radius:8px;padding:5px 8px;font-size:.75rem;font-weight:800;text-decoration:none}.dlinks .dside{background:#ffdf98;color:#502b1c}.dlinks .dside[hidden]{display:none}
 
 .cemoji svg{width:26px;height:26px;color:var(--c)}
+
+/* حيل المطبخ — قسم التخزين والترتيب */
+.hack-jump{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 10px;max-width:900px;margin:0 auto}
+.hack-jump a{display:inline-block;padding:7px 12px;border:1px solid #dca76a;border-radius:999px;background:#fff3df;color:#732c22;font-size:.85rem;font-weight:700}
+.hack-jump a:hover{border-color:#993e2c}
+.hack-card h2{font-size:1.02rem;margin-bottom:4px}
+.hack-card p{margin:0;font-size:.93rem;color:var(--ink2)}
+.hack-fig{margin:0 0 15px;background:#fff9ec;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.hack-fig svg{width:100%;height:auto;display:block;border-radius:12px}
+.hack-fig figcaption{margin-top:8px;font-size:.84rem;color:var(--ink2);text-align:center}
+.safety{border:1px solid #dca76a;background:#fff3df;border-radius:var(--r);padding:16px}
+.safety h2{color:#732c22;font-size:1.05rem}
+.safety ul{margin:10px 0 0;padding-inline-start:22px}
+.safety li{font-size:.92rem;margin-bottom:9px;color:var(--ink2)}
+.hack-teaser{display:grid;grid-template-columns:1fr;gap:8px}
+.hack-teaser a{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:12px 14px;border:1px solid #dca76a;border-radius:14px;background:#fff3df;color:#732c22}
+.hack-teaser a b{font-size:.97rem}
+.hack-teaser a span{font-size:.8rem;color:#7a5a44}
+.hack-teaser a:hover{border-color:#993e2c}
+@media(min-width:620px){.hack-teaser{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){
+  .hack-list .block-head{flex-direction:column;align-items:flex-start;gap:2px}
+  .hack-list .block-head p{font-size:.82rem}
+}
