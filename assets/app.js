@@ -12,7 +12,7 @@
     get: function (k, d) {
       try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; }
     },
-    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   };
 
   /* ---------- أدوات ---------- */
@@ -25,7 +25,7 @@
   }
   function toast(msg) {
     var t = document.querySelector('.toast');
-    if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(t._tm);
@@ -80,23 +80,28 @@
     r.ings.forEach(function (n) { lines.push('• ' + n); });
     lines.push('', 'من موقع ناكل إيه النهاردة');
     var text = lines.join('\n');
+    var copied = 'قائمة المشتريات اتنسخت ✓';
     if (navigator.share) {
-      navigator.share({ title: 'قائمة مشتريات: ' + r.t, text: text }).catch(function () { copy(text); });
-    } else { copy(text); }
+      navigator.share({ title: 'قائمة مشتريات: ' + r.t, text: text }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(text, copied); });
+    } else { copy(text, copied); }
   }
-  function copy(text) {
+  function copy(text, success) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('قائمة المشتريات اتنسخت ✓'); },
-        function () { fallbackCopy(text); });
-    } else { fallbackCopy(text); }
+      navigator.clipboard.writeText(text).then(function () { toast(success); },
+        function () { fallbackCopy(text, success); });
+    } else { fallbackCopy(text, success); }
   }
-  function fallbackCopy(text) {
+  function fallbackCopy(text, success) {
+    var active = document.activeElement;
     var ta = document.createElement('textarea');
     ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); toast('قائمة المشتريات اتنسخت ✓'); }
-    catch (e) { toast('معلش، مقدرناش ننسخ. اعملي تحديد يدوي.'); }
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
+    if (active && active.focus) active.focus({preventScroll:true});
+    if (copied) toast(success);
+    else window.prompt('النسخ التلقائي ما اشتغلش. تقدري تنسخي النص من هنا:', text);
   }
   document.addEventListener('click', function (e) {
     var s = e.target.closest('[data-shoplist]');
@@ -123,9 +128,9 @@
     } else if (b.hasAttribute('data-share-fb')) {
       window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u), '_blank');
     } else if (navigator.share) {
-      navigator.share({ title: r.t, text: txt, url: u }).catch(function () {});
+      navigator.share({ title: r.t, text: txt, url: u }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(txt + '\n' + u, 'لينك الوصفة اتنسخ ✓'); });
     } else {
-      copy(txt + '\n' + u); toast('اللينك اتنسخ، ابعته لأي حد');
+      copy(txt + '\n' + u, 'لينك الوصفة اتنسخ ✓');
     }
   });
 
@@ -264,10 +269,13 @@
       var jump = document.getElementById('jumpResults');
       if (jump) {
         jump.hidden = picked.length < 2;
-        jump.textContent = 'شوفي النتايج (' + picked.length + ') ↓';
+        jump.textContent = 'شوفي النتايج (' + results.children.length + ')';
         jump.onclick = function () {
           var rb = document.getElementById('resultsBlock');
-          if (rb) rb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (rb) {
+            rb.focus({preventScroll:true});
+            rb.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+          }
         };
       }
     }
@@ -361,7 +369,7 @@
       });
       list.innerHTML = '';
       count.textContent = out.length ? 'عدد الوصفات: ' + out.length : 'مفيش نتايج، جرّبي كلمة تانية';
-      out.slice(0, 60).forEach(function (r) {
+      out.forEach(function (r) {
         var a = el('a', 'rcard');
         a.href = pageUrl(r);
         a.style.setProperty('--c', r.color);
@@ -378,7 +386,7 @@
     chips.addEventListener('click', function (e) {
       var b = e.target.closest('[data-c]'); if (!b) return;
       cuisine = b.getAttribute('data-c');
-      chips.querySelectorAll('.chip-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+      chips.querySelectorAll('.chip-btn').forEach(function (x) { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       render();
     });
     render();
@@ -423,17 +431,18 @@
       if (plan[k]) inp.value = plan[k];
       inp.addEventListener('input', function () {
         plan[k] = inp.value;
-        LS.set(KEY, plan);
+        var saved = LS.set(KEY, plan);
         var s = document.getElementById('planSaved');
-        s.textContent = 'اتحفظ ✓';
+        s.textContent = saved ? 'اتحفظ ✓' : 'المتصفح ما سمحش بالحفظ. اللي كتبتيه لسه ظاهر هنا.';
         clearTimeout(s._t);
-        s._t = setTimeout(function () { s.textContent = 'بيتحفظ تلقائي على تليفونك'; }, 1500);
+        if (saved) s._t = setTimeout(function () { s.textContent = 'بيتحفظ تلقائي على تليفونك'; }, 1500);
       });
     });
     document.getElementById('planPrint').onclick = function () { window.print(); };
     document.getElementById('planClear').onclick = function () {
       if (!confirm('تمسح الجدول كله؟')) return;
-      plan = {}; LS.set(KEY, {}); inputs.forEach(function (i) { i.value = ''; });
+      if (!LS.set(KEY, {})) { toast('المتصفح ما سمحش بمسح الجدول المحفوظ.'); return; }
+      plan = {}; inputs.forEach(function (i) { i.value = ''; });
       toast('الجدول اتمسح');
     };
     document.getElementById('planFill').onclick = function () {
@@ -445,8 +454,8 @@
         inp.value = r.t;
         plan[inp.getAttribute('data-day') + '|' + inp.getAttribute('data-meal')] = r.t;
       });
-      LS.set(KEY, plan);
-      toast('املينا الجدول باقتراحات — عدّلي اللي تحبي');
+      var saved = LS.set(KEY, plan);
+      toast(saved ? 'الجدول اتملى واتحفظ' : 'الاقتراحات ظهرت، بس المتصفح ما سمحش بالحفظ.');
     };
   }
 

@@ -22,6 +22,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://anabosha1998-cloud.github.io/akl-el-naharda/assets/og/basela-bel-gazar.jpg">
 
+<style>
+.recipe-jumps{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.recipe-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:4px 11px;border:1px solid #ca945a;border-radius:24px;background:#fff4e2;color:#762a20;font-size:.85rem;font-weight:800}
+.recipe-jumps a:nth-child(2){background:#742e26;color:#fff7e7;border-color:#742e26}
+.recipe-jumps a:focus-visible{outline:3px solid #663222;outline-offset:2px}
+#ingredients,#steps,#recipe-tip{scroll-margin-block-start:75px}
+</style>
 </head>
 <body data-depth="2">
 <a class="skip" href="#main">تخطي للمحتوى</a>
@@ -62,13 +69,19 @@
     <li><b><bdi>9</bdi></b><span>مكوّن</span></li>
   </ul>
 
+  <nav class="recipe-jumps" aria-label="التنقل داخل الوصفة">
+    <a href="#ingredients">المقادير</a>
+    <a href="#steps">الخطوات</a>
+    <a href="#recipe-tip">نصيحة المطبخ</a>
+  </nav>
+
   <div class="actions">
     <button class="btn btn-primary" type="button" data-shoplist="basela-bel-gazar">قائمة مشتريات</button>
     <button class="btn btn-ghost" type="button" data-fav="basela-bel-gazar">♡ المفضلة</button>
     <button class="btn btn-ghost" type="button" data-share="basela-bel-gazar">مشاركة</button>
   </div>
 
-  <section class="rc-block">
+  <section class="rc-block" id="ingredients">
     <h2>المقادير <small>(4 أفراد)</small></h2>
     <ul class="ings">
 <li><span class="ing-q"><bdi>450 جم</bdi></span> <span class="ing-n">بسلة مجمدة</span><em class="ing-sub">البديل: البسلة الفريش تنفع، ووقت التسوية حسب طراوتها</em></li>
@@ -84,7 +97,7 @@
     <p class="cost-note">التكلفة التقديرية حوالي <b>35 جنيه</b> لأسرة من ٤ أفراد. ده تقدير تقريبي بس، وبيختلف حسب السوق والمحافظة والموسم.</p>
   </section>
 
-  <section class="rc-block">
+  <section class="rc-block" id="steps">
     <h2>الخطوات</h2>
     <ol class="steps">
       <li>قطعي الجزر مكعبات صغيرة واضربي الطماطم في الخلاط.</li>
@@ -93,7 +106,7 @@
     </ol>
   </section>
 
-  <section class="tip"><h2>نصيحة المطبخ</h2><p>نزلي الغطا آخر دقيقتين لو الصوص خفيف.</p></section>
+  <section class="tip" id="recipe-tip"><h2>نصيحة المطبخ</h2><p>نزلي الغطا آخر دقيقتين لو الصوص خفيف.</p></section>
 
   <section class="share-row">
     <span>ابعتيها لحد:</span>
@@ -180,6 +193,6 @@
   <a href="../../mafdalat/index.html" class=""><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 4.7 13C-1 7.3 7 1.9 12 8c5-6.1 13-.7 7.3 5Z"/></svg></span><span>المفضلة</span></a>
 </nav>
 <script src="../../assets/data.js?v=1aa130e3"></script>
-<script src="../../assets/app.js?v=71b7c67b" defer></script>
+<script src="../../assets/app.js?v=8437cab7" defer></script>
 </body>
 </html>
