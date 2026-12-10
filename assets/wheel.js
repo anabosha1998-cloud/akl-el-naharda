@@ -53,18 +53,27 @@
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      // النص
+      // النص — يتقرا من بره لجوه، وبيصغر لو الكلمة طويلة
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(start + slice / 2);
-      ctx.textAlign = 'right';
+      var mid = start + slice / 2;
+      var flip = Math.cos(mid) < 0;
+      ctx.rotate(flip ? mid + Math.PI : mid);
       ctx.textBaseline = 'middle';
+      ctx.textAlign = flip ? 'left' : 'right';
       ctx.fillStyle = '#fff';
-      var fs = n > 8 ? 20 : n > 6 ? 23 : 26;
-      ctx.font = '700 ' + fs + 'px "Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-serif';
-      ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = 4;
-      var label = options[i].length > 14 ? options[i].slice(0, 13) + '…' : options[i];
-      ctx.fillText(label, R - 22, 0);
+      ctx.shadowColor = 'rgba(0,0,0,.32)'; ctx.shadowBlur = 5;
+      var label = options[i];
+      var FAM = '"Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-serif';
+      var avail = R - 34 - 96;
+      var fs = n > 10 ? 17 : n > 8 ? 19 : n > 6 ? 22 : 25;
+      ctx.font = '700 ' + fs + 'px ' + FAM;
+      var tw = ctx.measureText(label).width;
+      if (tw > avail) {
+        fs = Math.max(11, Math.floor(fs * avail / tw));
+        ctx.font = '700 ' + fs + 'px ' + FAM;
+      }
+      ctx.fillText(label, (R - 34) * (flip ? -1 : 1), 0, avail);
       ctx.restore();
     }
 
