@@ -25,6 +25,14 @@
 <style>
 .signboard{background:radial-gradient(ellipse at 50% 60%,#234c42 0%,#173f36 48%,#112b29 100%);background-image:radial-gradient(ellipse at 50% 62%,#31554a 0%,transparent 67%),repeating-linear-gradient(133deg,#ffffff05 0 1px,transparent 1px 6px),linear-gradient(145deg,#24473e,#112e2a 72%);}
 </style>
+<style>
+.home-shortcuts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home-shortcuts-grid a{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:68px;padding:8px 11px;border:1px solid #dca76a;border-radius:14px;background:#fff3df;color:#732c22;line-height:1.43;overflow-wrap:anywhere}
+.home-shortcuts-grid a:first-child{background:#264e41;border-color:#264e41;color:#fff4dd}
+.home-shortcuts-grid a span{font-size:.79rem;color:inherit}
+.home-shortcuts-grid a:hover{border-color:#993e2c}.home-shortcuts-grid a:focus-visible{outline:3px solid #823427;outline-offset:2px}
+@media(min-width:620px){.home-shortcuts-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
 </head>
 <body data-depth="0">
 <a class="skip" href="#main">تخطي للمحتوى</a>
@@ -68,7 +76,7 @@
 <section class="hero">
   <div class="hero-inner">
     <p class="hero-kicker">مطبخ البيت المصري</p>
-    <p class="hero-q">اكل النهاردة؟</p>
+    <h2 class="hero-q">ناكل إيه النهاردة؟</h2>
     <p class="hero-sub">٣ اقتراحات جاهزة تحت، على حسب وقتك وفلوسك واللي عندك.</p>
     <p class="hero-date" id="todayLabel"></p>
   </div>
@@ -105,13 +113,13 @@
   </div>
 </section>
 
-<section class="block pantry-cta">
-  <div class="pantry-cta-inner">
-    <div>
-      <h2>عندي إيه في البيت؟</h2>
-      <p>علّمي على اللي عندك، وإحنا نقولك تطبخي إيه بالظبط، وإيه اللي لسه ناقصك.</p>
-    </div>
-    <a class="btn btn-primary" href="andiaeh/index.html">افتحي عندي إيه</a>
+<section class="block home-shortcuts" aria-labelledby="start-h">
+  <div class="block-head"><h2 id="start-h">نبدأ منين النهاردة؟</h2></div>
+  <div class="home-shortcuts-grid">
+    <a href="andiaeh/index.html"><b>عندي إيه؟</b><span>طبخي باللي عندك</span></a>
+    <a href="search/index.html"><b>دوري على وصفة</b><span>بالاسم أو المكوّن</span></a>
+    <a href="boaqy/index.html"><b>أفكار للبواقي</b><span>اعملي منها أكلة جديدة</span></a>
+    <a href="planner/index.html"><b>جدول الأسبوع</b><span>خطّطي وجباتك</span></a>
   </div>
 </section>
 
