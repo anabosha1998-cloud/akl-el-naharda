@@ -591,9 +591,3 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
 .dish-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#efe6d6}
 .dish-photo figcaption{padding:7px 12px;font-size:.72rem;line-height:1.5;color:#7c6a55;text-align:start}
 .dish-photo figcaption a{color:#7c6a55;text-decoration:underline}
-
-.rcard{position:relative}
-.rcard-img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:0 0 auto;border:1px solid #e6dcc8;background:#efe6d6}
-.rcard.has-img{display:grid;grid-template-columns:64px 1fr;gap:11px;align-items:center}
-.rcard.has-img .rcard-title,.rcard.has-img .rcard-meta{grid-column:2}
-@media (max-width:619px){.rcard-img{width:56px;height:56px}.rcard.has-img{grid-template-columns:56px 1fr}}
