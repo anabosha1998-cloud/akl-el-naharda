@@ -719,3 +719,11 @@ main small{color:#F7E2C6!important;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .nfs-bar .track{background:rgba(255,255,255,.22)!important}
 .nfs-bar .dots span{background:rgba(255,255,255,.42)!important}
 .nfs-bar .dots span.on{background:#F2B441!important}
+
+/* v2.8: شرايط نتيجة «نفسي في إيه» باينة باهتة، وحالة الاختيار كانت قريبة من الهوفر */
+.nfs-card b{color:#231710!important}
+.nfs-card small{color:#4A3A2B!important;font-weight:800;text-shadow:none!important}
+.nfs-why{color:#2C4020!important;background:#E2EFD2!important;font-weight:800;text-shadow:none!important}
+.nfs-chip:hover,.nfs-ing:hover{background:#fff!important;border-color:#EBD9C2!important;color:#2B2118!important}
+.nfs-chip.sel,.nfs-chip.sel:hover{background:#B63122!important;border-color:#8D2118!important;color:#FFF7EC!important;box-shadow:0 6px 18px -8px rgba(140,30,20,.65)}
+.nfs-ing.sel,.nfs-ing.sel:hover{background:#3F5C2C!important;border-color:#3F5C2C!important;color:#FFF7DE!important}
