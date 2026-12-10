@@ -135,43 +135,71 @@
     var utc = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
     return Math.floor((utc - Date.UTC(2024, 0, 1)) / 86400000);
   }
-  function pools() {
-    var quick = R.slice().sort(function (a, b) { return a.time - b.time; }).slice(0, 14);
-    var cheap = R.slice().sort(function (a, b) { return a.cost - b.cost; }).slice(0, 14);
-    var simple = R.slice().sort(function (a, b) { return a.ingTags.length - b.ingTags.length; }).slice(0, 14);
-    return { quick: quick, cheap: cheap, simple: simple };
+  var lunchMenus = [
+    ['molokhia', null, 'ملوخية ورز وفراخ محمّرة'],
+    ['koshari', null, 'كشري مصري'],
+    ['fasolia-bayda', 'roz-belsheareya', 'فاصوليا بيضا ورز بالشعرية'],
+    ['basela-bel-gazar', 'roz-belsheareya', 'بسلة بالجزر ورز بالشعرية'],
+    ['bamia', 'roz-belsheareya', 'بامية باللحمة ورز بالشعرية'],
+    ['moussaka', 'salata-baladi', 'مسقعة باللحمة وسلطة بلدي'],
+    ['sayyadiya', null, 'سمك بلطي ورز صيادية'],
+    ['bechamel-pasta', 'salata-baladi', 'مكرونة بشاميل وسلطة بلدي'],
+    ['fatta-lahma', null, 'فتّة باللحمة'],
+    ['shorbet-ads', 'roz-belsheareya', 'عدس أصفر ورز بالشعرية'],
+    ['mahshi-kromb', null, 'محشي كرنب'],
+    ['fasolia-khadra', 'roz-belsheareya', 'فاصوليا خضرا ورز بالشعرية']
+  ];
+  function menuPool() {
+    return lunchMenus.map(function (m) {
+      var main = byId[m[0]], side = m[1] && byId[m[1]];
+      if (!main || (m[1] && !side)) return null;
+      var need = main.ingTags.concat(side ? side.ingTags : []).filter(function (tag, i, all) { return all.indexOf(tag) === i; });
+      return {id:main.id, main:main, side:side, t:m[2], need:need, time:main.time + (side ? side.time : 0), cost:main.cost + (side ? side.cost : 0)};
+    }).filter(Boolean);
   }
   function pickFrom(pool, n) { return pool[((n % pool.length) + pool.length) % pool.length]; }
 
   function fillDaily() {
     var box = document.getElementById('daily');
     if (!box) return;
-    var d = dayNumber();
-    var p = pools();
-    var fast = pickFrom(p.quick, d);
-    var cheap = pickFrom(p.cheap, d * 5 + 7);
-    if (cheap.id === fast.id) cheap = pickFrom(p.cheap, d * 5 + 8);
-    var picks = LS.get('nakel_pantry', []);
-    var pantryPick = null, why = '';
-    if (picks.length >= 3) {
-      var best = matchAll(picks)[0];
-      if (best && best.recipe) { pantryPick = best.recipe; why = best.missing.length ? 'ناقصك ' + best.missing.length + ' حاجة بس' : 'كل حاجة عندك'; }
+    var d = dayNumber(), all = menuPool();
+    if (all.length < 3) return;
+    var fast = pickFrom(all.slice().sort(function(a,b){return a.time-b.time;}).slice(0,5), d);
+    var cheap = pickFrom(all.filter(function(m){return m !== fast;}).sort(function(a,b){return a.cost-b.cost;}).slice(0,5), d + 2);
+    var picks = LS.get('nakel_pantry', []).filter(function(t){return STAPLES.indexOf(t)<0;});
+    var options = all.map(function(m){
+      var missing=m.need.filter(function(tag){return picks.indexOf(tag)<0;});
+      return {meal:m, missing:missing, have:m.need.length-missing.length};
+    });
+    var best = null, why = '';
+    if (picks.length) {
+      var usable = options.filter(function(x){return x.have>0;}).sort(function(a,b){
+        return a.missing.length-b.missing.length || b.have-a.have || a.meal.time-b.meal.time;
+      });
+      // Never hide a complete match merely to avoid a repeated recommendation.
+      if (usable.length) {
+        best=usable[0];
+        var distinct=usable.find(function(x){return x.meal!==fast && x.meal!==cheap && x.missing.length===best.missing.length;});
+        if (distinct) best=distinct;
+        why=best.missing.length ? 'ناقصك ('+best.missing.length+'): '+best.missing.slice(0,3).map(label).join('، ')+(best.missing.length>3?'، وغيرها':'') : 'المكونات الأساسية عندك حسب اختياراتك';
+      }
     }
-    if (!pantryPick) {
-      pantryPick = pickFrom(p.simple, d * 3 + 1);
-      why = 'مكونات قليلة ومتوفرة';
-      if (pantryPick.id === fast.id || pantryPick.id === cheap.id) pantryPick = pickFrom(p.simple, d * 3 + 4);
+    if (!best) {
+      best=pickFrom(options.filter(function(x){return x.meal!==fast && x.meal!==cheap;}).sort(function(a,b){return a.meal.need.length-b.meal.need.length;}).slice(0,6),d+1);
+      why=picks.length ? 'مفيش تطابق مع اللي علّمتي عليه. ده اقتراح عام.' : 'اختاري اللي عندك في «عندي إيه؟» عشان نطابق المكونات.';
     }
-    setCard('dcard-fast', fast, fast.time + ' دقيقة');
-    setCard('dcard-cheap', cheap, 'حوالي ' + cheap.cost + ' جنيه');
-    setCard('dcard-pantry', pantryPick, why);
+    setCard('dcard-fast', fast, fast.time + ' دقيقة تقريبًا');
+    setCard('dcard-cheap', cheap, 'حوالي ' + cheap.cost + ' جنيه لـ٤ أفراد');
+    setCard('dcard-pantry', best.meal, why);
   }
-  function setCard(cardId, r, meta) {
+  function setCard(cardId, m, meta) {
     var c = document.getElementById(cardId);
-    if (!c || !r) return;
-    c.setAttribute('href', pageUrl(r));
-    c.querySelector('.dtitle').textContent = r.t;
+    if (!c || !m) return;
+    c.querySelector('.dtitle').textContent = m.t;
     c.querySelector('.dmeta').textContent = meta;
+    c.querySelector('.dcta').href=pageUrl(m.main);
+    var link=c.querySelector('.dside');
+    if(m.side){link.href=pageUrl(m.side);link.textContent=m.side.t;link.hidden=false;}
   }
   function paintToday() {
     var t = document.getElementById('todayLabel');

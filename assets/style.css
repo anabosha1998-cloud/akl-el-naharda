@@ -559,3 +559,4 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
 .rbig svg,.demoji svg,.rcard-emoji svg,.match-emoji svg{width:1em;height:1em;display:block}
 .hero-img{object-position:36% center}.hero::after{background:linear-gradient(to left,rgba(34,20,16,.95) 0%,rgba(34,20,16,.86) 41%,rgba(34,20,16,.2) 100%)}
 @media(min-width:620px){.hero-img{object-position:center}.hero::after{background:linear-gradient(to left,rgba(34,20,16,.94) 0%,rgba(34,20,16,.84) 42%,rgba(34,20,16,.08) 78%,transparent 100%)}}
+.dlinks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:5px}.dlinks a{display:inline-block;background:#e0ebcf;color:#304623;border-radius:8px;padding:5px 8px;font-size:.75rem;font-weight:800;text-decoration:none}.dlinks .dside{background:#ffdf98;color:#502b1c}.dlinks .dside[hidden]{display:none}
