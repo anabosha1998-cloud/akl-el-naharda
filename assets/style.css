@@ -692,3 +692,15 @@ main small{color:#F7E2C6!important;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .wheel-result p,.wheel-panel p,.empty p,.empty span{color:#221610!important;text-shadow:none!important}
 .empty,.match,.suggest{color:#0A0603!important}
 .match .mname,.match .mmeta,.suggest button,.wheel-result b,.wheel-result span{color:#0A0603!important;text-shadow:none!important}
+
+/* v2.6: عناوين ونصوص «عندي إيه؟» اللي بيولّدها الجافاسكريبت كانت غامقة فوق الصورة */
+.pantry-app .sub-h,.pantry-app #resultsHint,.pantry-app .picked h2,.pantry-app .picked small,
+.pantry-app #resultsBlock>p{color:#FFF8EC!important;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.pantry-app .picked small{color:#F7E2C6!important}
+
+/* v2.6b: صفحة «نفسي في إيه» عناوينها كانت غامقة فوق الصورة، وصفحة «أعلن عندنا» نصوصها فاتحة فوق بقعة فاتحة من الصورة */
+.nfs-hero h1,.nfs-q{color:#FFF8EC!important;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.nfs-hero p,.nfs-hero .crumb,.nfs-hero .crumb a,.nfs-note{color:#F7E2C6!important;text-shadow:0 1px 7px rgba(0,0,0,.75)}
+.ad-page{background:rgba(255,252,246,.62)!important;border:1px solid rgba(255,255,255,.5);border-radius:22px;
+ backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);padding:14px 16px 18px}
+.ad-page h2,.ad-page li,.ad-page p,.ad-page p a{color:#221610!important;text-shadow:none!important}
