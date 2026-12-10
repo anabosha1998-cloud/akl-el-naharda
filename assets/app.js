@@ -360,7 +360,7 @@
         return hay.indexOf(q) > -1;
       });
       list.innerHTML = '';
-      count.textContent = out.length ? out.length + ' وصفة' : 'مفيش نتايج، جرّبي كلمة تانية';
+      count.textContent = out.length ? 'عدد الوصفات: ' + out.length : 'مفيش نتايج، جرّبي كلمة تانية';
       out.slice(0, 60).forEach(function (r) {
         var a = el('a', 'rcard');
         a.href = pageUrl(r);
