@@ -35,7 +35,7 @@
 .nfs-bar .dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
 .nfs-bar .dots span{width:7px;height:7px;border-radius:50%;background:#E4D3BE;transition:transform .3s,background .3s}
 .nfs-bar .dots span.on{background:var(--tomato);transform:scale(1.35)}
-.nfs-stage{position:relative;min-height:52vh}
+.nfs-stage{position:relative;min-height:46vh;scroll-margin-top:72px}
 .nfs-step{position:absolute;inset:0;opacity:0;transform:translateY(16px) scale(.985);pointer-events:none;transition:opacity .34s ease,transform .34s cubic-bezier(.22,1,.36,1)}
 .nfs-step.on{opacity:1;transform:none;pointer-events:auto;position:relative}
 .nfs-q{font-size:20px;font-weight:800;margin:6px 0 14px}
@@ -58,7 +58,7 @@
 .nfs-res{display:grid;gap:12px;margin-top:8px}
 .nfs-card{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:14px;text-decoration:none;color:inherit;border:2px solid #F2E4D2;opacity:0;transform:translateY(18px) scale(.98);animation:pop .5s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i) * 90ms)}
 @keyframes pop{to{opacity:1;transform:none}}
-.nfs-card .big{font-size:30px;width:52px;height:52px;border-radius:14px;background:#FFF3E2;display:grid;place-items:center;flex:0 0 auto}
+.nfs-card .big{font-size:22px;font-weight:800;color:var(--tomato);width:52px;height:52px;border-radius:14px;background:#FFF3E2;display:grid;place-items:center;flex:0 0 auto}
 .nfs-card b{display:block;font-size:17px;margin-bottom:3px}
 .nfs-card small{display:block;color:var(--muted);font-size:13px;line-height:1.6}
 .nfs-why{display:inline-block;margin-top:6px;background:#EAF1E0;color:#33471F;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
@@ -188,7 +188,7 @@
     MOODS.forEach(function(m){
       var b = document.createElement('button');
       b.type='button'; b.className='nfs-chip'; b.dataset.id=m.id;
-      b.innerHTML = '<span class="em" aria-hidden="true">'+m.em+'</span>'+m.label;
+      b.textContent = m.label;
       b.addEventListener('click', function(){ pick(mg,b,'mood',m.id); });
       mg.appendChild(b);
     });
@@ -196,7 +196,7 @@
     TIMES.forEach(function(t){
       var b = document.createElement('button');
       b.type='button'; b.className='nfs-chip'; b.dataset.id=t.id;
-      b.innerHTML = '<span class="em" aria-hidden="true">'+t.em+'</span>'+t.label;
+      b.textContent = t.label;
       b.addEventListener('click', function(){ pick(tg,b,'time',t.id); });
       tg.appendChild(b);
     });
@@ -204,7 +204,7 @@
     BUDGETS.forEach(function(x){
       var b = document.createElement('button');
       b.type='button'; b.className='nfs-chip'; b.dataset.id=x.id;
-      b.innerHTML = '<span class="em" aria-hidden="true">'+x.em+'</span>'+x.label;
+      b.textContent = x.label;
       b.addEventListener('click', function(){ pick(bg,b,'budget',x.id); });
       bg.appendChild(b);
     });
@@ -227,7 +227,9 @@
     btn.classList.add('sel'); btn.setAttribute('aria-pressed','true');
     state[key] = id;
     var next = btn.closest('.nfs-step').querySelector('[data-next]');
-    if(next) next.disabled = false;
+    if(next){ next.disabled = false; }
+    var cur = [].slice.call(steps).indexOf(btn.closest('.nfs-step'));
+    if(cur > -1 && cur < 4){ setTimeout(function(){ go(cur+1); }, 220); }
   }
 
   function go(n){
@@ -235,7 +237,7 @@
     dots.forEach(function(d,i){ d.classList.toggle('on', i===n); });
     fill.style.width = ((n+1)/5*100)+'%';
     if(n===4) compute();
-    try{ stage.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
+    try{ stage.scrollIntoView({behavior:'smooth', block:'nearest'}); }catch(e){}
   }
 
   function per(r){ return Math.round(r.cost / Math.max(1,r.serves)); }
@@ -289,7 +291,7 @@
     slice.forEach(function(r,i){
       var a = document.createElement('a');
       a.className = 'nfs-card'; a.href = '../r/' + r.id + '/'; a.style.setProperty('--i', i);
-      a.innerHTML = '<span class="big" aria-hidden="true">' + (r.e||'🍽️') + '</span>' +
+      a.innerHTML = '<span class="big" aria-hidden="true">' + (r.t ? r.t.trim().charAt(0) : '') + '</span>' +
         '<span><b>' + r.t + '</b><small>' + r.cname + ' · ' + r.diff + '</small>' +
         '<span class="nfs-why">' + why(r) + '</span></span>';
       box.appendChild(a);

@@ -22,6 +22,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://anabosha1998-cloud.github.io/akl-el-naharda/assets/og/planner.jpg">
 
+<style>
+/* mobile-first planner: one full-width row per meal, no narrow side column */
+.plan-table{display:grid;gap:12px;width:100%;max-width:100%}
+.plan-row{display:grid;grid-template-columns:1fr;gap:8px;width:100%;box-sizing:border-box}
+.plan-day{font-size:1.05rem;font-weight:800;color:var(--tomato-d);margin:0 0 2px}
+.plan-cell{display:grid;grid-template-columns:1fr;gap:4px;margin:0;width:100%;box-sizing:border-box}
+.plan-cell span{flex:none;font-size:.82rem;font-weight:800;color:var(--muted)}
+.plan-cell input{width:100%;max-width:100%;min-width:0;box-sizing:border-box;font-size:16px;padding:14px 14px;border-radius:14px;border:2px solid var(--line);background:var(--paper);text-align:right}
+.plan-cell input:focus{outline:none;border-color:var(--tomato);box-shadow:0 0 0 4px rgba(215,68,43,.12)}
+.planner-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.planner-actions .btn{flex:1 1 auto;min-width:132px;min-height:46px}
+.save-note{flex:1 1 100%;font-size:.8rem;color:var(--muted)}
+@media(min-width:620px){
+  .plan-row{grid-template-columns:120px 1fr 1fr 1fr;gap:10px;align-items:end}
+  .plan-day{margin:0;align-self:center}
+  .plan-cell{grid-template-columns:1fr}
+}
+@media print{.plan-row{grid-template-columns:120px 1fr 1fr 1fr}}
+</style>
 </head>
 <body data-depth="1">
 <a class="skip" href="#main">تخطي للمحتوى</a>
