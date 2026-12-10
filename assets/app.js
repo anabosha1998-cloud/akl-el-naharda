@@ -233,6 +233,15 @@
         b.classList.toggle('on', picked.indexOf(b.getAttribute('data-tag')) > -1);
       });
       renderResults();
+      var jump = document.getElementById('jumpResults');
+      if (jump) {
+        jump.hidden = picked.length < 2;
+        jump.textContent = 'شوفي النتايج (' + picked.length + ') ↓';
+        jump.onclick = function () {
+          var rb = document.getElementById('resultsBlock');
+          if (rb) rb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      }
     }
     function renderResults() {
       results.innerHTML = '';

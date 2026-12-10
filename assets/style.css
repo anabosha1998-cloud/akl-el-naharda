@@ -438,3 +438,8 @@ small{font-size:.78em;font-weight:600;color:var(--muted)}
   .page-head.has-img{max-width:900px;margin:0 auto}
   .page-head.has-img .head-img{height:190px;border-radius:0 0 var(--r) var(--r)}
 }
+
+/* ارقام معزولة الاتجاه */
+.ing-q bdi,.facts b bdi,.cost-note b,.mmeta span,.dmeta,.match .mmeta,.rcard-meta span,.dlabel{unicode-bidi:isolate;font-variant-numeric:tabular-nums;letter-spacing:0;word-spacing:normal}
+.tabbar{padding-bottom:calc(env(safe-area-inset-bottom) + 4px)}
+body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
