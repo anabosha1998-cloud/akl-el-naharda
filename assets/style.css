@@ -419,7 +419,7 @@ small{font-size:.78em;font-weight:600;color:var(--muted)}
 }
 .hero::after{
   content:"";position:absolute;inset:0;z-index:1;
-  background:linear-gradient(90deg,rgba(255,247,236,.97) 0%,rgba(255,247,236,.9) 45%,rgba(255,247,236,.35) 100%)
+  background:linear-gradient(to left,rgba(255,247,236,.97) 0%,rgba(255,247,236,.9) 45%,rgba(255,247,236,.35) 100%)
 }
 .hero-inner{position:relative;z-index:2;padding:26px 18px 30px}
 @media(min-width:620px){.hero-inner{padding:34px 24px 36px}}
@@ -443,3 +443,13 @@ small{font-size:.78em;font-weight:600;color:var(--muted)}
 .ing-q bdi,.facts b bdi,.cost-note b,.mmeta span,.dmeta,.match .mmeta,.rcard-meta span,.dlabel{unicode-bidi:isolate;font-variant-numeric:tabular-nums;letter-spacing:0;word-spacing:normal}
 .tabbar{padding-bottom:calc(env(safe-area-inset-bottom) + 4px)}
 body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
+
+/* الديسكتوب: هيرو أكبر والنص على اليمين */
+@media(min-width:900px){
+  .hero{min-height:420px;display:flex;align-items:center}
+  .hero-img{opacity:.9}
+  .hero::after{background:linear-gradient(to left,rgba(255,247,236,.97) 0%,rgba(255,247,236,.88) 40%,rgba(255,247,236,.18) 76%,rgba(255,247,236,0) 100%)}
+  .hero-inner{padding:60px 40px;max-width:640px}
+  .hero h1{font-size:3rem;line-height:1.15}
+  .hero-sub{font-size:1.06rem}
+}
