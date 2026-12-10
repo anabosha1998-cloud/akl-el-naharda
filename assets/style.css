@@ -545,3 +545,17 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
 .food-note a,.hack-card a{text-decoration:underline;text-underline-offset:3px;font-size:.82rem}
 .hacks-head{background:linear-gradient(140deg,#f2d8ab,#fff2d8)}.hack-card{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
 .hack-num{display:grid;place-items:center;width:36px;height:36px;background:var(--saffron-l);border-radius:12px;font-weight:900;color:var(--tomato-d)}
+/* ألوان غنية مع مساحات القراءة الفاتحة */
+:root{--cream:#f7e6c9;--paper:#fff9ec;--paper2:#f8e4bc;--tomato:#b72f1e;--tomato-d:#83241a;--tomato-l:#f7d0b9;--saffron:#df8f25;--saffron-l:#ffdf98;--olive:#3f5c2c;--olive-l:#dceabf;--ink:#2c1a11;--muted:#674935;--line:#e5c39b;--line2:#ebd3af}
+.topbar{background:#fff2d8;border-bottom-color:#d8ad72}
+.tabbar{background:#3b251d;border-top-color:#6c4230}.tabbar a{color:#f4d4ad}.tabbar a.active{background:#6d3124;color:#ffe6a1}
+.site-foot{background:#3b251d;color:#f2d5b4}.site-foot a,.site-foot strong{color:#ffe4aa}.foot-note,.foot-copy{color:#eecba8}
+.page-head:not(.hacks-head){background:#f4d9a7}.page-head h1{color:var(--tomato-d)}
+.hacks-head{background:linear-gradient(130deg,#e9a647,#f6d998)}
+.dcard:nth-child(1){background:#fff1df;border-top-color:#b83b26}.dcard:nth-child(2){background:#ffedbe;border-top-color:#d58a20}.dcard:nth-child(3){background:#edf1d2;border-top-color:#637f3c}
+.facts li{background:#fae2b9}.btn-primary{background:#b63122}.btn-primary:hover{background:#8d2118}
+.btn-ghost{background:#fff1d8;border-color:#d6a667}.chip{background:#fff3da;border-color:#dfbd93}.chip.on{background:#405b2f;border-color:#405b2f;color:#fff7de}
+.hack-card,.food-note{background:#fff9ec}.hack-num{background:#f1b951;color:#452319}
+.rbig svg,.demoji svg,.rcard-emoji svg,.match-emoji svg{width:1em;height:1em;display:block}
+.hero-img{object-position:36% center}.hero::after{background:linear-gradient(to left,rgba(34,20,16,.95) 0%,rgba(34,20,16,.86) 41%,rgba(34,20,16,.2) 100%)}
+@media(min-width:620px){.hero-img{object-position:center}.hero::after{background:linear-gradient(to left,rgba(34,20,16,.94) 0%,rgba(34,20,16,.84) 42%,rgba(34,20,16,.08) 78%,transparent 100%)}}

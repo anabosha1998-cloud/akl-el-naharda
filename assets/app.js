@@ -3,6 +3,7 @@
   'use strict';
   var R = window.RECIPES || [];
   var PANTRY = window.PANTRY || [];
+  var dishMark = '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 18h28a14 14 0 0 1-28 0Zm8-5q-2-3 0-7m6 7q-2-3 0-8m6 8q-2-3 0-7m-14 25h16" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var byId = {};
   R.forEach(function (r) { byId[r.id] = r; });
 
@@ -161,15 +162,14 @@
       why = 'مكونات قليلة ومتوفرة';
       if (pantryPick.id === fast.id || pantryPick.id === cheap.id) pantryPick = pickFrom(p.simple, d * 3 + 4);
     }
-    setCard('dcard-fast', fast, '⏱ ' + fast.time + ' دقيقة');
-    setCard('dcard-cheap', cheap, '💰 حوالي ' + cheap.cost + ' جنيه');
-    setCard('dcard-pantry', pantryPick, '🧺 ' + why);
+    setCard('dcard-fast', fast, fast.time + ' دقيقة');
+    setCard('dcard-cheap', cheap, 'حوالي ' + cheap.cost + ' جنيه');
+    setCard('dcard-pantry', pantryPick, why);
   }
   function setCard(cardId, r, meta) {
     var c = document.getElementById(cardId);
     if (!c || !r) return;
     c.setAttribute('href', pageUrl(r));
-    c.querySelector('.demoji').textContent = r.e;
     c.querySelector('.dtitle').textContent = r.t;
     c.querySelector('.dmeta').textContent = meta;
   }
@@ -266,7 +266,7 @@
           : '<p class="miss">لسه ناقصك: ' + m.missing.map(label).join('، ') + '</p>';
         a.innerHTML =
           (idx === 0 ? '<span class="badge-best">أقرب حاجة</span>' : '') +
-          '<span class="match-top"><span class="match-emoji" aria-hidden="true">' + r.e + '</span>' +
+          '<span class="match-top"><span class="match-emoji" aria-hidden="true">' + dishMark + '</span>' +
           '<span><b>' + r.t + '</b><span class="mmeta"><span>⏱ ' + r.time + ' د</span><span>💰 ' + r.cost + ' ج</span><span>' + r.cname + '</span></span></span></span>' +
           miss;
         results.appendChild(a);
@@ -337,7 +337,7 @@
         var a = el('a', 'rcard');
         a.href = pageUrl(r);
         a.style.setProperty('--c', r.color);
-        a.innerHTML = '<span class="rcard-emoji" aria-hidden="true">' + r.e + '</span>' +
+        a.innerHTML = '<span class="rcard-emoji" aria-hidden="true">' + dishMark + '</span>' +
           '<span class="rcard-body"><b class="rcard-title">' + r.t + '</b>' +
           '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span><span>💰 ' + r.cost + ' ج</span></span>' +
           '<span class="rcard-cuis">' + r.cname + '</span></span>' +
@@ -368,7 +368,7 @@
       var a = el('a', 'rcard');
       a.href = pageUrl(r);
       a.style.setProperty('--c', r.color);
-      a.innerHTML = '<span class="rcard-emoji" aria-hidden="true">' + r.e + '</span>' +
+      a.innerHTML = '<span class="rcard-emoji" aria-hidden="true">' + dishMark + '</span>' +
         '<span class="rcard-body"><b class="rcard-title">' + r.t + '</b>' +
         '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span><span>💰 ' + r.cost + ' ج</span></span>' +
         '<span class="rcard-cuis">' + r.cname + '</span></span>' +
