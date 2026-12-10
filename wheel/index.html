@@ -4,16 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>عجلة الحظ — ناكل إيه النهاردة</title>
-<meta name="description" content="مش عارفين تاكلوا إيه؟ ضيفوا اختياراتكم، لفّوا العجلة، وخلّوها تقرر. وشاركوا النتيجة على واتساب أو فيسبوك.">
-<meta name="theme-color" content="#D7442B">
+<meta name="description" content="هنخرج فين؟ هناكل إيه؟ حطّوا اختيارات الشلة ولفّوا العجلة.">
+<meta name="theme-color" content="#241330">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
 <link rel="stylesheet" href="../assets/style.css?v=50f6fef5">
+<style>
+/* Styles are isolated to the wheel page. */
+.wheel-page{--night:#241330;--panel:#34203f;--punch:#fcda71;--ice:#fff7ef;--quiet:#ead9eb;--rule:#6a4d71;background:#21122b;color:var(--ice)}
+.wheel-page [hidden]{display:none!important}
+.wheel-page .topbar,.wheel-page .tabbar{inline-size:100%;min-inline-size:0}
+.wheel-page .tabbar{grid-template-columns:repeat(5,minmax(0,1fr));background:#241330;border-color:#654775}
+.wheel-page .tabbar a{min-width:0;text-align:center;line-height:1.2;color:#eedbed}
+.wheel-page .tabbar a.active{background:#542855;color:#ffe890}
+.wheel-page .site-foot{background:#2e1939;border-color:#654775;color:var(--quiet);overflow-wrap:anywhere}
+.wheel-page .site-foot a,.wheel-page .foot-brand strong{color:#ffe890}
+.wheel-page .foot-brand p,.wheel-page .foot-note,.wheel-page .foot-copy{color:var(--quiet)}
+.wheel-main{min-inline-size:0;max-inline-size:100%;background:radial-gradient(ellipse at 76% 4%,#672449 0%,transparent 55%),radial-gradient(ellipse at 3% 36%,#282d64 0%,transparent 58%),#21122b}
+.wheel-page .wheel-app{grid-template-columns:minmax(0,1fr);gap:20px;max-width:1000px;padding:18px clamp(12px,4vw,32px) 30px;margin:0 auto}
+.wheel-page .wheel-stage,.wheel-page .wheel-panel{min-inline-size:0;grid-template-columns:minmax(0,1fr)}
+.wheel-page .wheel-stage{gap:12px;text-align:center}
+.wheel-page .wheel-head{width:100%;padding:0}
+.wheel-page .wheel-tag{width:max-content;max-width:100%;display:flex;align-items:center;gap:7px;margin:0 auto 8px;padding:2px 12px;border:1px solid #a46381;color:#ffe89d;background:#3f2147;border-radius:30px;font-size:.8rem;font-weight:800}
+.wheel-tag svg,.opt-presets svg{width:16px;height:16px;flex:0 0 16px}
+.wheel-page .wheel-head h1{font-size:clamp(2.05rem,8vw,3.35rem);line-height:1.18;font-weight:950;color:var(--ice)}
+.wheel-head h1 em{color:var(--punch);font-style:normal}
+.wheel-page .wheel-head>p:last-child{margin:7px 0 0;font-size:.9rem;color:var(--quiet)}
+.wheel-page .opt-presets{width:100%;justify-content:center;gap:5px}
+.wheel-page .opt-presets .chip-btn{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:5px 9px;font:800 .78rem/1.2 var(--font);color:var(--ice);background:#3d254b;border:1px solid #825e8e;border-radius:24px;cursor:pointer}
+.wheel-page .opt-presets .chip-btn[aria-pressed="true"]{background:var(--punch);color:#2b1a30;border-color:var(--punch)}
+.wheel-page .wheel-wrap{width:min(100%,346px);aspect-ratio:1;margin-top:6px;isolation:isolate}
+.wheel-page #wheelCanvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 15px #100c1dba)}
+.wheel-page .wheel-hub{width:28%;height:28%;display:grid;align-content:center;justify-items:center;gap:0;border:3px solid #fff3be;color:#32192c;background:var(--punch);font-size:clamp(.9rem,4vw,1.13rem);line-height:1.25;box-shadow:0 5px 15px #281737b0}
+.wheel-hub svg{width:24px;height:24px}
+.wheel-page .wheel-status{min-height:1.45em;margin:0;color:var(--quiet);font-size:.76rem}
+.wheel-page .wheel-result{min-width:0;background:#392141;border-color:#eabd69;padding:12px;scroll-margin-block:74px 122px}
+.wheel-page .wr-label{color:var(--punch)}
+.wheel-page .wheel-result b{color:var(--ice);overflow-wrap:anywhere;margin:2px 0 8px;font-size:1.32rem}
+.wheel-page .wr-actions .btn{min-height:44px;padding:6px 12px;font-size:.79rem;white-space:normal}
+.wheel-page .reroll{background:#fadd7a;color:#291c2e}
+.wheel-page .wheel-panel{background:#fff5e8;color:#331d39;padding:14px;border:1px solid #d8a9c9;border-radius:22px}
+.wheel-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wheel-page .wheel-panel h2{margin:0;font-size:1.13rem}
+.option-count{border-radius:14px;background:#e9d8f0;padding:2px 9px;font-size:.72rem;font-weight:800;white-space:nowrap}
+.wheel-page .opt-hint{font-size:.78rem;color:#59445a;margin:6px 0 10px}
+.wheel-page .opt-add{min-width:0;margin-bottom:10px}
+.wheel-page .opt-add input,.wheel-page .opt-name{min-inline-size:0;width:0;font-size:1rem;max-inline-size:100%;color:#331d39}
+.wheel-page .opt-add input{padding:6px 8px;background:#fffaf2;border-color:#ba8aac}
+.wheel-page .opt-add .btn{background:#6e3160;color:#fff;padding:6px 12px;min-height:44px;flex:none}
+.wheel-page .add-notice{margin:0 0 6px;font-size:.8rem;color:#743054}.wheel-page .add-notice:empty{display:none}
+.wheel-page .opt-list{grid-template-columns:minmax(0,1fr)}
+.wheel-page .opt-list li{min-width:0;background:#f9e8f1;border-color:#edcde1;padding:3px 7px}
+.wheel-page .opt-del{flex:0 0 44px;min-height:44px;color:#703055;border-color:#dfb8d3;font-size:1rem}
+.wheel-page .reset-opts{background:none;border:0;min-height:44px;padding:4px;color:#743054;text-decoration:underline;font:700 .8rem var(--font);cursor:pointer}
+.wheel-page :focus-visible{outline:3px solid #d780ef;outline-offset:2px}
+@media(min-width:760px){.wheel-page .wheel-app{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding-block:30px 38px}.wheel-page .wheel-panel{margin-top:18px}}
+</style>
 <link rel="canonical" href="https://anabosha1998-cloud.github.io/akl-el-naharda/wheel/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ناكل إيه النهاردة">
 <meta property="og:title" content="عجلة الحظ — ناكل إيه النهاردة">
-<meta property="og:description" content="عجلة تختار لكم الأكل بدل الخناقة. شاركوا النتيجة مع الجروب.">
+<meta property="og:description" content="هنخرج فين؟ هناكل إيه؟ خلّوا العجلة تختار للشلة.">
 <meta property="og:image" content="https://anabosha1998-cloud.github.io/akl-el-naharda/assets/img/wheel.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +74,7 @@
 <meta name="twitter:image" content="https://anabosha1998-cloud.github.io/akl-el-naharda/assets/img/wheel.jpg">
 
 </head>
-<body data-depth="1">
+<body data-depth="1" class="wheel-page">
 <a class="skip" href="#main">تخطي للمحتوى</a>
 <header class="topbar">
   <a class="brand" href="../index.html" aria-label="ناكل إيه النهاردة">
@@ -43,46 +94,269 @@
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
   </a>
 </header>
-<main id="main" class="">
-<section class="page-head wheel-head has-img">
-  <img class="head-img" src="../assets/img/wheel.jpg" alt="عجلة اختيار الأكل" width="900" height="675">
-  <p class="crumb"><a href="../index.html">الرئيسية</a> / عجلة الحظ</p>
-  <h1>عجلة الحظ 🎡</h1>
-  <p>مش عارفين تاكلوا إيه؟ اكتبوا الاختيارات، لفّوا العجلة، وخلّوها هي اللي تقرر.</p>
-</section>
-<section class="block wheel-app">
-  <div class="wheel-stage">
-    <div class="wheel-wrap">
-      <canvas id="wheelCanvas" width="640" height="640" aria-label="عجلة الاختيارات"></canvas>
-      <button class="wheel-hub" id="spinBtn" type="button" aria-label="لف العجلة">لفّي!</button>
-    </div>
-    <div class="wheel-result" id="wheelResult" hidden aria-live="polite">
-      <span class="wr-label">النتيجة</span>
-      <b id="wheelResultText">—</b>
-      <div class="wr-actions">
-        <button class="btn btn-wa" type="button" id="shareResultWa">شارك النتيجة على واتساب</button>
-        <button class="btn btn-fb" type="button" id="shareResultFb">فيسبوك</button>
-        <button class="btn btn-ghost" type="button" id="spinAgain">لفّة تانية</button>
+<main id="main" class="wheel-main">
+  <section class="wheel-app" aria-labelledby="wheel-title">
+    <div class="wheel-stage">
+      <div class="wheel-head">
+        <p class="wheel-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 1v22M1 12h22M4 4l16 16M20 4 4 20"/></svg> عجلة الشلّة</p>
+        <h1 id="wheel-title">هنخرج فين؟<br><em>هناكل إيه؟</em></h1>
+        <p>حطّوا اختياراتكم وسيبوا اللفّة تقرر.</p>
+      </div>
+      <div class="opt-presets" role="group" aria-label="اختيارات جاهزة">
+        <button class="chip-btn" type="button" data-preset="outings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 9c0 5-7 11-7 11S5 14 5 9a7 7 0 1 1 14 0Z"/><circle cx="12" cy="9" r="2"/></svg> خروجات</button>
+        <button class="chip-btn" type="button" data-preset="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Zm5 9h8M9 7V4m6 3V3"/></svg> أكل برّه</button>
+        <button class="chip-btn" type="button" data-preset="fast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m13 2-8 12h6l-1 8 9-12h-6z"/></svg> أكل سريع</button>
+      </div>
+      <div class="wheel-wrap">
+        <canvas id="wheelCanvas" width="640" height="640" aria-hidden="true"></canvas>
+        <button class="wheel-hub" id="spinBtn" type="button" aria-label="لفّوا العجلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg><span>لفّوا</span></button>
+      </div>
+      <p class="wheel-status" id="wheelStatus" role="status"></p>
+      <div class="wheel-result" id="wheelResult" hidden aria-live="polite">
+        <span class="wr-label">العجلة اختارت</span>
+        <b id="wheelResultText"></b>
+        <div class="wr-actions">
+          <button class="btn btn-wa" type="button" id="shareResultWa">شاركوا على واتساب</button>
+          <button class="btn btn-fb" type="button" id="shareResultFb">فيسبوك</button>
+          <button class="btn reroll" type="button" id="spinAgain">لفّة تانية</button>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="wheel-panel">
-    <h2>الاختيارات <small>(<span id="optCount">0</span>)</small></h2>
-    <div class="opt-add">
-      <input id="optInput" type="text" placeholder="اكتبي اختيار… مثال: مشويات" maxlength="24" aria-label="اختيار جديد">
-      <button class="btn btn-primary" type="button" id="optAdd">ضيفي</button>
+    <div class="wheel-panel">
+      <div class="wheel-panel-head"><h2>اختيارات الشلّة</h2><span id="optCount" class="option-count"></span></div>
+      <p class="opt-hint">ضيفوا اسم مكان أو أكلة. دوسوا على أي اختيار لو عايزين تعدّلوه.</p>
+      <form class="opt-add" id="optForm">
+        <input id="optInput" type="text" placeholder="مثلاً: كافيه على النيل" maxlength="48" aria-label="اختيار جديد">
+        <button class="btn" type="submit" id="optAdd">ضيفوا</button>
+      </form>
+      <p class="add-notice" id="addNotice" role="status"></p>
+      <ul class="opt-list" id="optList"></ul>
+      <button class="reset-opts" type="button" data-preset="reset">مسح الاختيارات</button>
     </div>
-    <ul class="opt-list" id="optList"></ul>
-    <p class="opt-hint">اضغطي على أي اختيار عشان تعدليه، و✕ عشان تمسحيه. من ٢ لـ ١٢ اختيار.</p>
-    <div class="opt-presets">
-      <span>أو ابدئي من دي:</span>
-      <button class="chip-btn" type="button" data-preset="food">أكل</button>
-      <button class="chip-btn" type="button" data-preset="fast">سريع</button>
-      <button class="chip-btn" type="button" data-preset="reset">مسح الكل</button>
-    </div>
-  </div>
-</section>
-<script src="../assets/wheel.js?v=e6492b2d" defer></script>
+  </section>
+  <script>
+/* عجلة الحظ — ناكل إيه النهاردة */
+(function () {
+  'use strict';
+  var canvas = document.getElementById('wheelCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var spinBtn = document.getElementById('spinBtn');
+  var resultBox = document.getElementById('wheelResult');
+  var resultText = document.getElementById('wheelResultText');
+  var listEl = document.getElementById('optList');
+  var optInput = document.getElementById('optInput');
+  var optCount = document.getElementById('optCount');
+  var KEY = 'nakel_wheel';
+
+  var COLORS = ['#983064','#1D6171','#904324','#514190','#36684A','#A14048','#365785','#805827','#633B76','#36616E','#754355','#414F70'];
+  var PRESETS = {
+    outings: ['قهوة عالنيل', 'سينما', 'بولينج', 'الكورنيش', 'بلايستيشن', 'ألعاب لوحية', 'عربية أكل', 'آيس كريم'],
+    food: ['مشويات', 'شاورما', 'برجر', 'أكل شرقي', 'كشري', 'بيتزا', 'فراخ مشوية', 'سمك'],
+    fast: ['فول وطعمية', 'بيض بالطماطم', 'ساندويتشات جبنة', 'مكرونة بالصلصة', 'تونة وسلطة', 'عيش بالجبنة']
+  };
+  var status = document.getElementById('wheelStatus');
+  var editor = document.querySelector('.wheel-panel');
+  var presets = Array.from(document.querySelectorAll('[data-preset]'));
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var pack = 'outings';
+  var options = load();
+  var rotation = -Math.PI / 2;
+  var spinning = false;
+  var lastResult = '';
+
+  function load() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY));
+      if (Array.isArray(v)) { pack = localStorage.getItem(KEY + '_preset') || ''; return v.filter(function (item) { return typeof item === 'string' && item.trim(); }).slice(0, 12); }
+    } catch (e) {}
+    return PRESETS.outings.slice();
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(options)); localStorage.setItem(KEY + '_preset', pack); } catch (e) {} }
+  function clearResult() { resultBox.hidden = true; lastResult = ''; }
+  function sync() {
+    spinBtn.disabled = spinning || options.length < 2;
+    editor.inert = spinning;
+    presets.forEach(function (b) { b.disabled = spinning; if (b.dataset.preset !== 'reset') b.setAttribute('aria-pressed', String(b.dataset.preset === pack)); });
+    status.textContent = spinning ? 'العجلة بتلف…' : options.length < 2 ? 'ضيفوا اختيارين على الأقل عشان العجلة تلف.' : 'دوسوا على النص عشان تلفّوا العجلة.';
+  }
+  function update() { addNotice(); clearResult(); save(); renderList(); sync(); draw(); }
+  function addNotice(text) { document.getElementById('addNotice').textContent = text || ''; }
+  function clipLabel(label, avail) {
+    if (ctx.measureText(label).width <= avail) return label;
+    var letters = Array.from(label);
+    while (letters.length && ctx.measureText(letters.join('') + '…').width > avail) letters.pop();
+    return letters.join('').trim() + '…';
+  }
+
+  function draw() {
+    var size = canvas.width, cx = size / 2, cy = size / 2, R = size / 2 - 6;
+    ctx.clearRect(0, 0, size, size);
+    var n = options.length, slice = (Math.PI * 2) / n;
+
+    // خلفية
+    ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#fbd877'; ctx.fill();
+    if (!n) { ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = '#594063'; ctx.fill(); }
+
+    for (var i = 0; i < n; i++) {
+      var start = rotation + i * slice, end = start + slice;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, start, end);
+      ctx.closePath();
+      ctx.fillStyle = COLORS[i % COLORS.length];
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.75)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      var mid = start + slice / 2;
+      var flip = Math.cos(mid) < 0;
+      ctx.rotate(flip ? mid + Math.PI : mid);
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = flip ? 'left' : 'right';
+      ctx.direction = 'rtl';
+      ctx.fillStyle = '#fff';
+      ctx.shadowColor = '#251329'; ctx.shadowBlur = size * .006;
+      var fs = size * (n > 9 ? .044 : n > 6 ? .049 : .055);
+      ctx.font = '700 ' + fs + 'px Tahoma, Arial, sans-serif';
+      var avail = size * .317;
+      ctx.fillText(clipLabel(options[i], avail), size * .46 * (flip ? -1 : 1), 0);
+      ctx.restore();
+    }
+
+    // الحلقة الخارجية
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.lineWidth = Math.max(4, size * .012); ctx.strokeStyle = '#fbd877'; ctx.stroke();
+
+    // المؤشر
+    ctx.save();
+    ctx.translate(cx, size * .018);
+    ctx.scale(size / 650, size / 650);
+    ctx.beginPath();
+    ctx.moveTo(0, 26); ctx.lineTo(-17, -6); ctx.lineTo(17, -6); ctx.closePath();
+    ctx.fillStyle = '#fbd877'; ctx.fill();
+    ctx.strokeStyle = '#33203d'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.restore();
+  }
+
+  function indexAtPointer() {
+    var n = options.length, slice = (Math.PI * 2) / n;
+    // المؤشر عند -90 درجة (فوق)
+    var a = (-Math.PI / 2 - rotation) % (Math.PI * 2);
+    if (a < 0) a += Math.PI * 2;
+    return Math.floor(a / slice) % n;
+  }
+
+  function renderList() {
+    listEl.innerHTML = '';
+    optCount.textContent = options.length.toLocaleString('ar-EG') + ' من ١٢';
+    options.forEach(function (name, i) {
+      var li = document.createElement('li');
+      var dot = document.createElement('span'); dot.className = 'opt-dot'; dot.style.background = COLORS[i % COLORS.length];
+      var inp = document.createElement('input'); inp.className = 'opt-name'; inp.value = name; inp.maxLength = 48; inp.title = name;
+      inp.setAttribute('aria-label', 'اختيار ' + (i + 1));
+      inp.addEventListener('change', function () {
+        var v = inp.value.trim();
+        if (!v) { inp.value = name; return; }
+        options[i] = v; inp.title = v; pack = ''; clearResult(); save(); sync(); draw();
+      });
+      var del = document.createElement('button'); del.className = 'opt-del'; del.type = 'button'; del.textContent = '✕';
+      del.setAttribute('aria-label', 'امسح ' + name);
+      del.addEventListener('click', function () {
+        options.splice(i, 1); pack = ''; update();
+      });
+      li.appendChild(dot); li.appendChild(inp); li.appendChild(del);
+      listEl.appendChild(li);
+    });
+
+  }
+
+  function addOption() {
+    var v = optInput.value.trim();
+    if (!v) return;
+    if (options.length >= 12) { addNotice('العجلة فيها ١٢ اختيار. امسحوا واحد قبل ما تضيفوا.'); return; }
+    options.push(v); optInput.value = ''; pack = ''; update(); optInput.focus();
+  }
+
+  function spin() {
+    if (spinning || options.length < 2) return;
+    spinning = true; clearResult(); sync();
+    var n = options.length;
+    var target = Math.floor(Math.random() * n);
+    var slice = (Math.PI * 2) / n;
+    // الزاوية المطلوبة لتقف الحصة target تحت المؤشر
+    var want = -Math.PI / 2 - (target * slice + slice / 2);
+    var turns = 5 + Math.floor(Math.random() * 3);
+    var from = rotation;
+    var to = want - Math.PI * 2 * turns;
+    while (to > from - Math.PI * 2 * turns) to -= Math.PI * 2;
+    var dur = reduced.matches ? 160 : 3400, t0 = null;
+
+    function frame(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      rotation = from + (to - from) * e;
+      draw();
+      if (p < 1) requestAnimationFrame(frame);
+      else {
+        spinning = false; sync();
+        var idx = indexAtPointer();
+        lastResult = options[idx] || options[0];
+        resultText.textContent = lastResult;
+        resultBox.hidden = false;
+        if (navigator.vibrate && !reduced.matches) navigator.vibrate(60);
+        resultBox.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'nearest' });
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function shareText() {
+    var t = 'عجلة الشلّة اختارت: ' + lastResult;
+    var u = document.querySelector('link[rel=canonical]').href;
+    return t + '\n' + u;
+  }
+
+  spinBtn.addEventListener('click', spin);
+  document.getElementById('optForm').addEventListener('submit', function (e) { e.preventDefault(); addOption(); });
+  document.getElementById('spinAgain').addEventListener('click', spin);
+  document.getElementById('shareResultWa').addEventListener('click', function () {
+    if (lastResult) window.open('https://wa.me/?text=' + encodeURIComponent(shareText()), '_blank', 'noopener,noreferrer');
+  });
+  document.getElementById('shareResultFb').addEventListener('click', function () {
+    if (lastResult) window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(document.querySelector('link[rel=canonical]').href), '_blank', 'noopener,noreferrer');
+  });
+  document.querySelectorAll('[data-preset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-preset');
+      if (spinning) return;
+      if (k === 'reset' && (!options.length || !confirm('تمسحوا كل الاختيارات؟'))) return;
+      options = k === 'reset' ? [] : PRESETS[k].slice();
+      pack = k === 'reset' ? '' : k;
+      update();
+    });
+  });
+
+  // ضبط دقة الرسم على الموبايل
+  function fit() {
+    var w = canvas.clientWidth || 320;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var target = Math.round(w * dpr);
+    if (canvas.width !== target) { canvas.width = target; canvas.height = target; }
+    draw();
+  }
+  window.addEventListener('resize', fit);
+  renderList();
+  sync();
+  fit();
+})();
+
+</script>
 </main>
 <footer class="site-foot">
   <div class="foot-brand">
@@ -106,7 +380,7 @@
 <nav class="tabbar" aria-label="التنقل الأساسي">
   <a href="../index.html" class=""><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8v9H3zM9 20v-6h6v6"/></svg></span><span>الرئيسية</span></a>
   <a href="../andiaeh/index.html" class=""><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 2 10h14l2-10zM8 10l4-6 4 6M9 13v4m6-4v4"/></svg></span><span>عندي إيه</span></a>
-  <a href="../wheel/index.html" class="active"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="1"/><path d="M12 3v6m0 2v6M5 10h6m2 0h6m-8 3-4 8m6-8 4 8M5 21h14"/></svg></span><span>عجلة الحظ</span></a>
+  <a href="../wheel/index.html" class="active" aria-current="page"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="1"/><path d="M12 3v6m0 2v6M5 10h6m2 0h6m-8 3-4 8m6-8 4 8M5 21h14"/></svg></span><span>عجلة الحظ</span></a>
   <a href="../planner/index.html" class=""><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2m-8 3h2"/></svg></span><span>جدول الأسبوع</span></a>
   <a href="../mafdalat/index.html" class=""><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 4.7 13C-1 7.3 7 1.9 12 8c5-6.1 13-.7 7.3 5Z"/></svg></span><span>المفضلة</span></a>
 </nav>
