@@ -241,11 +241,11 @@
         return;
       }
       var all = matchAll(picked);
-      var good = all.filter(function (m) { return m.missing.length <= 2; }).slice(0, 12);
-      if (!good.length) good = all.slice(0, 6);
+      var strict = all.filter(function (m) { return m.missing.length <= 2; });
+      var good = (strict.length >= 4 ? strict : all).slice(0, 10);
       var perfect = all.filter(function (m) { return m.missing.length === 0; }).length;
       hint.textContent = perfect
-        ? 'عندك ' + perfect + ' وصفة تقدري تعمليها كاملة دلوقتي.'
+        ? 'عندك ' + perfect + ' وصفة تقدري تعمليها كاملة دلوقتي، وأقرب ' + good.length + ' ليكي تحت.'
         : 'أقرب ' + good.length + ' وصفة لمطبخك دلوقتي، مرتبة بالأقل ناقص.';
       good.forEach(function (m, idx) {
         var r = m.recipe;
