@@ -586,3 +586,8 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
   .hack-list .block-head{flex-direction:column;align-items:flex-start;gap:2px}
   .hack-list .block-head p{font-size:.82rem}
 }
+
+.dish-photo{margin:0 0 16px;border-radius:18px;overflow:hidden;border:1px solid #e2d6c0;background:#f7f0e3;box-shadow:0 8px 20px rgba(80,50,20,.10)}
+.dish-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#efe6d6}
+.dish-photo figcaption{padding:7px 12px;font-size:.72rem;line-height:1.5;color:#7c6a55;text-align:start}
+.dish-photo figcaption a{color:#7c6a55;text-decoration:underline}
