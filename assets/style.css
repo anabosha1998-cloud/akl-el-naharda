@@ -649,3 +649,15 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg
 .ing-sub{background:rgba(255,255,255,.6)!important;color:#3A2A1E!important;border:1px solid rgba(255,255,255,.7)}
 .ings li,.steps li{color:#0A0603}
 .rc-block h2,.rc-block h3{color:#0A0603}
+
+/* v2.2: آخر الأسطح المعتمة والنصوص الغامقة فوق الصورة */
+.plan-note,.plan-intro{color:#F7E2C6!important;text-shadow:0 1px 7px rgba(0,0,0,.75)}
+.foot-note,.foot-copy,.foot-links a{color:#F6E8D3!important}
+.facts li{background:rgba(255,252,246,.62)!important;border-color:rgba(255,255,255,.5)!important}
+.hack-card,.food-note{background:rgba(255,252,246,.62)!important;border-color:rgba(255,255,255,.45)!important}
+.chip{background:rgba(255,252,246,.62)!important;border-color:rgba(255,255,255,.5)!important;color:#0A0603!important}
+.chip.on{background:#405B2F!important;border-color:#405B2F!important;color:#FFF7DE!important}
+.chip-btn.active{background:var(--tomato)!important;border-color:var(--tomato)!important;color:#fff!important}
+.match.best{background:rgba(255,252,246,.68)!important}
+.match .miss{background:rgba(255,255,255,.6)!important;color:#6B3A12!important}
+.match .miss.ok{background:rgba(234,241,224,.72)!important;color:#3F5A27!important}
