@@ -506,3 +506,28 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
   .stick.s3{bottom:5px;inset-inline-start:7%}
   .stick.s5{bottom:4px;inset-inline-end:7%}
 }
+/* لافتة المطبخ */
+.signboard{background:radial-gradient(ellipse at 50% 34%,#ad4430 0%,#8e2d23 63%,#78251e 100%);border-bottom:3px solid #e8a050;padding-block:20px 24px}
+.chef-crown{display:block;width:46px;height:40px;margin:0 auto 7px;transform:rotate(8deg);filter:drop-shadow(1px 2px 0 #6e261d)}
+.sign-name{font-size:clamp(1.45rem,8.1vw,3.1rem);line-height:1.45;letter-spacing:0;color:#ffcf61;text-shadow:none;white-space:nowrap;filter:drop-shadow(1px 3px 0 #562318)}
+.sign-name span{background:linear-gradient(#fff2a4 15%,#ffd15b 52%,#f48734 89%);background-clip:text;color:transparent;-webkit-text-stroke:2px #4c2017;paint-order:stroke fill}
+.sign-tag{color:#ffedce;margin-top:3px}
+.sign-stickers .stick{color:#ffe2a7;opacity:.58}
+.tabbar a .ti{display:grid;place-items:center;width:21px;height:21px;filter:none;opacity:1}
+.tabbar .ti svg{width:21px;height:21px}
+@media(min-width:900px){.signboard{padding-block:28px 33px}.chef-crown{width:58px;height:49px}}
+.sign-name{margin:0;filter:none;white-space:normal}.sign-wordmark{display:block;margin-inline:auto;width:min(100%,570px);height:auto}
+.sign-tag{margin-top:4px}.chef-crown{margin-bottom:2px}
+@media(max-width:479px){.signboard{padding-inline:19px}.sign-name{padding-block:4px}}
+.sign-stickers .stick{width:29px;height:29px;opacity:1;filter:drop-shadow(0 1px 0 #fff0bc) drop-shadow(1px 3px 0 #602820)}
+.art-knife{top:18px;right:9%;transform:rotate(15deg)}
+.art-fork{top:23px;left:9%;transform:rotate(-27deg)}
+.art-pot{bottom:12px;right:7%;transform:rotate(12deg)}
+.art-spoon{bottom:12px;left:8%;transform:rotate(12deg)}
+.art-tomato{top:46px;right:21%;transform:rotate(-13deg)}
+.art-carrot{top:46px;left:21%;transform:rotate(-7deg)}
+.art-pepper{bottom:9px;right:22%;transform:rotate(19deg)}
+.art-leaf{bottom:9px;left:22%;transform:rotate(-9deg)}
+.signboard{padding-bottom:47px}
+@media(max-width:479px){.sign-stickers .stick{width:25px;height:25px}.art-carrot,.art-tomato{top:38px}.art-fork,.art-knife{top:12px}.art-pepper,.art-leaf{bottom:8px}}
+@media(min-width:900px){.sign-stickers{width:min(100%,930px);margin-inline:auto}.sign-stickers .stick{width:37px;height:37px}}
