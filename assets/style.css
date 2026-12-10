@@ -377,7 +377,8 @@ small{font-size:.78em;font-weight:600;color:var(--muted)}
 }
 .tabbar a{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  padding:8px 2px 10px;font-size:.68rem;font-weight:800;color:var(--muted);min-height:var(--tabbar-h)
+  padding:8px 2px 10px;font-size:.68rem;font-weight:800;color:var(--muted);min-height:var(--tabbar-h);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 }
 .tabbar a .ti{font-size:1.15rem;line-height:1;filter:grayscale(.5);opacity:.85}
 .tabbar a.active{color:var(--tomato-d)}
@@ -520,6 +521,7 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
 .sign-tag{color:#ffedce;margin-top:3px}
 .sign-stickers .stick{color:#ffe2a7;opacity:.58}
 .tabbar a .ti{display:grid;place-items:center;width:21px;height:21px;filter:none;opacity:1}
+@media (max-width:380px){.tabbar a{font-size:.6rem;letter-spacing:-.01em}}
 .tabbar .ti svg{width:21px;height:21px}
 @media(min-width:900px){.signboard{padding-block:28px 33px}.chef-crown{width:58px;height:49px}}
 .sign-name{margin:0;filter:none;white-space:normal}.sign-wordmark{display:block;margin-inline:auto;width:min(100%,570px);height:auto}
