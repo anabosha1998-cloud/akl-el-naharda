@@ -599,3 +599,36 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
 .dish-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#efe6d6}
 .dish-photo figcaption{padding:7px 12px;font-size:.72rem;line-height:1.5;color:#7c6a55;text-align:start}
 .dish-photo figcaption a{color:#7c6a55;text-decoration:underline}
+
+
+/* ===== v2: خلفية بصورة + أسطح زجاجية (معتمد من صاحب الموقع) ===== */
+:root{
+  --paper:rgba(255,252,246,.62);
+  --paper2:rgba(255,252,246,.55);
+  --line:rgba(255,255,255,.38);
+  --line2:rgba(255,255,255,.24);
+  --ink:#0A0603; --ink2:#221610; --muted:#3A2A1E;
+  --shadow:0 6px 18px rgba(0,0,0,.30);
+  --shadow-s:0 4px 14px rgba(0,0,0,.26);
+}
+html{background:#0e120e}
+body{background:#0e120e url(bg-photo.jpg) center top/cover no-repeat fixed;color:#0A0603}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(10,16,11,.62),rgba(10,16,11,.50));z-index:0;pointer-events:none}
+.topbar,main,footer,.tabbar,.skip{position:relative;z-index:1}
+.rcard,.ccard,.dcard,.tcard,.hack-card,.rc-block,.facts li,.chip,.chip-btn,.left-item,.opt-list li,.plan-row,.plan-cell input,.pantry-search input,.subs-search input,.suggest,.match,.food-note,.cost-note,.wheel-panel,.wheel-result,.ad-contact,.ad-slot,.opt-add input,.sub-item,.fav-btn,.icon-btn,.btn-ghost,.hero-kicker{
+  backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);
+  border-color:rgba(255,255,255,.45);
+}
+.rcard,.ccard,.dcard,.tcard,.hack-card,.rc-block,.wheel-panel,.wheel-result{box-shadow:0 6px 18px rgba(0,0,0,.30)}
+.page-head h1,.hero h1,.block>h2,.sec-title{color:#FFF8EC;text-shadow:0 2px 12px rgba(0,0,0,.75)}
+.page-head p,.page-head .crumb,.page-head .crumb a,.hero-sub,.hero p,.block-sub{color:#F7E2C6;text-shadow:0 1px 7px rgba(0,0,0,.7)}
+.page-head.has-img{background:transparent!important}
+.page-head .head-img{display:none!important}
+.topbar{background:rgba(255,243,226,.80)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.45)}
+.tabbar{background:rgba(26,20,14,.82)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.2)}
+.tabbar a,.tabbar span,.tabbar b{color:#F7E9D5!important}
+.site-foot{background:rgba(16,12,9,.88)!important;color:#F6E8D3!important;border-top:1px solid rgba(255,255,255,.18)}
+.site-foot a,.site-foot p,.site-foot small,.site-foot h2,.site-foot b{color:#F6E8D3!important}
+.rcard-title{color:#080503!important;font-weight:900}
+.rcard-meta{color:#140D08!important;font-weight:700;font-size:.84rem}
+.rcard-cuis{color:#3A2114!important;font-weight:700}
