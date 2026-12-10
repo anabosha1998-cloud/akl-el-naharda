@@ -460,3 +460,49 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
   .ings li{gap:10px}
   .steps li{padding-inline:18px}
 }
+
+/* لوحة اسم الموقع زي لافتة محل */
+.signboard{
+  position:relative;overflow:hidden;text-align:center;
+  padding:30px 18px 26px;
+  background:
+    radial-gradient(90% 120% at 50% 0%, #FFF6E6 0%, rgba(255,246,230,0) 70%),
+    linear-gradient(180deg,#FFF1DC 0%,#FFF8EE 100%);
+  border-bottom:2px solid #F0DFC4;
+}
+.signboard-in{position:relative;z-index:2;max-width:640px;margin:0 auto}
+.sign-name{
+  margin:0;font-size:clamp(1.85rem,8.6vw,3rem);line-height:1.15;font-weight:800;
+  color:var(--tomato-d);letter-spacing:-.5px;
+  text-shadow:0 2px 0 #fff,0 10px 22px rgba(169,48,28,.12)
+}
+.sign-tag{margin:8px 0 0;font-size:.86rem;color:var(--ink2);font-weight:600}
+.sign-stickers{position:absolute;inset:0;z-index:1;pointer-events:none}
+.stick{position:absolute;display:block;color:var(--olive);opacity:.55}
+.stick svg{width:100%;height:100%;display:block}
+.stick.s1{width:30px;height:30px;top:14px;inset-inline-start:9%;transform:rotate(-18deg);color:#B4573C}
+.stick.s2{width:26px;height:26px;top:52px;inset-inline-start:22%;transform:rotate(12deg);color:#7A6A3B;opacity:.45}
+.stick.s3{width:34px;height:34px;bottom:14px;inset-inline-start:14%;transform:rotate(-8deg);color:#5B7A3A}
+.stick.s4{width:26px;height:26px;top:16px;inset-inline-end:10%;transform:rotate(16deg);color:#C9A227;opacity:.6}
+.stick.s5{width:30px;height:30px;bottom:18px;inset-inline-end:17%;transform:rotate(-10deg);color:#B4573C;opacity:.42}
+.stick.s6{width:32px;height:32px;top:56px;inset-inline-end:23%;transform:rotate(22deg);color:#7A6A3B;opacity:.4}
+@media(max-width:359px){.stick.s2,.stick.s6{display:none}}
+@media(min-width:900px){
+  .signboard{padding:44px 24px 38px}
+  .stick.s1{width:38px;height:38px;inset-inline-start:16%}
+  .stick.s2{width:32px;height:32px;inset-inline-start:26%}
+  .stick.s3{width:42px;height:42px;inset-inline-start:20%}
+  .stick.s4{width:34px;height:34px;inset-inline-end:17%}
+  .stick.s5{width:38px;height:38px;inset-inline-end:24%}
+  .stick.s6{width:40px;height:40px;inset-inline-end:28%}
+}
+.hero-q{font-size:1.5rem;font-weight:800;margin:4px 0 0;color:var(--ink)}
+@media(min-width:900px){.hero-q{font-size:2.2rem}}
+@media(max-width:479px){
+  .signboard{padding:34px 26px 30px}
+  .stick.s1{top:4px;inset-inline-start:4%}
+  .stick.s4{top:4px;inset-inline-end:5%}
+  .stick.s2,.stick.s6{display:none}
+  .stick.s3{bottom:5px;inset-inline-start:7%}
+  .stick.s5{bottom:4px;inset-inline-end:7%}
+}
