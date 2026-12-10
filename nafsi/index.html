@@ -158,10 +158,10 @@
     {id:'light', em:'🥗', label:'خفيف وسريع', tags:['سلطة','صيفي','صحي','سريع','فطار']},
     {id:'warm', em:'🍲', label:'دافي ومشبع', tags:['غدا','بيتي','شوربة','في الفرن']},
     {id:'sweet', em:'🍮', label:'حاجة حلوة', tags:['حلويات','حلو','مخبوزات']},
-    {id:'spicy', em:'🌶️', label:'حار وبهارات', tags:['حار','مشويات','شعبي']},
+    {id:'spicy', em:'🌶️', label:'حار وبهارات', tags:['حار','مشويات']},
     {id:'heritage', em:'🏺', label:'تراثي وجديد عليّا', tags:['تراثي','صعيدي','نوبي','أسوان','رمضان','عيد']},
     {id:'veg', em:'🥬', label:'نباتي', tags:['نباتي']},
-    {id:'guest', em:'🫂', label:'عزومة', tags:['عزومة','غدا']},
+    {id:'guest', em:'🫂', label:'عزومة', tags:['عزومة']},
     {id:'any', em:'🤷', label:'مش فارقة', tags:[]}
   ];
   var TIMES = [
@@ -242,13 +242,39 @@
 
   function per(r){ return Math.round(r.cost / Math.max(1,r.serves)); }
 
+  var EGY = {'مصري':1,'حلو مصري':1,'أكلات تراثية':1};
+  /* أطباق الوليمة: اللي بيتقدّم للضيوف فعلاً */
+  var FEAST = {'fatta-lahma':1,'reqaq-lahma':1,'reqaq-saidi':1,'maqluba':1,'mahshi-kromb':1,
+    'kawareh':1,'bechamel-pasta':1,'bamia':1,'sayyadiya':1,'harees':1};
+  /* أطباق جانبية أو أكل فردي: مينفعش تبقى إجابة عزومة */
+  var SIDE = {'roz-moammar':1,'roz-belsheareya':1,'salata-baladi':1,'daqqa-tahini':1,'duqqa':1,
+    'basela-bel-gazar':1,'fasolia-khadra':1,'fasolia-bayda':1,'batates-fil-forn':1,
+    'eggplant-khal-w-toum':1,'omelet-bil-baqdounes':1,'shakshuka':1,'foul-bel-zait':1};
+  var MEAL_MOODS = {'light':1,'warm':1,'veg':1,'spicy':1,'heritage':1,'guest':1};
   function score(r){
     var s = 0, mood = MOODS.filter(function(m){return m.id===state.mood;})[0];
+    var isSnack = (r.cname === 'سناكس');
     if(mood && mood.tags.length){
       var hit = mood.tags.filter(function(t){ return r.tags.indexOf(t)>-1; }).length;
       s += hit * 4;
       if(r.cname === 'أكلات تراثية' && state.mood==='heritage') s += 3;
     }
+    if(mood && mood.id==='guest'){
+      /* العزومة لازم تطلع أكل وليمة: الطبق لازم يكون متسجّل عزومة، ومفيش سناكس ولا أكل فردي سريع */
+      if(FEAST[r.id]){ s += 18; }
+      else if(SIDE[r.id]){ s -= 18; }
+      else if(r.tags.indexOf('عزومة')>-1){ s += 8; }
+      else { s -= 6; }
+      if(r.tags.indexOf('عيد')>-1 || r.tags.indexOf('رمضان')>-1){ s += 6; }
+      if(isSnack) s -= 30;
+      if(r.tags.indexOf('سريع')>-1 || r.tags.indexOf('فطار')>-1) s -= 6;
+      if(r.serves >= 4) s += 2;
+    } else if(mood && MEAL_MOODS[mood.id] && isSnack){
+      s -= 12;
+    }
+    if(mood && mood.id==='spicy' && r.ingTags.indexOf('chili')>-1) s += 5;
+    /* مصري الأول: الأكل المصري والتراثي بيسبق أي مطبخ تاني في كل إجابة */
+    if(EGY[r.cname]) s += 3;
     var t = TIMES.filter(function(x){return x.id===state.time;})[0];
     if(t && r.time <= t.max) s += 4; else if(t) s -= 6;
     var b = BUDGETS.filter(function(x){return x.id===state.budget;})[0];
