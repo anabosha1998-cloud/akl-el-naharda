@@ -229,7 +229,7 @@
     var next = btn.closest('.nfs-step').querySelector('[data-next]');
     if(next){ next.disabled = false; }
     var cur = [].slice.call(steps).indexOf(btn.closest('.nfs-step'));
-    if(cur > -1 && cur < 4){ setTimeout(function(){ go(cur+1); }, 220); }
+    if(!state.prefill && cur > -1 && cur < 4){ setTimeout(function(){ go(cur+1); }, 220); }
   }
 
   function go(n){
@@ -327,6 +327,7 @@
   // shareable / testable state: ?mood=light&time=t35&budget=b60&ings=onion,garlic&go=1
   (function(){
     var q = new URLSearchParams(location.search);
+    state.prefill = true;
     function pre(gridSel, key, id){
       var el = document.querySelector(gridSel + ' [data-id="'+id+'"]');
       if(el){ el.click(); }
@@ -340,6 +341,7 @@
         if(el) el.click();
       });
     }
+    state.prefill = false;
     if(q.get('go')==='1' && state.mood) go(4);
   })();
 })();
