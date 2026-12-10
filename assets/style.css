@@ -453,3 +453,10 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
   .hero h1{font-size:3rem;line-height:1.15}
   .hero-sub{font-size:1.06rem}
 }
+
+@media(min-width:900px){
+  main > *:not(.hero){max-width:1000px;margin-inline:auto;width:100%}
+  .rc-block,.ings li{padding-inline:18px}
+  .ings li{gap:10px}
+  .steps li{padding-inline:18px}
+}
