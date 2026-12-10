@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عندي إيه؟ — ناكل إيه النهاردة</title>
+<meta name="description" content="علّمي على المكوّنات اللي عندك في البيت، والموقع يقولك أطباق تعمليها فعلاً وإيه اللي لسه ناقصك.">
+<meta name="theme-color" content="#D7442B">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ناكل إيه النهاردة">
+<meta property="og:title" content="عندي إيه؟ — ناكل إيه النهاردة">
+<meta property="og:description" content="المكوّنات اللي عندك في البيت تتحول لأطباق تقدري تعمليها دلوقتي.">
+<meta property="og:image" content="https://anabosha1998-cloud.github.io/akl-el-naharda/assets/img/pantry.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://anabosha1998-cloud.github.io/akl-el-naharda/andiaeh/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://anabosha1998-cloud.github.io/akl-el-naharda/assets/img/pantry.jpg">
+
+</head>
+<body data-depth="1">
+<a class="skip" href="#main">تخطي للمحتوى</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="ناكل إيه النهاردة">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="34" height="34" role="img" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#FFF3E2"/>
+        <path d="M13 24h22a11 11 0 0 1-22 0z" fill="#D7442B"/>
+        <path d="M11 22h26a2 2 0 0 1 0 3H11a2 2 0 0 1 0-3z" fill="#A9301C"/>
+        <path d="M24 9c3 3 3 6 0 9-3-3-3-6 0-9z" fill="#5B7A3A"/>
+        <path d="M17 12c2.5 2 2.8 4.6.8 7" stroke="#5B7A3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M31 12c-2.5 2-2.8 4.6-.8 7" stroke="#5B7A3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="brand-text"><b>ناكل إيه</b><i>النهاردة</i></span>
+  </a>
+  <a class="icon-btn" href="../search/index.html" aria-label="بحث في الوصفات">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </a>
+</header>
+<main id="main" class="">
+<section class="page-head has-img">
+  <img class="head-img" src="../assets/img/pantry.jpg" alt="مطبخ فيه خضار ومكونات" width="900" height="675">
+  <p class="crumb"><a href="../index.html">الرئيسية</a> / عندي إيه</p>
+  <h1>عندي إيه؟</h1>
+  <p>علّمي على اللي موجود في مطبخك، وإحنا نرتب لك الأطباق اللي تقدري تعمليها، والأقرب ليكي الأول، وقولك إيه اللي ناقصك بالظبط.</p>
+</section>
+
+<section class="block pantry-app">
+  <div class="pantry-search">
+    <input id="pantryInput" type="search" placeholder="اكتبي مكوّن… مثال: بصل، فراخ، مكرونة" autocomplete="off" aria-label="ابحثي عن مكوّن">
+    <div id="pantrySuggest" class="suggest" hidden></div>
+  </div>
+  <div class="picked" id="pickedWrap" hidden>
+    <h2>اللي عندك <small>(<span id="pickedCount">0</span>)</small></h2>
+    <div class="chips" id="pickedChips"></div>
+    <button class="btn btn-ghost btn-sm" type="button" id="clearPicked">مسح الكل</button>
+  </div>
+  <h2 class="sub-h">أو علّمي من الشائع</h2>
+  <div class="chips chips-all" id="pantryAll"></div>
+</section>
+
+<section class="block" id="resultsBlock">
+  <div class="block-head">
+    <h2>تقدري تعملي إيه دلوقتي؟</h2>
+    <p id="resultsHint">علّمي ٣ مكوّنات على الأقل عشان نبدأ نقترح.</p>
+  </div>
+  <div class="rlist" id="pantryResults"></div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="foot-brand">
+    <strong>ناكل إيه النهاردة</strong>
+    <p>وصفات بيتي سهلة، ومقادير مظبوطة، وبدائل لكل حاجة ناقصة</p>
+  </div>
+  <nav class="foot-links" aria-label="روابط">
+    <a href="../andiaeh/index.html">عندي إيه؟</a>
+    <a href="../badayel/index.html">بدائل المكوّنات</a>
+    <a href="../boaqy/index.html">هعمل إيه بالبواقي</a>
+    <a href="../planner/index.html">جدول الأسبوع</a>
+    <a href="../mafdalat/index.html">المفضلة</a>
+    <a href="../wheel/index.html">عجلة الحظ</a>
+    <a href="../search/index.html">بحث</a>
+    <a href="../advertise/index.html">إعلن عندنا</a>
+  </nav>
+  <p class="foot-note">الأسعار اللي في الموقع تقديرات تقريبية لأسرة من ٤ أفراد، وبتختلف حسب السوق والمحافظة. الموقع مجاني وبدون تسجيل، وكل حاجة بتتحفظ على تليفونك.</p>
+  <p class="foot-copy">© 2026 ناكل إيه النهاردة</p>
+</footer>
+<nav class="tabbar" aria-label="التنقل الأساسي">
+  <a href="../index.html" class=""><span class="ti" aria-hidden="true">🏠</span><span>الرئيسية</span></a>
+  <a href="../andiaeh/index.html" class="active"><span class="ti" aria-hidden="true">🧺</span><span>عندي إيه</span></a>
+  <a href="../wheel/index.html" class=""><span class="ti" aria-hidden="true">🎡</span><span>عجلة الحظ</span></a>
+  <a href="../planner/index.html" class=""><span class="ti" aria-hidden="true">🗓️</span><span>جدول الأسبوع</span></a>
+  <a href="../mafdalat/index.html" class=""><span class="ti" aria-hidden="true">❤️</span><span>المفضلة</span></a>
+</nav>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

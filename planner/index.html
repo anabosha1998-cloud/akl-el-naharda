@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جدول الأسبوع — ناكل إيه النهاردة</title>
+<meta name="description" content="خطّطي أكل الأسبوع كله، واحفظيه على تليفونك، واطبعيه من الموبايل. بدون تسجيل.">
+<meta name="theme-color" content="#D7442B">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ناكل إيه النهاردة">
+<meta property="og:title" content="جدول الأسبوع — ناكل إيه النهاردة">
+<meta property="og:description" content="خطّطي وجبات الأسبوع في دقيقتين، واحفظيها على تليفونك.">
+<meta property="og:image" content="https://anabosha1998-cloud.github.io/akl-el-naharda/assets/img/planner.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://anabosha1998-cloud.github.io/akl-el-naharda/planner/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://anabosha1998-cloud.github.io/akl-el-naharda/assets/img/planner.jpg">
+
+</head>
+<body data-depth="1">
+<a class="skip" href="#main">تخطي للمحتوى</a>
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="ناكل إيه النهاردة">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="34" height="34" role="img" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#FFF3E2"/>
+        <path d="M13 24h22a11 11 0 0 1-22 0z" fill="#D7442B"/>
+        <path d="M11 22h26a2 2 0 0 1 0 3H11a2 2 0 0 1 0-3z" fill="#A9301C"/>
+        <path d="M24 9c3 3 3 6 0 9-3-3-3-6 0-9z" fill="#5B7A3A"/>
+        <path d="M17 12c2.5 2 2.8 4.6.8 7" stroke="#5B7A3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M31 12c-2.5 2-2.8 4.6-.8 7" stroke="#5B7A3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="brand-text"><b>ناكل إيه</b><i>النهاردة</i></span>
+  </a>
+  <a class="icon-btn" href="../search/index.html" aria-label="بحث في الوصفات">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </a>
+</header>
+<main id="main" class="">
+<section class="page-head has-img">
+  <img class="head-img" src="../assets/img/planner.jpg" alt="جدول أسبوعي على طربيزة المطبخ" width="900" height="675">
+  <p class="crumb"><a href="../index.html">الرئيسية</a> / جدول الأسبوع</p>
+  <h1>جدول الأسبوع</h1>
+  <p>اكتبي أو اختاري أكل كل يوم، والجدول بيتحفظ على تليفونك لوحده. اطبعيه وعلّقيه في المطبخ.</p>
+</section>
+<section class="block">
+  <div class="planner-actions">
+    <button class="btn btn-primary" type="button" id="planPrint">🖨️ اطبعي الجدول</button>
+    <button class="btn btn-ghost" type="button" id="planFill">🎲 املأيلي تلقائي</button>
+    <button class="btn btn-ghost" type="button" id="planClear">مسح</button>
+    <span class="save-note" id="planSaved">بيتحفظ تلقائي على تليفونك</span>
+  </div>
+  <div class="plan-table" role="table" aria-label="جدول وجبات الأسبوع">
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">السبت</div>
+      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="السبت" data-meal="فطار" placeholder="—"></label>
+      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="السبت" data-meal="غدا" placeholder="—"></label>
+      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="السبت" data-meal="عشا" placeholder="—"></label>
+    </div>
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">الأحد</div>
+      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="الأحد" data-meal="فطار" placeholder="—"></label>
+      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="الأحد" data-meal="غدا" placeholder="—"></label>
+      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="الأحد" data-meal="عشا" placeholder="—"></label>
+    </div>
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">الاثنين</div>
+      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="الاثنين" data-meal="فطار" placeholder="—"></label>
+      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="الاثنين" data-meal="غدا" placeholder="—"></label>
+      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="الاثنين" data-meal="عشا" placeholder="—"></label>
+    </div>
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">الثلاثاء</div>
+      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="الثلاثاء" data-meal="فطار" placeholder="—"></label>
+      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="الثلاثاء" data-meal="غدا" placeholder="—"></label>
+      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="الثلاثاء" data-meal="عشا" placeholder="—"></label>
+    </div>
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">الأربعاء</div>
+      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="الأربعاء" data-meal="فطار" placeholder="—"></label>
+      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="الأربعاء" data-meal="غدا" placeholder="—"></label>
+      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="الأربعاء" data-meal="عشا" placeholder="—"></label>
+    </div>
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">الخميس</div>
+      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="الخميس" data-meal="فطار" placeholder="—"></label>
+      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="الخميس" data-meal="غدا" placeholder="—"></label>
+      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="الخميس" data-meal="عشا" placeholder="—"></label>
+    </div>
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">الجمعة</div>
+      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="الجمعة" data-meal="فطار" placeholder="—"></label>
+      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="الجمعة" data-meal="غدا" placeholder="—"></label>
+      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="الجمعة" data-meal="عشا" placeholder="—"></label>
+    </div>
+  </div>
+  <datalist id="recipeNames"><option value="كشري"><option value="ملوخية بالفراخ"><option value="مسقعة بالباذنجان"><option value="بامية بالصلصة واللحمة"><option value="رز معمر"><option value="كبدة إسكندراني"><option value="طعمية"><option value="شكشوكة بالبيض"><option value="صيادية سمك"><option value="مكرونة بشاميل"><option value="كيش لورين"><option value="راتاتوي"><option value="شوربة بصل فرنسية"><option value="دجاج بالخردل والكريمة"><option value="جراتان بطاطس باللبن"><option value="كريب فرنسي"><option value="أومليت فرنسي بالأعشاب"><option value="تارت تفاح مقلوبة (تارت تاتان)"><option value="مكرونة بولونيز"><option value="مكرونة كاربونارا"><option value="لازانيا"><option value="بيتزا مارغريتا"><option value="ريزوتو مشروم"><option value="باستا بالبيستو"><option value="بارميجيانا باذنجان"><option value="شوربة مينستروني"><option value="فوكاتشيا بالزيت والزعتر"><option value="حمص بالطحينة"><option value="متبل باذنجان مشوي"><option value="تبولة"><option value="فتوش"><option value="شيش طاووق"><option value="مجدرة"><option value="فطائر سبانخ (سبانيك)"><option value="كفتة بالطحينة في الصينية"><option value="دولمة عراقية"><option value="تشريب لحم"><option value="برياني عراقي بالفراخ"><option value="مسكوف (سمك مشوي عراقي)"><option value="كبة حامض بالشلجم"><option value="بامية عراقية باللحمة"><option value="قوزي لحم بالرز والمكسرات"><option value="كليجة بالتمر"><option value="فتة باللحمة"><option value="فطير مشلتت"><option value="رقاق باللحمة"><option value="مقلوبة بالفراخ والباذنجان"><option value="كبسة بالفراخ"><option value="كسكس بالخضار والفراخ"><option value="هريس باللحمة"><option value="أم علي"></datalist>
+  <p class="plan-note">الفطار والغدا والعشا لكل يوم. اكتبي اسم أي طبق، أو اختاري من قايمة الوصفات.</p>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="foot-brand">
+    <strong>ناكل إيه النهاردة</strong>
+    <p>وصفات بيتي سهلة، ومقادير مظبوطة، وبدائل لكل حاجة ناقصة</p>
+  </div>
+  <nav class="foot-links" aria-label="روابط">
+    <a href="../andiaeh/index.html">عندي إيه؟</a>
+    <a href="../badayel/index.html">بدائل المكوّنات</a>
+    <a href="../boaqy/index.html">هعمل إيه بالبواقي</a>
+    <a href="../planner/index.html">جدول الأسبوع</a>
+    <a href="../mafdalat/index.html">المفضلة</a>
+    <a href="../wheel/index.html">عجلة الحظ</a>
+    <a href="../search/index.html">بحث</a>
+    <a href="../advertise/index.html">إعلن عندنا</a>
+  </nav>
+  <p class="foot-note">الأسعار اللي في الموقع تقديرات تقريبية لأسرة من ٤ أفراد، وبتختلف حسب السوق والمحافظة. الموقع مجاني وبدون تسجيل، وكل حاجة بتتحفظ على تليفونك.</p>
+  <p class="foot-copy">© 2026 ناكل إيه النهاردة</p>
+</footer>
+<nav class="tabbar" aria-label="التنقل الأساسي">
+  <a href="../index.html" class=""><span class="ti" aria-hidden="true">🏠</span><span>الرئيسية</span></a>
+  <a href="../andiaeh/index.html" class=""><span class="ti" aria-hidden="true">🧺</span><span>عندي إيه</span></a>
+  <a href="../wheel/index.html" class=""><span class="ti" aria-hidden="true">🎡</span><span>عجلة الحظ</span></a>
+  <a href="../planner/index.html" class="active"><span class="ti" aria-hidden="true">🗓️</span><span>جدول الأسبوع</span></a>
+  <a href="../mafdalat/index.html" class=""><span class="ti" aria-hidden="true">❤️</span><span>المفضلة</span></a>
+</nav>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
