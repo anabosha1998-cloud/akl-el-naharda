@@ -670,3 +670,25 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg
 /* v2.4: النصوص الصغيرة فوق الصورة فاتحة، وجوّه الكروت غامقة */
 main small{color:#F7E2C6!important;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .rcard small,.rc-block small,.facts small,.dcard small,.ccard small,.tcard small,.hack-card small,.left-item small,.match small,.plan-row small{color:#3A2A1E!important;text-shadow:none!important}
+
+/* v2.5: قاعدة واحدة تمنع تسريب النص الفاتح جوه أي كارت، وتوحيد كروت الاقتراحات بكل أنواعها */
+.dcard,.dcard-pantry,.dcard:nth-child(1),.dcard:nth-child(2),.dcard:nth-child(3){
+  background:rgba(255,252,246,.62)!important;border-top-color:rgba(255,255,255,.6)!important;
+  backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1)
+}
+.dcard .dtitle,.dcard-pantry .dtitle{color:#0A0603!important;font-weight:900!important}
+.dcard .dmeta,.dcard-pantry .dmeta{color:#221610!important;font-weight:700!important}
+.dcard .dcta,.dcard-pantry .dcta,.dcard .dside,.dcard-pantry .dside{color:#3E2A16!important}
+.dcard .dlabel,.dcard-pantry .dlabel{background:rgba(255,255,255,.66)!important;color:#6B3A12!important;border:1px solid rgba(255,255,255,.75)!important}
+.dcard h1,.dcard h2,.dcard h3,.dcard-pantry h1,.dcard-pantry h2,.dcard-pantry h3,
+.ccard h1,.ccard h2,.ccard h3,.tcard h1,.tcard h2,.tcard h3,
+.rcard h1,.rcard h2,.rcard h3,.hack-card h1,.hack-card h2,.hack-card h3,
+.left-item h1,.left-item h2,.left-item h3,.match h1,.match h2,.match h3,
+.plan-row h1,.plan-row h2,.plan-row h3,.wheel-result h1,.wheel-result h2,.wheel-result h3,
+.wheel-panel h1,.wheel-panel h2,.wheel-panel h3,.empty h1,.empty h2,.empty h3{
+  color:#0A0603!important;text-shadow:none!important
+}
+.dcard p,.dcard-pantry p,.ccard p,.tcard p,.rcard p,.hack-card p,.left-item p,.match p,.plan-row p,
+.wheel-result p,.wheel-panel p,.empty p,.empty span{color:#221610!important;text-shadow:none!important}
+.empty,.match,.suggest{color:#0A0603!important}
+.match .mname,.match .mmeta,.suggest button,.wheel-result b,.wheel-result span{color:#0A0603!important;text-shadow:none!important}
