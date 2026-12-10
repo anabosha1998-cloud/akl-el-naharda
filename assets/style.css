@@ -666,3 +666,7 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg
 .page-head,.search-head,.page-head.has-img{background:transparent!important}
 .page-head h1,.search-head h1{color:#FFF8EC!important;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 .page-head p,.search-head p,.page-head .crumb,.page-head .crumb a{color:#F7E2C6!important;text-shadow:0 1px 7px rgba(0,0,0,.75)}
+
+/* v2.4: النصوص الصغيرة فوق الصورة فاتحة، وجوّه الكروت غامقة */
+main small{color:#F7E2C6!important;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.rcard small,.rc-block small,.facts small,.dcard small,.ccard small,.tcard small,.hack-card small,.left-item small,.match small,.plan-row small{color:#3A2A1E!important;text-shadow:none!important}
