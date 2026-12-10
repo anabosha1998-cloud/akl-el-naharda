@@ -704,3 +704,9 @@ main small{color:#F7E2C6!important;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .ad-page{background:rgba(255,252,246,.62)!important;border:1px solid rgba(255,255,255,.5);border-radius:22px;
  backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);padding:14px 16px 18px}
 .ad-page h2,.ad-page li,.ad-page p,.ad-page p a{color:#221610!important;text-shadow:none!important}
+
+/* v2.6c: عنوان البلوك وشرحه كانوا بيتزاحموا في صف واحد على الموبايل فالنص بيتداخل */
+@media(max-width:619px){
+  .block-head{flex-direction:column;align-items:flex-start;gap:4px;max-width:100%}
+  .block-head h2,.block-head p{width:auto;max-width:100%;flex:0 0 auto}
+}
