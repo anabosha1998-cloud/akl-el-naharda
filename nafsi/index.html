@@ -272,6 +272,11 @@
     } else if(mood && MEAL_MOODS[mood.id] && isSnack){
       s -= 12;
     }
+    /* الحلو مش إجابة على سؤال أكل، والغميس مش طبق رئيسي */
+    if(mood && mood.id!=='sweet' && r.cname==='حلو مصري') s -= 20;
+    if(mood && (mood.id==='spicy'||mood.id==='veg'||mood.id==='light') && r.tags.indexOf('غميس')>-1) s -= 10;
+    /* في سؤال أكل، المصري بيسبق الأجنبي إلا لو هو طالب مطبخ معيّن */
+    if(mood && MEAL_MOODS[mood.id] && !EGY[r.cname]) s -= 4;
     if(mood && mood.id==='spicy' && r.ingTags.indexOf('chili')>-1) s += 5;
     /* مصري الأول: الأكل المصري والتراثي بيسبق أي مطبخ تاني في كل إجابة */
     if(EGY[r.cname]) s += 3;
