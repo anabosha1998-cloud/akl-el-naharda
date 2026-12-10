@@ -209,8 +209,8 @@ small{font-size:.78em;font-weight:600;color:var(--muted)}
   display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:9px 0;border-bottom:1px dashed var(--line2)
 }
 .ings li:last-child{border-bottom:0}
-.ing-q{font-weight:800;color:var(--olive);min-width:74px}
-.ing-n{font-weight:600}
+.ing-q{font-weight:800;color:var(--olive);min-width:0;flex:0 0 auto;letter-spacing:0}
+.ing-n{font-weight:600;flex:1 1 auto}
 .ing-sub{flex-basis:100%;font-size:.78rem;color:#8A6A3B;background:var(--saffron-l);padding:4px 10px;border-radius:10px;font-style:normal}
 .cost-note{font-size:.8rem;color:var(--muted);background:var(--paper2);border-radius:12px;padding:10px 12px;margin:6px 0 10px}
 .steps{margin:0 0 10px;padding-inline-start:0;list-style:none;counter-reset:s}
