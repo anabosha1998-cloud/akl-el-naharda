@@ -1,0 +1,426 @@
+/* ناكل إيه النهاردة — منطق الموقع */
+(function () {
+  'use strict';
+  var R = window.RECIPES || [];
+  var PANTRY = window.PANTRY || [];
+  var byId = {};
+  R.forEach(function (r) { byId[r.id] = r; });
+
+  /* ---------- تخزين على التليفون ---------- */
+  var LS = {
+    get: function (k, d) {
+      try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; }
+    },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  /* ---------- أدوات ---------- */
+  function norm(s) {
+    return String(s || '')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[ؤئ]/g, 'ء').replace(/\s+/g, ' ')
+      .trim().toLowerCase();
+  }
+  function toast(msg) {
+    var t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tm);
+    t._tm = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function depth() { return parseInt(document.body.getAttribute('data-depth') || '0', 10); }
+  function rel(p) { var d = depth(); return (d === 0 ? './' : '../'.repeat(d)) + p; }
+  function pageUrl(r) { return rel('r/' + r.id + '/index.html'); }
+  function absUrl(r) {
+    var base = location.origin + location.pathname.replace(/[^/]*$/, '');
+    var d = depth();
+    var prefix = d === 0 ? '' : '../'.repeat(d);
+    return location.origin + new URL(prefix + 'r/' + r.id + '/', location.href).pathname;
+  }
+
+  /* ---------- المفضلة ---------- */
+  var FAV_KEY = 'nakel_favs';
+  function favs() { return LS.get(FAV_KEY, []); }
+  function isFav(id) { return favs().indexOf(id) > -1; }
+  function toggleFav(id) {
+    var f = favs(), i = f.indexOf(id);
+    if (i > -1) f.splice(i, 1); else f.push(id);
+    LS.set(FAV_KEY, f);
+    paintFavs();
+    toast(i > -1 ? 'اتشالت من المفضلة' : 'اتحفظت في المفضلة');
+  }
+  function paintFavs() {
+    document.querySelectorAll('[data-fav]').forEach(function (b) {
+      var on = isFav(b.getAttribute('data-fav'));
+      b.classList.toggle('on', on);
+      if (b.tagName === 'BUTTON' && !b.hasAttribute('data-shoplist')) {
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (b.classList.contains('btn')) b.textContent = on ? '❤️ في المفضلة' : '♡ المفضلة';
+      }
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var f = e.target.closest('[data-fav]');
+    if (f) { e.preventDefault(); e.stopPropagation(); toggleFav(f.getAttribute('data-fav')); return; }
+  }, true);
+
+  /* ---------- قائمة المشتريات ---------- */
+  function shopList(id) {
+    var r = byId[id]; if (!r) return;
+    var lines = ['🛒 قائمة مشتريات: ' + r.t, 'لـ ' + r.serves + ' أفراد', ''];
+    r.ings.forEach(function (n) { lines.push('• ' + n); });
+    lines.push('', 'من موقع ناكل إيه النهاردة');
+    var text = lines.join('\n');
+    if (navigator.share) {
+      navigator.share({ title: 'قائمة مشتريات: ' + r.t, text: text }).catch(function () { copy(text); });
+    } else { copy(text); }
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('قائمة المشتريات اتنسخت ✓'); },
+        function () { fallbackCopy(text); });
+    } else { fallbackCopy(text); }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('قائمة المشتريات اتنسخت ✓'); }
+    catch (e) { toast('معلش، مقدرناش ننسخ. اعملي تحديد يدوي.'); }
+    document.body.removeChild(ta);
+  }
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest('[data-shoplist]');
+    if (s) { shopList(s.getAttribute('data-shoplist')); }
+  });
+
+  /* ---------- مشاركة ---------- */
+  function shareUrl(r) {
+    var d = depth();
+    var prefix = d === 0 ? './' : '../'.repeat(d);
+    return location.origin + new URL(prefix + 'r/' + r.id + '/', location.href).pathname;
+  }
+  function shareText(r) {
+    return r.t + ' — ' + r.time + ' دقيقة · ' + r.serves + ' أفراد · حوالي ' + r.cost + ' جنيه';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-share],[data-share-wa],[data-share-fb]');
+    if (!b) return;
+    var id = b.getAttribute('data-share') || b.getAttribute('data-share-wa') || b.getAttribute('data-share-fb');
+    var r = byId[id]; if (!r) return;
+    var u = shareUrl(r), txt = shareText(r);
+    if (b.hasAttribute('data-share-wa')) {
+      window.open('https://wa.me/?text=' + encodeURIComponent(txt + '\n' + u), '_blank');
+    } else if (b.hasAttribute('data-share-fb')) {
+      window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u), '_blank');
+    } else if (navigator.share) {
+      navigator.share({ title: r.t, text: txt, url: u }).catch(function () {});
+    } else {
+      copy(txt + '\n' + u); toast('اللينك اتنسخ، ابعته لأي حد');
+    }
+  });
+
+  /* ---------- اقتراح اليوم ---------- */
+  function dayNumber() {
+    var n = new Date();
+    var utc = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+    return Math.floor((utc - Date.UTC(2024, 0, 1)) / 86400000);
+  }
+  function pools() {
+    var quick = R.slice().sort(function (a, b) { return a.time - b.time; }).slice(0, 14);
+    var cheap = R.slice().sort(function (a, b) { return a.cost - b.cost; }).slice(0, 14);
+    var simple = R.slice().sort(function (a, b) { return a.ingTags.length - b.ingTags.length; }).slice(0, 14);
+    return { quick: quick, cheap: cheap, simple: simple };
+  }
+  function pickFrom(pool, n) { return pool[((n % pool.length) + pool.length) % pool.length]; }
+
+  function fillDaily() {
+    var box = document.getElementById('daily');
+    if (!box) return;
+    var d = dayNumber();
+    var p = pools();
+    var fast = pickFrom(p.quick, d);
+    var cheap = pickFrom(p.cheap, d * 5 + 7);
+    if (cheap.id === fast.id) cheap = pickFrom(p.cheap, d * 5 + 8);
+    var picks = LS.get('nakel_pantry', []);
+    var pantryPick = null, why = '';
+    if (picks.length >= 3) {
+      var best = matchAll(picks)[0];
+      if (best && best.recipe) { pantryPick = best.recipe; why = best.missing.length ? 'ناقصك ' + best.missing.length + ' حاجة بس' : 'كل حاجة عندك'; }
+    }
+    if (!pantryPick) {
+      pantryPick = pickFrom(p.simple, d * 3 + 1);
+      why = 'مكونات قليلة ومتوفرة';
+      if (pantryPick.id === fast.id || pantryPick.id === cheap.id) pantryPick = pickFrom(p.simple, d * 3 + 4);
+    }
+    setCard('dcard-fast', fast, '⏱ ' + fast.time + ' دقيقة');
+    setCard('dcard-cheap', cheap, '💰 حوالي ' + cheap.cost + ' جنيه');
+    setCard('dcard-pantry', pantryPick, '🧺 ' + why);
+  }
+  function setCard(cardId, r, meta) {
+    var c = document.getElementById(cardId);
+    if (!c || !r) return;
+    c.setAttribute('href', pageUrl(r));
+    c.querySelector('.demoji').textContent = r.e;
+    c.querySelector('.dtitle').textContent = r.t;
+    c.querySelector('.dmeta').textContent = meta;
+  }
+  function paintToday() {
+    var t = document.getElementById('todayLabel');
+    if (!t) return;
+    try {
+      var f = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+      t.textContent = 'اقتراحات ' + f.format(new Date());
+    } catch (e) { t.textContent = ''; }
+  }
+
+  /* ---------- عندي إيه ---------- */
+  var STAPLES = ['salt', 'oil', 'water', 'ice'];
+  var labelOf = {};
+  PANTRY.forEach(function (p) { p.tags.forEach(function (tg) { if (!labelOf[tg]) labelOf[tg] = p.t; }); });
+  function label(tag) { return labelOf[tag] || tag; }
+
+  function matchAll(picked) {
+    var set = {};
+    picked.forEach(function (t) { set[t] = 1; });
+    return R.map(function (r) {
+      var need = r.ingTags.filter(function (t) { return STAPLES.indexOf(t) === -1; });
+      var missing = need.filter(function (t) { return !set[t]; });
+      var have = need.length - missing.length;
+      return { recipe: r, need: need, missing: missing, have: have, ratio: need.length ? have / need.length : 0 };
+    }).sort(function (a, b) {
+      if (a.missing.length !== b.missing.length) return a.missing.length - b.missing.length;
+      if (b.ratio !== a.ratio) return b.ratio - a.ratio;
+      return a.recipe.time - b.recipe.time;
+    });
+  }
+
+  function initPantry() {
+    var input = document.getElementById('pantryInput');
+    if (!input) return;
+    var picked = LS.get('nakel_pantry', []);
+    var suggest = document.getElementById('pantrySuggest');
+    var chipsWrap = document.getElementById('pickedChips');
+    var pickedWrap = document.getElementById('pickedWrap');
+    var allWrap = document.getElementById('pantryAll');
+    var results = document.getElementById('pantryResults');
+    var hint = document.getElementById('resultsHint');
+
+    function save() { LS.set('nakel_pantry', picked); }
+    function toggle(tag) {
+      var i = picked.indexOf(tag);
+      if (i > -1) picked.splice(i, 1); else picked.push(tag);
+      save(); render();
+    }
+    function render() {
+      document.getElementById('pickedCount').textContent = picked.length;
+      pickedWrap.hidden = picked.length === 0;
+      chipsWrap.innerHTML = '';
+      picked.forEach(function (t) {
+        var b = el('button', 'chip on', label(t));
+        b.type = 'button'; b.onclick = function () { toggle(t); };
+        chipsWrap.appendChild(b);
+      });
+      allWrap.querySelectorAll('.chip').forEach(function (b) {
+        b.classList.toggle('on', picked.indexOf(b.getAttribute('data-tag')) > -1);
+      });
+      renderResults();
+    }
+    function renderResults() {
+      results.innerHTML = '';
+      if (picked.length < 2) {
+        hint.textContent = 'علّمي مكوّنين على الأقل عشان نبدأ نقترح.';
+        return;
+      }
+      var all = matchAll(picked);
+      var good = all.filter(function (m) { return m.missing.length <= 2; }).slice(0, 12);
+      if (!good.length) good = all.slice(0, 6);
+      var perfect = all.filter(function (m) { return m.missing.length === 0; }).length;
+      hint.textContent = perfect
+        ? 'عندك ' + perfect + ' وصفة تقدري تعمليها كاملة دلوقتي.'
+        : 'أقرب ' + good.length + ' وصفة لمطبخك دلوقتي، مرتبة بالأقل ناقص.';
+      good.forEach(function (m, idx) {
+        var r = m.recipe;
+        var a = el('a', 'match' + (idx === 0 && m.missing.length === 0 ? ' best' : ''));
+        a.href = pageUrl(r);
+        a.style.setProperty('--c', r.color);
+        var miss = m.missing.length === 0
+          ? '<p class="miss ok">✓ كل المكونات عندك</p>'
+          : '<p class="miss">لسه ناقصك: ' + m.missing.map(label).join('، ') + '</p>';
+        a.innerHTML =
+          (idx === 0 ? '<span class="badge-best">أقرب حاجة</span>' : '') +
+          '<span class="match-top"><span class="match-emoji" aria-hidden="true">' + r.e + '</span>' +
+          '<span><b>' + r.t + '</b><span class="mmeta"><span>⏱ ' + r.time + ' د</span><span>💰 ' + r.cost + ' ج</span><span>' + r.cname + '</span></span></span></span>' +
+          miss;
+        results.appendChild(a);
+      });
+    }
+
+    // شريط الشائع
+    PANTRY.forEach(function (p) {
+      var b = el('button', 'chip', p.t);
+      b.type = 'button';
+      b.setAttribute('data-tag', p.tags[0]);
+      b.onclick = function () { toggle(p.tags[0]); };
+      allWrap.appendChild(b);
+    });
+
+    // البحث
+    input.addEventListener('input', function () {
+      var q = norm(input.value);
+      if (!q) { suggest.hidden = true; return; }
+      var hits = [];
+      PANTRY.forEach(function (p) {
+        var hay = norm(p.t + ' ' + p.tags.join(' '));
+        if (hay.indexOf(q) > -1) hits.push(p);
+      });
+      hits = hits.slice(0, 8);
+      suggest.innerHTML = '';
+      if (!hits.length) { suggest.hidden = true; return; }
+      hits.forEach(function (p) {
+        var b = el('button', '', p.t);
+        b.type = 'button';
+        b.onclick = function () {
+          if (picked.indexOf(p.tags[0]) === -1) toggle(p.tags[0]);
+          input.value = ''; suggest.hidden = true;
+        };
+        suggest.appendChild(b);
+      });
+      suggest.hidden = false;
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.pantry-search')) suggest.hidden = true;
+    });
+    document.getElementById('clearPicked').onclick = function () { picked = []; save(); render(); };
+    render();
+  }
+
+  /* ---------- البحث ---------- */
+  function initSearch() {
+    var input = document.getElementById('searchInput');
+    if (!input) return;
+    var list = document.getElementById('searchResults');
+    var count = document.getElementById('searchCount');
+    var chips = document.getElementById('searchChips');
+    var cuisine = '';
+    var initial = new URLSearchParams(location.search).get('q') || '';
+    if (initial) input.value = initial;
+
+    function render() {
+      var q = norm(input.value);
+      var out = R.filter(function (r) {
+        if (cuisine && r.c !== cuisine) return false;
+        if (!q) return true;
+        var hay = norm(r.t + ' ' + r.cname + ' ' + r.ings.join(' ') + ' ' + (r.tags || []).join(' '));
+        return hay.indexOf(q) > -1;
+      });
+      list.innerHTML = '';
+      count.textContent = out.length ? out.length + ' وصفة' : 'مفيش نتايج، جرّبي كلمة تانية';
+      out.slice(0, 60).forEach(function (r) {
+        var a = el('a', 'rcard');
+        a.href = pageUrl(r);
+        a.style.setProperty('--c', r.color);
+        a.innerHTML = '<span class="rcard-emoji" aria-hidden="true">' + r.e + '</span>' +
+          '<span class="rcard-body"><b class="rcard-title">' + r.t + '</b>' +
+          '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span><span>💰 ' + r.cost + ' ج</span></span>' +
+          '<span class="rcard-cuis">' + r.cname + '</span></span>' +
+          '<button class="fav-btn" data-fav="' + r.id + '" aria-label="أضيفي للمفضلة" type="button">♡</button>';
+        list.appendChild(a);
+      });
+      paintFavs();
+    }
+    input.addEventListener('input', render);
+    chips.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-c]'); if (!b) return;
+      cuisine = b.getAttribute('data-c');
+      chips.querySelectorAll('.chip-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+      render();
+    });
+    render();
+  }
+
+  /* ---------- المفضلة ---------- */
+  function initFavs() {
+    var list = document.getElementById('favList');
+    if (!list) return;
+    var ids = favs();
+    var empty = document.getElementById('favEmpty');
+    list.innerHTML = '';
+    ids.forEach(function (id) {
+      var r = byId[id]; if (!r) return;
+      var a = el('a', 'rcard');
+      a.href = pageUrl(r);
+      a.style.setProperty('--c', r.color);
+      a.innerHTML = '<span class="rcard-emoji" aria-hidden="true">' + r.e + '</span>' +
+        '<span class="rcard-body"><b class="rcard-title">' + r.t + '</b>' +
+        '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span><span>💰 ' + r.cost + ' ج</span></span>' +
+        '<span class="rcard-cuis">' + r.cname + '</span></span>' +
+        '<button class="fav-btn" data-fav="' + r.id + '" aria-label="أضيفي للمفضلة" type="button">♡</button>';
+      list.appendChild(a);
+    });
+    empty.hidden = ids.length > 0;
+    paintFavs();
+    // إعادة الرسم بعد الحذف
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-fav]')) setTimeout(initFavs, 60);
+    });
+  }
+
+  /* ---------- جدول الأسبوع ---------- */
+  function initPlanner() {
+    var table = document.querySelector('.plan-table');
+    if (!table) return;
+    var KEY = 'nakel_plan';
+    var plan = LS.get(KEY, {});
+    var inputs = table.querySelectorAll('input[data-day]');
+    inputs.forEach(function (inp) {
+      var k = inp.getAttribute('data-day') + '|' + inp.getAttribute('data-meal');
+      if (plan[k]) inp.value = plan[k];
+      inp.addEventListener('input', function () {
+        plan[k] = inp.value;
+        LS.set(KEY, plan);
+        var s = document.getElementById('planSaved');
+        s.textContent = 'اتحفظ ✓';
+        clearTimeout(s._t);
+        s._t = setTimeout(function () { s.textContent = 'بيتحفظ تلقائي على تليفونك'; }, 1500);
+      });
+    });
+    document.getElementById('planPrint').onclick = function () { window.print(); };
+    document.getElementById('planClear').onclick = function () {
+      if (!confirm('تمسح الجدول كله؟')) return;
+      plan = {}; LS.set(KEY, {}); inputs.forEach(function (i) { i.value = ''; });
+      toast('الجدول اتمسح');
+    };
+    document.getElementById('planFill').onclick = function () {
+      var p = pools();
+      var arr = p.quick.concat(p.cheap).concat(p.simple);
+      var i = 0;
+      inputs.forEach(function (inp) {
+        var r = arr[i % arr.length]; i++;
+        inp.value = r.t;
+        plan[inp.getAttribute('data-day') + '|' + inp.getAttribute('data-meal')] = r.t;
+      });
+      LS.set(KEY, plan);
+      toast('املينا الجدول باقتراحات — عدّلي اللي تحبي');
+    };
+  }
+
+  /* ---------- تشغيل ---------- */
+  document.addEventListener('DOMContentLoaded', function () {
+    paintToday();
+    fillDaily();
+    paintFavs();
+    initPantry();
+    initSearch();
+    initFavs();
+    initPlanner();
+  });
+})();
