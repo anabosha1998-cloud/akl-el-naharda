@@ -632,3 +632,20 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg
 .rcard-title{color:#080503!important;font-weight:900}
 .rcard-meta{color:#140D08!important;font-weight:700;font-size:.84rem}
 .rcard-cuis{color:#3A2114!important;font-weight:700}
+
+/* v2.1: ضبط العناصر اللي فضلت معتمة أو نصها غامق على الصورة */
+.dcard,.dcard:nth-child(1),.dcard:nth-child(2),.dcard:nth-child(3),.dcard-pantry{
+  background:rgba(255,252,246,.62)!important;border-top-color:rgba(255,255,255,.6)!important;
+  backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1)
+}
+.dcard .dtitle{color:#0A0603!important;font-weight:900}
+.dcard .dmeta{color:#221610!important;font-weight:700}
+.dcard .dcta{color:#3E2A16!important}
+.dcard .dlabel{background:rgba(255,255,255,.62)!important;color:#6B3A12!important;border:1px solid rgba(255,255,255,.7)}
+.block-head h2,.block-head h3,.block-head p,.block-head .bhead-sub,.block-head a{color:#FFF8EC!important;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.rhead h1{color:#FFF8EC!important;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.rhead .rlead,.rhead .crumb,.rhead .crumb a,.recipe>.crumb,.recipe>.crumb a{color:#F7E2C6!important;text-shadow:0 1px 7px rgba(0,0,0,.75)}
+.rbig{background:rgba(255,255,255,.42)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.55)}
+.ing-sub{background:rgba(255,255,255,.6)!important;color:#3A2A1E!important;border:1px solid rgba(255,255,255,.7)}
+.ings li,.steps li{color:#0A0603}
+.rc-block h2,.rc-block h3{color:#0A0603}
