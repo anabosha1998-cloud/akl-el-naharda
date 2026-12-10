@@ -459,6 +459,111 @@
     };
   }
 
+
+  /* ---------- وضع الطبخ خطوة بخطوة ---------- */
+  function initCook() {
+    var list = document.querySelector('.steps');
+    if (!list || !list.children.length) return;
+    var steps = [].slice.call(list.children);
+    if (steps.length < 2) return;
+    var head = document.querySelector('#steps h2');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary cook-start';
+    btn.textContent = 'ابدأ الطبخ خطوة بخطوة';
+    btn.style.margin = '0 0 12px';
+    if (head && head.parentNode) head.parentNode.insertBefore(btn, head.nextSibling);
+    else list.parentNode.insertBefore(btn, list);
+
+    var ov = document.createElement('div');
+    ov.className = 'cook-ov';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-label', 'وضع الطبخ');
+    ov.innerHTML = '<div class="cook-in"><div class="cook-top"><span class="cook-count"></span>' +
+      '<button type="button" class="cook-x" aria-label="إغلاق">X</button></div>' +
+      '<div class="cook-bar"><i></i></div>' +
+      '<p class="cook-txt"></p>' +
+      '<div class="cook-timer" hidden><b>00:00</b><button type="button" class="cook-t-start">ابدأ المؤقت</button></div>' +
+      '<div class="cook-nav"><button type="button" class="cook-prev">السابق</button>' +
+      '<button type="button" class="cook-next">التالي</button></div></div>';
+    document.body.appendChild(ov);
+
+    var st = document.createElement('style');
+    st.textContent = '.cook-ov{position:fixed;inset:0;z-index:200;background:#FFF7EC;display:none;overflow:auto;padding:20px 16px 28px}' +
+      '.cook-ov.on{display:block}' +
+      '.cook-in{max-width:640px;margin:0 auto}' +
+      '.cook-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}' +
+      '.cook-count{font-weight:800;color:#A9301C;font-size:.95rem}' +
+      '.cook-x{border:0;background:#F3E3CF;border-radius:50%;width:40px;height:40px;font-size:15px;font-weight:800;cursor:pointer}' +
+      '.cook-bar{height:8px;border-radius:99px;background:#F0E0CC;overflow:hidden;margin-bottom:22px}' +
+      '.cook-bar i{display:block;height:100%;background:linear-gradient(90deg,#D7442B,#F2B441);transition:width .3s}' +
+      '.cook-txt{font-size:1.55rem;line-height:1.85;font-weight:700;color:#2B2118;margin:0 0 22px;min-height:40vh}' +
+      '.cook-timer{display:flex;align-items:center;gap:12px;margin-bottom:18px}' +
+      '.cook-timer b{font-size:1.6rem;color:#5B7A3A}' +
+      '.cook-timer button{border:2px solid #5B7A3A;background:#fff;color:#33471F;border-radius:14px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer}' +
+      '.cook-nav{display:flex;gap:10px;position:sticky;bottom:12px}' +
+      '.cook-nav button{flex:1;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}' +
+      '.cook-prev{background:#fff;border:2px solid #EBD9C2;color:#2B2118}' +
+      '.cook-next{background:#D7442B;color:#fff}' +
+      '.cook-nav button[disabled]{opacity:.45}' +
+      '@media(prefers-reduced-motion:reduce){.cook-bar i{transition:none}}';
+    document.head.appendChild(st);
+
+    var i = 0, tId = null, left = 0;
+    var count = ov.querySelector('.cook-count'), fill = ov.querySelector('.cook-bar i'),
+        txt = ov.querySelector('.cook-txt'), timer = ov.querySelector('.cook-timer'),
+        tNum = timer.querySelector('b'), tBtn = timer.querySelector('.cook-t-start'),
+        prev = ov.querySelector('.cook-prev'), next = ov.querySelector('.cook-next');
+
+    function stopTimer() { if (tId) { clearInterval(tId); tId = null; } }
+    function fmt(s) { var m = Math.floor(s / 60), x = s % 60; return (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+    function minutesOf(t) {
+      var m = t.match(/(\d+)\s*(?:لـ\s*)?(دقيقة|دقايق|دقائق)/);
+      if (m) return parseInt(m[1], 10) * 60;
+      m = t.match(/(\d+)\s*(ساعة|ساعات)/);
+      if (m) return parseInt(m[1], 10) * 3600;
+      return 0;
+    }
+    function paint() {
+      stopTimer();
+      var el = steps[i];
+      txt.textContent = el.textContent.trim();
+      count.textContent = 'خطوة ' + (i + 1) + ' من ' + steps.length;
+      fill.style.width = ((i + 1) / steps.length * 100) + '%';
+      prev.disabled = i === 0;
+      next.textContent = i === steps.length - 1 ? 'خلصت' : 'التالي';
+      var secs = minutesOf(txt.textContent);
+      if (secs) { left = secs; timer.hidden = false; tNum.textContent = fmt(left); tBtn.textContent = 'ابدأ المؤقت'; }
+      else { timer.hidden = true; }
+      ov.scrollTop = 0;
+    }
+    function open() { ov.classList.add('on'); document.body.style.overflow = 'hidden'; i = 0; paint(); }
+    function close() { stopTimer(); ov.classList.remove('on'); document.body.style.overflow = ''; }
+
+    btn.addEventListener('click', open);
+    ov.querySelector('.cook-x').addEventListener('click', close);
+    prev.addEventListener('click', function () { if (i > 0) { i--; paint(); } });
+    next.addEventListener('click', function () {
+      if (i < steps.length - 1) { i++; paint(); } else { close(); }
+    });
+    tBtn.addEventListener('click', function () {
+      if (tId) { stopTimer(); tBtn.textContent = 'ابدأ المؤقت'; return; }
+      tBtn.textContent = 'إيقاف';
+      tId = setInterval(function () {
+        left--; tNum.textContent = fmt(Math.max(0, left));
+        if (left <= 0) { stopTimer(); tBtn.textContent = 'خلص الوقت'; }
+      }, 1000);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!ov.classList.contains('on')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft' && i < steps.length - 1) { i++; paint(); }
+      if (e.key === 'ArrowRight' && i > 0) { i--; paint(); }
+    });
+    if (new URLSearchParams(location.search).get('cook') === '1') open();
+  }
+
   /* ---------- تشغيل ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     paintToday();
@@ -468,5 +573,6 @@
     initSearch();
     initFavs();
     initPlanner();
+    initCook();
   });
 })();
