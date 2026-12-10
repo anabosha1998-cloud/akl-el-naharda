@@ -164,7 +164,13 @@ small{font-size:.78em;font-weight:600;color:var(--muted)}
   background:color-mix(in srgb, var(--c) 13%, #fff)
 }
 .rcard-body{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-.rcard-title{font-size:1rem;font-weight:800}
+.rcard-title{font-size:1rem;font-weight:800;overflow-wrap:anywhere;line-height:1.35}
+@media (max-width:360px){
+  .rcard{padding-left:46px}
+  .rcard-emoji{flex-basis:42px;height:42px;font-size:1.45rem;border-radius:13px}
+  .rcard-title{font-size:.94rem}
+  .rcard-meta{font-size:.72rem;gap:6px}
+}
 .rcard-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.76rem;color:var(--muted);font-weight:700}
 .rcard-cuis{font-size:.72rem;font-weight:800;color:var(--c)}
 .fav-btn{
