@@ -531,3 +531,17 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
 .signboard{padding-bottom:47px}
 @media(max-width:479px){.sign-stickers .stick{width:25px;height:25px}.art-carrot,.art-tomato{top:38px}.art-fork,.art-knife{top:12px}.art-pepper,.art-leaf{bottom:8px}}
 @media(min-width:900px){.sign-stickers{width:min(100%,930px);margin-inline:auto}.sign-stickers .stick{width:37px;height:37px}}
+/* ألوان المطبخ: طماطم وزيتون وعسل */
+:root{--cream:#f8ecd7;--paper:#fffaf0;--paper2:#f6e6c9;--tomato:#b53724;--tomato-d:#84281d;--tomato-l:#f6d5c7;--saffron:#e19a36;--saffron-l:#f9e3ad;--olive:#496032;--olive-l:#e0ebcf;--ink:#2f1e14;--ink2:#51402f;--muted:#715743;--line:#e4ccad;--line2:#ead7b9}
+.topbar,.tabbar{background:#fff6e4}.site-foot{background:#f3dfbc}
+.hero-img{opacity:1}.hero::after{background:linear-gradient(to left,#381b14ef 0%,#49241cc7 51%,#331a1238 100%)}
+.hero .hero-q,.hero .hero-sub,.hero .hero-date{color:#fff7e3;text-shadow:0 1px 2px #351c15}
+.hero .hero-kicker{color:#fff0bd;background:#793327;border-color:#d89443}
+.dcard:nth-child(1){background:#fff7ea;border-top:3px solid #c95738}.dcard:nth-child(2){background:#fff5dd;border-top:3px solid #dda643}.dcard:nth-child(3){background:#f7faec;border-top:3px solid #6d8547}
+.jump-results{border:0;background:var(--olive);color:white;font:inherit;font-weight:800;padding:8px 15px;border-radius:10px;margin-block:10px}
+.jump-results[hidden]{display:none}#resultsBlock{scroll-margin-top:76px}
+.food-note,.hack-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-bottom:15px}
+.food-note{border-inline-start:4px solid var(--olive);font-size:.92rem}.food-note h2,.hack-card h2{color:var(--tomato-d)}
+.food-note a,.hack-card a{text-decoration:underline;text-underline-offset:3px;font-size:.82rem}
+.hacks-head{background:linear-gradient(140deg,#f2d8ab,#fff2d8)}.hack-card{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.hack-num{display:grid;place-items:center;width:36px;height:36px;background:var(--saffron-l);border-radius:12px;font-weight:900;color:var(--tomato-d)}
