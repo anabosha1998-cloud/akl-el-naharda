@@ -31,7 +31,7 @@
  "kousa-mahshi": "corrected",
  "sardine-maqli": "verified: 7 rows 1:1 with vetogate (الشيف سناء بغدادي: كيلو سردين، ملح، خل، ليمون، كمون، ثوم بودر، دقيق، بلا أي كمية غير الكيلو) + the frying oil from its method. The page steps keep the source's ليلة كاملة نقع في الخل والليمون. Source states no servings; 4 derived from its kilo of sardines",
  "ringa-mashwiya": "verified: 10 rows 1:1 with vetogate (الشيف نورهان القاضي: 2 أو 3 سمكات رنجة، بصلة، 2 طماطم، فلفل، عصير 2 ليمونة، 2 م.ك زيت زيتون، م.ص خل اختياري، رشة كمون، رشة فلفل، بقدونس). Source states no servings; 3 derived from its two or three fish",
- "kebab-halla": "verified",
+ "kebab-halla": "verified: 9 rows 1:1 with almasryalyoum (نص كيلو لحم، 3 بصلات، 3 ملاعق زيت أو سمنة، 2 فص ثوم، ملح وفلفل، بهارات لحمة، ورق لورا، رشة قرفة، كوب ميّة ساخنة). Source states no servings; 4 derived from its half kilo of meat",
  "bamia": "corrected: rows 1:1 with eltaybat (نص كيلو بامية زيرو، نص كيلو لحمة، بصلة، 2 كوب عصير طماطم + م.ك صلصة، 2 م.ك سمنة، 4 فصوص توم + 2 م.ك كزبرة خضرا، 2 كوب مرقة، ملح وفلفل وحبهان ولورا وليمون). Serves corrected 4 -> the source 5 أفراد, and time 60 -> 85 (التحضير 15 + الطبخ ساعة و10)",
  "batates-fil-forn": "corrected",
  "shakshuka": "verified",
@@ -49,12 +49,12 @@
  "roz-moammar": "corrected",
  "maqluba": "rebuilt 1:1 from cairo24 (3 أكواب شوربة، نصف كيلو أرز بسمتي، فرخة مقطعة 4 قطع، نصف كيلو باذنجان، ربع كيلو بطاطس، 7 بهارات، ملح، فلفل أسود، زيت من الخطوات). The page carried قرنبيط، بصل، كركم، كمون، حبهان، صنوبر and 1.2 كيلو فرخة, none of them in this source, so the rows and steps were rebuilt rather than relabelled. Source states no servings; 5 derived from its whole chicken and half kilo of rice",
  "sayyadiya": "rebuilt 1:1 from supermama (نص كيلو فيليه، 2 كوب أرز بسمتي، 3 أكواب ميّة، 2 بصلة مفرومة + 2 بصلة شرائح مقلية، 5 فصوص ثوم، نص كوب صنوبر، 6 أفراد / 75 دقيقة). The page carried a different dish (كيلو بلطي، 400 جم أرز مصري، 4 أفراد) that was not this source, so the rows and steps were rebuilt from the source rather than relabelled",
- "kawareh": "verified",
+ "kawareh": "verified: 8 source rows against suhtayn + the شطة الخضراء it names for serving. Serves 6 matches the source exactly; time corrected 200 -> 205 (25 دقيقة تحضير + 180 طهي)",
  "harees": "verified, note logged",
  "membar": "corrected",
  "popcorn-chicken": "corrected",
  "nagets-dajaj": "corrected",
- "shibsi-bayti": "corrected",
+ "shibsi-bayti": "corrected: 4 source rows + the خل that its method uses for the soak. Serves corrected 6 -> 4 derived from the source kilo of potatoes",
  "bolti-maqli": "verified: rows 1:1 with cairo24 (كيلو بلطي، كوب دقيق، نص كوب نشا، بابريكا، ليمون، ملح وفلفل، زيت). Source states no servings; 4 derived from its whole kilo of fish",
  "foul-bel-zait": "corrected",
  "baba-ghanoug": "corrected",
@@ -120,5 +120,6 @@
  "kofta-mashwiya": "verified: 10 rows 1:1 with cairo24 (كيلو لحم، 2 بصلة مبشورة، بقسماط، ملح، فلفل، بهارات، قرفة، بابريكا، بقدونس، لية اختياري). Source states no servings; 4 derived from its kilo of minced meat",
  "maamoul-tamar": "verified: 9 rows 1:1 with cairo24 (منال العالم: 3 أكواب دقيق، نص كوب زبادي، كوب زبدة لينة، ربع كوب سكر بودرة، ربع م.ص محلب، نصف كيلو تمر، زيت زيتون، هيل، قرفة). Source states no servings; 10 derived from its three cups of flour and half kilo of dates",
  "sogok-iskandarani": "verified: 11 rows 1:1 with cairo24 (نصف كيلو سجق، 2 بصلة، 2 فص ثوم، فلفل حار ورومي، 2 طماطم مبشورة، 2 م.ك صلصة، كمون، بابريكا، ملح وفلفل، 2 م.ك زيت). Source states no servings; 4 derived from its half kilo of sausage",
- "hamam-mahshi": "verified: 8 rows against vetogate (الشيف نيفين عباس): جوز حمام، كوب أرز، كبد وقوانص، بصلة، نصف م.ص قرفة، ملح وفلفل، ومقادير السلق (ميّة، حبهان، ورق لورا، مستكة، بصل، جزر، كرفس) مجموعة في صف واحد زي ما المصدر بيسميها. The سمنة row is the source step «يحمر بالسمن». Source states no servings; 4 derived from its pair of pigeons"
+ "hamam-mahshi": "verified: 8 rows against vetogate (الشيف نيفين عباس): جوز حمام، كوب أرز، كبد وقوانص، بصلة، نصف م.ص قرفة، ملح وفلفل، ومقادير السلق (ميّة، حبهان، ورق لورا، مستكة، بصل، جزر، كرفس) مجموعة في صف واحد زي ما المصدر بيسميها. The سمنة row is the source step «يحمر بالسمن». Source states no servings; 4 derived from its pair of pigeons",
+ "kebda-reda": "verified: 11 rows 1:1 with almasryalyoum (نص كيلو كبدة، كوب ردة، 3 ملاعق دقيق، 4 فصوص ثوم، عصير 2 ليمونة، كمون، كزبرة ناشفة، شطة اختياري، ملح، فلفل، زيت غزير). Source states no servings; 4 derived from its half kilo of liver"
 }
