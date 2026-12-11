@@ -376,6 +376,39 @@ def guardintegrity():
             fails.append(f"guard: {pid} counts as guarded with no servings figure")
 
 
+def tagmapcheck():
+    """Every ingredient tag a recipe uses must be selectable in the picker, and mapped only once.
+
+    A tag outside the picker can never be matched, so its recipe can never reach a full match and the
+    missing-ingredient label falls back to raw English. tools/normalize_tags.py writes the mapping;
+    this fails the publish if any tag slips through.
+    """
+    STAPLES = {"salt", "oil", "water", "ice"}
+    try:
+        raw = (ROOT / "assets/data.js").read_text(encoding="utf-8")
+        recs, _ = json.JSONDecoder().raw_decode(raw[raw.index("[", raw.index("window.RECIPES")):])
+        pantry, _ = json.JSONDecoder().raw_decode(raw[raw.index("[", raw.index("window.PANTRY")):])
+    except Exception as e:
+        fails.append("tags: data.js is unreadable (%s)" % str(e)[:60])
+        return
+    selectable, dupes = set(), []
+    for p in pantry:
+        for t in p.get("tags") or []:
+            if t in selectable:
+                dupes.append(t)
+            selectable.add(t)
+    for t in sorted(set(dupes)):
+        fails.append("tags: %s is offered by more than one picker entry" % t)
+    unmapped = {}
+    for r in recs:
+        for t in r.get("ingTags") or []:
+            if t not in selectable and t not in STAPLES:
+                unmapped.setdefault(t, []).append(r["id"])
+    for t, ids in sorted(unmapped.items()):
+        fails.append("tags: %s is used by %d recipe(s) but is not selectable (%s)"
+                     % (t, len(ids), ids[0]))
+
+
 def datacheck():
     """data.js is the single source: the time, people and cost a page shows must be its record's."""
     try:
@@ -916,6 +949,7 @@ if __name__ == "__main__":
         yieldcheck()
         hubcheck()
         datacheck()
+        tagmapcheck()
         numeralcheck()
         ratiocheck()
         liquidcheck()
