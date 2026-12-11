@@ -1,0 +1,209 @@
+import json, re, pathlib, html, sys
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TPL = (ROOT / "r/duqqa/index.html").read_text()
+BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
+# refuse to build a dish the site already has, before anything is written
+import subprocess
+if subprocess.run([sys.executable, str(ROOT / "tools/collide.py"), sys.argv[1]]).returncode != 0:
+    sys.exit("collide: nothing written")
+R = json.loads(pathlib.Path(sys.argv[1]).read_text())
+for _r in R: _r["ings"] = [tuple(x) for x in _r["ings"]]
+PROOF = "--proof" in sys.argv
+def ings_html(ings):
+    out = []
+    for q, n, sub in ings:
+        s = '<li><span class="ing-q"><bdi>%s</bdi></span> <span class="ing-n">%s</span>' % (q, n)
+        if sub:
+            s += '<em class="ing-sub">%s</em>' % sub
+        out.append(s + "</li>")
+    return "\n".join(out)
+
+
+def steps_html(steps):
+    return "\n".join("      <li>%s</li>" % s for s in steps)
+
+
+def rcard(rid, title, time, serves, cname, color="#D7442B"):
+    return ('<a class="rcard" href="../r/%s/" style="--c:%s">\n'
+            '  <span class="rcard-emoji" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 18h28a14 14 0 0 1-28 0Zm8-5q-2-3 0-7m6 7q-2-3 0-8m6 8q-2-3 0-7m-14 25h16" stroke-linecap="round" stroke-linejoin="round"/></svg></span>\n'
+            '  <span class="rcard-body">\n'
+            '    <b class="rcard-title">%s</b>\n'
+            '    <span class="rcard-meta">\n'
+            '      <span>%d دقيقة</span>\n      <span>الكمية: %d</span>\n'
+            '    </span>\n    <span class="rcard-cuis">%s</span>\n  </span>\n'
+            '  <button class="fav-btn" data-fav="%s" aria-label="أضيفي للمفضلة" type="button">♡</button>\n</a>' %
+            (rid, color, title, time, serves, cname, rid))
+
+
+def page(rec, related):
+    rid = rec["id"]
+    rec["ings"] = [t if len(t) == 3 else (t[0], t[1], None) for t in rec["ings"]]
+    n_ing = len(rec["ings"])
+    desc = "%s بالمقادير والخطوات: %d دقيقة، %d أفراد. %d مكوّن أساسي." % (
+        rec["t"], rec["time"], rec["serves"], n_ing)
+    url = BASE + "r/%s/" % rid
+    img = BASE + "assets/og/%s.jpg" % rid
+
+    d = TPL
+    # own identity for every generated page: canonical, og:url and og:image
+    d = d.replace(BASE + "r/duqqa/", url).replace(BASE + "r/koshari/", url)
+    d = d.replace("assets/og/duqqa.jpg", "assets/og/%s.jpg" % rid).replace("assets/og/koshari.jpg", "assets/og/%s.jpg" % rid)
+    d = re.sub(r"<title>[^<]*</title>", "<title>%s — ناكل إيه النهاردة</title>" % rec["t"], d, count=1)
+    d = re.sub(r'(<meta name="description" content=")[^"]+(")', lambda m: m.group(1) + desc + m.group(2), d, count=1)
+    d = d.replace(BASE + "r/koshari/", url)
+    d = d.replace(BASE + "assets/og/koshari.jpg", img)
+    d = re.sub(r'(<meta property="og:title" content=")[^"]+(")',
+               lambda m: m.group(1) + rec["t"] + " — ناكل إيه النهاردة" + m.group(2), d, count=1)
+    d = re.sub(r'(<meta property="og:description" content=")[^"]+(")',
+               lambda m: m.group(1) + "%d دقيقة · %d أفراد. المقادير والخطوات كاملة." % (
+                   rec["time"], rec["serves"]) + m.group(2), d, count=1)
+
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Recipe", "@id": url + "#recipe", "name": rec["t"], "url": url,
+             "mainEntityOfPage": {"@type": "WebPage", "@id": url}, "inLanguage": "ar",
+             "description": desc, "image": [img],
+             "author": {"@type": "Organization", "name": "ناكل إيه النهاردة", "url": BASE},
+             "publisher": {"@type": "Organization", "@id": BASE + "#org", "name": "ناكل إيه النهاردة", "url": BASE,
+                           "logo": {"@type": "ImageObject", "url": BASE + "assets/img/icon-192.png",
+                                    "width": 192, "height": 192}},
+             "recipeCuisine": rec["cname"],
+             "keywords": "، ".join(dict.fromkeys([rec["t"], "مصري", rec["region"], "وصفات بيتي", "مقادير", "خطوات"])),
+             "recipeYield": str(rec["serves"]),
+             "recipeIngredient": ["%s %s" % (q, n) for q, n, _ in rec["ings"]],
+             "recipeInstructions": [{"@type": "HowToStep", "position": i + 1, "text": s}
+                                   for i, s in enumerate(rec["steps"])],
+             "totalTime": "PT%dM" % rec["time"],
+             "subjectOf": {"@type": "CreativeWork", "name": "نصيحة المطبخ", "text": rec["tip"]}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE},
+                {"@type": "ListItem", "position": 2, "name": rec["cname"], "item": BASE + rec["cpage"] + "/"},
+                {"@type": "ListItem", "position": 3, "name": rec["t"], "item": url}]},
+        ]}
+    d = re.sub(r'<script type="application/ld\+json">.*?</script>',
+               '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + '\n</script>',
+               d, count=1, flags=re.S)
+
+    main = '''<main id="main" class="recipe-page">
+<article class="recipe" style="--c:%s">
+  <p class="crumb"><a href="../../">الرئيسية</a> / <a href="../../%s/">%s</a> / %s</p>
+  <header class="rhead">
+    <div>
+      <h1>%s</h1>
+      <p class="rlead">%s · %s · %d مكوّن</p>
+    </div>
+  </header>
+  <ul class="facts">
+    <li><b><bdi>%d</bdi></b><span>دقيقة</span></li>
+    <li><b><bdi>%d</bdi></b><span>أفراد</span></li>
+    <li><b><bdi>%d</bdi></b><span>مكوّن</span></li>
+  </ul>
+  <nav class="recipe-jumps" aria-label="التنقل داخل الوصفة">
+    <a href="#ingredients">المقادير</a>
+    <a href="#steps">الخطوات</a>
+    <a href="#recipe-tip">نصيحة المطبخ</a>
+  </nav>
+  <div class="actions">
+    <button class="btn btn-primary" type="button" data-shoplist="%s">قائمة مشتريات</button>
+    <button class="btn btn-ghost" type="button" data-fav="%s">♡ المفضلة</button>
+    <button class="btn btn-ghost" type="button" data-share="%s">مشاركة</button>
+  </div>
+  <section class="rc-block" id="ingredients">
+    <h2>المقادير <small>(%d أفراد)</small></h2>
+    <ul class="ings">
+%s
+    </ul>
+  </section>
+  <section class="rc-block" id="steps">
+    <h2>الخطوات</h2>
+    <ol class="steps">
+%s
+    </ol>
+  </section>
+  <section class="tip" id="recipe-tip"><h2>نصيحة المطبخ</h2><p>%s</p></section>
+  <section class="share-row">
+    <span>ابعتيها لحد:</span>
+    <button class="btn btn-wa" type="button" data-share-wa="%s">واتساب</button>
+    <button class="btn btn-fb" type="button" data-share-fb="%s">فيسبوك</button>
+  </section>
+  <aside class="ad-slot" data-ad="recipe">
+  <span class="ad-label">مساحة إعلانية</span>
+  <span class="ad-text">مكان جاهز لإعلان مناسب لمطبخ البيت</span>
+  <a href="../../advertise/">إعلن عندنا</a>
+</aside>
+  <section class="rc-block related">
+    <h2>جرّبي كمان</h2>
+    <div class="rlist">
+%s
+    </div>
+  </section>
+</article>
+</main>''' % (rec["color"], rec["cpage"], rec["cname"], rec["t"], rec["t"], rec["region"], rec["diff"], n_ing,
+               rec["time"], rec["serves"], n_ing,
+               rid, rid, rid, rec["serves"], ings_html(rec["ings"]), steps_html(rec["steps"]),
+               rec["tip"], rid, rid, "\n".join(related))
+
+    d = re.sub(r'<main id="main".*?</main>', lambda m: main, d, count=1, flags=re.S)
+    out = (pathlib.Path("/tmp/proof")/rid/"index.html") if PROOF else (ROOT / "r" / rid / "index.html")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(d)
+    return out, desc
+
+
+def related_for(rec, pool):
+    picks = [p for p in pool if p["id"] != rec["id"]][:3]
+    cards = [rcard(p["id"], p["t"], p["time"], p["serves"], p["cname"], p.get("color", "#D7442B")) for p in picks]
+    # a recipe page sits at r/<id>/, one level deeper than a hub
+    return [c.replace('href="../r/', 'href="../../r/') for c in cards]
+
+
+# existing recipes for related cards + data.js update
+s = (ROOT / "assets/data.js").read_text()
+a = s.index("[", s.index("window.RECIPES"))
+depth = 0
+for k in range(a, len(s)):
+    if s[k] == "[":
+        depth += 1
+    elif s[k] == "]":
+        depth -= 1
+        if depth == 0:
+            end = k + 1
+            break
+existing = json.loads(s[a:end])
+by_id = {r["id"]: r for r in existing}
+
+new_objs = []
+for rec in R:
+    pool = [by_id["koshari"], by_id["bamia"], by_id["molokhia"]]
+    out, desc = page(rec, related_for(rec, pool))
+    print("wrote", out, len(desc))
+    new_objs.append({"id": rec["id"], "t": rec["t"], "c": rec["cpage"], "cname": rec["cname"], "slug": rec["cpage"],
+                     "color": rec["color"], "e": "🍛", "time": rec["time"], "serves": rec["serves"],
+                     "diff": rec["diff"], "tags": rec["tags"],
+                     "ingTags": rec["ingTags"], "ings": [("%s %s" % (q, n)).strip() for q, n, _ in rec["ings"]],
+                     "steps": rec["steps"], "tip": rec.get("tip", "")})
+
+if not PROOF:
+    have = {e["id"] for e in existing}
+    merged = existing + [o for o in new_objs if o["id"] not in have]
+    if len(merged) > len(existing):
+        s2 = s[:a] + json.dumps(merged, ensure_ascii=False, separators=(",", ":")) + s[end:]
+        (ROOT / "assets/data.js").write_text(s2)
+        print("data.js recipes:", len(merged))
+    else:
+        print("data.js already has batch")
+
+    # hub cards, ItemList and counters: run /tmp/hubsync.py after this script
+    # sitemap
+    sm = ROOT / "sitemap.xml"
+    x = sm.read_text()
+    add = "".join('<url><loc>%sr/%s/</loc><lastmod>2026-12-10</lastmod></url>\n' % (BASE, r["id"])
+                  for r in R if "%sr/%s/" % (BASE, r["id"]) not in x)
+    if add:
+        x = x.replace("</urlset>", add + "</urlset>")
+        sm.write_text(x)
+        print("sitemap urls:", add.count("<url>"))
+
+else:
+    print("proof mode: site untouched")
