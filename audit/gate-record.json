@@ -13,6 +13,7 @@
   "asaleya": true,
   "ashura": true,
   "asiir-kharroub": true,
+  "asiir-laymoun-na3na3": true,
   "asiir-qamar-eldeen": true,
   "atayef-gebn": true,
   "atayef-mokassarat": true,
@@ -170,6 +171,7 @@
   "labaniya-bikaraa": true,
   "lafaif-batenjan-lahma": true,
   "lahmet-ras": true,
+  "lanchon-firakh-bayti": true,
   "layali-lubnan": true,
   "left-mekhalel": true,
   "lobia-bil-lahma": true,
@@ -184,6 +186,7 @@
   "mahshi-kalamari": true,
   "mahshi-kromb": true,
   "mahshi-salak": true,
+  "mahwaga": true,
   "makarona-gambari": true,
   "makarona-gambari-sous-abyad": true,
   "makarona-lahma": true,
@@ -251,6 +254,7 @@
   "samak-singari": true,
   "saman-mashwi": true,
   "sambousek-lahma": true,
+  "samna-baladi": true,
   "sardine-maqli": true,
   "sayniya-kofta-batates": true,
   "sayyadiya": true,
@@ -796,6 +800,30 @@
     },
     {
      "key": "مكعبات تلج",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "asiir-laymoun-na3na3": {
+   "rows": [
+    {
+     "key": "ليمون بلدي",
+     "src": "5 ليمونات"
+    },
+    {
+     "key": "ورق نعناع أخضر",
+     "src": "1 كوب"
+    },
+    {
+     "key": "سكر",
+     "src": "5 ملاعق كبيرة"
+    },
+    {
+     "key": "ميّة ساقعة",
+     "src": "4 أكواب"
+    },
+    {
+     "key": "تلج",
      "src": "حسب الرغبة"
     }
    ]
@@ -7512,6 +7540,66 @@
     }
    ]
   },
+  "lanchon-firakh-bayti": {
+   "rows": [
+    {
+     "key": "صدور فراخ",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "ميّة (للسلق)",
+     "src": "6 أكواب"
+    },
+    {
+     "key": "بصل (للسلق)",
+     "src": "1 حبة"
+    },
+    {
+     "key": "لورا (للسلق)",
+     "src": "2 ورقة"
+    },
+    {
+     "key": "حبهان (للسلق)",
+     "src": "4 حبات"
+    },
+    {
+     "key": "فلفل أسود (للسلق)",
+     "src": "5 حبات"
+    },
+    {
+     "key": "ملح (للسلق)",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "زيت زيتون (للتتبيلة)",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "بابريكا مدخنة (للتتبيلة)",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ثوم بودرة (للتتبيلة)",
+     "src": "نص ملعقة صغيرة"
+    },
+    {
+     "key": "بصل بودرة (للتتبيلة)",
+     "src": "نص ملعقة صغيرة"
+    },
+    {
+     "key": "زعتر ناشف أو روزماري (للتتبيلة)",
+     "src": "نص ملعقة صغيرة"
+    },
+    {
+     "key": "عسل أو مستردة (للتتبيلة)",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "ملح وفلفل أسود (للتتبيلة)",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "layali-lubnan": {
    "rows": [
     {
@@ -8185,6 +8273,50 @@
     {
      "key": "بطاطس شرائح",
      "src": "2 حبة"
+    }
+   ]
+  },
+  "mahwaga": {
+   "rows": [
+    {
+     "key": "دقيق",
+     "src": "نص كيلو"
+    },
+    {
+     "key": "زيت دافئ",
+     "src": "نص كوب"
+    },
+    {
+     "key": "سمنة",
+     "src": "نص كوب"
+    },
+    {
+     "key": "عسل أسود",
+     "src": "تلاتة أرباع كوب"
+    },
+    {
+     "key": "سمسم",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "حبة البركة",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "حلبة محوجة من العطار",
+     "src": "تلاتة أرباع كوب"
+    },
+    {
+     "key": "سكر بودرة",
+     "src": "نص كوب"
+    },
+    {
+     "key": "جوز هند",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "بيكنج بودر",
+     "src": "1 ملعقة صغيرة"
     }
    ]
   },
@@ -10765,6 +10897,18 @@
     {
      "key": "زيت",
      "src": "حسب الحاجة"
+    }
+   ]
+  },
+  "samna-baladi": {
+   "rows": [
+    {
+     "key": "زبدة فلاحي أو زبدة غير مملحة",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "دقيق (أو حبتين حبهان)",
+     "src": "1 معلقة كبيرة"
     }
    ]
   },
@@ -13948,6 +14092,7 @@
    "serves": 8,
    "basis": "المصدر بيقول تكفي 8 أكواب"
   },
+  "asiir-laymoun-na3na3": 4,
   "asiir-qamar-eldeen": {
    "serves": 6,
    "basis": "المصدر قال تكفي 6 أفراد"
@@ -14304,6 +14449,7 @@
    "serves": 6,
    "basis": "المصدر بيقول وجبة عائلية غنية تكفي 6 أفراد"
   },
+  "lanchon-firakh-bayti": 6,
   "layali-lubnan": 8,
   "left-mekhalel": {
    "serves": 10,
@@ -14344,6 +14490,10 @@
   "mahshi-salak": {
    "serves": 8,
    "basis": "المصدر بيقول قدر عائلي يكفي 8 أفراد"
+  },
+  "mahwaga": {
+   "serves": 12,
+   "basis": "الوصفة مش بتذكر عدد الأفراد. نص كيلو دقيق في صينية متوسطة بيتقسم حوالي 24 قطعة، فالكمية تكفي حوالي 12 فرد بمعدل قطعتين للفرد."
   },
   "makarona-gambari": 4,
   "makarona-gambari-sous-abyad": 1,
@@ -14513,6 +14663,7 @@
    "serves": 8,
    "basis": "المصدر قال تكفي 8 أفراد"
   },
+  "samna-baladi": "800 جرام",
   "sardine-maqli": {
    "serves": 4,
    "basis": "كيلو سمك سردين في مصدر فيتو (الشيف سناء بغدادي)، والمصدر ما بيقولش عدد الأفراد"
