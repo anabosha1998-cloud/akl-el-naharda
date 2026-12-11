@@ -34,6 +34,7 @@
   "batates-frakh-forn": true,
   "batates-mahshiya": true,
   "batates-maqlia-mtabla": true,
+  "batates-mokhallala": true,
   "batates-muhamara-mat3am": true,
   "batates-puree": true,
   "batengan-bania": true,
@@ -41,6 +42,7 @@
   "bechamel-pasta": true,
   "beid-basturma": true,
   "beid-bil-sogok": true,
+  "beid-mokhallal": true,
   "biftik-masri": true,
   "biscoff-cookies": true,
   "biscuit-chocolate": true,
@@ -245,6 +247,7 @@
   "tagine-kebda-tamatim": true,
   "tagine-lisan-asfour": true,
   "tamatem-mahshi": true,
+  "tamatim-mogaffafa": true,
   "tamreya": true,
   "tart-biscuit-shai": true,
   "tasa-taati-madbah": true,
@@ -256,7 +259,8 @@
   "warak-enab": true,
   "wizza-mashwiya": true,
   "zalabya": true,
-  "zarb-bedawi": true
+  "zarb-bedawi": true,
+  "zaytoun-mashwi-mokhallal": true
  },
  "qty": {
   "aish-shawarma": {
@@ -1535,6 +1539,54 @@
     }
    ]
   },
+  "batates-mokhallala": {
+   "rows": [
+    {
+     "key": "بطاطس صغيرة الحجم أو مكعبات متوسطة",
+     "src": "نصف كيلو"
+    },
+    {
+     "key": "كمون حب أو مطحون",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "ثوم مفروم ناعم",
+     "src": "1 رأس"
+    },
+    {
+     "key": "فلفل أخضر وأحمر",
+     "src": "3 لـ 4 حبات"
+    },
+    {
+     "key": "خل أبيض",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "ليمون معصور",
+     "src": "2 حبة"
+    },
+    {
+     "key": "كزبرة جافة مطحونة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "كمون (للدقة)",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "زيت زيتون",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "شبت أخضر مفروم",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "batates-muhamara-mat3am": {
    "rows": [
     {
@@ -1712,6 +1764,58 @@
     {
      "key": "ملح وفلفل",
      "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "beid-mokhallal": {
+   "rows": [
+    {
+     "key": "بيض مسلوق ومقشر",
+     "src": "10 لـ 12 حبة"
+    },
+    {
+     "key": "شمندر شرائح رفيعة",
+     "src": "1 حبة صغيرة"
+    },
+    {
+     "key": "ثوم صحيح أو أنصاف",
+     "src": "3 لـ 4 فصوص"
+    },
+    {
+     "key": "بصلة صغيرة شرائح طولية رفيعة",
+     "src": "1"
+    },
+    {
+     "key": "خل أبيض أو خل تفاح",
+     "src": "2 كوب"
+    },
+    {
+     "key": "ميّة دافية",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ملح خشن",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر أبيض",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "حبوب فلفل أسود",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "هيل صحيح",
+     "src": "3 حبات"
+    },
+    {
+     "key": "قرفة صغيرة",
+     "src": "2 عود"
+    },
+    {
+     "key": "غار",
+     "src": "2 ورقة"
     }
    ]
   },
@@ -10447,6 +10551,30 @@
     }
    ]
   },
+  "tamatim-mogaffafa": {
+   "rows": [
+    {
+     "key": "طماطم",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "ملح بحري خشن",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "زعتر بري جاف أو روزماري",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "ثوم شرائح رفيعة",
+     "src": "3 فصوص"
+    },
+    {
+     "key": "زيت زيتون بكر",
+     "src": "حسب الحاجة"
+    }
+   ]
+  },
   "tamreya": {
    "rows": [
     {
@@ -11026,6 +11154,46 @@
      "src": "للتقديم"
     }
    ]
+  },
+  "zaytoun-mashwi-mokhallal": {
+   "rows": [
+    {
+     "key": "زيتون أخضر أو أسود مخلل جاهز",
+     "src": "1 كجم"
+    },
+    {
+     "key": "زيت زيتون",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "ثوم شرائح أو مفروم",
+     "src": "2 لـ 3 فصوص"
+    },
+    {
+     "key": "زعتر جاف أو روزماري طازة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "بابريكا مدخنة",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "رقائق فلفل أحمر حار",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "سماق بلدي",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ليمون مقطع مكعبات أو أرباع صغيرة",
+     "src": "1 حبة"
+    },
+    {
+     "key": "زيت زيتون أصلي",
+     "src": "1 لـ 1½ كوب"
+    }
+   ]
   }
  },
  "serves": {
@@ -11092,6 +11260,10 @@
    "basis": "نصف كيلو لحم مفروم ناعم في مصدر foodtodayeg، والمصدر ما بيقولش عدد الأفراد"
   },
   "batates-maqlia-mtabla": 6,
+  "batates-mokhallala": {
+   "serves": 4,
+   "basis": "المصدر بيقول تكفي 4 أفراد"
+  },
   "batates-muhamara-mat3am": 5,
   "batates-puree": 5,
   "batengan-bania": {
@@ -11101,6 +11273,10 @@
   "bechamel-pasta": 6,
   "beid-basturma": 3,
   "beid-bil-sogok": 4,
+  "beid-mokhallal": {
+   "serves": 6,
+   "basis": "المصدر بيقول برطمان متوسط من 10-12 بيضة؛ 6 حصص متحسبين على بيضتين للحصة"
+  },
   "biftik-masri": 6,
   "biscoff-cookies": 5,
   "biscuit-chocolate": 8,
@@ -11516,6 +11692,10 @@
    "basis": "4 دبابيس دجاج في مصدر فتافيت، والمصدر ما بيقولش عدد الأفراد"
   },
   "tamatem-mahshi": 6,
+  "tamatim-mogaffafa": {
+   "serves": 8,
+   "basis": "المصدر بيقول الكمية بتطلع برطمان 250-300 جم؛ 8 حصص متحسبين على حوالي 30 جم للحصة"
+  },
   "tamreya": {
    "serves": 12,
    "basis": "200 جرام سمولينا و2 كوب دقيق في مصدر مصراوي (التمرية البورسعيدية)، والمصدر ما بيقولش عدد الأفراد"
@@ -11539,7 +11719,11 @@
   },
   "wizza-mashwiya": 10,
   "zalabya": 8,
-  "zarb-bedawi": 8
+  "zarb-bedawi": 8,
+  "zaytoun-mashwi-mokhallal": {
+   "serves": 10,
+   "basis": "المصدر بيقول تكفي برطمانين كبيرين؛ 10 حصص متحسبين على برطمان لكل 5 حصص"
+  }
  },
  "withdrawn": [
   "fatir-meshaltet",
