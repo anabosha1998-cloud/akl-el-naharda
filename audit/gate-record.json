@@ -15,6 +15,7 @@
   "bamia-bil-toum": true,
   "bamia-wika": true,
   "bania-frakh": true,
+  "baqlawa": true,
   "basara": true,
   "basbousa-bil-laban-mubakhar": true,
   "basbousa-tamr": true,
@@ -97,6 +98,7 @@
   "kharshof-bechamel": true,
   "kobeba-bulgur": true,
   "kofta-daoud": true,
+  "kofta-diet-kousa": true,
   "kofta-hati": true,
   "kofta-mashwiya": true,
   "kofta-roz": true,
@@ -110,6 +112,7 @@
   "kouskousi-bil-lahma": true,
   "kunafa-cupcake": true,
   "lafaif-batenjan-lahma": true,
+  "layali-lubnan": true,
   "lobia-bil-lahma": true,
   "maamoul-tamar": true,
   "maftouqa": true,
@@ -124,6 +127,8 @@
   "makhrota-saidi": true,
   "malban": true,
   "maqluba": true,
+  "mekhalel-batenjan": true,
+  "mekhalel-lemon": true,
   "membar": true,
   "mesaa-bechamel": true,
   "molokhia": true,
@@ -131,6 +136,7 @@
   "mousse-chocolate": true,
   "muraba-balh": true,
   "muraba-batenjan": true,
+  "muraba-farawla": true,
   "muraba-karaz": true,
   "muraba-mishmish": true,
   "mushroom-cream-soup": true,
@@ -185,6 +191,7 @@
   "siniyet-goulash-bil-gibn": true,
   "siniyet-kousa-bil-ferakh": true,
   "siniyet-sardine": true,
+  "sodoor-tasa": true,
   "sogok-bil-basal-wa-tamatim": true,
   "sogok-iskandarani": true,
   "spanakh-lahma": true,
@@ -202,6 +209,7 @@
   "tamatem-mahshi": true,
   "tamreya": true,
   "tart-biscuit-shai": true,
+  "thoumia": true,
   "torly-tajine": true,
   "torshi": true,
   "waffle": true,
@@ -793,6 +801,50 @@
     {
      "key": "بقسماط",
      "src": "نصف كوب"
+    }
+   ]
+  },
+  "baqlawa": {
+   "rows": [
+    {
+     "key": "جلاش جاهز",
+     "src": "1 لفة"
+    },
+    {
+     "key": "سمنة بلدي سايحة",
+     "src": "1 كوب"
+    },
+    {
+     "key": "مكسرات مفرومة خشن",
+     "src": "2 كوب"
+    },
+    {
+     "key": "سكر",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "قرفة",
+     "src": "1 معلقة صغيرة"
+    },
+    {
+     "key": "ماء ورد",
+     "src": "1 معلقة كبيرة"
+    },
+    {
+     "key": "سكر (للشربات)",
+     "src": "2 كوب"
+    },
+    {
+     "key": "ميّة",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ليمونة",
+     "src": "عصير نصف"
+    },
+    {
+     "key": "فانيليا أو ماء ورد",
+     "src": "1 معلقة صغيرة"
     }
    ]
   },
@@ -4112,6 +4164,42 @@
     }
    ]
   },
+  "kofta-diet-kousa": {
+   "rows": [
+    {
+     "key": "لحمة مفرومة قليلة الدهن",
+     "src": "نص كيلو"
+    },
+    {
+     "key": "كوسة متوسطة مبشورة ومعصورة من الميّة",
+     "src": "1"
+    },
+    {
+     "key": "بصلة صغيرة مبشورة ومعصورة",
+     "src": "1"
+    },
+    {
+     "key": "بقدونس مفروم",
+     "src": "2 معلقة كبيرة"
+    },
+    {
+     "key": "بهارات كفتة",
+     "src": "1 معلقة صغيرة"
+    },
+    {
+     "key": "ملح وفلفل",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "شوفان مطحون",
+     "src": "2 معلقة كبيرة"
+    },
+    {
+     "key": "زيت",
+     "src": "1 معلقة صغيرة"
+    }
+   ]
+  },
   "kofta-mashwiya": {
    "rows": [
     {
@@ -4756,6 +4844,66 @@
     }
    ]
   },
+  "layali-lubnan": {
+   "rows": [
+    {
+     "key": "لبن كامل الدسم",
+     "src": "4 أكواب"
+    },
+    {
+     "key": "سميد ناعم",
+     "src": "1 كوب"
+    },
+    {
+     "key": "سكر",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "فانيليا",
+     "src": "1 معلقة صغيرة"
+    },
+    {
+     "key": "ماء زهر أو ماء ورد",
+     "src": "1 معلقة صغيرة"
+    },
+    {
+     "key": "لبن (للقشطة)",
+     "src": "2 كوب"
+    },
+    {
+     "key": "نشا",
+     "src": "3 معالق كبيرة"
+    },
+    {
+     "key": "سكر (للقشطة)",
+     "src": "2 معلقة كبيرة"
+    },
+    {
+     "key": "قشطة جاهزة",
+     "src": "1 علبة"
+    },
+    {
+     "key": "سكر (للشربات)",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ميّة",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ليمون",
+     "src": "عصرة"
+    },
+    {
+     "key": "ماء زهر",
+     "src": "1 معلقة صغيرة"
+    },
+    {
+     "key": "فستق حلبي مجروش",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "lobia-bil-lahma": {
    "rows": [
     {
@@ -5328,6 +5476,78 @@
     }
    ]
   },
+  "mekhalel-batenjan": {
+   "rows": [
+    {
+     "key": "باذنجان عروس صغير (الإسود الرفيع)",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "ثوم كبير مفروم",
+     "src": "1 رأس"
+    },
+    {
+     "key": "فلفل حامي مفروم",
+     "src": "3-4"
+    },
+    {
+     "key": "بقدونس مفروم",
+     "src": "نص حزمة"
+    },
+    {
+     "key": "كمون",
+     "src": "1 معلقة صغيرة"
+    },
+    {
+     "key": "ميّة",
+     "src": "2 كوب"
+    },
+    {
+     "key": "خل أبيض 5%",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ملح خشن",
+     "src": "2 معلقة كبيرة"
+    },
+    {
+     "key": "زيت",
+     "src": "معلقتين"
+    }
+   ]
+  },
+  "mekhalel-lemon": {
+   "rows": [
+    {
+     "key": "ليمون بلدي قشره رفيع",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "ملح خشن",
+     "src": "نص كوب"
+    },
+    {
+     "key": "حبة البركة (حبة سودا)",
+     "src": "1 معلقة كبيرة"
+    },
+    {
+     "key": "كركم",
+     "src": "1 معلقة صغيرة"
+    },
+    {
+     "key": "فلفل حامي مشقوق",
+     "src": "1"
+    },
+    {
+     "key": "ليمونات",
+     "src": "عصير 4"
+    },
+    {
+     "key": "زيت ذرة",
+     "src": "ربع كوب"
+    }
+   ]
+  },
   "membar": {
    "rows": [
     {
@@ -5629,6 +5849,26 @@
     {
      "key": "عود قرفة وقرنفل",
      "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "muraba-farawla": {
+   "rows": [
+    {
+     "key": "فراولة طازة ناضجة وحمراء",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "سكر",
+     "src": "700 جرام"
+    },
+    {
+     "key": "ليمونة كبيرة",
+     "src": "عصير 1"
+    },
+    {
+     "key": "فانيليا",
+     "src": "رشة"
     }
    ]
   },
@@ -7684,6 +7924,50 @@
     }
    ]
   },
+  "sodoor-tasa": {
+   "rows": [
+    {
+     "key": "صدور فراخ",
+     "src": "600 جرام"
+    },
+    {
+     "key": "زيت",
+     "src": "2 معلقة كبيرة"
+    },
+    {
+     "key": "ليمونة",
+     "src": "عصير نص"
+    },
+    {
+     "key": "ثوم مهروس",
+     "src": "3 فصوص"
+    },
+    {
+     "key": "بابريكا",
+     "src": "1 معلقة صغيرة"
+    },
+    {
+     "key": "كمون",
+     "src": "نص معلقة صغيرة"
+    },
+    {
+     "key": "كزبرة ناشفة",
+     "src": "نص معلقة صغيرة"
+    },
+    {
+     "key": "فلفل أسود",
+     "src": "رشة"
+    },
+    {
+     "key": "ملح",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "زبدة",
+     "src": "1 معلقة كبيرة"
+    }
+   ]
+  },
   "sogok-bil-basal-wa-tamatim": {
    "rows": [
     {
@@ -8432,6 +8716,38 @@
     }
    ]
   },
+  "thoumia": {
+   "rows": [
+    {
+     "key": "ثوم كبير مقشر",
+     "src": "1 رأس"
+    },
+    {
+     "key": "زيت ذرة أو عباد شمس بارد من التلاجة",
+     "src": "1 كوب"
+    },
+    {
+     "key": "عصير ليمون",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "بياض بيضة",
+     "src": "1"
+    },
+    {
+     "key": "نشا أو بطاطس مسلوقة",
+     "src": "2 معلقة كبيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "1 معلقة صغيرة"
+    },
+    {
+     "key": "تلج",
+     "src": "2 مكعب"
+    }
+   ]
+  },
   "torly-tajine": {
    "rows": [
     {
@@ -8846,6 +9162,7 @@
   "bamia-bil-toum": 4,
   "bamia-wika": 6,
   "bania-frakh": 4,
+  "baqlawa": 8,
   "basara": 5,
   "basbousa-bil-laban-mubakhar": 10,
   "basbousa-tamr": 6,
@@ -8969,6 +9286,7 @@
   },
   "kobeba-bulgur": "20 قطعة",
   "kofta-daoud": 8,
+  "kofta-diet-kousa": 4,
   "kofta-mashwiya": {
    "serves": 4,
    "basis": "كيلو لحم مفروم في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
@@ -8987,6 +9305,7 @@
   "kouskousi-bil-lahma": 6,
   "kunafa-cupcake": 6,
   "lafaif-batenjan-lahma": 4,
+  "layali-lubnan": 8,
   "lobia-bil-lahma": 5,
   "maamoul-tamar": {
    "serves": 10,
@@ -9022,6 +9341,8 @@
    "serves": 5,
    "basis": "فرخة كاملة مقطعة 4 قطع ونصف كيلو أرز بسمتي في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
   },
+  "mekhalel-batenjan": 10,
+  "mekhalel-lemon": 10,
   "membar": 6,
   "mesaa-bechamel": 6,
   "molokhia": 4,
@@ -9037,6 +9358,10 @@
   "muraba-batenjan": {
    "serves": 15,
    "basis": "المصدر بيقول الكمية تنتج حوالي 1.5 كيلو مربى جاهز؛ 15 حصة متحسبين على ملعقتين للفرد"
+  },
+  "muraba-farawla": {
+   "serves": 15,
+   "basis": "المصدر بيقول الكمية برطمانين حوالي 500 جرام؛ 15 حصة متحسبين على ملعقتين للفرد"
   },
   "muraba-karaz": {
    "serves": 15,
@@ -9133,6 +9458,7 @@
   "siniyet-goulash-bil-gibn": 6,
   "siniyet-kousa-bil-ferakh": 4,
   "siniyet-sardine": 5,
+  "sodoor-tasa": 4,
   "sogok-bil-basal-wa-tamatim": 6,
   "sogok-iskandarani": {
    "serves": 4,
@@ -9168,6 +9494,7 @@
    "basis": "200 جرام سمولينا و2 كوب دقيق في مصدر مصراوي (التمرية البورسعيدية)، والمصدر ما بيقولش عدد الأفراد"
   },
   "tart-biscuit-shai": 8,
+  "thoumia": 8,
   "torly-tajine": 6,
   "torshi": 6,
   "waffle": 3,
