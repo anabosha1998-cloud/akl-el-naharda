@@ -66,10 +66,12 @@
   "creme-caramel": true,
   "custard": true,
   "dababis-broasted": true,
+  "dani-fil-forn": true,
   "daqqa-tahini": true,
   "denis-bil-zeit": true,
   "donuts-nutella": true,
   "duqqa": true,
+  "egga-masriya": true,
   "eggplant-khal-w-toum": true,
   "eish-shamsi": true,
   "erqsoos": true,
@@ -227,6 +229,7 @@
   "samak-mousa-maqli": true,
   "samak-singari": true,
   "saman-mashwi": true,
+  "sambousek-lahma": true,
   "sardine-maqli": true,
   "sawabe3-zainab": true,
   "sayniya-kofta-batates": true,
@@ -2833,6 +2836,58 @@
     }
    ]
   },
+  "dani-fil-forn": {
+   "rows": [
+    {
+     "key": "ضاني بالعضم",
+     "src": "1.5 كيلو"
+    },
+    {
+     "key": "بطاطس",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "سمنة بلدي",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "زيت زيتون",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "كمون",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "كزبرة ناشفة",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "بهارات مشكلة",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "حبهان",
+     "src": "3 حبات"
+    },
+    {
+     "key": "لورا",
+     "src": "2 ورقة"
+    },
+    {
+     "key": "قرفة",
+     "src": "1 عود"
+    },
+    {
+     "key": "ميّة سخنة",
+     "src": "2 كوب"
+    },
+    {
+     "key": "ملح وفلفل أسود",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "daqqa-tahini": {
    "rows": [
     {
@@ -2970,6 +3025,62 @@
     {
      "key": "نعناع",
      "src": "1 ملعقة كبيرة"
+    }
+   ]
+  },
+  "egga-masriya": {
+   "rows": [
+    {
+     "key": "بيض",
+     "src": "6 حبات"
+    },
+    {
+     "key": "طماطم كبيرة",
+     "src": "2 حبة"
+    },
+    {
+     "key": "بصل كبير",
+     "src": "1 حبة"
+    },
+    {
+     "key": "فلفل رومي",
+     "src": "1 حبة"
+    },
+    {
+     "key": "بقدونس",
+     "src": "1 حزمة"
+    },
+    {
+     "key": "شبت",
+     "src": "نصف حزمة"
+    },
+    {
+     "key": "دقيق",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "بيكنج بودر",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "كمون",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "كزبرة ناشفة",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "زيت أو سمنة",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "رشة"
+    },
+    {
+     "key": "ملح وفلفل أسود",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -9657,6 +9768,42 @@
     }
    ]
   },
+  "sambousek-lahma": {
+   "rows": [
+    {
+     "key": "لحمة مفرومة",
+     "src": "نصف كيلو"
+    },
+    {
+     "key": "بصل",
+     "src": "2 حبة"
+    },
+    {
+     "key": "بقدونس مفروم",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "بهارات مشكلة",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "زيت",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "رقاق سمبوسك أو ورق جلاش",
+     "src": "1 كيس"
+    },
+    {
+     "key": "دقيق",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "زيت",
+     "src": "حسب الحاجة"
+    }
+   ]
+  },
   "sardine-maqli": {
    "rows": [
     {
@@ -9712,7 +9859,7 @@
      "src": "1 ملعقة صغيرة"
     },
     {
-     "key": "سكر أبيض",
+     "key": "سكر أبيض (للعجينة)",
      "src": "1 ملعقة كبيرة"
     },
     {
@@ -9728,11 +9875,11 @@
      "src": "ثلاثة أرباع كوب"
     },
     {
-     "key": "سكر أبيض",
+     "key": "سكر أبيض (للشربات)",
      "src": "2 كوب ونصف"
     },
     {
-     "key": "ميّة",
+     "key": "ميّة (للشربات)",
      "src": "1 كوب وربع"
     },
     {
@@ -12813,10 +12960,18 @@
   "creme-caramel": 8,
   "custard": 4,
   "dababis-broasted": 4,
+  "dani-fil-forn": {
+   "serves": 6,
+   "basis": "المصدر قال تكفي 6 أفراد"
+  },
   "daqqa-tahini": 6,
   "denis-bil-zeit": 2,
   "donuts-nutella": 4,
   "duqqa": 6,
+  "egga-masriya": {
+   "serves": 4,
+   "basis": "المصدر قال تكفي 4 أفراد"
+  },
   "eggplant-khal-w-toum": 4,
   "eish-shamsi": 6,
   "erqsoos": {
@@ -13194,6 +13349,10 @@
   "samak-bouri": 4,
   "samak-singari": 4,
   "saman-mashwi": 3,
+  "sambousek-lahma": {
+   "serves": 8,
+   "basis": "المصدر قال تكفي 8 أفراد"
+  },
   "sardine-maqli": {
    "serves": 4,
    "basis": "كيلو سمك سردين في مصدر فيتو (الشيف سناء بغدادي)، والمصدر ما بيقولش عدد الأفراد"
