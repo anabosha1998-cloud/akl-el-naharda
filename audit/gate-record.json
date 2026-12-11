@@ -20,6 +20,7 @@
   "azizia-damietta": true,
   "baba-ghanoug": true,
   "baladi-bread": true,
+  "balonat-batatis": true,
   "bamia": true,
   "bamia-bil-toum": true,
   "bamia-wika": true,
@@ -108,6 +109,7 @@
   "gambari-toum-zebda": true,
   "gazar-mokhallal": true,
   "gebna-kasat-karima": true,
+  "gebna-turki-romy": true,
   "golash-krema-tamr": true,
   "halawet-el-gazar": true,
   "halawet-el-matbaq": true,
@@ -332,7 +334,8 @@
   "zalabya": true,
   "zarb-bedawi": true,
   "zaytoun-mashwi-mokhallal": true,
-  "zaytoun-mokhallal-bet": true
+  "zaytoun-mokhallal-bet": true,
+  "zebdet-folsodani": true
  },
  "qty": {
   "aish-shawarma": {
@@ -1036,6 +1039,46 @@
     {
      "key": "ردة (نخالة)",
      "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "balonat-batatis": {
+   "rows": [
+    {
+     "key": "بطاطس",
+     "src": "3 حبات كبيرة"
+    },
+    {
+     "key": "نشا ذرة",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "بياض بيض",
+     "src": "1 حبة"
+    },
+    {
+     "key": "ثوم بودرة",
+     "src": "نص ملعقة صغيرة"
+    },
+    {
+     "key": "بصل بودرة",
+     "src": "نص ملعقة صغيرة"
+    },
+    {
+     "key": "بابريكا حلوة أو مدخنة",
+     "src": "نص ملعقة صغيرة"
+    },
+    {
+     "key": "ملح بحري ناعم",
+     "src": "نص ملعقة صغيرة"
+    },
+    {
+     "key": "فلفل أبيض أو أسود ناعم",
+     "src": "ربع ملعقة صغيرة"
+    },
+    {
+     "key": "زيت نباتي",
+     "src": "زيت نباتي غزير"
     }
    ]
   },
@@ -4696,6 +4739,38 @@
     {
      "key": "جبنة مثلثات أو كيري",
      "src": "2 قطعة"
+    }
+   ]
+  },
+  "gebna-turki-romy": {
+   "rows": [
+    {
+     "key": "حليب بقري أو جاموسي كامل الدسم",
+     "src": "3 لترات"
+    },
+    {
+     "key": "زبادي طبيعي (روب)",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "خل أبيض أو عصير ليمون",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "زبدة مذابة أو قشطة بلدية",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "ملح خشن",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "منفحة سائل أو بودرة",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "لون طعام أصفر صحي",
+     "src": "رشة بسيطة جداً"
     }
    ]
   },
@@ -14410,6 +14485,26 @@
      "src": "3 ملاعق كبيرة"
     }
    ]
+  },
+  "zebdet-folsodani": {
+   "rows": [
+    {
+     "key": "فول سوداني مقشور غير مالح",
+     "src": "2 إلى 3 أكواب"
+    },
+    {
+     "key": "ملح",
+     "src": "رشة صغيرة جداً"
+    },
+    {
+     "key": "عسل أبيض نقي أو شراب قيقب",
+     "src": "1 إلى 2 ملعقة كبيرة"
+    },
+    {
+     "key": "زيت فول سوداني أو زيت نباتي محايد",
+     "src": "1 إلى 2 ملعقة كبيرة"
+    }
+   ]
   }
  },
  "serves": {
@@ -14459,6 +14554,7 @@
   "azizia-damietta": 8,
   "baba-ghanoug": 4,
   "baladi-bread": 8,
+  "balonat-batatis": 5,
   "bamia": 5,
   "bamia-bil-toum": 4,
   "bamia-wika": 6,
@@ -14627,6 +14723,7 @@
    "basis": "المصدر بيقول 2 كجم جزر من غير عدد أفراد؛ 12 حصة متحسبين على برطمان عائلي"
   },
   "gebna-kasat-karima": "2 برطمان (500 جم)",
+  "gebna-turki-romy": "قالب جبنة",
   "golash-krema-tamr": {
    "serves": 8,
    "basis": "المصدر محددش عدد أفراد؛ 8 حصص متحسبين من لفة جلاش"
@@ -15200,7 +15297,8 @@
   "zaytoun-mokhallal-bet": {
    "serves": 24,
    "basis": "المصدر: الكمية برطمانين كبيرين 3 لتر لكل واحد؛ 24 حصة متحسبين من الكمية"
-  }
+  },
+  "zebdet-folsodani": "برطمان عائلي"
  },
  "withdrawn": [
   "fatir-meshaltet",
