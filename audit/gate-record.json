@@ -89,6 +89,7 @@
   "roz-bil-kebda": true,
   "roz-bil-laban": true,
   "roz-moammar": true,
+  "salat-bangar-tahina": true,
   "salat-zabadi-khiar": true,
   "salata-baladi": true,
   "samak-bouri": true,
@@ -3536,6 +3537,58 @@
     }
    ]
   },
+  "salat-bangar-tahina": {
+   "rows": [
+    {
+     "key": "بنجر",
+     "src": "250 جم"
+    },
+    {
+     "key": "تفاح",
+     "src": "1 ثمرة كبيرة"
+    },
+    {
+     "key": "بقدونس",
+     "src": "50 جم"
+    },
+    {
+     "key": "بصل",
+     "src": "2 ثمرة"
+    },
+    {
+     "key": "عين",
+     "src": "66 جم"
+    },
+    {
+     "key": "طحينة",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "عصير",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "ثوم",
+     "src": "1 فص"
+    },
+    {
+     "key": "زيت",
+     "src": "3 ملاعق صغيرة"
+    },
+    {
+     "key": "بابريكا",
+     "src": "½ ملعقة صغيرة"
+    },
+    {
+     "key": "كمون",
+     "src": "½ ملعقة صغيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "salat-zabadi-khiar": {
    "rows": [
     {
@@ -4795,6 +4848,7 @@
   },
   "roz-bil-laban": 6,
   "roz-moammar": 6,
+  "salat-bangar-tahina": 3,
   "salat-zabadi-khiar": {
    "serves": 4,
    "basis": "كوب لبن زبادي و3 حبات خيار في المصدر، والمصدر ما بيقولش عدد الأفراد"
