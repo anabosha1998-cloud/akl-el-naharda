@@ -58,5 +58,16 @@ const picks2 = allocate(slots.slice(5), pools, used);
 check('five saved dishes are excluded and the rest still fill', picks2.filter(Boolean).length, 16);
 check('no saved dish reappears', picks2.filter(t => t && used[t]).length, 0);
 
+
+// 7. the allocator stays deterministic for the same input; variety comes from the shuffled
+//    candidate order the page passes in, which must still fill completely
+check('allocator is deterministic for the same input', allocate(slots, pools, {}), allocate(slots, pools, {}));
+const shuffledPools = {};
+Object.keys(pools).forEach(k => { shuffledPools[k] = pools[k].slice().reverse(); });
+const reversed = allocate(slots, shuffledPools, {});
+check('reversed candidate order still fills all 21 slots', reversed.filter(Boolean).length, 21);
+check('reversed candidate order still respects the meal pools',
+  slots.every((s, i) => !reversed[i] || pools[s.meal].indexOf(reversed[i]) > -1), true);
+
 console.log(failures ? 'plan-allocate: FAIL (' + failures + ')' : 'plan-allocate: PASS');
 process.exit(failures ? 1 : 0);

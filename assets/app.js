@@ -484,7 +484,15 @@
       function pool(tag) {
         return all.filter(function (r) { return (r.tags || []).indexOf(tag) > -1; }).map(function (r) { return r.t; });
       }
-      var pools = { 'فطار': pool('فطار'), 'غدا': pool('غدا'), 'عشا': pool('عشاء').concat(pool('عشا')) };
+      function shuffled(list) {
+        var a = list.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1)), tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+      // order only decides which dish wins a tie: the assignment is still a maximum matching
+      var pools = { 'فطار': shuffled(pool('فطار')), 'غدا': shuffled(pool('غدا')), 'عشا': shuffled(pool('عشاء').concat(pool('عشا'))) };
       var used = {};
       inputs.forEach(function (inp) { if (inp.value.trim()) used[inp.value.trim()] = 1; });
       var slots = empty.map(function (inp) { return { meal: inp.getAttribute('data-meal') }; });
