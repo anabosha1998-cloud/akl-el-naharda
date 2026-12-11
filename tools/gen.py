@@ -85,6 +85,7 @@ def page(rec, related):
                '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + '\n</script>',
                d, count=1, flags=re.S)
 
+    about = ('<p class="rabout">%s</p>' % rec["about"]) if rec.get("about") else ""
     main = '''<main id="main" class="recipe-page">
 <article class="recipe" style="--c:%s">
   <p class="crumb"><a href="../../">الرئيسية</a> / <a href="../../%s/">%s</a> / %s</p>
@@ -92,6 +93,7 @@ def page(rec, related):
     <div>
       <h1>%s</h1>
       <p class="rlead">%s · %s · %d مكوّن</p>
+      %s
     </div>
   </header>
   <ul class="facts">
@@ -139,7 +141,7 @@ def page(rec, related):
     </div>
   </section>
 </article>
-</main>''' % (rec["color"], rec["cpage"], rec["cname"], rec["t"], rec["t"], rec["region"], rec["diff"], n_ing,
+</main>''' % (rec["color"], rec["cpage"], rec["cname"], rec["t"], rec["t"], rec["region"], rec["diff"], n_ing, about,
                rec["time"], rec["serves"], n_ing,
                rid, rid, rid, rec["serves"], ings_html(rec["ings"]), steps_html(rec["steps"]),
                rec["tip"], rid, rid, "\n".join(related))

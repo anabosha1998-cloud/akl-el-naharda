@@ -60,6 +60,7 @@ small{font-size:.78em;font-weight:600;color:var(--muted)}
   background:var(--paper);border:1px solid var(--line);font-size:.76rem;font-weight:700;color:var(--olive)
 }
 .hero h1{font-size:2rem;font-weight:800;letter-spacing:-.5px}
+.rabout{margin:8px 0 0;max-width:46ch;color:#fff3da;font-size:.92rem;line-height:1.55;font-weight:600}
 .hero-sub{margin:6px 0 0;color:var(--ink2);font-size:.98rem}
 .hero-date{margin:10px 0 0;font-size:.86rem;color:var(--muted);font-weight:600}
 .hero-veg{position:absolute;inset:auto -10px -14px auto;display:flex;gap:6px;font-size:1.9rem;opacity:.5;filter:saturate(1.1)}
