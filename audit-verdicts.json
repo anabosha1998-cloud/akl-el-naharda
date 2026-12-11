@@ -13,7 +13,7 @@
 "molokhia": "corrected",
 "fatta-lahma": "verified",
 "roz-belsheareya": "corrected",
-"reqaq-saidi": "verified",
+"reqaq-saidi": "unsourced, taken down 11 Dec: no source with quantities exists for the صعيدي مرق version. Everything quantified under this name is رقاق باللحمة/بالعصاج, which the site already carries as its own page, or a dough-only رقاق طري. Page deleted, out of data.js, sitemap, masry hub and /nafsi/; slot filled by لوبيا باللحمة from supermama.",
 "sabaa-zeinab": "verified, note logged",
 "baskout-nashader": "verified, note logged",
 "kahk-malban": "verified, note logged",
@@ -109,5 +109,6 @@
 "saman-mashwi": "rebuilt 1:1 from foodtodayeg (شيف سالي فؤاد: 3 طيور سمان، بصلة مبشورة، 2 طماطم، 3 فصوص ثوم، صويا صوص، 3 أفراد); steps drop the source's tap-rinsing of raw poultry, 74C doneness added",
 "roz-bel-khalta": "rebuilt 1:1 from elwasfa (غادة الطحان: 2 كوب أرز، 500 جم كبد وقوانص، 4 أفراد). Source lists 12 ingredients and gives the water only inside its steps, so the ميّة row (ربع + نص + 2 كوب) was added from those steps",
 "wakee": "rebuilt 1:1 from elbalad (شيف نرمين هنو: نص كيلو بامية، مرق، ملعقة سمن، ملعقة ثوم، الطشة). Source gives 4 ingredients and no servings or timings; 4 servings derived from its half kilo of okra, basis logged",
-"kabed": "rebuilt 1:1 from tableya (Nuba House method: 200 جم دقيق، 400 جم ميّة، 5 جم ملح). The page was a yeasted corn-flour bread under the same name; the documented كابد is an unleavened wheat batter bread, so the title is now كابد نوبي مسطّح"
+"kabed": "rebuilt 1:1 from tableya (Nuba House method: 200 جم دقيق، 400 جم ميّة، 5 جم ملح). The page was a yeasted corn-flour bread under the same name; the documented كابد is an unleavened wheat batter bread, so the title is now كابد نوبي مسطّح",
+"lobia-bil-lahma": "new page 11 Dec, built 1:1 from supermama (3 أكواب ميّة، ربع كيلو لوبيا، نص كيلو لحم، 5 أشخاص، 90 دقيقة); replaces the slot freed by taking رقاق صعيدي down"
 }
