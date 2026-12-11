@@ -25,5 +25,12 @@
 "kalimari-maqli": 4,
 "shorbet-kawareh": 4,
 "sayniya-kofta-batates": 4,
-"tagine-lisan-asfour": 4
+"tagine-lisan-asfour": {
+"serves": 4,
+"basis": "4 دبابيس دجاج في مصدر فتافيت، والمصدر ما بيقولش عدد الأفراد"
+},
+"bat-bortoqan": {
+"serves": 4,
+"basis": "بطة كاملة واحدة في مصدر أنا حوا، والمصدر ما بيقولش عدد الأفراد"
+}
 }
