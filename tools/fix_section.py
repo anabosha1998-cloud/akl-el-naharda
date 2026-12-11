@@ -32,9 +32,28 @@ EGYPT_LEADS = {"مصر", "مصري", "الصعيد", "الصعيد وأسوان"
 COUNTRIES = EGYPT_LEADS | {"لبنان", "لبناني", "فرنسا", "فرنسي", "إيطاليا", "إيطالي", "العراق", "عراقي",
                          "السعودية", "سعودي", "سوريا", "سوري", "تركيا", "تركي", "المغرب", "مغربي",
                          "خليجي", "حلو مصري", "أكل مصري"}
+# A category section (سناكس، أكلات تراثية) names no country, but recipeCuisine must still be a real
+# cuisine, so each dish in those sections carries its own. Anything missing here is left alone and
+# reported, never guessed.
+CATEGORY_CUISINE = {
+    # أكلات تراثية
+    "fatta-lahma": "مصري", "feteer-meshaltet": "مصري", "reqaq-lahma": "مصري",
+    "maqluba": "شامي", "couscous": "مغربي", "harees": "خليجي",
+    # سناكس
+    "batates-tawabel": "مصري", "batates-maqlia-mtabla": "مصري", "fishar-karamel": "مصري",
+    "fishar-shokolata": "مصري", "fishar-shokolata-bayda": "مصري", "makarona-maqlia": "مصري",
+    "hommos-mohammas": "مصري", "shibsi-bayti": "مصري", "korat-batates-jebna": "مصري",
+    "qushur-batates": "مصري", "fishar-zebda-malh": "مصري", "fishar-jebna": "مصري",
+    "fishar-shata-lemon": "مصري", "fishar-asal-qirfa": "مصري", "kettle-corn": "أمريكي",
+    "sheeriya-moqarmasha": "مصري", "tortilla-chips": "مكسيكي", "foul-moqarmash": "مصري",
+    "tirmis-mmallah": "مصري", "asabe3-mozzarella": "إيطالي", "nagets-dajaj": "أمريكي",
+    "popcorn-chicken": "أمريكي", "batates-bil-jebna": "مصري", "korat-shokolata": "مصري",
+    "cake-kob": "أمريكي", "cookies-shofan": "أمريكي", "sodani-asal": "مصري",
+}
 CUISINES = {"مصري", "مصر", "لبناني", "لبنان", "فرنسي", "فرنسا", "إيطالي", "إيطاليا", "عراقي",
             "العراق", "سعودي", "السعودية", "خليجي", "مغربي", "المغرب", "تركي", "سوري", "سوريا",
-            "أكلات تراثية", "تراثي", "سناكس", "حلو مصري", "أكل مصري"}
+            "أكلات تراثية", "تراثي", "سناكس", "حلو مصري", "أكل مصري",
+            "شامي", "مكسيكي", "أمريكي"}
 
 
 def recipes():
@@ -57,6 +76,10 @@ def main():
         if slug not in SECTIONS:
             continue
         label, country = SECTIONS[slug]
+        cuisine = label if country else CATEGORY_CUISINE.get(rid)
+        if not cuisine:
+            print("   ! %s (%s) has no cuisine in CATEGORY_CUISINE - left alone" % (rid, slug))
+            continue
         txt = page.read_text(encoding="utf-8")
         new = txt
         def crumb(m):
@@ -95,9 +118,8 @@ def main():
                 types = node.get("@type")
                 types = types if isinstance(types, list) else [types]
                 cur_cu = node.get("recipeCuisine")
-                stray = cur_cu in COUNTRIES or cur_cu in CUISINES
-                if "Recipe" in types and cur_cu != label and (country or stray):
-                    node["recipeCuisine"] = label
+                if "Recipe" in types and cur_cu != cuisine:
+                    node["recipeCuisine"] = cuisine
                     changed = True
                 kw = node.get("keywords")
                 if isinstance(kw, str):
@@ -107,7 +129,7 @@ def main():
                         if w in CUISINES or w in TAIL or w == dish or w in kept or w in dish:
                             continue
                         kept.append(w)
-                    want = [dish, label] + ([country] if country else []) + TAIL
+                    want = [dish, label] + ([country] if country else [cuisine]) + TAIL
                     for w in kept:
                         if w not in want:
                             want.append(w)
