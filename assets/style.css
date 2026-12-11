@@ -729,3 +729,26 @@ main small{color:#F7E2C6!important;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .nfs-chip:hover,.nfs-ing:hover{background:#fff!important;border-color:#EBD9C2!important;color:#2B2118!important}
 .nfs-chip.sel,.nfs-chip.sel:hover{background:#B63122!important;border-color:#8D2118!important;color:#FFF7EC!important;box-shadow:0 6px 18px -8px rgba(140,30,20,.65)}
 .nfs-ing.sel,.nfs-ing.sel:hover{background:#3F5C2C!important;border-color:#3F5C2C!important;color:#FFF7DE!important}
+
+/* v2.9: الهيدر — بحث على الشمال، اللوجو في النص، وقائمة الأقسام على اليمين */
+.topbar{display:grid!important;grid-template-columns:44px 1fr 44px;align-items:center;column-gap:6px;justify-content:initial!important}
+.topbar .menu-btn{grid-column:1;justify-self:start}
+.topbar .brand{grid-column:2;justify-self:center;display:flex;align-items:center;gap:8px;min-width:0;margin:0}
+.topbar .search-btn{grid-column:3;justify-self:end}
+.topbar .brand-text{display:flex;flex-direction:column;line-height:1}
+.menu-btn[aria-expanded="true"]{background:rgba(183,47,30,.92)!important;color:#FFF7EC!important;border-color:rgba(183,47,30,.92)!important}
+.menu-panel{position:fixed;inset:0;z-index:60;background:rgba(10,14,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.menu-panel[hidden]{display:none}
+.menu-inner{position:absolute;top:64px;inset-inline-end:12px;inset-inline-start:12px;max-width:420px;margin-inline:auto;
+ background:rgba(22,18,13,.92);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:14px;
+ backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1);box-shadow:0 18px 40px rgba(0,0,0,.45);
+ max-height:calc(100vh - 90px);overflow:auto}
+.menu-h{color:#F2D9B4!important;font-size:.78rem;font-weight:800;margin:2px 4px 8px;letter-spacing:.02em}
+.menu-secs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.menu-secs a,.menu-tools a{display:flex;align-items:center;justify-content:space-between;gap:6px;
+ background:rgba(255,252,246,.10);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:11px 12px;
+ color:#FFF7EC!important;font-weight:800;font-size:.95rem;text-decoration:none}
+.menu-secs a:active,.menu-tools a:active{background:rgba(255,252,246,.2)}
+.menu-n{font-size:.72rem;color:#F2B441;font-weight:800}
+.menu-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.menu-open{overflow:hidden}

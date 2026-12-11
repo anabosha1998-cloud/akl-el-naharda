@@ -71,6 +71,7 @@
 <body data-depth="1">
 <a class="skip" href="#main">تخطي للمحتوى</a>
 <header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="أقسام الموقع"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <a class="brand" href="../index.html" aria-label="ناكل إيه النهاردة">
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 48 48" width="34" height="34" role="img" aria-hidden="true">
@@ -84,11 +85,22 @@
     </span>
     <span class="brand-text"><b>ناكل إيه</b><i>النهاردة</i></span>
   </a>
-  <a class="icon-btn" href="../search/index.html" aria-label="بحث في الوصفات">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-  </a>
+  <a class="icon-btn search-btn" href="../search/index.html" aria-label="بحث في الوصفات"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
 </header>
-<main id="main">
+<div class="menu-panel" id="siteMenu" hidden data-base="../">
+  <div class="menu-inner">
+    <div class="menu-secs" id="menuSecs"></div>
+    <p class="menu-h">أدوات</p>
+    <div class="menu-tools">
+      <a href="../andiaeh/index.html">عندي إيه؟</a>
+      <a href="../nafsi/index.html">نفسي في إيه؟</a>
+      <a href="../planner/index.html">جدول الأسبوع</a>
+      <a href="../wheel/index.html">عجلة الحظ</a>
+      <a href="../mafdalat/index.html">المفضلة</a>
+    </div>
+  </div>
+</div>
+<script src="../assets/menu.js" defer></script><main id="main">
 <div class="nfs">
   <div class="nfs-hero">
     <div class="nfs-steam" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -171,9 +183,8 @@
     {id:'tany', em:'🌙', label:'مش مستعجل', max:9999}
   ];
   var BUDGETS = [
-    {id:'b30', em:'🪙', label:'على قد الإيد', per:35},
-    {id:'b60', em:'💵', label:'متوسط', per:60},
-    {id:'bany', em:'💳', label:'مش مشكلة', per:9999}
+    {id:'b30', em:'🪙', label:'على قد الإيد', cheap:true},
+    {id:'b60', em:'💵', label:'مش فارقة', cheap:false}
   ];
   var INGS = [['onion','بصل'],['garlic','توم'],['tomato','طماطم'],['eggs','بيض'],['pasta','مكرونة'],['rice','رز'],['potato','بطاطس'],['cheese','جبنة'],['chicken','فراخ'],['beef','لحمة'],['minced','لحمة مفرومة'],['lentils','عدس'],['flour','دقيق'],['milk','لبن'],['eggplant','باذنجان'],['chickpeas','حمص'],['bread','عيش'],['butter','زبدة'],['ghee','سمنة'],['cream','كريمة'],['sugar','سكر'],['lemon','ليمون'],['chili','شطة'],['fish','سمك']];
 
@@ -240,7 +251,6 @@
     try{ stage.scrollIntoView({behavior:'smooth', block:'nearest'}); }catch(e){}
   }
 
-  function per(r){ return Math.round(r.cost / Math.max(1,r.serves)); }
 
   var EGY = {'مصري':1,'حلو مصري':1,'أكلات تراثية':1};
   /* أطباق الوليمة: اللي بيتقدّم للضيوف فعلاً */
@@ -294,7 +304,7 @@
     var t = TIMES.filter(function(x){return x.id===state.time;})[0];
     if(t && r.time <= t.max) s += 4; else if(t) s -= 6;
     var b = BUDGETS.filter(function(x){return x.id===state.budget;})[0];
-    if(b && per(r) <= b.per) s += 3; else if(b) s -= 5;
+    if(b && b.cheap){ s += (r.tags && r.tags.indexOf('رخيص') > -1 ? 3 : -5); }
     if(state.ings.length){
       var have = r.ingTags.filter(function(x){ return state.ings.indexOf(x)>-1; }).length;
       s += have * 3;
@@ -314,7 +324,6 @@
   function why(r){
     var bits = [];
     bits.push('جاهز في ' + r.time + ' دقيقة');
-    bits.push('حوالي ' + per(r) + ' جنيه للفرد');
     if(state.ings.length){
       var have = r.ings.filter(function(name){
         return state.ings.some(function(tag){ return true; }) && true;

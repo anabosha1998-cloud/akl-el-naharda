@@ -115,7 +115,7 @@
     return location.origin + new URL(prefix + 'r/' + r.id + '/', location.href).pathname;
   }
   function shareText(r) {
-    return r.t + ' — ' + r.time + ' دقيقة · ' + r.serves + ' أفراد · حوالي ' + r.cost + ' جنيه';
+    return r.t + ' — ' + r.time + ' دقيقة · ' + r.serves + ' أفراد';
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-share],[data-share-wa],[data-share-fb]');
@@ -159,9 +159,10 @@
       var main = byId[m[0]], side = m[1] && byId[m[1]];
       if (!main || (m[1] && !side)) return null;
       var need = main.ingTags.concat(side ? side.ingTags : []).filter(function (tag, i, all) { return all.indexOf(tag) === i; });
-      return {id:main.id, main:main, side:side, t:m[2], need:need, time:main.time + (side ? side.time : 0), cost:main.cost + (side ? side.cost : 0)};
+      return {id:main.id, main:main, side:side, t:m[2], need:need, time:main.time + (side ? side.time : 0), cheap:isCheap(main) && (!side || isCheap(side))};
     }).filter(Boolean);
   }
+  function isCheap(r){ return !!(r && r.tags && r.tags.indexOf('رخيص') > -1); }
   function pickFrom(pool, n) { return pool[((n % pool.length) + pool.length) % pool.length]; }
 
   function fillDaily() {
@@ -170,7 +171,7 @@
     var d = dayNumber(), all = menuPool();
     if (all.length < 3) return;
     var fast = pickFrom(all.slice().sort(function(a,b){return a.time-b.time;}).slice(0,5), d);
-    var cheap = pickFrom(all.filter(function(m){return m !== fast;}).sort(function(a,b){return a.cost-b.cost;}).slice(0,5), d + 2);
+    var cheap = pickFrom(all.filter(function(m){return m !== fast && m.cheap;}).slice(0,5), d + 2);
     var picks = LS.get('nakel_pantry', []).filter(function(t){return STAPLES.indexOf(t)<0;});
     var options = all.map(function(m){
       var missing=m.need.filter(function(tag){return picks.indexOf(tag)<0;});
@@ -194,7 +195,7 @@
       why=picks.length ? 'مفيش تطابق مع اللي علّمتي عليه. ده اقتراح عام.' : 'اختاري اللي عندك في «عندي إيه؟» عشان نطابق المكونات.';
     }
     setCard('dcard-fast', fast, fast.time + ' دقيقة تقريبًا');
-    setCard('dcard-cheap', cheap, 'حوالي ' + cheap.cost + ' جنيه لـ٤ أفراد');
+    setCard('dcard-cheap', cheap, 'من الأكل الاقتصادي');
     setCard('dcard-pantry', best.meal, why);
   }
   function setCard(cardId, m, meta) {
@@ -303,7 +304,7 @@
         a.innerHTML =
           (idx === 0 ? '<span class="badge-best">أقرب حاجة</span>' : '') +
           '<span class="match-top"><span class="match-emoji" aria-hidden="true">' + dishMark + '</span>' +
-          '<span><b>' + r.t + '</b><span class="mmeta"><span>⏱ ' + r.time + ' د</span><span>💰 ' + r.cost + ' ج</span><span>' + r.cname + '</span></span></span></span>' +
+          '<span><b>' + r.t + '</b><span class="mmeta"><span>⏱ ' + r.time + ' د</span><span>' + r.cname + '</span></span></span></span>' +
           miss;
         results.appendChild(a);
       });
@@ -375,7 +376,7 @@
         a.style.setProperty('--c', r.color);
         a.innerHTML = '<span class="rcard-emoji" aria-hidden="true">' + dishMark + '</span>' +
           '<span class="rcard-body"><b class="rcard-title">' + r.t + '</b>' +
-          '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span><span>💰 ' + r.cost + ' ج</span></span>' +
+          '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span></span>' +
           '<span class="rcard-cuis">' + r.cname + '</span></span>' +
           '<button class="fav-btn" data-fav="' + r.id + '" aria-label="أضيفي للمفضلة" type="button">♡</button>';
         list.appendChild(a);
@@ -406,7 +407,7 @@
       a.style.setProperty('--c', r.color);
       a.innerHTML = '<span class="rcard-emoji" aria-hidden="true">' + dishMark + '</span>' +
         '<span class="rcard-body"><b class="rcard-title">' + r.t + '</b>' +
-        '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span><span>💰 ' + r.cost + ' ج</span></span>' +
+        '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span></span>' +
         '<span class="rcard-cuis">' + r.cname + '</span></span>' +
         '<button class="fav-btn" data-fav="' + r.id + '" aria-label="أضيفي للمفضلة" type="button">♡</button>';
       list.appendChild(a);

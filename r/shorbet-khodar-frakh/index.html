@@ -34,6 +34,7 @@
 <body data-depth="2">
 <a class="skip" href="#main">تخطي للمحتوى</a>
 <header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="أقسام الموقع"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <a class="brand" href="../../index.html" aria-label="ناكل إيه النهاردة">
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 48 48" width="34" height="34" role="img" aria-hidden="true">
@@ -47,11 +48,22 @@
     </span>
     <span class="brand-text"><b>ناكل إيه</b><i>النهاردة</i></span>
   </a>
-  <a class="icon-btn" href="../../search/index.html" aria-label="بحث في الوصفات">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-  </a>
+  <a class="icon-btn search-btn" href="../../search/index.html" aria-label="بحث في الوصفات"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
 </header>
-<main id="main" class="recipe-page">
+<div class="menu-panel" id="siteMenu" hidden data-base="../../">
+  <div class="menu-inner">
+    <div class="menu-secs" id="menuSecs"></div>
+    <p class="menu-h">أدوات</p>
+    <div class="menu-tools">
+      <a href="../../andiaeh/index.html">عندي إيه؟</a>
+      <a href="../../nafsi/index.html">نفسي في إيه؟</a>
+      <a href="../../planner/index.html">جدول الأسبوع</a>
+      <a href="../../wheel/index.html">عجلة الحظ</a>
+      <a href="../../mafdalat/index.html">المفضلة</a>
+    </div>
+  </div>
+</div>
+<script src="../../assets/menu.js" defer></script><main id="main" class="recipe-page">
 <article class="recipe" style="--c:#D7442B">
   <p class="crumb"><a href="../../index.html">الرئيسية</a> / <a href="../../masry/index.html">مصري</a> / شوربة خضار بالفراخ</p>
   <header class="rhead">
@@ -130,7 +142,6 @@
     <span class="rcard-meta">
       <span>70 دقيقة</span>
       <span>الكمية: 4</span>
-      <span>حوالي 95 ج تقديرية</span>
     </span>
     <span class="rcard-cuis">مصري</span>
   </span>
@@ -143,7 +154,6 @@
     <span class="rcard-meta">
       <span>60 دقيقة</span>
       <span>الكمية: 4</span>
-      <span>حوالي 225 ج تقديرية</span>
     </span>
     <span class="rcard-cuis">مصري</span>
   </span>
@@ -156,7 +166,6 @@
     <span class="rcard-meta">
       <span>60 دقيقة</span>
       <span>الكمية: 4</span>
-      <span>حوالي 155 ج تقديرية</span>
     </span>
     <span class="rcard-cuis">مصري</span>
   </span>
