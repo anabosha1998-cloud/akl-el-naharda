@@ -89,6 +89,7 @@
   "kabed": true,
   "kaborya-iskandarani": true,
   "kalimari-maqli": true,
+  "kashk-gambari": true,
   "kashk-saidi": true,
   "kawareh": true,
   "kebab-halla": true,
@@ -111,6 +112,7 @@
   "koftet-batates": true,
   "koftet-firakh-fil-forn": true,
   "koftet-samak": true,
+  "koftet-sardine": true,
   "koshari": true,
   "koshari-iskandarani": true,
   "kousa-bechamel": true,
@@ -213,6 +215,7 @@
   "tagen-batates-lahma": true,
   "tagen-foul-basturma": true,
   "tagen-lahm-fakhar": true,
+  "tagin-arnabit-lahma": true,
   "tagin-telqeya": true,
   "tagine-akawi": true,
   "tagine-gambari-gebn": true,
@@ -3825,6 +3828,62 @@
     }
    ]
   },
+  "kashk-gambari": {
+   "rows": [
+    {
+     "key": "جمبري صغير مقشر ومنظف",
+     "src": "نصف كيلو"
+    },
+    {
+     "key": "ميّة مغلية",
+     "src": "2½ كوب"
+    },
+    {
+     "key": "لبن",
+     "src": "1 كوب"
+    },
+    {
+     "key": "بصلة متوسطة مفرومة ناعم",
+     "src": "1"
+    },
+    {
+     "key": "بصلة صغيرة شرائح رفيعة",
+     "src": "1"
+    },
+    {
+     "key": "ثوم مهروس",
+     "src": "2 فص"
+    },
+    {
+     "key": "دقيق",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "زيت",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "زبدة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "كمون",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "بهارات مشكلة",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "ملح وفلفل أسود",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "زيت غزير",
+     "src": "حسب الحاجة"
+    }
+   ]
+  },
   "kashk-saidi": {
    "rows": [
     {
@@ -4722,6 +4781,50 @@
     {
      "key": "زيت",
      "src": "للقلي"
+    }
+   ]
+  },
+  "koftet-sardine": {
+   "rows": [
+    {
+     "key": "سردين مخلي ومفروم",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "بصلة مبشورة",
+     "src": "2 حبة"
+    },
+    {
+     "key": "فلفل أحمر حار مفروم",
+     "src": "1 حبة"
+    },
+    {
+     "key": "بقدونس وكزبرة مفرومين",
+     "src": "5 ملاعق كبيرة"
+    },
+    {
+     "key": "دقيق",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "مستردة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "كمون مطحون",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "زنجبيل بودرة",
+     "src": "رشة"
+    },
+    {
+     "key": "بهارات",
+     "src": "حسب الذوق"
+    },
+    {
+     "key": "ملح",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -9073,6 +9176,46 @@
     }
    ]
   },
+  "tagin-arnabit-lahma": {
+   "rows": [
+    {
+     "key": "قرنبيط مقطع قطع صغيرة",
+     "src": "1 رأس"
+    },
+    {
+     "key": "لحم مفروم",
+     "src": "نصف كيلو"
+    },
+    {
+     "key": "بصلة متوسطة مفرومة ناعم",
+     "src": "1"
+    },
+    {
+     "key": "ثوم مهروس",
+     "src": "2 فص"
+    },
+    {
+     "key": "طماطم مفرومة ناعم",
+     "src": "1 حبة"
+    },
+    {
+     "key": "زيت",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "بابريكا",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "كمون",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "ملح وفلفل أسود",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "tagin-telqeya": {
    "rows": [
     {
@@ -10004,6 +10147,10 @@
   },
   "kaborya-iskandarani": 4,
   "kalimari-maqli": 4,
+  "kashk-gambari": {
+   "serves": 4,
+   "basis": "المصدر بيقول 4 أفراد"
+  },
   "kashk-saidi": 4,
   "kawareh": 6,
   "kebab-halla": {
@@ -10043,6 +10190,10 @@
   "koftet-batates": 5,
   "koftet-firakh-fil-forn": 6,
   "koftet-samak": 6,
+  "koftet-sardine": {
+   "serves": 4,
+   "basis": "المصدر بيقول 4 أفراد"
+  },
   "koshari": 6,
   "koshari-iskandarani": {
    "serves": 5,
@@ -10246,6 +10397,10 @@
   "tagen-batates-lahma": 4,
   "tagen-foul-basturma": 6,
   "tagen-lahm-fakhar": 6,
+  "tagin-arnabit-lahma": {
+   "serves": 4,
+   "basis": "المصدر بيقول 4 أفراد"
+  },
   "tagin-telqeya": 8,
   "tagine-akawi": 6,
   "tagine-gambari-gebn": 4,
