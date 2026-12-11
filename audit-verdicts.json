@@ -65,7 +65,7 @@
  "salata-baladi": "corrected 1 verified 11 Dec: 10 rows 1:1 with eltaybat (3 طماطم، 2 خيارة، فلفل رومي، بصلة صغيرة، ربع حزمة بقدونس، عصير ليمونة، م.ك خل، م.ك زيت اختياري، نص م.ص كمون، ملح وفلفل). Serves 4 and time 15 match the source.",
  "hawawshi": "verified: 13 rows 1:1 with vetogate (نصف كيلو لحم، بصلة، 2 فص ثوم، فلفل أخضر، طماطم، بهارات، فلفل أسود، كمون، قرفة اختياري، بابريكا، ملح، 2 م.ك زيت، أرغفة خبز). Source states no servings; 4 derived from its half kilo of mince",
  "bamia-wika": "rebuilt 1:1 from fifi.cooking (recipe 261, from Samia Abdennour, Egyptian Cooking, AUC Press: كيلو بامية، 2 كوب مرقة، نص كيلو لحم، 2 شطة، 5 فصوص ثوم، 6 حصص)",
- "mahshi-basal": "corrected, source error fixed",
+ "mahshi-basal": "rebuilt 11 Dec 1:1 from hanakoleah محشي البصل: 6 حبات بصل أبيض كبير (~1.5 كيلو)، 2 كوب أرز مصري، 3 ملاعق كبيرة صلصة (2 للحشوة و1 للمرقة)، كوب بقدونس، نص كوب شبت، نص كوب كزبرة خضراء، ملعقة كبيرة نعناع ناشف، ربع كوب زيت، 3 ملاعق كبيرة سمن، 2.5 ملعقة صغيرة ملح، ملعقة صغيرة فلفل أسود وكمون وبهارات، 2.5 كوب شوربة، 2 ملعقة كبيرة عصير ليمون؛ recipeYield in its own markup: «حوالي ٤٠ صباع — ٦ أفراد» and totalTime PT2H10M, so 6 أفراد و130 دقيقة. Source inconsistency logged: its filling step mentions «الطماطم المبشورة» which its ingredient list does not carry, so the step keeps only the two spoons of صلصة and no tomato is invented.",
  "samak-singari": "verified",
  "kebda-qawanes-khodar": "corrected",
  "batates-mahshiya": "corrected",
