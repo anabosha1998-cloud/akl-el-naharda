@@ -33,6 +33,7 @@
   "batates-maqlia-mtabla": true,
   "batates-muhamara-mat3am": true,
   "batates-puree": true,
+  "batengan-bania": true,
   "batta-mohammara": true,
   "bechamel-pasta": true,
   "beid-basturma": true,
@@ -72,6 +73,7 @@
   "fatta-khal-toum": true,
   "fattet-kawareh": true,
   "fattet-maqadem": true,
+  "feseekh-masry": true,
   "feteer-khafif": true,
   "fino-bread": true,
   "focaccia": true,
@@ -102,6 +104,7 @@
   "kebda-reda": true,
   "kersha-basalta": true,
   "khabeisa": true,
+  "khad-el-gamil": true,
   "kharshof-bechamel": true,
   "khoshaf": true,
   "kishk-mazia": true,
@@ -117,6 +120,7 @@
   "koftet-samak": true,
   "koftet-sardine": true,
   "konafa-naema": true,
+  "korat-gawz-hend": true,
   "koshari": true,
   "koshari-iskandarani": true,
   "kousa-bechamel": true,
@@ -1492,6 +1496,50 @@
     {
      "key": "حليب",
      "src": "نصف إلى 3 أكواب"
+    }
+   ]
+  },
+  "batengan-bania": {
+   "rows": [
+    {
+     "key": "باذنجان رومي كبير طازة ومتماسك",
+     "src": "2 حبة"
+    },
+    {
+     "key": "ملح خشن",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "دقيق أبيض منخول",
+     "src": "1 كوب"
+    },
+    {
+     "key": "بابريكا",
+     "src": "رشة"
+    },
+    {
+     "key": "بيض كبير مخفوق",
+     "src": "2 حبة"
+    },
+    {
+     "key": "ثوم مفروم ناعم",
+     "src": "1 فص"
+    },
+    {
+     "key": "بقسماط مطحون",
+     "src": "2 كوب"
+    },
+    {
+     "key": "نشا ذرة",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "زيت غزير",
+     "src": "حسب الحاجة"
+    },
+    {
+     "key": "ملح وفلفل أسود",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -3171,6 +3219,38 @@
     }
    ]
   },
+  "feseekh-masry": {
+   "rows": [
+    {
+     "key": "سمك بوري طازة جداً كبير",
+     "src": "3 لـ 4 حبات"
+    },
+    {
+     "key": "ملح خشن (ملح رشيدي أو بحر)",
+     "src": "1½ كوب"
+    },
+    {
+     "key": "شطة حمرا حارة مطحونة",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "كركم",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "عصير ليمون طازة",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "زيت زيتون أو زيت عباد الشمس",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "بصل أخضر وطحينة وعيش بلدي",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "feteer-khafif": {
    "rows": [
     {
@@ -4359,6 +4439,42 @@
     }
    ]
   },
+  "khad-el-gamil": {
+   "rows": [
+    {
+     "key": "تفاح طازة متوسط",
+     "src": "6 لـ 8 حبات"
+    },
+    {
+     "key": "سكر أبيض حبيبات",
+     "src": "2 كوب"
+    },
+    {
+     "key": "ميّة نقية",
+     "src": "ثلاثة أرباع كوب"
+    },
+    {
+     "key": "عسل جلوكوز أو شيرة تقيلة",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "عصير ليمون طازة",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "لون غذائي أحمر",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "فانيليا سائلة أو ميّة ورد",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "أعواد خشبية سميكة",
+     "src": "حسب الحاجة"
+    }
+   ]
+  },
   "kharshof-bechamel": {
    "rows": [
     {
@@ -4972,6 +5088,38 @@
     {
      "key": "فستق مطحون",
      "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "korat-gawz-hend": {
+   "rows": [
+    {
+     "key": "جوز هند مبشور",
+     "src": "2½ كوب"
+    },
+    {
+     "key": "بياض بيض بحرارة الغرفة",
+     "src": "3 حبات"
+    },
+    {
+     "key": "سكر أبيض ناعم",
+     "src": "ثلاثة أرباع كوب"
+    },
+    {
+     "key": "قطر تقيل أو لبن مكثف محلى",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "فانيليا",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "رشة"
+    },
+    {
+     "key": "خل أبيض أو ملح ليمون",
+     "src": "قطرات"
     }
    ]
   },
@@ -10330,6 +10478,10 @@
   "batates-maqlia-mtabla": 6,
   "batates-muhamara-mat3am": 5,
   "batates-puree": 5,
+  "batengan-bania": {
+   "serves": 4,
+   "basis": "المصدر بيقول تكفي 4 أفراد"
+  },
   "bechamel-pasta": 6,
   "beid-basturma": 3,
   "beid-bil-sogok": 4,
@@ -10377,6 +10529,10 @@
   },
   "fattet-kawareh": 4,
   "fattet-maqadem": 6,
+  "feseekh-masry": {
+   "serves": 6,
+   "basis": "المصدر بيقول تكفي عائلة 6 لـ 8 أفراد"
+  },
   "feteer-khafif": 6,
   "fino-bread": 10,
   "focaccia": 8,
@@ -10437,6 +10593,10 @@
    "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين على مقادير الوزن المضبوطة للوصفة"
   },
   "khabeisa": 6,
+  "khad-el-gamil": {
+   "serves": 6,
+   "basis": "المصدر بيقول 6 لـ 8 حبات"
+  },
   "kharshof-bechamel": {
    "serves": 4,
    "basis": "نصف كيلو خرشوف في مصدر طب 21، والمصدر ما بيقولش عدد الأفراد"
@@ -10468,6 +10628,10 @@
   "konafa-naema": {
    "serves": 4,
    "basis": "المصدر بيقول 4 أفراد"
+  },
+  "korat-gawz-hend": {
+   "serves": 10,
+   "basis": "المصدر بيقول 20 لـ 25 كرة والحصة كرتين؛ 20 ÷ 2 = 10 حصص"
   },
   "koshari": 6,
   "koshari-iskandarani": {
