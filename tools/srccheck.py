@@ -103,6 +103,10 @@ def check(item):
         return rid, f'FAIL only {len(hit)}/{len(want)} dish words in source title', dish
     return rid, f'ok ({len(hit)}/{len(want)} dish words)', dish
 
+if not REG.exists():
+    print("srccheck: SKIPPED — no audit/sources.json in this checkout (the source registry is kept out of the "
+          "public repo), so the source-name check could not run here. The page-level and content gates still ran.")
+    sys.exit(0)
 reg = json.loads(REG.read_text(encoding='utf-8'))
 with ThreadPoolExecutor(max_workers=4) as ex:
     rows = list(ex.map(check, sorted(reg.items())))

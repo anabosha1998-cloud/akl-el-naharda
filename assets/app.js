@@ -361,9 +361,16 @@
     if (initial) input.value = initial;
 
     function render() {
-      var pre = document.getElementById('qfilter');
-      if (pre) pre.remove();  // the pre-paint query filter; app.js filters for real from here on
+      // the pre-paint query filter is only there for the first paint: drop every copy of it here,
+      // because app.js filters for real from this point on
+      document.querySelectorAll('[id^="qfilter"]').forEach(function (n) { n.remove(); });
       var q = norm(input.value);
+      // keep the url in step with the box, so clearing it drops ?q= instead of leaving a stale query
+      try {
+        var u = new URL(location.href), v = input.value.trim();
+        if (v) u.searchParams.set('q', v); else u.searchParams.delete('q');
+        if (u.href !== location.href) history.replaceState(null, '', u.href);
+      } catch (e) {}
       if (!q && !cuisine && list.children.length === R.length) {
         count.textContent = 'عدد الوصفات: ' + list.children.length;
         paintFavs();

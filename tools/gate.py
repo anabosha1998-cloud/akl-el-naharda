@@ -16,6 +16,34 @@ BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda"
 fails, warns = [], []
 
 
+
+_REC_CACHE = None
+
+
+def _record():
+    """The tracked audit record: the same fields the private ledger carries, without source urls."""
+    global _REC_CACHE
+    if _REC_CACHE is None:
+        p = ROOT / "audit" / "gate-record.json"
+        try:
+            _REC_CACHE = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            _REC_CACHE = {}
+    return _REC_CACHE
+
+
+def _audit(name, key):
+    """Private ledger file when it is there, else the tracked record with the same fields.
+    A fresh clone has no ledger, and the gate still has to work there."""
+    p = ROOT / "audit" / name
+    if p.exists():
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return _record().get(key, {})
+
+
 def local():
     data = (ROOT / "assets/data.js").read_text(encoding="utf-8")
     ids = re.findall(r'\{"id":"([a-z0-9-]+)"', data)
@@ -327,10 +355,9 @@ def guardintegrity():
     """Blocked is not guarded: a page only counts if its source rows and servings really exist."""
     try:
         import json as _j
-        A = ROOT / 'audit'
-        src = _j.loads((A / 'sources.json').read_text(encoding='utf-8'))
-        q = _j.loads((A / 'srcqty.json').read_text(encoding='utf-8'))
-        sv = _j.loads((A / 'srcserves.json').read_text(encoding='utf-8'))
+        src = _audit('sources.json', 'sources')
+        q = _audit('srcqty.json', 'qty')
+        sv = _audit('srcserves.json', 'serves')
     except Exception:
         return
     for pid in sorted(set(src) & set(q) & set(sv)):
@@ -449,11 +476,10 @@ def qparse(text):
 def ratiocheck():
     """A page scaled from a source must carry one scale factor across its rows."""
     import json as _json
-    f = ROOT / "audit" / "srcqty.json"
-    if not f.exists() or not f.read_text(encoding="utf-8").strip():
+    spec = _audit("srcqty.json", "qty")
+    if not spec:
         warns.append("srcqty: no source rows logged, the ratio check is not checking anything")
         return
-    spec = _json.loads(f.read_text(encoding="utf-8"))
     for slug, entry in spec.items():
         page = ROOT / "r" / slug / "index.html"
         if not page.exists():
@@ -533,7 +559,10 @@ def withdrawncheck():
     """A page the ledger records as taken down must be gone everywhere: no folder,
     no data.js entry, no sitemap url, no card, no internal link."""
     import json as _j
-    led = _j.load(open(str(ROOT) + "/audit/audit-verdicts.json"))
+    try:
+        led = _j.load(open(str(ROOT) + "/audit/audit-verdicts.json"))
+    except Exception:
+        led = {pid: "taken down" for pid in _record().get("withdrawn", [])}
     gone = [k for k, v in led.items() if "taken down" in v]
     dj = (ROOT / "assets/data.js").read_text(encoding="utf-8")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
@@ -562,12 +591,11 @@ def servescheck():
     """The servings chip must equal the source's servings, unless a scale factor is
     logged in srcqty. Amounts copied 1:1 from a 4-serving source cannot be sold as 6."""
     import json as _j
-    try:
-        src = _j.load(open(str(ROOT) + "/audit/srcserves.json"))
-    except Exception:
-        warns.append("srcserves: no /tmp/site/audit/srcserves.json, servings cannot be traced")
+    src = _audit("srcserves.json", "serves")
+    if not src:
+        warns.append("srcserves: no servings record, servings cannot be traced")
         return
-    guarded = _j.load(open(str(ROOT) + "/audit/sources.json"))
+    guarded = _audit("sources.json", "sources")
     traced = mism = nderived = 0
     for pid in guarded:
         if pid not in src:
@@ -602,9 +630,9 @@ def guardcheck():
         except Exception:
             warns.append("guard: cannot read %s" % p)
             return d
-    src = load(str(ROOT) + "/audit/sources.json", {})
-    rows = load(str(ROOT) + "/audit/srcqty.json", {})
-    srv = load(str(ROOT) + "/audit/srcserves.json", {})
+    src = _audit("sources.json", "sources")
+    rows = _audit("srcqty.json", "qty")
+    srv = _audit("srcserves.json", "serves")
     full = [p for p in src if p in rows and p in srv]
     part = [p for p in src if p not in rows or p not in srv]
     print("guarded: %d of %d pages carry a source url, its ingredient rows and its servings figure; %d have a source url but incomplete check data"

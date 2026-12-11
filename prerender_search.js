@@ -29,7 +29,7 @@ for (const r of R) {
     + '</div>';
 }
 
-const filter = '<script>(function(){'
+const filter = '<script id="qfilter-boot">(function(){'
   + 'var q=(new URLSearchParams(location.search).get("q")||"");if(!q)return;'
   + 'var norm=function(s){return String(s||"").replace(/[\\u064B-\\u0652\\u0670\\u0640]/g,"")'
   + '.replace(/[\\u0623\\u0625\\u0622\\u0671]/g,"\\u0627").replace(/\\u0649/g,"\\u064A").replace(/\\u0629/g,"\\u0647")'
@@ -42,12 +42,17 @@ const filter = '<script>(function(){'
   + 'var s=document.createElement("style");s.id="qfilter";s.textContent=css;document.head.appendChild(s);'
   + 'window.__QKEPT=keep.length;})();<\/script>';
 
-const countScript = '<script>if(typeof window.__QKEPT==="number"){var c=document.getElementById("searchCount");'
+const countScript = '<script id="qcount">if(typeof window.__QKEPT==="number"){var c=document.getElementById("searchCount");'
   + 'if(c)c.textContent=window.__QKEPT?"عدد الوصفات: "+window.__QKEPT:"مفيش نتايج، جرّبي كلمة تانية";}<\/script>';
 
 const p = path.join(ROOT, 'search/index.html');
 let h = fs.readFileSync(p, 'utf8');
 
+// strip whatever a previous run injected, so regenerating is idempotent (no second copy of the
+// filter, no second data.js tag)
+h = h.replace(/<script id="qfilter-boot">[\s\S]*?<\/script>/g, '');
+h = h.replace(/<script id="qcount">[\s\S]*?<\/script>/g, '');
+h = h.replace(/<script>\(function\(\)\{var q=\(new URLSearchParams\(location\.search\)\.get\("q"\)[\s\S]*?<\/script>/g, '');
 // data.js must be parsed before the filter can read RECIPES, so it moves into <head>
 h = h.replace(/<script src="\.\.\/assets\/data\.js[^"]*"><\/script>\n?/g, '');
 const dataTag = '<script src="../assets/data.js?v=' + (h.match(/assets\/app\.js\?v=([0-9a-f]+)/) || [, ''])[1] + '"></script>';
