@@ -90,6 +90,7 @@
   "roz-bil-laban": true,
   "roz-moammar": true,
   "salat-bangar-tahina": true,
+  "salat-koromb": true,
   "salat-zabadi-khiar": true,
   "salata-baladi": true,
   "samak-bouri": true,
@@ -107,6 +108,7 @@
   "shorbet-kawareh": true,
   "shorbet-khodar-frakh": true,
   "shorbet-lisan": true,
+  "siniya-samak-tahina": true,
   "sogok-iskandarani": true,
   "spanakh-lahma": true,
   "taameya": true,
@@ -3591,6 +3593,42 @@
     }
    ]
   },
+  "salat-koromb": {
+   "rows": [
+    {
+     "key": "كرنب (ملفوف) مقطع شرائح رفيعة",
+     "src": "450 جم"
+    },
+    {
+     "key": "جزر مبشور",
+     "src": "150 جم"
+    },
+    {
+     "key": "بصل أخضر مقطع شرائح رفيعة",
+     "src": "50 جم"
+    },
+    {
+     "key": "مايونيز",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "زبادي",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "مستردة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "خل",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ملح وفلفل أسود",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "salat-zabadi-khiar": {
    "rows": [
     {
@@ -4204,6 +4242,50 @@
     {
      "key": "فلفل أسود",
      "src": "من غير كمية"
+    }
+   ]
+  },
+  "siniya-samak-tahina": {
+   "rows": [
+    {
+     "key": "سمك فيليه",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "طحينة",
+     "src": "2 كوب"
+    },
+    {
+     "key": "عصير ليمون",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "بقدونس طازج مقطع",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "زبادي",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "بصل مقطع شرائح رفيعة",
+     "src": "1 حبة كبيرة"
+    },
+    {
+     "key": "زيت",
+     "src": "4 ملاعق كبيرة"
+    },
+    {
+     "key": "كمون",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ثوم مفروم",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "ملح وفلفل أسود",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -4947,6 +5029,7 @@
   "roz-bil-laban": 6,
   "roz-moammar": 6,
   "salat-bangar-tahina": 3,
+  "salat-koromb": 4,
   "salat-zabadi-khiar": {
    "serves": 4,
    "basis": "كوب لبن زبادي و3 حبات خيار في المصدر، والمصدر ما بيقولش عدد الأفراد"
@@ -4975,6 +5058,7 @@
   "shorbet-kawareh": 4,
   "shorbet-khodar-frakh": 6,
   "shorbet-lisan": 4,
+  "siniya-samak-tahina": 6,
   "sogok-iskandarani": {
    "serves": 4,
    "basis": "نصف كيلو سجق بلدي في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
