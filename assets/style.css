@@ -797,4 +797,3 @@ body .dcard .dtitle,body .ccard b{color:#0A0603!important}
 .rcard-wrap .fav-btn{position:absolute;top:8px;inset-inline-end:8px;z-index:3}
 .plan-head{display:none}
 
-.skel-card{display:block;height:96px;border-radius:var(--r-s);background:rgba(255,250,242,.97);border:1px solid var(--line)}

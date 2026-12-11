@@ -354,7 +354,6 @@
     var input = document.getElementById('searchInput');
     if (!input) return;
     var list = document.getElementById('searchResults');
-    if(list) list.classList.add('loading');
     var count = document.getElementById('searchCount');
     var chips = document.getElementById('searchChips');
     var cuisine = '';
@@ -363,13 +362,17 @@
 
     function render() {
       var q = norm(input.value);
+      if (!q && !cuisine && list.children.length) {
+        count.textContent = 'عدد الوصفات: ' + list.children.length;
+        paintFavs();
+        return;
+      }
       var out = R.filter(function (r) {
         if (cuisine && r.c !== cuisine) return false;
         if (!q) return true;
         var hay = norm(r.t + ' ' + r.cname + ' ' + r.ings.join(' ') + ' ' + (r.tags || []).join(' '));
         return hay.indexOf(q) > -1;
       });
-      list.classList.remove('loading');
     list.innerHTML = '';
       count.textContent = out.length ? 'عدد الوصفات: ' + out.length : 'مفيش نتايج، جرّبي كلمة تانية';
       out.forEach(function (r) {
