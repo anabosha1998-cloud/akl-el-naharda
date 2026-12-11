@@ -314,18 +314,27 @@ def yieldcheck():
     for page in sorted((ROOT / "r").glob("*/index.html")):
         raw = page.read_text(encoding="utf-8")
         vis = re.sub(r"<script.*?</script>", "", raw, flags=re.S)
-        chip = re.search(r"<bdi>([٠-٩0-9]+)</bdi></b><span>(?:أفراد|فرد|فردين)</span>", vis)
+        PEOPLE = ("أفراد", "فرد", "فردين")
+        chip = re.search(r"<bdi>([٠-٩0-9]+)</bdi></b><span>(أفراد|فرد|فردين)</span>", vis)
+        if chip:
+            unit = chip.group(2)
+        else:
+            # a source that states its yield in pieces («20 قطعة», «12-14 فطيرة») keeps that wording
+            chip = re.search(r"<bdi>([٠-٩0-9–—-]+)</bdi></b><span>(?!(?:دقيقة|مكوّن))([^<]{2,12})</span>", vis)
+            unit = chip.group(2) if chip else None
         y = re.search(r'"recipeYield":"?([^",}]*)"?', raw)
         if not chip or not y:
             continue
-        want = "".join(str(AR.index(c)) if c in AR else c for c in chip.group(1))
+        num = "".join(str(AR.index(c)) if c in AR else c for c in chip.group(1))
+        want = num if unit in PEOPLE else "%s %s" % (num, unit)
         if y.group(1).strip() != want:
             fails.append(f"{page.parent.name}: recipeYield {y.group(1)} but the serves chip says {want}")
-        head = re.search(r"<h2>المقادير <small>\(([٠-٩0-9]+) أفراد\)</small></h2>", vis)
+        want_head = num + " " + unit
+        head = re.search(r"<h2>المقادير <small>\(([^)]+)\)</small></h2>", vis)
         if head:
-            got = "".join(str(AR.index(c)) if c in AR else c for c in head.group(1))
-            if got != want:
-                fails.append(f"{page.parent.name}: ingredients heading says {got} people, serves chip says {want}")
+            got = "".join(str(AR.index(c)) if c in AR else c for c in head.group(1)).strip()
+            if got != want_head:
+                fails.append(f"{page.parent.name}: ingredients heading says «{got}», serves chip says «{want_head}»")
 
 
 
@@ -646,13 +655,19 @@ def servescheck():
             continue
         rec = src[pid]
         derived = isinstance(rec, dict) and bool(rec.get("basis"))
-        want = int(round(rec["serves"] * rec.get("factor", 1))) if isinstance(rec, dict) else int(rec)
+        want = None if isinstance(rec, str) else (int(round(rec["serves"] * rec.get("factor", 1))) if isinstance(rec, dict) else int(rec))
         traced += 1
         if derived: nderived += 1
         p = ROOT / "r" / pid / "index.html"
         if not p.exists():
             continue
         vis = re.sub(r"<script.*?</script>", "", p.read_text(encoding="utf-8"), flags=re.S)
+        if isinstance(rec, str):
+            num, _, unit = rec.partition(" ")
+            if not re.search(r"<bdi>%s</bdi></b><span>%s</span>" % (re.escape(num), re.escape(unit)), vis):
+                mism += 1
+                fails.append(f"serves: {pid} has no «{rec}» chip to match its source")
+            continue
         m = re.search(r"<bdi>([\u0660-\u0669\d]+)</bdi></b><span>(?:أفراد|فرد|فردين)</span>", vis)
         if not m:
             fails.append(f"serves: {pid} has no servings chip")

@@ -1,5 +1,6 @@
 /* ناكل إيه النهاردة — منطق الموقع */
 (function () {
+  function serveTxt(s) { return typeof s === 'number' ? s + ' أفراد' : String(s); }
   'use strict';
   var R = window.RECIPES || [];
   var PANTRY = window.PANTRY || [];
@@ -76,7 +77,7 @@
   /* ---------- قائمة المشتريات ---------- */
   function shopList(id) {
     var r = byId[id]; if (!r) return;
-    var lines = ['🛒 قائمة مشتريات: ' + r.t, 'لـ ' + r.serves + ' أفراد', ''];
+    var lines = ['🛒 قائمة مشتريات: ' + r.t, 'لـ ' + serveTxt(r.serves), ''];
     r.ings.forEach(function (n) { lines.push('• ' + n); });
     lines.push('', 'من موقع ناكل إيه النهاردة');
     var text = lines.join('\n');
@@ -115,7 +116,7 @@
     return location.origin + new URL(prefix + 'r/' + r.id + '/', location.href).pathname;
   }
   function shareText(r) {
-    return r.t + ' — ' + r.time + ' دقيقة · ' + r.serves + ' أفراد';
+    return r.t + ' — ' + r.time + ' دقيقة · ' + serveTxt(r.serves);
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-share],[data-share-wa],[data-share-fb]');

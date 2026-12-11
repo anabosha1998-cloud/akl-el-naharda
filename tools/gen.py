@@ -19,6 +19,19 @@ def ings_html(ings):
     return "\n".join(out)
 
 
+def serve_txt(serves):
+    """«6 أفراد» for a people count, or the source's own text yield («20 قطعة», «12–14 فطير»)."""
+    return "%d أفراد" % serves if isinstance(serves, int) else str(serves)
+
+
+def serve_chip(serves):
+    """Number and unit as the page's fact chip shows them."""
+    if isinstance(serves, int):
+        return serves, "أفراد"
+    parts = str(serves).split(None, 1)
+    return parts[0], (parts[1] if len(parts) > 1 else "")
+
+
 def steps_html(steps):
     return "\n".join("      <li>%s</li>" % s for s in steps)
 
@@ -29,18 +42,18 @@ def rcard(rid, title, time, serves, cname, color="#D7442B"):
             '  <span class="rcard-body">\n'
             '    <b class="rcard-title">%s</b>\n'
             '    <span class="rcard-meta">\n'
-            '      <span>%d دقيقة</span>\n      <span>الكمية: %d</span>\n'
+            '      <span>%d دقيقة</span>\n      <span>الكمية: %s</span>\n'
             '    </span>\n    <span class="rcard-cuis">%s</span>\n  </span>\n'
             '  <button class="fav-btn" data-fav="%s" aria-label="أضيفي للمفضلة" type="button">♡</button>\n</a>' %
-            (rid, color, title, time, serves, cname, rid))
+            (rid, color, title, time, serve_txt(serves), cname, rid))
 
 
 def page(rec, related):
     rid = rec["id"]
     rec["ings"] = [t if len(t) == 3 else (t[0], t[1], None) for t in rec["ings"]]
     n_ing = len(rec["ings"])
-    desc = "%s بالمقادير والخطوات: %d دقيقة، %d أفراد. %d مكوّن أساسي." % (
-        rec["t"], rec["time"], rec["serves"], n_ing)
+    desc = "%s بالمقادير والخطوات: %d دقيقة، %s. %d مكوّن أساسي." % (
+        rec["t"], rec["time"], serve_txt(rec["serves"]), n_ing)
     url = BASE + "r/%s/" % rid
     img = BASE + "assets/og/%s.jpg" % rid
 
@@ -55,8 +68,8 @@ def page(rec, related):
     d = re.sub(r'(<meta property="og:title" content=")[^"]+(")',
                lambda m: m.group(1) + rec["t"] + " — ناكل إيه النهاردة" + m.group(2), d, count=1)
     d = re.sub(r'(<meta property="og:description" content=")[^"]+(")',
-               lambda m: m.group(1) + "%d دقيقة · %d أفراد. المقادير والخطوات كاملة." % (
-                   rec["time"], rec["serves"]) + m.group(2), d, count=1)
+               lambda m: m.group(1) + "%d دقيقة · %s. المقادير والخطوات كاملة." % (
+                   rec["time"], serve_txt(rec["serves"])) + m.group(2), d, count=1)
 
     ld = {
         "@context": "https://schema.org",
@@ -98,7 +111,7 @@ def page(rec, related):
   </header>
   <ul class="facts">
     <li><b><bdi>%d</bdi></b><span>دقيقة</span></li>
-    <li><b><bdi>%d</bdi></b><span>أفراد</span></li>
+    <li><b><bdi>%s</bdi></b><span>%s</span></li>
     <li><b><bdi>%d</bdi></b><span>مكوّن</span></li>
   </ul>
   <nav class="recipe-jumps" aria-label="التنقل داخل الوصفة">
@@ -112,7 +125,7 @@ def page(rec, related):
     <button class="btn btn-ghost" type="button" data-share="%s">مشاركة</button>
   </div>
   <section class="rc-block" id="ingredients">
-    <h2>المقادير <small>(%d أفراد)</small></h2>
+    <h2>المقادير <small>(%s)</small></h2>
     <ul class="ings">
 %s
     </ul>
@@ -142,8 +155,8 @@ def page(rec, related):
   </section>
 </article>
 </main>''' % (rec["color"], rec["cpage"], rec["cname"], rec["t"], rec["t"], rec["region"], rec["diff"], n_ing, about,
-               rec["time"], rec["serves"], n_ing,
-               rid, rid, rid, rec["serves"], ings_html(rec["ings"]), steps_html(rec["steps"]),
+               rec["time"], serve_chip(rec["serves"])[0], serve_chip(rec["serves"])[1], n_ing,
+               rid, rid, rid, serve_txt(rec["serves"]), ings_html(rec["ings"]), steps_html(rec["steps"]),
                rec["tip"], rid, rid, "\n".join(related))
 
     d = re.sub(r'<main id="main".*?</main>', lambda m: main, d, count=1, flags=re.S)
