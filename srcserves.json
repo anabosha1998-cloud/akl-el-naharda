@@ -223,5 +223,9 @@
  "kebda-iskandarani": 4,
  "kofta-tahina": 4,
  "membar": 6,
- "mahshi-basal": 6
+ "mahshi-basal": 6,
+ "warak-enab": {
+  "serves": 6,
+  "basis": "6 قطع لحم ريش في مصدر البلد، قطعة للفرد، والمصدر ما بيقولش عدد الأفراد"
+ }
 }
