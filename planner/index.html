@@ -75,6 +75,7 @@
       <a href="../wheel/">عجلة الحظ</a>
       <a href="../mafdalat/">المفضلة</a>
     </div>
+    </div>
   </div>
 </div>
 <script src="../assets/menu.js?v=c60952eb" defer></script><main id="main" class="">
@@ -91,48 +92,50 @@
     <button class="btn btn-ghost" type="button" id="planClear">مسح</button>
     <span class="save-note" id="planSaved" role="status">بيتحفظ تلقائي على تليفونك</span>
   </div>
-  <div class="plan-table" role="group" aria-label="جدول وجبات الأسبوع">
-    <div class="plan-row" role="group" aria-labelledby="day-السبت">
-      <div class="plan-day" id="day-السبت">السبت</div>
-      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="السبت" data-meal="فطار" id="plan-السبت-فطار" aria-label="فطار يوم السبت" placeholder="—"></label>
-      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="السبت" data-meal="غدا" id="plan-السبت-غدا" aria-label="غداء يوم السبت" placeholder="—"></label>
-      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="السبت" data-meal="عشا" id="plan-السبت-عشا" aria-label="عشاء يوم السبت" placeholder="—"></label>
+  <div class="plan-table" role="table" aria-label="جدول وجبات الأسبوع">
+    <div role="rowgroup"><div class="plan-row plan-head" role="row"><div class="plan-day sr-only" role="columnheader">اليوم</div><div role="columnheader" class="sr-only">فطار</div><div role="columnheader" class="sr-only">غداء</div><div role="columnheader" class="sr-only">عشاء</div></div></div>
+    <div role="rowgroup">
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">السبت</div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">فطار</span><input type="text" list="recipeNames" data-day="السبت" data-meal="فطار" id="plan-السبت-فطار" aria-label="فطار يوم السبت" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">غدا</span><input type="text" list="recipeNames" data-day="السبت" data-meal="غدا" id="plan-السبت-غدا" aria-label="غداء يوم السبت" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">عشا</span><input type="text" list="recipeNames" data-day="السبت" data-meal="عشا" id="plan-السبت-عشا" aria-label="عشاء يوم السبت" placeholder="—"></label></div>
     </div>
-    <div class="plan-row" role="group" aria-labelledby="day-الأحد">
-      <div class="plan-day" id="day-الأحد">الأحد</div>
-      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="الأحد" data-meal="فطار" id="plan-الأحد-فطار" aria-label="فطار يوم الأحد" placeholder="—"></label>
-      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="الأحد" data-meal="غدا" id="plan-الأحد-غدا" aria-label="غداء يوم الأحد" placeholder="—"></label>
-      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="الأحد" data-meal="عشا" id="plan-الأحد-عشا" aria-label="عشاء يوم الأحد" placeholder="—"></label>
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">الأحد</div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">فطار</span><input type="text" list="recipeNames" data-day="الأحد" data-meal="فطار" id="plan-الأحد-فطار" aria-label="فطار يوم الأحد" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">غدا</span><input type="text" list="recipeNames" data-day="الأحد" data-meal="غدا" id="plan-الأحد-غدا" aria-label="غداء يوم الأحد" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">عشا</span><input type="text" list="recipeNames" data-day="الأحد" data-meal="عشا" id="plan-الأحد-عشا" aria-label="عشاء يوم الأحد" placeholder="—"></label></div>
     </div>
-    <div class="plan-row" role="group" aria-labelledby="day-الاثنين">
-      <div class="plan-day" id="day-الاثنين">الاثنين</div>
-      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="الاثنين" data-meal="فطار" id="plan-الاثنين-فطار" aria-label="فطار يوم الاثنين" placeholder="—"></label>
-      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="الاثنين" data-meal="غدا" id="plan-الاثنين-غدا" aria-label="غداء يوم الاثنين" placeholder="—"></label>
-      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="الاثنين" data-meal="عشا" id="plan-الاثنين-عشا" aria-label="عشاء يوم الاثنين" placeholder="—"></label>
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">الاثنين</div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">فطار</span><input type="text" list="recipeNames" data-day="الاثنين" data-meal="فطار" id="plan-الاثنين-فطار" aria-label="فطار يوم الاثنين" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">غدا</span><input type="text" list="recipeNames" data-day="الاثنين" data-meal="غدا" id="plan-الاثنين-غدا" aria-label="غداء يوم الاثنين" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">عشا</span><input type="text" list="recipeNames" data-day="الاثنين" data-meal="عشا" id="plan-الاثنين-عشا" aria-label="عشاء يوم الاثنين" placeholder="—"></label></div>
     </div>
-    <div class="plan-row" role="group" aria-labelledby="day-الثلاثاء">
-      <div class="plan-day" id="day-الثلاثاء">الثلاثاء</div>
-      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="الثلاثاء" data-meal="فطار" id="plan-الثلاثاء-فطار" aria-label="فطار يوم الثلاثاء" placeholder="—"></label>
-      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="الثلاثاء" data-meal="غدا" id="plan-الثلاثاء-غدا" aria-label="غداء يوم الثلاثاء" placeholder="—"></label>
-      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="الثلاثاء" data-meal="عشا" id="plan-الثلاثاء-عشا" aria-label="عشاء يوم الثلاثاء" placeholder="—"></label>
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">الثلاثاء</div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">فطار</span><input type="text" list="recipeNames" data-day="الثلاثاء" data-meal="فطار" id="plan-الثلاثاء-فطار" aria-label="فطار يوم الثلاثاء" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">غدا</span><input type="text" list="recipeNames" data-day="الثلاثاء" data-meal="غدا" id="plan-الثلاثاء-غدا" aria-label="غداء يوم الثلاثاء" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">عشا</span><input type="text" list="recipeNames" data-day="الثلاثاء" data-meal="عشا" id="plan-الثلاثاء-عشا" aria-label="عشاء يوم الثلاثاء" placeholder="—"></label></div>
     </div>
-    <div class="plan-row" role="group" aria-labelledby="day-الأربعاء">
-      <div class="plan-day" id="day-الأربعاء">الأربعاء</div>
-      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="الأربعاء" data-meal="فطار" id="plan-الأربعاء-فطار" aria-label="فطار يوم الأربعاء" placeholder="—"></label>
-      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="الأربعاء" data-meal="غدا" id="plan-الأربعاء-غدا" aria-label="غداء يوم الأربعاء" placeholder="—"></label>
-      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="الأربعاء" data-meal="عشا" id="plan-الأربعاء-عشا" aria-label="عشاء يوم الأربعاء" placeholder="—"></label>
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">الأربعاء</div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">فطار</span><input type="text" list="recipeNames" data-day="الأربعاء" data-meal="فطار" id="plan-الأربعاء-فطار" aria-label="فطار يوم الأربعاء" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">غدا</span><input type="text" list="recipeNames" data-day="الأربعاء" data-meal="غدا" id="plan-الأربعاء-غدا" aria-label="غداء يوم الأربعاء" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">عشا</span><input type="text" list="recipeNames" data-day="الأربعاء" data-meal="عشا" id="plan-الأربعاء-عشا" aria-label="عشاء يوم الأربعاء" placeholder="—"></label></div>
     </div>
-    <div class="plan-row" role="group" aria-labelledby="day-الخميس">
-      <div class="plan-day" id="day-الخميس">الخميس</div>
-      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="الخميس" data-meal="فطار" id="plan-الخميس-فطار" aria-label="فطار يوم الخميس" placeholder="—"></label>
-      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="الخميس" data-meal="غدا" id="plan-الخميس-غدا" aria-label="غداء يوم الخميس" placeholder="—"></label>
-      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="الخميس" data-meal="عشا" id="plan-الخميس-عشا" aria-label="عشاء يوم الخميس" placeholder="—"></label>
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">الخميس</div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">فطار</span><input type="text" list="recipeNames" data-day="الخميس" data-meal="فطار" id="plan-الخميس-فطار" aria-label="فطار يوم الخميس" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">غدا</span><input type="text" list="recipeNames" data-day="الخميس" data-meal="غدا" id="plan-الخميس-غدا" aria-label="غداء يوم الخميس" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">عشا</span><input type="text" list="recipeNames" data-day="الخميس" data-meal="عشا" id="plan-الخميس-عشا" aria-label="عشاء يوم الخميس" placeholder="—"></label></div>
     </div>
-    <div class="plan-row" role="group" aria-labelledby="day-الجمعة">
-      <div class="plan-day" id="day-الجمعة">الجمعة</div>
-      <label class="plan-cell"><span>فطار</span><input type="text" list="recipeNames" data-day="الجمعة" data-meal="فطار" id="plan-الجمعة-فطار" aria-label="فطار يوم الجمعة" placeholder="—"></label>
-      <label class="plan-cell"><span>غدا</span><input type="text" list="recipeNames" data-day="الجمعة" data-meal="غدا" id="plan-الجمعة-غدا" aria-label="غداء يوم الجمعة" placeholder="—"></label>
-      <label class="plan-cell"><span>عشا</span><input type="text" list="recipeNames" data-day="الجمعة" data-meal="عشا" id="plan-الجمعة-عشا" aria-label="عشاء يوم الجمعة" placeholder="—"></label>
+    <div class="plan-row" role="row">
+      <div class="plan-day" role="rowheader">الجمعة</div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">فطار</span><input type="text" list="recipeNames" data-day="الجمعة" data-meal="فطار" id="plan-الجمعة-فطار" aria-label="فطار يوم الجمعة" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">غدا</span><input type="text" list="recipeNames" data-day="الجمعة" data-meal="غدا" id="plan-الجمعة-غدا" aria-label="غداء يوم الجمعة" placeholder="—"></label></div>
+      <div role="cell"><label class="plan-cell"><span aria-hidden="true">عشا</span><input type="text" list="recipeNames" data-day="الجمعة" data-meal="عشا" id="plan-الجمعة-عشا" aria-label="عشاء يوم الجمعة" placeholder="—"></label></div>
     </div>
   </div>
   </div>
