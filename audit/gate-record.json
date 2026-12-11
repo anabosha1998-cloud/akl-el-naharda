@@ -70,6 +70,7 @@
   "duqqa": true,
   "eggplant-khal-w-toum": true,
   "eish-shamsi": true,
+  "erqsoos": true,
   "farkha-mashwiya": true,
   "fasolia-bayda": true,
   "fasolia-beida-lahma": true,
@@ -139,6 +140,7 @@
   "kouskousi-bil-lahma": true,
   "kunafa-cupcake": true,
   "kunafa-mango": true,
+  "labaniya-bikaraa": true,
   "lafaif-batenjan-lahma": true,
   "lahmet-ras": true,
   "layali-lubnan": true,
@@ -2941,6 +2943,34 @@
     {
      "key": "خميرة فورية",
      "src": "2 ملعقة صغيرة (10 جم)"
+    }
+   ]
+  },
+  "erqsoos": {
+   "rows": [
+    {
+     "key": "عرقسوس مطحون أصلي",
+     "src": "1 كوب"
+    },
+    {
+     "key": "بيكربونات صوديوم",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ميّة دافية",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "ميّة باردة مثلجة",
+     "src": "2 لتر"
+    },
+    {
+     "key": "سكر",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "تلج",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -6077,6 +6107,58 @@
     {
      "key": "مانجا",
      "src": "3 لـ 4 حبات"
+    }
+   ]
+  },
+  "labaniya-bikaraa": {
+   "rows": [
+    {
+     "key": "يقطين (قرع عسلي) مقشر ومكعبات",
+     "src": "1 كجم"
+    },
+    {
+     "key": "زيت نباتي",
+     "src": "حسب الحاجة"
+    },
+    {
+     "key": "لبن زبادي كامل الدسم",
+     "src": "1 كجم"
+    },
+    {
+     "key": "نشا ذرة",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "بياض بيضة",
+     "src": "1"
+    },
+    {
+     "key": "مرق لحم أو فراخ ساخن",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ملح",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "فلفل أبيض",
+     "src": "رشة"
+    },
+    {
+     "key": "ثوم مهروس",
+     "src": "4 فصوص"
+    },
+    {
+     "key": "نعناع يابس مطحون",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "سمن بلدي",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "صنوبر ولوز مقشر ومحمص",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -11514,6 +11596,10 @@
   "duqqa": 6,
   "eggplant-khal-w-toum": 4,
   "eish-shamsi": 6,
+  "erqsoos": {
+   "serves": 6,
+   "basis": "المصدر بيقول 6 أفراد"
+  },
   "farkha-mashwiya": 4,
   "fasolia-bayda": 4,
   "fasolia-beida-lahma": 5,
@@ -11663,6 +11749,10 @@
   "kouskousi-bil-lahma": 6,
   "kunafa-cupcake": 6,
   "kunafa-mango": 10,
+  "labaniya-bikaraa": {
+   "serves": 6,
+   "basis": "المصدر بيقول قدر عائلي يكفي 4 لـ 6 أفراد؛ 6 أفراد أعلى المدى"
+  },
   "lafaif-batenjan-lahma": 4,
   "lahmet-ras": {
    "serves": 6,
