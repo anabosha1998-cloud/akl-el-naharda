@@ -9,6 +9,7 @@
   "arnabit-maqli": true,
   "asaleya": true,
   "ashura": true,
+  "atayef-gebn": true,
   "azizia-damietta": true,
   "baba-ghanoug": true,
   "baladi-bread": true,
@@ -101,6 +102,7 @@
   "kersha-basalta": true,
   "khabeisa": true,
   "kharshof-bechamel": true,
+  "khoshaf": true,
   "kishk-mazia": true,
   "kobeba-bulgur": true,
   "kofta-daoud": true,
@@ -113,6 +115,7 @@
   "koftet-firakh-fil-forn": true,
   "koftet-samak": true,
   "koftet-sardine": true,
+  "konafa-naema": true,
   "koshari": true,
   "koshari-iskandarani": true,
   "kousa-bechamel": true,
@@ -585,6 +588,34 @@
     {
      "key": "زبيب أو مكسرات",
      "src": "للتزيين حسب الرغبة"
+    }
+   ]
+  },
+  "atayef-gebn": {
+   "rows": [
+    {
+     "key": "قطايف",
+     "src": "نصف كيلو"
+    },
+    {
+     "key": "جبنة مبشورة مشكلة",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ورق نعناع جاف مسحوق",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "بشاميل",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "ملح وفلفل",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "زيت",
+     "src": "2 كوب"
     }
    ]
   },
@@ -4340,6 +4371,46 @@
     }
    ]
   },
+  "khoshaf": {
+   "rows": [
+    {
+     "key": "مشمش مجفف",
+     "src": "1 كوب"
+    },
+    {
+     "key": "قراصيا",
+     "src": "1 كوب"
+    },
+    {
+     "key": "لوز مقطع",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "زبيب",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "تمر مقطع",
+     "src": "1 كوب"
+    },
+    {
+     "key": "مكسرات",
+     "src": "1 كوب"
+    },
+    {
+     "key": "عصير قمر الدين",
+     "src": "1 لتر"
+    },
+    {
+     "key": "سكر",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "ميّة ورد",
+     "src": "2 ملعقة"
+    }
+   ]
+  },
   "kishk-mazia": {
    "rows": [
     {
@@ -4824,6 +4895,38 @@
     },
     {
      "key": "ملح",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "konafa-naema": {
+   "rows": [
+    {
+     "key": "كنافة",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "جبنة حلوة أو قشطة",
+     "src": "750 جم"
+    },
+    {
+     "key": "زيت نباتي أو زبدة أو سمنة مذابة",
+     "src": "من ثلاثة أرباع كوب لـ كوب"
+    },
+    {
+     "key": "قطر (شربات)",
+     "src": "2 كوب"
+    },
+    {
+     "key": "دقيق ذرة",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "فستق مطحون",
      "src": "حسب الرغبة"
     }
    ]
@@ -10032,6 +10135,10 @@
    "serves": 8,
    "basis": "كوبين قمح (حوالي 400 جم) و2 لتر ميّة في مصدر كايرو 24 (الشيف نجلاء الشرشابي)، والمصدر ما بيقولش عدد الأفراد؛ 8 حصص بمعدل 50 جم قمح للحصة"
   },
+  "atayef-gebn": {
+   "serves": 6,
+   "basis": "المصدر بيقول 6 أفراد"
+  },
   "azizia-damietta": 8,
   "baba-ghanoug": 4,
   "baladi-bread": 8,
@@ -10174,6 +10281,10 @@
    "serves": 4,
    "basis": "نصف كيلو خرشوف في مصدر طب 21، والمصدر ما بيقولش عدد الأفراد"
   },
+  "khoshaf": {
+   "serves": 6,
+   "basis": "المصدر بيقول 6 أفراد"
+  },
   "kishk-mazia": {
    "serves": 4,
    "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من نص عدد صدور دجاج و2 كوب مرقة و2 كوب زبادي"
@@ -10191,6 +10302,10 @@
   "koftet-firakh-fil-forn": 6,
   "koftet-samak": 6,
   "koftet-sardine": {
+   "serves": 4,
+   "basis": "المصدر بيقول 4 أفراد"
+  },
+  "konafa-naema": {
    "serves": 4,
    "basis": "المصدر بيقول 4 أفراد"
   },
