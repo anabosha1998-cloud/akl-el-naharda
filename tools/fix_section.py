@@ -27,6 +27,9 @@ SECTIONS = {
     "turath": ("أكلات تراثية", ""),
     "snacks": ("سناكس", ""),
 }
+# A region is more precise than its country and is not drift: these pages keep their own label.
+DIFFS = {"سهل", "متوسط", "صعب"}
+REGION = {"clafoutis": "ليموزان", "pasta-norma": "صقلية", "salade-nicoise": "نيس"}
 EGYPT_LEADS = {"مصر", "مصري", "الصعيد", "الصعيد وأسوان", "النوبة", "أسوان"}
 # country words that may sit in a lead line; a section with no country keeps none of them
 COUNTRIES = EGYPT_LEADS | {"لبنان", "لبناني", "فرنسا", "فرنسي", "إيطاليا", "إيطالي", "العراق", "عراقي",
@@ -53,7 +56,8 @@ CATEGORY_CUISINE = {
 CUISINES = {"مصري", "مصر", "لبناني", "لبنان", "فرنسي", "فرنسا", "إيطالي", "إيطاليا", "عراقي",
             "العراق", "سعودي", "السعودية", "خليجي", "مغربي", "المغرب", "تركي", "سوري", "سوريا",
             "أكلات تراثية", "تراثي", "سناكس", "حلو مصري", "أكل مصري",
-            "شامي", "مكسيكي", "أمريكي"}
+            "شامي", "مكسيكي", "أمريكي",
+            "ليموزان", "صقلية", "نيس"}
 
 
 def recipes():
@@ -91,10 +95,24 @@ def main():
             if slug in ("masry", "helw"):
                 # an Egyptian page keeps whatever Egyptian label it carries: مصر، حلو مصري، صعيدي، النوبة
                 return m.group(0)
-            if not country:
-                # a section that names no country (سناكس، أكلات تراثية) makes no country claim in its lead
-                return m.group(0) if cur not in COUNTRIES else m.group(1) + m.group(3).lstrip()
-            return m.group(0) if cur in (country, label) else m.group(1) + country + " " + m.group(3)
+            # a category section shows its own label (سناكس، أكلات تراثية); a country section its country;
+            # a dish with a named region shows the region, which is more precise than the country.
+            region = REGION.get(rid)
+            if region:
+                ok = {region}
+                want = region
+            elif country:
+                ok = {country, label}
+                want = country
+            else:
+                ok = {label}
+                want = label
+            if cur in ok:
+                return m.group(0)
+            if cur in DIFFS:
+                # the line starts with the difficulty: put the label in front, keep the difficulty
+                return m.group(1) + want + " · " + cur + " " + m.group(3)
+            return m.group(1) + want + " " + m.group(3)
         new = LEAD.sub(lead, new, count=1)
         # spacing around the separator, so a rewritten lead reads like the rest of the site
         def tidy(m):
@@ -102,6 +120,13 @@ def main():
             body = re.sub(r'^(·\s*)+', '', body)
             return m.group(1) + body
         new = re.sub(r'(class="rlead">)([^<]*)', tidy, new, count=1)
+
+        def addiff(m):
+            parts = [q.strip() for q in m.group(2).split("·")]
+            if len(parts) == 2 and rec.get("diff"):
+                parts.insert(1, rec["diff"])  # difficulty comes from data.js like everything else
+            return m.group(1) + " · ".join(parts)
+        new = re.sub(r'(class="rlead">)([^<]*)', addiff, new, count=1)
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", new, re.S)
         dish = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else rec.get("t", "")
 
@@ -129,7 +154,11 @@ def main():
                         if w in CUISINES or w in TAIL or w == dish or w in kept or w in dish:
                             continue
                         kept.append(w)
-                    want = [dish, label] + ([country] if country else [cuisine]) + TAIL
+                    head = [dish, label] + ([country] if country else [cuisine])
+                    region = REGION.get(rid)
+                    if region and region not in head:
+                        head.append(region)
+                    want = head + TAIL
                     for w in kept:
                         if w not in want:
                             want.append(w)
