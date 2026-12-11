@@ -217,7 +217,9 @@ small{font-size:.78em;font-weight:600;color:var(--muted)}
 .ings li:last-child{border-bottom:0}
 .ing-q{font-weight:800;color:var(--olive);min-width:0;flex:0 0 auto;letter-spacing:0}
 .ing-n{font-weight:600;flex:1 1 auto}
-.ing-sub{flex-basis:100%;font-size:.78rem;color:#8A6A3B;background:var(--saffron-l);padding:4px 10px;border-radius:10px;font-style:normal}
+.ing-sub{font-size:.82em;color:#8A6A3B;background:none;padding:0;border-radius:0;font-style:normal;white-space:nowrap}
+.ing-sub::before{content:"("}
+.ing-sub::after{content:")"}
 .cost-note{font-size:.8rem;color:var(--muted);background:var(--paper2);border-radius:12px;padding:10px 12px;margin:6px 0 10px}
 .steps{margin:0 0 10px;padding-inline-start:0;list-style:none;counter-reset:s}
 .steps li{
@@ -646,7 +648,7 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg
 .rhead h1{color:#FFF8EC!important;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 .rhead .rlead,.rhead .crumb,.rhead .crumb a,.recipe>.crumb,.recipe>.crumb a{color:#F7E2C6!important;text-shadow:0 1px 7px rgba(0,0,0,.75)}
 .rbig{background:rgba(255,255,255,.42)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.55)}
-.ing-sub{background:rgba(255,255,255,.6)!important;color:#3A2A1E!important;border:1px solid rgba(255,255,255,.7)}
+.ing-sub{background:none!important;color:#6B4A2A!important;border:0!important}
 .ings li,.steps li{color:#0A0603}
 .rc-block h2,.rc-block h3{color:#0A0603}
 
