@@ -231,6 +231,7 @@
   "shorbet-kawareh": true,
   "shorbet-khodar-frakh": true,
   "shorbet-lisan": true,
+  "shorik-afran": true,
   "shrimp-oven-grill": true,
   "siniya-samak-tahina": true,
   "siniyet-filet-samak": true,
@@ -9756,6 +9757,58 @@
     }
    ]
   },
+  "shorik-afran": {
+   "rows": [
+    {
+     "key": "دقيق",
+     "src": "4 أكواب"
+    },
+    {
+     "key": "حليب",
+     "src": "2 كوب"
+    },
+    {
+     "key": "خميرة فورية",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر بودرة",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "سمن على زيت",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "بيض",
+     "src": "2 حبة"
+    },
+    {
+     "key": "ملح",
+     "src": "رشة"
+    },
+    {
+     "key": "خل",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "فانيليا",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "شربات سيرب",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "سكر",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "مربى",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "shrimp-oven-grill": {
    "rows": [
     {
@@ -12160,6 +12213,10 @@
   "shorbet-kawareh": 4,
   "shorbet-khodar-frakh": 6,
   "shorbet-lisan": 4,
+  "shorik-afran": {
+   "serves": 10,
+   "basis": "المصدر محددش عدد أفراد؛ 10 حصص متحسبين من 4 أكواب دقيق"
+  },
   "shrimp-oven-grill": 6,
   "siniya-samak-tahina": 6,
   "siniyet-filet-samak": 6,
