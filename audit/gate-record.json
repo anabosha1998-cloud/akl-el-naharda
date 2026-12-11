@@ -37,6 +37,7 @@
   "batates-mokhallala": true,
   "batates-muhamara-mat3am": true,
   "batates-puree": true,
+  "batates-zaatar": true,
   "batengan-bania": true,
   "batta-mohammara": true,
   "bechamel-pasta": true,
@@ -234,6 +235,7 @@
   "sogok-iskandarani": true,
   "spanakh-lahma": true,
   "sponge-cake-no-eggs": true,
+  "swiss-roll": true,
   "taameya": true,
   "tagen-aramit": true,
   "tagen-batates-lahma": true,
@@ -1636,6 +1638,38 @@
     {
      "key": "حليب",
      "src": "نصف إلى 3 أكواب"
+    }
+   ]
+  },
+  "batates-zaatar": {
+   "rows": [
+    {
+     "key": "بطاطس كبيرة مقطعة مكعبات أو أودجز",
+     "src": "4 حبات"
+    },
+    {
+     "key": "زيت زيتون بكر",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "زعتر مجفف",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "ثوم مهروس أو شرائح رفيعة",
+     "src": "4 فصوص"
+    },
+    {
+     "key": "نشا ذرة",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "بابريكا حلوة",
+     "src": "رشة"
+    },
+    {
+     "key": "ملح وفلفل أسود",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -9935,6 +9969,54 @@
     }
    ]
   },
+  "swiss-roll": {
+   "rows": [
+    {
+     "key": "دقيق",
+     "src": "1¼ كوب"
+    },
+    {
+     "key": "كاكاو بودرة",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "ملح",
+     "src": "رشة"
+    },
+    {
+     "key": "بيكنج بودر",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "بيض",
+     "src": "5 حبات"
+    },
+    {
+     "key": "فانيليا",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "كوب إلا ربع"
+    },
+    {
+     "key": "لبن",
+     "src": "1 كوب"
+    },
+    {
+     "key": "نشا",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "كاكاو",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر (للوجه)",
+     "src": "1 ملعقة كبيرة"
+    }
+   ]
+  },
   "taameya": {
    "rows": [
     {
@@ -11266,6 +11348,10 @@
   },
   "batates-muhamara-mat3am": 5,
   "batates-puree": 5,
+  "batates-zaatar": {
+   "serves": 4,
+   "basis": "المصدر بيقول تكفي 3 لـ 4 أفراد"
+  },
   "batengan-bania": {
    "serves": 4,
    "basis": "المصدر بيقول تكفي 4 أفراد"
@@ -11661,6 +11747,10 @@
   },
   "spanakh-lahma": 4,
   "sponge-cake-no-eggs": 8,
+  "swiss-roll": {
+   "serves": 8,
+   "basis": "المصدر محددش عدد أفراد؛ 8 حصص متحسبين من صينية السويسرول القياسية"
+  },
   "taameya": {
    "serves": 4,
    "basis": "نصف كيلو فول مدشوش في مصدر فيتو، والمصدر بيقول «تكفي عدة أفراد» من غير رقم"
