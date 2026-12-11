@@ -103,6 +103,7 @@
   "harees": true,
   "hawawshi": true,
   "hegazeya": true,
+  "higazia-iskandarani": true,
   "hommos-sham": true,
   "hommos-tahina": true,
   "honey-cake-russian": true,
@@ -189,6 +190,7 @@
   "muraba-farawla": true,
   "muraba-karaz": true,
   "muraba-mishmish": true,
+  "muraba-toffah": true,
   "murabba-lareng": true,
   "murabba-lemoon": true,
   "mushroom-cream-soup": true,
@@ -254,6 +256,7 @@
   "siniya-samak-tahina": true,
   "siniyet-filet-samak": true,
   "siniyet-goulash-bil-gibn": true,
+  "siniyet-goulash-laban": true,
   "siniyet-kousa-bil-ferakh": true,
   "siniyet-sardine": true,
   "sinyet-batates-khodaar": true,
@@ -4504,6 +4507,62 @@
     }
    ]
   },
+  "higazia-iskandarani": {
+   "rows": [
+    {
+     "key": "سميد بسبوسة متوسط",
+     "src": "2 كوب"
+    },
+    {
+     "key": "دقيق أبيض",
+     "src": "2 كوب"
+    },
+    {
+     "key": "سمنة مقدحة دافية",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "زيت نباتي",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "خميرة فورية",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "ميّة دافية",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "ملح",
+     "src": "رشة"
+    },
+    {
+     "key": "سميد بسبوسة",
+     "src": "1 كوب"
+    },
+    {
+     "key": "سكر أبيض",
+     "src": "1 كوب"
+    },
+    {
+     "key": "قرفة ناعمة",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "سوداني مجروش أو جوز هند",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "ميّة",
+     "src": "3 ملاعق كبيرة"
+    }
+   ]
+  },
   "hommos-sham": {
    "rows": [
     {
@@ -8272,6 +8331,38 @@
     }
    ]
   },
+  "muraba-toffah": {
+   "rows": [
+    {
+     "key": "تفاح طازج صلب",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "سكر أبيض",
+     "src": "750 جرام"
+    },
+    {
+     "key": "ميّة",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ليمون",
+     "src": "2 حبة"
+    },
+    {
+     "key": "قرفة خشبي",
+     "src": "1 عود"
+    },
+    {
+     "key": "قرنفل صحيح",
+     "src": "3 حبات"
+    },
+    {
+     "key": "هيل مطحون أو قشر ليمون",
+     "src": "رشة"
+    }
+   ]
+  },
   "murabba-lareng": {
    "rows": [
     {
@@ -10828,6 +10919,62 @@
     }
    ]
   },
+  "siniyet-goulash-laban": {
+   "rows": [
+    {
+     "key": "جلاش طازج",
+     "src": "1 لفة"
+    },
+    {
+     "key": "سمن بلدي ذائب",
+     "src": "ثلاثة أرباع كوب"
+    },
+    {
+     "key": "مكسرات مشكلة مفرومة خشن",
+     "src": "1 كوب"
+    },
+    {
+     "key": "جوز هند ناعم",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "زبيب ناعم",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "قرفة مطحونة",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "حليب كامل الدسم دافي",
+     "src": "2 كوب"
+    },
+    {
+     "key": "قشطة بلدي أو كريمة حلويات",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "سكر أبيض",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "نشا الذرة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "فانيليا سائلة أو ميّة زهر",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "شربات خفيف بارد",
+     "src": "1 كوب"
+    },
+    {
+     "key": "فستق حلبي",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "siniyet-kousa-bil-ferakh": {
    "rows": [
     {
@@ -13039,6 +13186,10 @@
    "serves": 8,
    "basis": "المصدر محددش عدد أفراد؛ 8 أفراد متحسبين من مقادير الصينية المتوسطة"
   },
+  "higazia-iskandarani": {
+   "serves": 8,
+   "basis": "المصدر: الكمية تكفي 8 لـ 10 أفراد"
+  },
   "hommos-sham": {
    "serves": 8,
    "basis": "كيلو حمص شام في مصدر manos، والمصدر ما بيقولش عدد الأفراد"
@@ -13262,6 +13413,10 @@
    "serves": 15,
    "basis": "المصدر بيقول الكمية تكفي لعمل 800 جرام مربى؛ 15 حصة متحسبين على ملعقتين للفرد"
   },
+  "muraba-toffah": {
+   "serves": 20,
+   "basis": "المصدر: الكمية برطمانان وسط؛ 20 حصة متحسبين من الكمية"
+  },
   "murabba-lareng": {
    "serves": 8,
    "basis": "المصدر بيقول 8 أفراد"
@@ -13404,6 +13559,10 @@
   "siniya-samak-tahina": 6,
   "siniyet-filet-samak": 6,
   "siniyet-goulash-bil-gibn": 6,
+  "siniyet-goulash-laban": {
+   "serves": 8,
+   "basis": "المصدر: الكمية تكفي 8 لـ 10 أفراد"
+  },
   "siniyet-kousa-bil-ferakh": 4,
   "siniyet-sardine": 5,
   "sinyet-batates-khodaar": {
