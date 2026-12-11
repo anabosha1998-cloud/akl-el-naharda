@@ -21,6 +21,7 @@
   "bamia-wika": true,
   "bania-frakh": true,
   "baqlawa": true,
+  "basal-mokhallal": true,
   "basara": true,
   "basbousa-bil-laban-mubakhar": true,
   "basbousa-tamr": true,
@@ -1028,6 +1029,46 @@
     {
      "key": "فانيليا أو ماء ورد",
      "src": "1 معلقة صغيرة"
+    }
+   ]
+  },
+  "basal-mokhallal": {
+   "rows": [
+    {
+     "key": "بصل أبيض صغير",
+     "src": "3 كجم"
+    },
+    {
+     "key": "ملح طعام خشن",
+     "src": "3 أكواب"
+    },
+    {
+     "key": "خل أبيض",
+     "src": "4 أكواب"
+    },
+    {
+     "key": "بهارات مخلل",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "لورا",
+     "src": "4 ورق"
+    },
+    {
+     "key": "ثوم",
+     "src": "4 فصوص"
+    },
+    {
+     "key": "هريسة فلفل أحمر",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "ميّة مغلية",
+     "src": "حسب الحاجة"
     }
    ]
   },
@@ -11395,6 +11436,10 @@
   "bamia-wika": 6,
   "bania-frakh": 4,
   "baqlawa": 8,
+  "basal-mokhallal": {
+   "serves": 15,
+   "basis": "المصدر بيقول 3 كجم بصل من غير عدد أفراد؛ 15 حصة متحسبين على برطمان عائلي كبير"
+  },
   "basara": 5,
   "basbousa-bil-laban-mubakhar": 10,
   "basbousa-tamr": 6,
