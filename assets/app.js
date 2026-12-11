@@ -39,7 +39,7 @@
   }
   function depth() { return parseInt(document.body.getAttribute('data-depth') || '0', 10); }
   function rel(p) { var d = depth(); return (d === 0 ? './' : '../'.repeat(d)) + p; }
-  function pageUrl(r) { return rel('r/' + r.id + '/index.html'); }
+  function pageUrl(r) { return rel('r/' + r.id + '/'); }
   function absUrl(r) {
     var base = location.origin + location.pathname.replace(/[^/]*$/, '');
     var d = depth();

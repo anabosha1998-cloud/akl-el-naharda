@@ -625,7 +625,10 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg
 .page-head h1,.hero h1,.block>h2,.sec-title{color:#FFF8EC;text-shadow:0 2px 12px rgba(0,0,0,.75)}
 .page-head p,.page-head .crumb,.page-head .crumb a,.hero-sub,.hero p,.block-sub{color:#F7E2C6;text-shadow:0 1px 7px rgba(0,0,0,.7)}
 .page-head.has-img{background:transparent!important}
-.page-head .head-img{display:none!important}
+.page-head.has-img .head-img{display:block!important;width:calc(100% + 32px);margin:0 -16px 12px;height:150px;object-fit:cover;border-radius:0 0 var(--r) var(--r);opacity:.92}
+@media(min-width:620px){.page-head.has-img .head-img{height:190px}}
+/* v2.6: مساحة محجوزة لنتايج البحث عشان الفوتر مايقفزش */
+#searchResults{min-height:62vh}
 .topbar{background:rgba(255,243,226,.80)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.45)}
 .tabbar{background:rgba(26,20,14,.82)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.2)}
 .tabbar a,.tabbar span,.tabbar b{color:#F7E9D5!important}
