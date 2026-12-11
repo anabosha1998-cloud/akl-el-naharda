@@ -95,6 +95,7 @@
   "fattet-batenjan": true,
   "fattet-kawareh": true,
   "fattet-maqadem": true,
+  "fattet-shawarma": true,
   "feseekh-masry": true,
   "feteer-khafif": true,
   "fillet-bolti-toum-lemon": true,
@@ -153,6 +154,7 @@
   "kofta-roz": true,
   "kofta-tahina": true,
   "koftet-batates": true,
+  "koftet-el3ads": true,
   "koftet-firakh-fil-forn": true,
   "koftet-samak": true,
   "koftet-sardine": true,
@@ -303,6 +305,7 @@
   "tagine-gambari-gebn": true,
   "tagine-kebda-tamatim": true,
   "tagine-lisan-asfour": true,
+  "tajen-hamam": true,
   "tamar-hendi": true,
   "tamatem-mahshi": true,
   "tamatim-mogaffafa": true,
@@ -4164,6 +4167,90 @@
     }
    ]
   },
+  "fattet-shawarma": {
+   "rows": [
+    {
+     "key": "لحمة أو فراخ",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "ثوم",
+     "src": "5 فصوص كبيرة"
+    },
+    {
+     "key": "بصل (مفرومة ناعم)",
+     "src": "1 بصلة كبيرة"
+    },
+    {
+     "key": "زيت زيتون",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "ليمون",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "خل",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "كمون",
+     "src": "نص ملعقة"
+    },
+    {
+     "key": "فلفل أسود",
+     "src": "نص ملعقة"
+    },
+    {
+     "key": "بهارات الفراخ أو اللحمة",
+     "src": "نص ملعقة"
+    },
+    {
+     "key": "كزبرة ناشفة",
+     "src": "نص ملعقة"
+    },
+    {
+     "key": "قرفة",
+     "src": "نص ملعقة"
+    },
+    {
+     "key": "زنجبيل",
+     "src": "نص ملعقة"
+    },
+    {
+     "key": "سماق",
+     "src": "5 ملاعق"
+    },
+    {
+     "key": "طماطم",
+     "src": "1 حبة"
+    },
+    {
+     "key": "فلفل رومي أخضر",
+     "src": "1 حبة"
+    },
+    {
+     "key": "بصل (مفرومة خشن)",
+     "src": "1 بصلة كبيرة"
+    },
+    {
+     "key": "ثومية أو مايونيز",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "خبز لبناني أو صاج",
+     "src": "5 أرغفة"
+    },
+    {
+     "key": "أرز بسمتي أصفر",
+     "src": "يكفي 5 أفراد"
+    }
+   ]
+  },
   "feseekh-masry": {
    "rows": [
     {
@@ -6557,6 +6644,46 @@
     {
      "key": "شريحة أو اتنين جبن رومي أو شيدر",
      "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "koftet-el3ads": {
+   "rows": [
+    {
+     "key": "عدس بجبة",
+     "src": "نص كيلو"
+    },
+    {
+     "key": "ثوم",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "كزبرة خضراء",
+     "src": "1 حزمة"
+    },
+    {
+     "key": "بهارات",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ملح وفلفل",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "بقسماط ناعم",
+     "src": "تلاتة أرباع كوب"
+    },
+    {
+     "key": "سمنة نباتي",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "بطاطس مسلوقة",
+     "src": "2 حبة"
+    },
+    {
+     "key": "بصلة",
+     "src": "1 حبة"
     }
    ]
   },
@@ -12992,6 +13119,46 @@
     }
    ]
   },
+  "tajen-hamam": {
+   "rows": [
+    {
+     "key": "ميّة",
+     "src": "3 أكواب (750 مل)"
+    },
+    {
+     "key": "حمام",
+     "src": "4 حمامات"
+    },
+    {
+     "key": "بصل",
+     "src": "1 بصلة صغيرة"
+    },
+    {
+     "key": "أرز أبيض",
+     "src": "2 كوب (400 جم)"
+    },
+    {
+     "key": "حليب",
+     "src": "2 كوب (500 مل)"
+    },
+    {
+     "key": "سمنة",
+     "src": "2 ملعقة كبيرة (25 جم)"
+    },
+    {
+     "key": "زبدة ذائبة",
+     "src": "1 ملعقة كبيرة (12.5 جم)"
+    },
+    {
+     "key": "ملح وفلفل أسود",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "مرق الحمام",
+     "src": "3 أكواب (750 مل)"
+    }
+   ]
+  },
   "tamar-hendi": {
    "rows": [
     {
@@ -14251,6 +14418,7 @@
   },
   "fattet-kawareh": 4,
   "fattet-maqadem": 6,
+  "fattet-shawarma": 5,
   "feseekh-masry": {
    "serves": 6,
    "basis": "المصدر بيقول تكفي عائلة 6 لـ 8 أفراد"
@@ -14401,6 +14569,7 @@
   "kofta-roz": 6,
   "kofta-tahina": 4,
   "koftet-batates": 5,
+  "koftet-el3ads": 5,
   "koftet-firakh-fil-forn": 6,
   "koftet-samak": 6,
   "koftet-sardine": {
@@ -14778,6 +14947,7 @@
    "serves": 4,
    "basis": "4 دبابيس دجاج في مصدر فتافيت، والمصدر ما بيقولش عدد الأفراد"
   },
+  "tajen-hamam": 4,
   "tamar-hendi": {
    "serves": 8,
    "basis": "المصدر بيقول 8 أفراد"
