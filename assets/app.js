@@ -379,9 +379,15 @@
         a.innerHTML = '<span class="rcard-emoji" aria-hidden="true">' + dishMark + '</span>' +
           '<span class="rcard-body"><b class="rcard-title">' + r.t + '</b>' +
           '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span></span>' +
-          '<span class="rcard-cuis">' + r.cname + '</span></span>' +
-          '<button class="fav-btn" data-fav="' + r.id + '" aria-label="أضيفي للمفضلة" aria-pressed="false" type="button">♡</button>';
-        list.appendChild(a);
+          '<span class="rcard-cuis">' + r.cname + '</span></span>';
+        var wrap = el('div', 'rcard-wrap');
+        var fav = el('button', 'fav-btn', '♡');
+        fav.type = 'button';
+        fav.setAttribute('data-fav', r.id);
+        fav.setAttribute('aria-label', 'أضيفي للمفضلة');
+        fav.setAttribute('aria-pressed', 'false');
+        wrap.appendChild(a); wrap.appendChild(fav);
+        list.appendChild(wrap);
       });
       paintFavs();
     }
@@ -410,9 +416,15 @@
       a.innerHTML = '<span class="rcard-emoji" aria-hidden="true">' + dishMark + '</span>' +
         '<span class="rcard-body"><b class="rcard-title">' + r.t + '</b>' +
         '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span></span>' +
-        '<span class="rcard-cuis">' + r.cname + '</span></span>' +
-        '<button class="fav-btn" data-fav="' + r.id + '" aria-label="أضيفي للمفضلة" aria-pressed="false" type="button">♡</button>';
-      list.appendChild(a);
+        '<span class="rcard-cuis">' + r.cname + '</span></span>';
+      var wrap = el('div', 'rcard-wrap');
+      var fav = el('button', 'fav-btn', '♡');
+      fav.type = 'button';
+      fav.setAttribute('data-fav', r.id);
+      fav.setAttribute('aria-label', 'أضيفي للمفضلة');
+      fav.setAttribute('aria-pressed', 'false');
+      wrap.appendChild(a); wrap.appendChild(fav);
+      list.appendChild(wrap);
     });
     empty.hidden = ids.length > 0;
     paintFavs();
