@@ -2,10 +2,10 @@
  "kebda-iskandarani": "corrected",
  "taameya": "corrected",
  "roz-bil-laban": "corrected",
- "om-ali": "corrected",
+ "om-ali": "verified: 11 rows 1:1 with vetogate (لفة جلاش، لتر حليب، كوب كريمة طهي، نصف كوب سكر، فانيليا، 2 م.ك زبدة أو سمن، نصف كوب فول سوداني، نصف كوب لوز، نصف كوب بندق، ربع كوب زبيب، ربع كوب جوز هند). Source states no servings; 6 derived from its roll of goulash and litre of milk",
  "zalabya": "corrected",
  "araies": "corrected",
- "basela-bel-gazar": "corrected",
+ "basela-bel-gazar": "verified: 9 rows 1:1 with vetogate (نصف كيلو بسلة، ربع كيلو جزر، بصلة، 2 م.ك سمن أو زيت، 3 طماطم معصورة، م.ك صلصة، نصف م.ص سكر، ملح وفلفل، كوب ميّة أو مرق). Source states no servings; 4 derived from its half kilo of peas",
  "balah-el-sham": "corrected",
  "mahlabeya": "verified",
  "ghorayeba": "verified, note logged",
@@ -63,7 +63,7 @@
  "bechamel-pasta": "corrected",
  "mahshi-kromb": "corrected, source error fixed (foodtodayeg 1 كيلو رز لحبة كرنب واحدة; tahwa.app 1 رأس كبير : 2 كوب 400 جم رز; capacity factor كرنب 1.00)",
  "salata-baladi": "corrected",
- "hawawshi": "corrected",
+ "hawawshi": "verified: 13 rows 1:1 with vetogate (نصف كيلو لحم، بصلة، 2 فص ثوم، فلفل أخضر، طماطم، بهارات، فلفل أسود، كمون، قرفة اختياري، بابريكا، ملح، 2 م.ك زيت، أرغفة خبز). Source states no servings; 4 derived from its half kilo of mince",
  "bamia-wika": "rebuilt 1:1 from fifi.cooking (recipe 261, from Samia Abdennour, Egyptian Cooking, AUC Press: كيلو بامية، 2 كوب مرقة، نص كيلو لحم، 2 شطة، 5 فصوص ثوم، 6 حصص)",
  "mahshi-basal": "corrected, source error fixed",
  "samak-singari": "verified",
@@ -119,5 +119,6 @@
  "fatta-khal-toum": "corrected: the page carried 2 كوب عصير طماطم مركز against the source لتر عصير طماطم, and a صلصة طماطم row the source never lists; both fixed to the source (1 لتر، والصلصة اتشالت). 11 rows + the سلق aromatics the source gives inside its steps. Source states no servings; 6 derived from its kilo of meat and half kilo of rice",
  "kofta-mashwiya": "verified: 10 rows 1:1 with cairo24 (كيلو لحم، 2 بصلة مبشورة، بقسماط، ملح، فلفل، بهارات، قرفة، بابريكا، بقدونس، لية اختياري). Source states no servings; 4 derived from its kilo of minced meat",
  "maamoul-tamar": "verified: 9 rows 1:1 with cairo24 (منال العالم: 3 أكواب دقيق، نص كوب زبادي، كوب زبدة لينة، ربع كوب سكر بودرة، ربع م.ص محلب، نصف كيلو تمر، زيت زيتون، هيل، قرفة). Source states no servings; 10 derived from its three cups of flour and half kilo of dates",
- "sogok-iskandarani": "verified: 11 rows 1:1 with cairo24 (نصف كيلو سجق، 2 بصلة، 2 فص ثوم، فلفل حار ورومي، 2 طماطم مبشورة، 2 م.ك صلصة، كمون، بابريكا، ملح وفلفل، 2 م.ك زيت). Source states no servings; 4 derived from its half kilo of sausage"
+ "sogok-iskandarani": "verified: 11 rows 1:1 with cairo24 (نصف كيلو سجق، 2 بصلة، 2 فص ثوم، فلفل حار ورومي، 2 طماطم مبشورة، 2 م.ك صلصة، كمون، بابريكا، ملح وفلفل، 2 م.ك زيت). Source states no servings; 4 derived from its half kilo of sausage",
+ "hamam-mahshi": "verified: 8 rows against vetogate (الشيف نيفين عباس): جوز حمام، كوب أرز، كبد وقوانص، بصلة، نصف م.ص قرفة، ملح وفلفل، ومقادير السلق (ميّة، حبهان، ورق لورا، مستكة، بصل، جزر، كرفس) مجموعة في صف واحد زي ما المصدر بيسميها. The سمنة row is the source step «يحمر بالسمن». Source states no servings; 4 derived from its pair of pigeons"
 }
