@@ -880,6 +880,27 @@ def metagapscheck():
         fails.append("meta: the homepage h1 carries no real text")
 
 
+def metaparitycheck():
+    """Each Twitter field must equal its Open Graph twin, not merely exist.
+
+    metagapscheck only proves the tags are there; a page built from the wrong template can carry the
+    right og:title and a stale twitter:title. tools/fix_twitter.py writes them, this proves it.
+    """
+    pairs = (("og:title", "twitter:title"), ("og:description", "twitter:description"),
+             ("og:image", "twitter:image"))
+    for page in sorted(ROOT.rglob("*.html")):
+        if "/audit/" in str(page):
+            continue
+        h = page.read_text(encoding="utf-8")
+        for og, tw in pairs:
+            mo = re.search(r'<meta property="%s" content="([^"]*)"' % re.escape(og), h)
+            mt = re.search(r'<meta name="%s" content="([^"]*)"' % re.escape(tw), h)
+            if not mo or not mt:
+                continue
+            if mo.group(1) != mt.group(1):
+                fails.append("meta: %s %s does not match %s" % (page.relative_to(ROOT), tw, og))
+
+
 if __name__ == "__main__":
     mode = "live" if "--live" in sys.argv else "local"
     n = live() if mode == "live" else None
@@ -905,6 +926,7 @@ if __name__ == "__main__":
         punctcheck()
         sitemapcheck()
         metagapscheck()
+        metaparitycheck()
         linkcheck()
         try:
             import json as _j
