@@ -488,23 +488,26 @@
       var used = {};
       inputs.forEach(function (inp) { if (inp.value.trim()) used[inp.value.trim()] = 1; });
       function pick(meal) {
+        // only dishes classified for that meal: an empty slot beats trotters at breakfast
         var cand = (byMeal[meal] || []).filter(function (n) { return !used[n]; });
-        if (!cand.length) {
-          cand = all.map(function (r) { return r.t; }).filter(function (n) { return n && !used[n]; });
-        }
         if (!cand.length) return null;
         var t = cand[Math.floor(Math.random() * cand.length)];
         used[t] = 1;
         return t;
       }
+      var missed = 0;
       empty.forEach(function (inp) {
         var meal = inp.getAttribute('data-meal');
         var t = pick(meal);
-        if (!t) return;
+        if (!t) { missed++; return; }
         inp.value = t;
         plan[inp.getAttribute('data-day') + '|' + meal] = t;
       });
       var saved = LS.set(KEY, plan);
+      if (missed) {
+        toast('امتلا اللي عندنا اقتراحات ليه. الخانات الفاضية ملهاش اقتراح مناسب للوجبة دي — امليها بنفسك.');
+        return;
+      }
       toast(saved ? 'امتلا اللي فاضي واتحفظ' : 'الاقتراحات ظهرت، بس المتصفح ما سمحش بالحفظ.');
     };
   }

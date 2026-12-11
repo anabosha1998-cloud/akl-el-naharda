@@ -21,7 +21,7 @@ if pr.returncode!=0:
     sys.exit("prerender FAILED, nothing pushed")
 # hub cards, counters and ItemList are rebuilt from data.js; hubsync writes «N دقيقة» back into the
 # cards, so the plural pass has to run after it, not before
-for step in ("hubsync.py", "fix_plurals.py", "fix_numerals.py", "fix_alias_recipe.py", "fix_keywords.py", "planlist.py"):
+for step in ("meal_tags.py", "hubsync.py", "fix_plurals.py", "fix_numerals.py", "fix_alias_recipe.py", "fix_keywords.py", "planlist.py"):
     r2 = subprocess.run([sys.executable, str(ROOT / "tools" / step)], capture_output=True, text=True, cwd=str(ROOT))
     print(r2.stdout.strip() or r2.stderr.strip()[-200:])
     if r2.returncode != 0:
