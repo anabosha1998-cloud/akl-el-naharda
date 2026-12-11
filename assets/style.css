@@ -806,3 +806,8 @@ body .dcard .dtitle,body .ccard b{color:#0A0603!important}
     padding:8px 3px 10px;font-size:.6rem;letter-spacing:0;text-align:center;min-height:44px}
   .tabbar a span:last-child{display:block;max-width:100%;overflow-wrap:break-word}
 }
+
+/* v4: عناوين البلوكات بقت على سطح ورقي زي هيدر الصفحة، مش فوق الصورة */
+.block-head{background:#f4d9a7;border-radius:var(--r-s);padding:8px 12px}
+.block-head h2,.block-head h3,.block-head p,.block-head .bhead-sub,.block-head a{color:#3A2A1E!important;text-shadow:none!important}
+.block-head h2,.block-head h3{color:var(--tomato-d)!important}
