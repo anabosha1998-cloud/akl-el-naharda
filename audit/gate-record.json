@@ -11,6 +11,7 @@
   "asaleya": true,
   "ashura": true,
   "atayef-gebn": true,
+  "atayef-mokassarat": true,
   "azizia-damietta": true,
   "baba-ghanoug": true,
   "baladi-bread": true,
@@ -101,6 +102,7 @@
   "kebab-halla": true,
   "kebab-mashwi": true,
   "kebda-iskandarani": true,
+  "kebda-maqlia": true,
   "kebda-mashwia": true,
   "kebda-qawanes-khodar": true,
   "kebda-reda": true,
@@ -654,6 +656,34 @@
     {
      "key": "زيت",
      "src": "2 كوب"
+    }
+   ]
+  },
+  "atayef-mokassarat": {
+   "rows": [
+    {
+     "key": "قطايف",
+     "src": "نصف كيلو"
+    },
+    {
+     "key": "بندق ولوز محمص ومقطع تقطيع خشن",
+     "src": "1 كوب"
+    },
+    {
+     "key": "زبيب صغير",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "سكر أبيض",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "زيت نباتي",
+     "src": "حسب الحاجة"
+    },
+    {
+     "key": "شربات (قطر)",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -4346,6 +4376,62 @@
     {
      "key": "شرائح ليمون للتقديم",
      "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "kebda-maqlia": {
+   "rows": [
+    {
+     "key": "كبدة بقر أو عجل طازة",
+     "src": "1 كجم"
+    },
+    {
+     "key": "زيت نباتي غزير",
+     "src": "حسب الحاجة"
+    },
+    {
+     "key": "ثوم مفروم ناعم جداً",
+     "src": "1 رأس"
+    },
+    {
+     "key": "ليمون معصور",
+     "src": "2 حبة"
+    },
+    {
+     "key": "خل أبيض",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "كمون مطحون",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "كزبرة جافة مطحونة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "بابريكا",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ملح وفلفل أسود",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "دقيق أبيض",
+     "src": "2 كوب"
+    },
+    {
+     "key": "نشا ذرة",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "بيكنج بودر",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ثوم بودرة",
+     "src": "1 ملعقة صغيرة"
     }
    ]
   },
@@ -10725,6 +10811,10 @@
    "serves": 6,
    "basis": "المصدر بيقول 6 أفراد"
   },
+  "atayef-mokassarat": {
+   "serves": 8,
+   "basis": "المصدر بيقول 8 أفراد"
+  },
   "azizia-damietta": 8,
   "baba-ghanoug": 4,
   "baladi-bread": 8,
@@ -10868,6 +10958,10 @@
   },
   "kebab-mashwi": 4,
   "kebda-iskandarani": 4,
+  "kebda-maqlia": {
+   "serves": 5,
+   "basis": "المصدر بيقول تكفي 4 لـ 6 أفراد؛ 5 أفراد متوسط المدى"
+  },
   "kebda-mashwia": 5,
   "kebda-qawanes-khodar": 4,
   "kebda-reda": {
