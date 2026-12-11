@@ -62,7 +62,8 @@ def main():
         def lead(m):
             cur = m.group(2).strip()
             if slug in ("masry", "helw"):
-                return m.group(0) if cur in EGYPT_LEADS else m.group(1) + "مصر " + m.group(3)
+                # an Egyptian page keeps whatever Egyptian label it carries: مصر، حلو مصري، صعيدي، النوبة
+                return m.group(0)
             if not country:
                 return m.group(0)
             return m.group(0) if cur in (country, label) else m.group(1) + country + " " + m.group(3)
