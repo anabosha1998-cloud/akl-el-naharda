@@ -240,6 +240,7 @@
   "sogok-iskandarani": true,
   "spanakh-lahma": true,
   "sponge-cake-no-eggs": true,
+  "subya-masrya": true,
   "swiss-roll": true,
   "taameya": true,
   "tagen-aramit": true,
@@ -257,6 +258,7 @@
   "tamatim-mogaffafa": true,
   "tamreya": true,
   "tart-biscuit-shai": true,
+  "tasa-sogok-gebna": true,
   "tasa-taati-madbah": true,
   "thoumia": true,
   "torly-tajine": true,
@@ -10170,6 +10172,26 @@
     }
    ]
   },
+  "subya-masrya": {
+   "rows": [
+    {
+     "key": "لبن",
+     "src": "4 أكواب"
+    },
+    {
+     "key": "سكر",
+     "src": "7 ملاعق كبيرة"
+    },
+    {
+     "key": "ميّة ورد",
+     "src": "نصف ملعقة كبيرة"
+    },
+    {
+     "key": "جوز هند",
+     "src": "نصف ملعقة كبيرة"
+    }
+   ]
+  },
   "swiss-roll": {
    "rows": [
     {
@@ -10946,6 +10968,46 @@
     },
     {
      "key": "صوص شوكولاتة",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "tasa-sogok-gebna": {
+   "rows": [
+    {
+     "key": "سجق بلدي",
+     "src": "250 جم"
+    },
+    {
+     "key": "جبنة موتزاريلا",
+     "src": "1½ كوب"
+    },
+    {
+     "key": "جبنة رومي مبشورة",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "جبنة شيدر مبشورة",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "كريمة طهي",
+     "src": "1 كوب"
+    },
+    {
+     "key": "لبن",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "زبدة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "جوزة الطيب",
+     "src": "رشة"
+    },
+    {
+     "key": "ملح وفلفل أسود",
      "src": "حسب الرغبة"
     }
    ]
@@ -11968,6 +12030,10 @@
   },
   "spanakh-lahma": 4,
   "sponge-cake-no-eggs": 8,
+  "subya-masrya": {
+   "serves": 4,
+   "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من 4 أكواب لبن"
+  },
   "swiss-roll": {
    "serves": 8,
    "basis": "المصدر محددش عدد أفراد؛ 8 حصص متحسبين من صينية السويسرول القياسية"
@@ -12012,6 +12078,10 @@
    "basis": "200 جرام سمولينا و2 كوب دقيق في مصدر مصراوي (التمرية البورسعيدية)، والمصدر ما بيقولش عدد الأفراد"
   },
   "tart-biscuit-shai": 8,
+  "tasa-sogok-gebna": {
+   "serves": 4,
+   "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من 250 جم سجق وكوب ونص جبنة"
+  },
   "tasa-taati-madbah": {
    "serves": 5,
    "basis": "المصدر محددش عدد أفراد؛ 5 أفراد متحسبين من 1½ كيلو تقاطيع"
