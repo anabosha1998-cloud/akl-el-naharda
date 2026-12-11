@@ -817,3 +817,39 @@ body .dcard .dtitle,body .ccard b{color:#0A0603!important}
 /* hero-date chip */
 .hero .hero-date{display:inline-block;margin:10px 0 0;padding:4px 12px;border-radius:999px;
   background:#793327;border:1px solid #d89443;color:#fff0bd;font-size:.78rem;font-weight:800;text-shadow:none}
+
+/* v3.0: كروت «اقتراحات النهاردة» بلون دافي بدل الأبيض، مع رسمة مختلفة لكل كارت */
+.dcard,.dcard:nth-child(1),.dcard:nth-child(2),.dcard:nth-child(3),.dcard-pantry{
+  background:linear-gradient(165deg,#FFF4E2 0%,#FBE3C6 100%)!important;
+  border:1px solid #E7CBA2!important;
+  border-top:3px solid #C95738!important;
+  box-shadow:0 10px 24px rgba(86,48,18,.22),0 1px 0 rgba(255,255,255,.75) inset!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+.dcard:nth-child(2){background:linear-gradient(165deg,#FFF6DF 0%,#F8E4B6 100%)!important;border-top-color:#DDA643!important}
+.dcard:nth-child(3),.dcard-pantry{background:linear-gradient(165deg,#F8F7E6 0%,#E9EFD0 100%)!important;border-top-color:#6D8547!important}
+.dcard .dlabel,.dcard-pantry .dlabel{background:rgba(255,255,255,.86)!important;border-color:rgba(199,158,110,.55)!important;color:#7A3E12!important}
+.dcard .demoji,.dcard-pantry .demoji{color:#8A4A1E}
+
+/* v3.5: خضار وأدوات مطبخ مرسومة على الكارت نفسه، موزعة على شريط فوق وشريط تحت، والنص في النص */
+.dcard,.dcard-pantry{isolation:isolate;padding-bottom:24px}
+.dcard>.dstk,.dcard-pantry>.dstk{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.dcard>.dstk i,.dcard-pantry>.dstk i{position:absolute;display:block;width:var(--sz);height:var(--sz);
+  filter:drop-shadow(0 3px 3px rgba(90,45,15,.26))}
+.dcard>.dstk i svg,.dcard-pantry>.dstk i svg{width:100%;height:100%;display:block}
+.dcard>.dstk i:nth-child(1){--sz:36px;top:2px;left:6px;transform:rotate(-12deg)}
+.dcard>.dstk i:nth-child(2){--sz:24px;top:6px;left:48px;transform:rotate(14deg)}
+.dcard>.dstk i:nth-child(3){--sz:30px;top:0;left:76px;transform:rotate(-6deg)}
+.dcard>.dstk i:nth-child(4){--sz:20px;top:8px;left:110px;transform:rotate(18deg)}
+.dcard>.dstk i:nth-child(5){--sz:34px;bottom:8px;left:6px;transform:rotate(8deg)}
+.dcard>.dstk i:nth-child(6){--sz:24px;bottom:4px;left:46px;transform:rotate(-10deg)}
+.dcard>.dstk i:nth-child(7){--sz:28px;bottom:10px;left:76px;transform:rotate(12deg)}
+@media(max-width:430px){
+  .dcard>.dstk i:nth-child(1){--sz:34px;left:4px}
+  .dcard>.dstk i:nth-child(2){--sz:22px;left:44px}
+  .dcard>.dstk i:nth-child(3){--sz:28px;left:70px}
+  .dcard>.dstk i:nth-child(4){--sz:18px;left:102px}
+  .dcard>.dstk i:nth-child(5){--sz:32px;left:4px}
+  .dcard>.dstk i:nth-child(6){--sz:22px;left:42px}
+  .dcard>.dstk i:nth-child(7){--sz:26px;left:70px}
+}
