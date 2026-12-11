@@ -70,7 +70,7 @@
  "kebda-qawanes-khodar": "corrected",
  "batates-mahshiya": "corrected",
  "kofta-hati": "corrected",
- "shorbet-ads": "rebuilt 1:1 from cairo24 (كوب عدس، 4 أكواب مرق)",
+ "shorbet-ads": "verified: 11 source rows; the page merges ملح وفلفل in one row and splits ليمون out of \"عصير نصف ليمونة\", both from the same source lines. Source states no servings; 4 derived from its cup of lentils and four cups of stock",
  "fasolia-khadra": "verified: 9 rows 1:1 with cairo24 فاطمة أبو حاتي (نصف كيلو فاصوليا، نصف كيلو عصير طماطم، سمن، سكر، كمون، كوب ميّة مغلية). Source states no servings; 4 derived from its half kilo of beans",
  "fasolia-bayda": "rebuilt 1:1 from lahloba (كوب فاصوليا جافة، كوب طماطم مهروسة)",
  "eggplant-khal-w-toum": "rebuilt 1:1 from supermama (500 جم باذنجان، 60 مل خل)",
@@ -80,7 +80,7 @@
  "khamrid": "unsourced, taken down 11 Dec: no source with quantities exists for خمريد (anahwa, youm7, eldyar all method-only); page numbers were ours, not a source. Slot replaced by فطير مشلتت.",
  "feteer-meshaltet": "unguarded: numbers not traced to one named source (180 جم سمنة، سكر اختياري، لبن رايب). Queue for rebuild in the turath pass.",
  "hommos-tahina": "rebuilt 1:1 from suhtayn (250 جم حمص، 100 جم طحينة)",
- "qolqas-belsalaq": "rebuilt 1:1 from cairo24 (نجلاء الشرشابي)",
+ "qolqas-belsalaq": "verified: 9 rows 1:1 with cairo24 (نجلاء الشرشابي: نصف كيلو قلقاس، كوب سلق، نصف كوب كزبرة خضراء، م.ك ثوم، ملح وفلفل، ملعقة كزبرة ناشفة، 3 أكواب مرقة، كوب ميّة، ملعقة سمنة). Arabic fix: the page had «الخضراءء», corrected to «خضراء». Source states no servings; 5 derived from its half kilo of taro",
  "biftik-masri": "rebuilt 1:1 from supermama",
  "denis-bil-zeit": "rebuilt 1:1 from hiamag (2 دنيس، ثوم، كمون، ليمون)",
  "tagine-akawi": "rebuilt 1:1 from supermama (كيلو عكاوي، 2 بصلة، 3 م.ك زيت)",
@@ -118,5 +118,6 @@
  "ashura": "verified: 6 rows 1:1 with cairo24 (نجلاء الشرشابي: كوبان قمح، 2 لتر ميّة، سكر، 3 م.ك نشا، نصف كوب ميّة باردة، زبيب أو مكسرات). Source states no servings; 8 derived from its two cups of wheat",
  "fatta-khal-toum": "corrected: the page carried 2 كوب عصير طماطم مركز against the source لتر عصير طماطم, and a صلصة طماطم row the source never lists; both fixed to the source (1 لتر، والصلصة اتشالت). 11 rows + the سلق aromatics the source gives inside its steps. Source states no servings; 6 derived from its kilo of meat and half kilo of rice",
  "kofta-mashwiya": "verified: 10 rows 1:1 with cairo24 (كيلو لحم، 2 بصلة مبشورة، بقسماط، ملح، فلفل، بهارات، قرفة، بابريكا، بقدونس، لية اختياري). Source states no servings; 4 derived from its kilo of minced meat",
- "maamoul-tamar": "verified: 9 rows 1:1 with cairo24 (منال العالم: 3 أكواب دقيق، نص كوب زبادي، كوب زبدة لينة، ربع كوب سكر بودرة، ربع م.ص محلب، نصف كيلو تمر، زيت زيتون، هيل، قرفة). Source states no servings; 10 derived from its three cups of flour and half kilo of dates"
+ "maamoul-tamar": "verified: 9 rows 1:1 with cairo24 (منال العالم: 3 أكواب دقيق، نص كوب زبادي، كوب زبدة لينة، ربع كوب سكر بودرة، ربع م.ص محلب، نصف كيلو تمر، زيت زيتون، هيل، قرفة). Source states no servings; 10 derived from its three cups of flour and half kilo of dates",
+ "sogok-iskandarani": "verified: 11 rows 1:1 with cairo24 (نصف كيلو سجق، 2 بصلة، 2 فص ثوم، فلفل حار ورومي، 2 طماطم مبشورة، 2 م.ك صلصة، كمون، بابريكا، ملح وفلفل، 2 م.ك زيت). Source states no servings; 4 derived from its half kilo of sausage"
 }
