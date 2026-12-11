@@ -56,6 +56,7 @@
   "bolti-mashwi-bil-rada": true,
   "broasted-fil-forn": true,
   "brownies": true,
+  "burger-bayti": true,
   "cake-chocolate": true,
   "cake-cinnamon-layers": true,
   "cake-gazar-bil-qirfa": true,
@@ -65,8 +66,10 @@
   "cake-zabadi": true,
   "cake-zabib": true,
   "chicken-mushroom-cream": true,
+  "cinnabon": true,
   "cookies-chocolate-chips": true,
   "creme-caramel": true,
+  "croissant-gibna": true,
   "custard": true,
   "dababis-broasted": true,
   "dani-fil-forn": true,
@@ -2319,6 +2322,66 @@
     }
    ]
   },
+  "burger-bayti": {
+   "rows": [
+    {
+     "key": "لحمة مفرومة فيها دهن",
+     "src": "500 جرام"
+    },
+    {
+     "key": "ملح",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "فلفل أسود",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "بودرة ثوم",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "بودرة بصل",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "زيت",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "برجر",
+     "src": "4 أرغفة"
+    },
+    {
+     "key": "جبنة شيدر",
+     "src": "4 شرائح"
+    },
+    {
+     "key": "طماطم",
+     "src": "1 حبة"
+    },
+    {
+     "key": "مخلل خيار",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "بصل",
+     "src": "1 حبة"
+    },
+    {
+     "key": "مايونيز",
+     "src": "4 ملاعق كبيرة"
+    },
+    {
+     "key": "كاتشب",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "مستردة",
+     "src": "1 ملعقة كبيرة"
+    }
+   ]
+  },
   "cake-chocolate": {
    "rows": [
     {
@@ -2783,6 +2846,70 @@
     }
    ]
   },
+  "cinnabon": {
+   "rows": [
+    {
+     "key": "دقيق أبيض",
+     "src": "4 أكواب"
+    },
+    {
+     "key": "سكر أبيض",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "خميرة فورية نشطة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "رشة"
+    },
+    {
+     "key": "حليب دافي",
+     "src": "1 كوب"
+    },
+    {
+     "key": "بيض",
+     "src": "1 حبة"
+    },
+    {
+     "key": "زبدة طرية",
+     "src": "ثلث كوب"
+    },
+    {
+     "key": "زبدة لينة جداً",
+     "src": "ثلث كوب"
+    },
+    {
+     "key": "سكر بني",
+     "src": "1 كوب"
+    },
+    {
+     "key": "قرفة مطحونة",
+     "src": "2 ملاعق كبيرة"
+    },
+    {
+     "key": "جوزة الطيب أو كاكاو",
+     "src": "رشة"
+    },
+    {
+     "key": "جبنة كريمي",
+     "src": "4 حبات"
+    },
+    {
+     "key": "حليب مكثف محلى",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "حليب سائل",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "فانيليا سائلة",
+     "src": "1 ملعقة صغيرة"
+    }
+   ]
+  },
   "cookies-chocolate-chips": {
    "rows": [
     {
@@ -2856,6 +2983,50 @@
     {
      "key": "ليمونة معصورة",
      "src": "½"
+    }
+   ]
+  },
+  "croissant-gibna": {
+   "rows": [
+    {
+     "key": "دقيق أبيض",
+     "src": "500 جرام"
+    },
+    {
+     "key": "خميرة فورية جافة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر أبيض",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "ملح ناعم",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "زبدة طرية",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "حليب دافي",
+     "src": "1 كوب"
+    },
+    {
+     "key": "زبدة طبيعية غير مملحة",
+     "src": "250 جرام"
+    },
+    {
+     "key": "جبن شيدر أو فيتا أو موزاريلا",
+     "src": "200 جرام"
+    },
+    {
+     "key": "صفار بيض",
+     "src": "1 حبة"
+    },
+    {
+     "key": "سمسم أو حبة البركة",
+     "src": "1 ملعقة كبيرة"
     }
    ]
   },
@@ -13596,6 +13767,10 @@
   "bolti-mashwi-bil-rada": 6,
   "broasted-fil-forn": 4,
   "brownies": 16,
+  "burger-bayti": {
+   "serves": 4,
+   "basis": "المصدر قال تكفي 4 أفراد"
+  },
   "cake-chocolate": 10,
   "cake-cinnamon-layers": {
    "serves": 6,
@@ -13611,8 +13786,16 @@
    "basis": "المصدر: الكمية تكفي عائلة من 6 لـ 8 أفراد"
   },
   "chicken-mushroom-cream": 2,
+  "cinnabon": {
+   "serves": 12,
+   "basis": "المصدر: الكمية صينية كبيرة 12 لـ 15 لفة"
+  },
   "cookies-chocolate-chips": 6,
   "creme-caramel": 8,
+  "croissant-gibna": {
+   "serves": 12,
+   "basis": "المصدر: الكمية تنتج 12 لـ 14 قطعة كرواسون كبيرة"
+  },
   "custard": 4,
   "dababis-broasted": 4,
   "dani-fil-forn": {
