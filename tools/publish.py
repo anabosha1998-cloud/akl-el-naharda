@@ -21,6 +21,10 @@ if pr.returncode!=0:
     sys.exit("prerender FAILED, nothing pushed")
 # hub cards, counters and ItemList are rebuilt from data.js; hubsync writes «N دقيقة» back into the
 # cards, so the plural pass has to run after it, not before
+tt = subprocess.run(["node", str(ROOT / "tools/test_plan_allocate.js")], capture_output=True, text=True, cwd=str(ROOT))
+print(tt.stdout.strip().splitlines()[-1] if tt.stdout.strip() else tt.stderr[-200:])
+if tt.returncode != 0:
+    sys.exit("plan-allocate tests FAILED, nothing pushed")
 for step in ("meal_tags.py", "hubsync.py", "fix_plurals.py", "fix_numerals.py", "fix_alias_recipe.py", "fix_keywords.py", "planlist.py"):
     r2 = subprocess.run([sys.executable, str(ROOT / "tools" / step)], capture_output=True, text=True, cwd=str(ROOT))
     print(r2.stdout.strip() or r2.stderr.strip()[-200:])

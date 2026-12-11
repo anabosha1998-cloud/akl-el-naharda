@@ -484,24 +484,17 @@
       function pool(tag) {
         return all.filter(function (r) { return (r.tags || []).indexOf(tag) > -1; }).map(function (r) { return r.t; });
       }
-      var byMeal = { 'فطار': pool('فطار'), 'غدا': pool('غدا'), 'عشا': pool('عشاء').concat(pool('عشا')) };
+      var pools = { 'فطار': pool('فطار'), 'غدا': pool('غدا'), 'عشا': pool('عشاء').concat(pool('عشا')) };
       var used = {};
       inputs.forEach(function (inp) { if (inp.value.trim()) used[inp.value.trim()] = 1; });
-      function pick(meal) {
-        // only dishes classified for that meal: an empty slot beats trotters at breakfast
-        var cand = (byMeal[meal] || []).filter(function (n) { return !used[n]; });
-        if (!cand.length) return null;
-        var t = cand[Math.floor(Math.random() * cand.length)];
-        used[t] = 1;
-        return t;
-      }
+      var slots = empty.map(function (inp) { return { meal: inp.getAttribute('data-meal') }; });
+      var picks = window.PlanAllocate(slots, pools, used);
       var missed = 0;
-      empty.forEach(function (inp) {
-        var meal = inp.getAttribute('data-meal');
-        var t = pick(meal);
+      empty.forEach(function (inp, i) {
+        var t = picks[i];
         if (!t) { missed++; return; }
         inp.value = t;
-        plan[inp.getAttribute('data-day') + '|' + meal] = t;
+        plan[inp.getAttribute('data-day') + '|' + inp.getAttribute('data-meal')] = t;
       });
       var saved = LS.set(KEY, plan);
       if (missed) {
