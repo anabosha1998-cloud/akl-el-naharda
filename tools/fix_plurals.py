@@ -36,8 +36,11 @@ def wanted(n, word):
     if n == 1:
         return base
     if n == 2:
-        # the dual is a choice, not a rule: leave «2 فردين» alone, never rewrite it back to «2 فرد»
-        return word if word in DUAL.values() else base
+        # 2 takes the dual for the serving counter: «2 فردين» in the chip, the heading, the meta,
+        # the og/twitter text and the JSON-LD. Other counters are left as they are on purpose.
+        if word in DUAL.values():
+            return word
+        return DUAL["فرد"] if base == "فرد" else base
     if 3 <= n <= 10:
         return PLURAL[base]
     return base

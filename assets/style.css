@@ -790,7 +790,7 @@ body .dcard .dtitle,body .ccard b{color:#0A0603!important}
 .rcard-wrap{position:relative;display:block}
 .rcard-wrap .rcard{height:100%}
 .rcard-wrap .fav-btn{position:absolute;top:8px;inset-inline-end:8px;z-index:3}
-.plan-head{display:none}
+.plan-head{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;background:none;box-shadow:none}
 
 
 /* v4: الهيدر سطح ورقي، والنص عليه غامق. قاعدة واحدة للسطح وقاعدة واحدة للنص. */
