@@ -61,11 +61,11 @@ def main():
         m = re.search(r'class="crumb"[^>]*>(.*?)</p>', txt, re.S)
         if not m:
             continue
-        segs = [s.strip() for s in re.sub(r"<[^>]+>", "|", m.group(1)).split("|")]
-        segs = [s for s in segs if s and s != "/" and not s.startswith("/")]
-        if not segs:
+        vis = re.sub(r"<[^>]+>", " ", m.group(1))
+        parts = [x.strip() for x in vis.split("/") if x.strip()]
+        if not parts:
             continue
-        name = segs[-1]
+        name = parts[-1]
         want = "https://anabosha1998-cloud.github.io/akl-el-naharda/%s/" % page.parent.name
 
         def fixhub(mm, name=name, want=want):
