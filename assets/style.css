@@ -752,3 +752,7 @@ main small{color:#F7E2C6!important;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .menu-n{font-size:.72rem;color:#F2B441;font-weight:800}
 .menu-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 body.menu-open{overflow:hidden}
+
+/* 404: readable text on the photo background */
+.notfound h1,.notfound p{color:#FFF7EC}
+.notfound{padding:24px 18px;text-align:center}
