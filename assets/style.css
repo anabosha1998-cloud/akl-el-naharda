@@ -560,7 +560,6 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
 .topbar{background:#fff2d8;border-bottom-color:#d8ad72}
 .tabbar{background:#3b251d;border-top-color:#6c4230}.tabbar a{color:#f4d4ad}.tabbar a.active{background:#6d3124;color:#ffe6a1}
 .site-foot{background:#3b251d;color:#f2d5b4}.site-foot a,.site-foot strong{color:#ffe4aa}.foot-note,.foot-copy{color:#eecba8}
-.page-head:not(.hacks-head){background:#f4d9a7}.page-head h1{color:var(--tomato-d)}
 .hacks-head{background:linear-gradient(130deg,#e9a647,#f6d998)}
 .dcard:nth-child(1){background:#fff1df;border-top-color:#b83b26}.dcard:nth-child(2){background:#ffedbe;border-top-color:#d58a20}.dcard:nth-child(3){background:#edf1d2;border-top-color:#637f3c}
 .facts li{background:#fae2b9}.btn-primary{background:#b63122}.btn-primary:hover{background:#8d2118}
@@ -622,9 +621,8 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg
   border-color:rgba(255,255,255,.45);
 }
 .rcard,.ccard,.dcard,.tcard,.hack-card,.rc-block,.wheel-panel,.wheel-result{box-shadow:0 6px 18px rgba(0,0,0,.30)}
-.page-head h1,.hero h1,.block>h2,.sec-title{color:#FFF8EC;text-shadow:0 2px 12px rgba(0,0,0,.75)}
+.hero h1,.block>h2,.sec-title{color:#FFF8EC;text-shadow:0 2px 12px rgba(0,0,0,.75)}
 .page-head p,.page-head .crumb,.page-head .crumb a,.hero-sub,.hero p,.block-sub{color:#F7E2C6;text-shadow:0 1px 7px rgba(0,0,0,.7)}
-.page-head.has-img{background:transparent!important}
 .page-head.has-img .head-img{display:block!important;width:calc(100% + 32px);margin:0 -16px 12px;height:150px;object-fit:cover;border-radius:0 0 var(--r) var(--r);opacity:.92}
 @media(min-width:620px){.page-head.has-img .head-img{height:190px}}
 /* v2.6: مساحة محجوزة لنتايج البحث عشان الفوتر مايقفزش */
@@ -667,10 +665,6 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg
 .match .miss{background:rgba(255,255,255,.6)!important;color:#6B3A12!important}
 .match .miss.ok{background:rgba(234,241,224,.72)!important;color:#3F5A27!important}
 
-/* v2.3: هيدر صفحات البحث/الأقسام شفاف عشان العنوان الفاتح يبان */
-.page-head,.search-head,.page-head.has-img{background:transparent!important}
-.page-head h1,.search-head h1{color:#FFF8EC!important;text-shadow:0 2px 12px rgba(0,0,0,.8)}
-.page-head p,.search-head p,.page-head .crumb,.page-head .crumb a{color:#F7E2C6!important;text-shadow:0 1px 7px rgba(0,0,0,.75)}
 
 /* v2.4: النصوص الصغيرة فوق الصورة فاتحة، وجوّه الكروت غامقة */
 main small{color:#F7E2C6!important;text-shadow:0 1px 6px rgba(0,0,0,.7)}
@@ -798,12 +792,17 @@ body .dcard .dtitle,body .ccard b{color:#0A0603!important}
 .plan-head{display:none}
 
 
-/* النص مايقعدش على الصورة: سطح ورقي صريح للهيدر وللنص الحر */
-.page-head,.search-head,.page-head.has-img{background:#f4d9a7!important}
+/* v4: الهيدر سطح ورقي، والنص عليه غامق. قاعدة واحدة للسطح وقاعدة واحدة للنص. */
+.page-head:not(.hacks-head),.page-head.has-img{background:#f4d9a7!important}
+.page-head h1,.page-head p,.page-head .crumb,.page-head .crumb a{color:#3A2A1E!important;text-shadow:none!important}
+.page-head h1{color:var(--tomato-d)!important}
+.page-head .crumb a{text-decoration:underline;text-underline-offset:3px}
 .page-head.has-img .head-img{border-radius:0 0 var(--r) var(--r)}
 .save-note{background:#fff9ec;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink);font-weight:700}
 
-/* الهيدر بقى ورقي، فالنص عليه غامق مش فاتح */
-.page-head h1{color:var(--tomato-d)!important;text-shadow:none!important}
-.page-head p,.page-head .crumb,.page-head .crumb a,.search-head p{color:#3A2A1E!important;text-shadow:none!important}
-.page-head .crumb a{text-decoration:underline;text-underline-offset:3px}
+/* v4: ليبل التاب بار مايتقصّش عند 320px — يلفّ سطرين بدل ما يتقص، والتارج 44px+ */
+@media(max-width:420px){
+  .tabbar a{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;
+    padding:8px 3px 10px;font-size:.6rem;letter-spacing:0;text-align:center;min-height:44px}
+  .tabbar a span:last-child{display:block;max-width:100%;overflow-wrap:break-word}
+}

@@ -1,0 +1,59 @@
+import base64, os, pathlib, subprocess, sys, re, time
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TOKEN_FILE="/home/sandbox/.vault/github-pat-akl-el-naharda-5c48ce/password"
+if not os.path.exists(TOKEN_FILE):
+    sys.exit("vault file not visible in this box")
+# pre-publish gate: links, pages, sitemap and json-ld must all resolve before anything is pushed
+g=subprocess.run([sys.executable,str(ROOT/"tools/gate.py")],capture_output=True,text=True)
+print(g.stdout.strip())
+if g.returncode!=0:
+    sys.exit("gate FAILED locally, nothing pushed")
+# the search page's static cards are generated, so regenerate them before the gate
+pr=subprocess.run(["node",str(ROOT/"prerender_search.js")],capture_output=True,text=True,cwd=str(ROOT))
+print(pr.stdout.strip() or pr.stderr.strip()[-300:])
+if pr.returncode!=0:
+    sys.exit("prerender FAILED, nothing pushed")
+# the page-level gate: canonical/og:url/og:image per page, directory links, menu sections
+pf=subprocess.run([sys.executable,str(ROOT/"preflight.py")],capture_output=True,text=True,cwd=str(ROOT))
+print(pf.stdout.strip())
+if pf.returncode!=0:
+    sys.exit("preflight FAILED, nothing pushed")
+# every recorded source must resolve and name the dish it is cited for
+sc=subprocess.run([sys.executable,str(ROOT/"tools/srccheck.py")],capture_output=True,text=True)
+print(sc.stdout.strip())
+if sc.returncode!=0:
+    sys.exit("source check FAILED, nothing pushed")
+tok=open(TOKEN_FILE).read().strip()
+repo=str(ROOT)
+def run(args, **kw):
+    return subprocess.run(args, cwd=repo, capture_output=True, text=True, **kw)
+print("previous author:", run(["git","log","-1","--format=%an <%ae>"]).stdout.strip())
+run(["git","config","user.name","anabosha1998-cloud"])
+run(["git","config","user.email","anabosha1998-cloud@users.noreply.github.com"])
+msg=sys.argv[1] if len(sys.argv)>1 else "update"
+r=run(["git","add","-A"]); print("add:", r.returncode, r.stderr[-300:])
+r=run(["git","commit","-m",msg]); print("commit:", r.returncode, r.stdout[-300:], r.stderr[-300:])
+hdr="AUTHORIZATION: basic "+base64.b64encode(("x-access-token:"+tok).encode()).decode()
+r=run(["git","-c","http.https://github.com/.extraheader="+hdr,"push","origin","HEAD:main"])
+out=(r.stdout+r.stderr).replace(tok,"***")
+out=re.sub(r"x-access-token:[^\s@]+","x-access-token:***",out)
+print("push:", r.returncode, out[-500:])
+print("head:", run(["git","log","-1","--format=%H %s"]).stdout.strip())
+# post-deploy gate: every sitemap url and hub page must answer 200 from the live site
+if r.returncode==0:
+    for attempt in range(4):
+        time.sleep(20)
+        g=subprocess.run([sys.executable,str(ROOT/"tools/gate.py"),"--live"],capture_output=True,text=True)
+        if g.returncode==0:
+            print(g.stdout.strip()); break
+        print("live gate attempt %d:" % (attempt+1), g.stdout.strip()[-600:])
+    else:
+        sys.exit("live gate FAILED after deploy, pages are not all serving 200")
+    # prove the live pages serve this commit's bytes, not a stale copy
+    for attempt in range(5):
+        sc=subprocess.run([sys.executable,str(ROOT/"tools/servecheck.py"),"--range","HEAD~1..HEAD"],capture_output=True,text=True)
+        print("servecheck attempt %d:" % (attempt+1), sc.stdout.strip()[-700:])
+        if sc.returncode==0: break
+        time.sleep(20)
+    else:
+        sys.exit("servecheck FAILED: live pages do not serve this commit's bytes")

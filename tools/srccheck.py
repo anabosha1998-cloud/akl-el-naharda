@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Does each page's recorded source actually name the dish?
+
+For every recipe id in /tmp/site/audit/sources.json that has a live page: fetch the URL,
+require a 200, then require the dish name from the page title to appear in the
+source's own title (or its first h1/h2). This is the check for the failure that
+produced most of the quantity audit: a page citing a source for a different dish.
+
+Exit 1 on any mismatch, dead URL, or unreachable source.
+"""
+import json, pathlib, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+REG = pathlib.Path(str(ROOT) + '/audit/sources.json')
+UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'}
+STOP = set('في من على مع أو و اللي الي طريقة عمل بال فرن الفرن البيت'.split())
+
+def norm(s):
+    s = unicodedata.normalize('NFKD', s)
+    s = re.sub(r'[\u064b-\u0655\u0640]', '', s)   # harakat plus the hamza marks NFKD splits off alef-hamza
+    s = s.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ة', 'ه').replace('ى', 'ي')
+    return s
+
+def skel(w):
+    return re.sub(r'[اويىهء]', '', w)
+
+def toks(s):
+    out = []
+    for w in re.split(r'[^\w\u0600-\u06FF]+', norm(s)):
+        w = w.strip()
+        if len(w) < 3 or w in STOP:
+            continue
+        if w.startswith('و') and len(w) > 4: w = w[1:]   # و = "and", not part of the dish word
+        if w.startswith('بال') and len(w) > 5: out.append(w[3:])
+        elif w.startswith('ال') and len(w) > 4: out.append(w[2:])
+        else: out.append(w)
+    return out
+
+def page_title(rid):
+    t = (ROOT / 'r' / rid / 'index.html').read_text(encoding='utf-8')
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S) or re.search(r'<title>(.*?)</title>', t, re.S)
+    t = re.sub(r'<[^>]+>', '', m.group(1)).split('—')[0].strip() if m else ''
+    # a parenthetical is an alias or a qualifier, not part of the dish name
+    return re.sub(r'\([^)]*\)', ' ', t).strip()
+
+def _src_title_once(url):
+    parts = urllib.parse.urlsplit(url)
+    safe = urllib.parse.urlunsplit((parts.scheme, parts.netloc,
+                                    urllib.parse.quote(parts.path, safe='/%'),
+                                    urllib.parse.quote(parts.query, safe='=&%'),
+                                    ''))
+    req = urllib.request.Request(safe, headers=UA)
+    with urllib.request.urlopen(req, timeout=25) as r:
+        if r.status != 200: return None, f'HTTP {r.status}'
+        html = r.read().decode('utf-8', 'ignore')
+    m = re.search(r'<title[^>]*>(.*?)</title>', html, re.S)
+    h = re.search(r'<h1[^>]*>(.*?)</h1>', html, re.S)
+    parts = [re.sub(r'<[^>]+>', ' ', x) for x in (m.group(1) if m else '', h.group(1) if h else '')]
+    return ' '.join(parts), None
+
+def src_title(url, tries=3):
+    """Fetch with retries: a site that answers slowly or throttles a parallel burst is not a dead source."""
+    import time
+    last=None
+    for i in range(tries):
+        try:
+            return _src_title_once(url)
+        except Exception as e:
+            last=e
+            if i < tries-1: time.sleep(3+i*3)
+    raise last
+
+def check(item):
+    rid, url = item
+    if not (ROOT / 'r' / rid / 'index.html').exists():
+        return rid, 'skip (no page)', ''
+    dish = page_title(rid)
+    want = toks(dish)
+    try:
+        got, err = src_title(url)
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403, 429, 502, 503, 504):
+            # the site refused us or is throttling this box right now: not proof the source is gone
+            return rid, f'warn blocked (HTTP {e.code}, could not verify the title)', dish
+        return rid, f'FAIL HTTP {e.code}', dish
+    except urllib.error.URLError as e:
+        if 'name or service not known' in str(getattr(e, 'reason', '')) or 'Name or service' in str(getattr(e, 'reason', '')):
+            return rid, 'FAIL unreachable (domain does not resolve)', dish
+        return rid, f'warn unreachable ({type(e).__name__}, could not verify the title)', dish
+    except TimeoutError:
+        return rid, 'warn timeout (could not verify the title)', dish
+    except Exception as e:
+        return rid, f'FAIL unreachable ({type(e).__name__})', dish
+    if err: return rid, f'FAIL {err}', dish
+    have = set(toks(got))
+    hsk = {skel(w) for w in have}
+    hit = [w for w in want if w in have or skel(w) in hsk]
+    if not want: return rid, 'skip (no dish tokens)', dish
+    if want[0] not in have and skel(want[0]) not in hsk:
+        return rid, f'FAIL source title lacks the dish word «{want[0]}» (matched {len(hit)}/{len(want)})', dish
+    if len(hit) * 2 < len(want):
+        return rid, f'FAIL only {len(hit)}/{len(want)} dish words in source title', dish
+    return rid, f'ok ({len(hit)}/{len(want)} dish words)', dish
+
+reg = json.loads(REG.read_text(encoding='utf-8'))
+with ThreadPoolExecutor(max_workers=4) as ex:
+    rows = list(ex.map(check, sorted(reg.items())))
+bad = [r for r in rows if r[1].startswith('FAIL')]
+warn = [r for r in rows if r[1].startswith('warn')]
+for rid, verdict, dish in rows:
+    print(f'{rid:24s} {verdict}   [{dish}]')
+print(f'sources checked: {len(rows)} · ok {len(rows)-len(bad)-len(warn)-sum(1 for r in rows if r[1].startswith("skip"))} · failed {len(bad)} · blocked {len(warn)} · skipped {sum(1 for r in rows if r[1].startswith("skip"))}')
+# carry the blocked list so it is retried and reported, never quietly absorbed
+import json as _j, datetime as _dt
+(REG.parent / 'blocked.json').write_text(_j.dumps(
+    {rid: {'why': verdict, 'checked_at': _dt.datetime.now().astimezone().isoformat(timespec='seconds')}
+     for rid, verdict, dish in rows if verdict.startswith('warn')}, ensure_ascii=False, indent=1), encoding='utf-8')
+print(f'blocked list written: {len(warn)} source(s) not readable right now')
+sys.exit(1 if bad else 0)

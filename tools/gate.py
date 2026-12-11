@@ -1,0 +1,893 @@
+#!/usr/bin/env python3
+"""Pre-publish / post-deploy gate.
+
+Local mode (default): every card link resolves to a real page, every recipe in
+data.js has a page, every sitemap URL maps to a file, every page's JSON-LD parses.
+Live mode (--live): fetches every sitemap URL plus the hub pages and fails on any
+non-200.
+
+Exit code 1 on any failure, so a batch is never called done on a broken link.
+"""
+import json, pathlib, re, sys, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda"
+fails, warns = [], []
+
+
+def local():
+    data = (ROOT / "assets/data.js").read_text(encoding="utf-8")
+    ids = re.findall(r'\{"id":"([a-z0-9-]+)"', data)
+    # every recipe has a page
+    for rid in ids:
+        p = ROOT / "r" / rid / "index.html"
+        if not p.exists() or p.stat().st_size < 2000:
+            fails.append(f"no page for recipe {rid}")
+    # every card link resolves
+    for sec in [d.name for d in ROOT.iterdir() if d.is_dir()]:
+        idx = ROOT / sec / "index.html"
+        if not idx.exists():
+            continue
+        s = idx.read_text(encoding="utf-8")
+        for href in set(re.findall(r'href="(\.\./r/[a-z0-9-]+/index\.html)"', s)):
+            target = (ROOT / sec / href).resolve()
+            if not target.exists() or target.stat().st_size < 2000:
+                fails.append(f"{sec}: card -> missing page {href}")
+        for href in set(re.findall(r'href="([a-z0-9-]+/index\.html)"', s)):
+            if not (ROOT / sec / href).exists():
+                fails.append(f"{sec}: link -> missing {href}")
+    # sitemap urls map to files
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    urls = re.findall(r"<loc>([^<]+)</loc>", sm)
+    for u in urls:
+        rel = u.replace(BASE, "").strip("/")
+        p = ROOT / rel / "index.html" if rel else ROOT / "index.html"
+        if not p.exists() or p.stat().st_size < 500:
+            fails.append(f"sitemap url without a page: {u}")
+    # pages present but not in the sitemap
+    sm_set = {u.rstrip("/") + "/" for u in urls}
+    for d in (ROOT / "r").iterdir():
+        u = f"{BASE}/r/{d.name}/"
+        if u not in sm_set:
+            warns.append(f"page not in sitemap: {u}")
+    # ingredient rows must have both a quantity and a name
+    for p in list(ROOT.glob("r/*/index.html")):
+        vis = re.sub(r"<script.*?</script>", "", p.read_text(encoding="utf-8"), flags=re.S)
+        ul = re.search(r'<ul class="ings">(.*?)</ul>', vis, re.S)
+        if not ul:
+            fails.append(f"{p.relative_to(ROOT)}: no ingredient list")
+            continue
+        pairs = []
+        for li in re.findall(r"<li>(.*?)</li>", ul.group(1), re.S):
+            q = re.search(r"<bdi>(.*?)</bdi>", li)
+            n = re.search(r'class="ing-n">(.*?)</span>', li)
+            qv = q.group(1).strip() if q else ""
+            nv = n.group(1).strip() if n else ""
+            if not qv or not nv:
+                fails.append(f"{p.relative_to(ROOT)}: ingredient row with empty quantity or name ({qv!r}/{nv!r})")
+            pairs.append((qv, nv))
+        from collections import Counter as _C
+        for (qq, nn), c in _C(pairs).items():
+            if c > 1:
+                fails.append(f"{p.relative_to(ROOT)}: identical ingredient row repeated {c} times ({qq} {nn})")
+    # no estimated cost anywhere: the figure was hand-set with no source behind it,
+    # so it was removed from every page, card, og image and record. The gate now fails
+    # if it comes back in any shape.
+    for p in list(ROOT.glob("**/index.html")) + list(ROOT.glob("assets/*.js")):
+        txt = p.read_text(encoding="utf-8")
+        for bad in ("تكلفة", "💰", "cost-note", "ج تقديرية"):
+            if bad in txt:
+                fails.append(f"{p.relative_to(ROOT)}: removed cost figure is back ({bad})")
+                break
+        # جنيه needs a word boundary: عجنيها contains it as letters inside a word
+        if re.search(r"(?<![\u0621-\u064A])جنيه(?![\u0621-\u064A])", txt):
+            fails.append(f"{p.relative_to(ROOT)}: removed cost figure is back (جنيه)")
+    # one dish, one page: no duplicate ids, no duplicate title inside a section
+    from collections import Counter
+    try:
+        raw = (ROOT / "assets/data.js").read_text(encoding="utf-8")
+        recipes, _ = json.JSONDecoder().raw_decode(raw[raw.index("["):])
+    except Exception as e:
+        fails.append(f"data.js does not parse ({str(e)[:60]})")
+        recipes = []
+    for key, label in ((lambda r: r.get("id"), "id"), (lambda r: (r.get("slug"), r.get("t")), "title in section")):
+        for k, c in Counter(key(r) for r in recipes).items():
+            if c > 1:
+                fails.append(f"duplicate {label}: {k} appears {c} times")
+    tsec = Counter(r.get("t") for r in recipes)
+    for t, c in tsec.items():
+        if c > 1:
+            secs = sorted({r.get("slug") for r in recipes if r.get("t") == t})
+            if len(secs) > 1:
+                warns.append(f"same title in two sections (allowed): {t} {secs}")
+
+    # json-ld must say what the visible page says
+    for p in list(ROOT.glob("r/*/index.html")):
+        s2 = p.read_text(encoding="utf-8")
+        vis = re.sub(r"<script.*?</script>", "", s2, flags=re.S)
+        ul = re.search(r'<ul class="ings">(.*?)</ul>', vis, re.S)
+        ol = re.search(r'<ol[^>]*steps[^>]*>(.*?)</ol>', vis, re.S)
+        if not ul or not ol:
+            continue
+        body_ings = []
+        pairs = []
+        for li in re.findall(r"<li>(.*?)</li>", ul.group(1), re.S):
+            q = re.search(r"<bdi>(.*?)</bdi>", li)
+            n = re.search(r'class="ing-n">(.*?)</span>', li)
+            if q and n and q.group(1).strip() and n.group(1).strip():
+                body_ings.append(f"{q.group(1).strip()} {n.group(1).strip()}")
+        body_steps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x)).strip()
+                      for x in re.findall(r"<li>(.*?)</li>", ol.group(1), re.S)]
+        for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s2, re.S):
+            try:
+                d = json.loads(m.group(1))
+            except Exception:
+                continue
+            for n in d.get("@graph", [d]):
+                if n.get("@type") != "Recipe":
+                    continue
+                if n.get("recipeIngredient") != body_ings:
+                    fails.append(f"{p.parent.name}: json-ld ingredients differ from the page "
+                                 f"({len(n.get('recipeIngredient', []))} vs {len(body_ings)})")
+                ld_steps = [x.get("text") if isinstance(x, dict) else str(x)
+                            for x in n.get("recipeInstructions", [])]
+                if ld_steps != body_steps:
+                    fails.append(f"{p.parent.name}: json-ld steps differ from the page "
+                                 f"({len(ld_steps)} vs {len(body_steps)})")
+    # stated ingredient count must equal the number of ingredient rows, everywhere it is stated
+    for p in list(ROOT.glob("r/*/index.html")):
+        s3 = p.read_text(encoding="utf-8")
+        vis = re.sub(r"<script.*?</script>", "", s3, flags=re.S)
+        u = re.search(r'<ul class="ings">(.*?)</ul>', vis, re.S)
+        if not u:
+            continue
+        chunks = [c for c in u.group(1).split("<li>") if c.strip()]
+        # RULE (settled 11 Dec, parent): the stated ingredient count is every row the reader can
+        # see, a «حسب الرغبة» row included. Chip, lead, meta, og and JSON-LD all equal this number.
+        rows = len(chunks)
+        if rows == 0:
+            fails.append(f"{p.parent.name}: ingredient list has no rows")
+        fact = re.search(r"<b><bdi>(\d+)</bdi></b><span>مكوّن</span>", vis)
+        if fact and int(fact.group(1)) != rows:
+            fails.append(f"{p.parent.name}: facts say {fact.group(1)} ingredients, page has {rows} rows")
+        lead = re.search(r'<p class="rlead">.*?(\d+)\s*مكوّن', vis, re.S)
+        if lead and int(lead.group(1)) != rows:
+            fails.append(f"{p.parent.name}: lead line says {lead.group(1)} ingredients, page has {rows} rows")
+        for m in re.finditer(r'<meta[^>]+content="([^"]*)"', s3):
+            c = m.group(1)
+            n = re.search(r"(\d+)\s*مكوّن", c)
+            if n and int(n.group(1)) != rows:
+                fails.append(f"{p.parent.name}: meta description says {n.group(1)} ingredients, page has {rows} rows")
+    # data.js ingredient lists must match the page rows
+    for r in recipes:
+        p = ROOT / "r" / str(r.get("id")) / "index.html"
+        if not p.exists():
+            continue
+        vis = re.sub(r"<script.*?</script>", "", p.read_text(encoding="utf-8"), flags=re.S)
+        u = re.search(r'<ul class="ings">(.*?)</ul>', vis, re.S)
+        if not u:
+            continue
+        chunks = [c for c in u.group(1).split("<li>") if c.strip()]
+        rows = len(chunks)
+        if len(r.get("ings") or []) != rows:
+            fails.append(f"{r.get('id')}: data.js lists {len(r.get('ings') or [])} ingredients, page has {rows} rows")
+
+    # poultry offal must carry 74C, never 71C
+    offal = re.compile(r"قوانص|كبدة فراخ|كلاوي|قلب فراخ")
+    for p2 in sorted(ROOT.glob("r/*/index.html")):
+        t = p2.read_text(encoding="utf-8")
+        t = re.sub(r'<h2>جرّبي كمان</h2>.*?</section>', '', t, flags=re.S)  # neighbours are other pages' content
+        if not offal.search(t):
+            continue
+        if re.search(r"71\s*(?:°|درجة)", t):
+            fails.append(f"{p2.parent.name}: poultry offal page states 71C, must be 74C")
+        if not re.search(r"74\s*(?:°|درجة)", t):
+            fails.append(f"{p2.parent.name}: poultry offal page does not state 74C")
+
+    # an edit that matched nothing must block the publish
+    guard = pathlib.Path("/tmp/edit-guard.json")
+    if guard.exists():
+        try:
+            g = json.loads(guard.read_text(encoding="utf-8"))
+        except Exception:
+            g = {"unmatched": ["unreadable guard file"]}
+        if g.get("unmatched"):
+            fails.append(f"edit guard: {len(g['unmatched'])} edit(s) matched nothing: {g['unmatched'][:3]}")
+
+    # json-ld sanity
+    for p in list(ROOT.glob("r/*/index.html")):
+        s = p.read_text(encoding="utf-8")
+        for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+            try:
+                d = json.loads(m.group(1))
+            except Exception as e:
+                fails.append(f"{p.relative_to(ROOT)}: bad json-ld ({str(e)[:60]})")
+                continue
+            for n in d.get("@graph", [d]):
+                if n.get("@type") == "Recipe":
+                    if len(n.get("recipeIngredient", [])) < 2:
+                        fails.append(f"{p.relative_to(ROOT)}: <2 ingredients in json-ld")
+                    if not n.get("recipeInstructions"):
+                        fails.append(f"{p.relative_to(ROOT)}: no steps in json-ld")
+    return len(urls), len(ids)
+
+
+def fetch(u):
+    req = urllib.request.Request(u, headers={"User-Agent": "gate/1.0", "Cache-Control": "no-cache"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return u, r.status
+    except urllib.error.HTTPError as e:
+        return u, e.code
+    except Exception as e:
+        return u, str(e)[:40]
+
+
+def live():
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    urls = re.findall(r"<loc>([^<]+)</loc>", sm)
+    urls += [BASE + "/", BASE + "/search/"]
+    urls = sorted(set(urls))
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        for u, st in ex.map(fetch, urls):
+            if st != 200:
+                fails.append(f"live {st}: {u}")
+    return len(urls)
+
+
+
+BAD_TOKENS = [("خضرا", r"خضرا(?!ء)"), ("توم", r"(?<![\u0621-\u064A])توم(?![\u0621-\u064A])")]
+
+
+def ortho():
+    """Spellings we have already corrected once must not come back."""
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        body = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.S)
+        for name, pat in BAD_TOKENS:
+            m = re.findall(pat, body)
+            if m:
+                fails.append(f"spelling {name} x{len(m)}: {page.parent.name}")
+
+
+
+def metacheck():
+    """The description tags must carry the same time, servings and row count the page shows."""
+    import sys as _s
+    _s.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import meta as _m
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        vis = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.S)
+        f = _m.fields(vis)
+        if not f:
+            continue
+        tm, sv, co, n = f
+        for label, pat in (("meta description", r'<meta name="description" content="[^"]*?(\d+) دقيقة، (\d+) أفراد[^"]*?(\d+) مكوّن'),
+                           ("og:description", r'<meta property="og:description" content="(\d+) دقيقة · (\d+) أفراد')):
+            mm = re.search(pat, vis)
+            if not mm:
+                fails.append(f"{page.parent.name}: {label} missing")
+                continue
+            got = [int(x) for x in mm.groups()]
+            want = [tm, sv] + ([n] if len(got) > 2 else [])
+            if got != want:
+                fails.append(f"{page.parent.name}: {label} says {got}, page shows {want}")
+
+
+
+def yieldcheck():
+    """recipeYield is what the page renders as the ingredients heading: it must equal the serves chip."""
+    AR = "٠١٢٣٤٥٦٧٨٩"
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        raw = page.read_text(encoding="utf-8")
+        vis = re.sub(r"<script.*?</script>", "", raw, flags=re.S)
+        chip = re.search(r"<bdi>([٠-٩0-9]+)</bdi></b><span>أفراد</span>", vis)
+        y = re.search(r'"recipeYield":"?([^",}]*)"?', raw)
+        if not chip or not y:
+            continue
+        want = "".join(str(AR.index(c)) if c in AR else c for c in chip.group(1))
+        if y.group(1).strip() != want:
+            fails.append(f"{page.parent.name}: recipeYield {y.group(1)} but the serves chip says {want}")
+        head = re.search(r"<h2>المقادير <small>\(([٠-٩0-9]+) أفراد\)</small></h2>", vis)
+        if head:
+            got = "".join(str(AR.index(c)) if c in AR else c for c in head.group(1))
+            if got != want:
+                fails.append(f"{page.parent.name}: ingredients heading says {got} people, serves chip says {want}")
+
+
+
+def hubcheck():
+    """One page, one hub: no page listed in two sections, and the cards must add up to data.js."""
+    SECS = ["masry", "helw", "snacks", "italy", "faransi", "lubnani", "iraqi", "turath", "saudi"]
+    seen = {}
+    total = 0
+    for sec in SECS:
+        p = ROOT / sec / "index.html"
+        if not p.exists():
+            continue
+        vis = re.sub(r"<script.*?</script>", "", p.read_text(encoding="utf-8"), flags=re.S)
+        cards = re.findall(r'<a class="rcard" href="\.\./r/([a-z0-9-]+)/(?:index\.html)?"', vis)
+        total += len(cards)
+        for c in cards:
+            seen.setdefault(c, []).append(sec)
+    for c, secs in seen.items():
+        if len(secs) > 1:
+            fails.append(f"hub duplicate: {c} listed in {' and '.join(secs)}")
+    try:
+        raw = (ROOT / "assets/data.js").read_text(encoding="utf-8")
+        recs, _ = json.JSONDecoder().raw_decode(raw[raw.index("["):])
+    except Exception:
+        return
+    if total != len(recs):
+        fails.append(f"hub cards {total} vs {len(recs)} recipes in data.js")
+
+
+
+def guardintegrity():
+    """Blocked is not guarded: a page only counts if its source rows and servings really exist."""
+    try:
+        import json as _j
+        A = ROOT / 'audit'
+        src = _j.loads((A / 'sources.json').read_text(encoding='utf-8'))
+        q = _j.loads((A / 'srcqty.json').read_text(encoding='utf-8'))
+        sv = _j.loads((A / 'srcserves.json').read_text(encoding='utf-8'))
+    except Exception:
+        return
+    for pid in sorted(set(src) & set(q) & set(sv)):
+        rows = (q.get(pid) or {}).get('rows') or []
+        if not rows:
+            fails.append(f"guard: {pid} counts as guarded with no source rows")
+        for r in rows:
+            if not str(r.get('src', '')).strip():
+                fails.append(f"guard: {pid} row «{r.get('key')}» has no source figure")
+        if sv.get(pid) in (None, '', {}, 0):
+            fails.append(f"guard: {pid} counts as guarded with no servings figure")
+
+
+def datacheck():
+    """data.js is the single source: the time, people and cost a page shows must be its record's."""
+    try:
+        raw = (ROOT / "assets/data.js").read_text(encoding="utf-8")
+        recs, _ = json.JSONDecoder().raw_decode(raw[raw.index("["):])
+    except Exception:
+        return
+    AR = "٠١٢٣٤٥٦٧٨٩"
+    for r in recs:
+        if "cost" in r:
+            fails.append(f"{r['id']}: data.js still carries a cost figure")
+        page = ROOT / "r" / r["id"] / "index.html"
+        if not page.exists():
+            continue
+        vis = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.S)
+        for key, pat, label in (
+            ("time", r'<bdi>([٠-٩0-9]+)</bdi></b><span>دقيقة</span>', "time"),
+            ("serves", r'<bdi>([٠-٩0-9]+)</bdi></b><span>أفراد</span>', "serves"),
+        ):
+            m = re.search(pat, vis)
+            if not m:
+                continue
+            want = r.get(key)
+            got = "".join(str(AR.index(c)) if c in AR else c for c in m.group(1))
+            if want is not None and str(want) != str(got):
+                fails.append(f"{r['id']}: {label} chip says {got}, data.js says {want}")
+
+
+
+def numeralcheck():
+    """3 to 10 takes a plural counted noun; 1 and 2 keep the singular, 11 and up the singular accusative."""
+    AR = "٠١٢٣٤٥٦٧٨٩"
+    SING = {"كوب", "فص", "ثمرة", "حبة", "ملعقة", "كأس", "رأس", "حزمة", "ورقة", "بيضة", "بصلة"}
+    COLLECTIVE = {"صفار", "سمان", "بيض"}
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        vis = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.S)
+        for q, n in re.findall(r'class="ing-q"><bdi>(.*?)</bdi></span> <span class="ing-n">(.*?)</span>', vis):
+            qq = "".join(str(AR.index(c)) if c in AR else c for c in q).strip()
+            m = re.match(r"(\d+)\s*(.*)$", qq)
+            if not m:
+                continue
+            v = int(m.group(1))
+            if not (3 <= v <= 10):
+                continue
+            rest = m.group(2).strip()
+            first = rest.split()[0] if rest else (n.split()[0] if n.split() else "")
+            if first in COLLECTIVE:
+                continue
+            if first in SING:
+                fails.append(f"{page.parent.name}: {v} with a singular «{first}» ({q} {n})")
+
+
+
+AR_DIG = "٠١٢٣٤٥٦٧٨٩"
+WORDS = {"نص": 0.5, "نصف": 0.5, "ربع": 0.25, "تلات أرباع": 0.75, "ثلاثة أرباع": 0.75, "كوب إلا ربع": 0.75}
+UNITS = [("كوب إلا ربع", 1, "كوب"), ("ملاعق كبيرة", 1, "ملعقة كبيرة"), ("ملاعق صغيرة", 1, "ملعقة صغيرة"),
+         ("ملعقة كبيرة", 1, "ملعقة كبيرة"), ("ملعقة صغيرة", 1, "ملعقة صغيرة"),
+         ("كيلو", 1, "كيلو"), ("كجم", 1, "كيلو"), ("جرام", 1, "جم"), ("جم", 1, "جم"),
+         ("لتر", 1, "لتر"), ("مل", 1, "مل"), ("أكواب", 1, "كوب"), ("كوب", 1, "كوب"),
+         ("حبات", 1, "حبة"), ("حبة", 1, "حبة"), ("بصلات", 1, "بصلة"), ("بصلة", 1, "بصلة"),
+         ("فصوص", 1, "فص"), ("فص", 1, "فص"), ("مثلث", 1, "مثلث"), ("حزمة", 1, "حزمة"), ("رأس", 1, "رأس")]
+QBASE = {"كيلو": ("g", 1000), "جم": ("g", 1), "لتر": ("ml", 1000), "مل": ("ml", 1),
+        "كوب": ("ml", 240), "ملعقة كبيرة": ("ml", 15), "ملعقة صغيرة": ("ml", 5),
+        "حبة": ("n", 1), "بصلة": ("n", 1), "فص": ("n", 1), "مثلث": ("n", 1), "حزمة": ("n", 1), "رأس": ("n", 1)}
+
+
+def qparse(text):
+    """quantity string -> (base unit family, amount) or None."""
+    t = text.strip()
+    t = "".join(str(AR_DIG.index(c)) if c in AR_DIG else c for c in t)
+    if "حسب" in t or "رشة" in t or "قطعة" in t:
+        return None
+    if t in ("كوب", "أكواب"):
+        return ("ml", 240)
+    for u, _, canon in UNITS:
+        if t == u:
+            fam, mult = QBASE[canon]
+            return (fam, mult)
+    for word in ("كوب إلا ربع", "تلات أرباع", "ثلاثة أرباع", "نصف", "نص", "ربع"):
+        if t.startswith(word):
+            rest = t[len(word):].strip()
+            num = WORDS[word]
+            if word == "كوب إلا ربع" and not rest:
+                return ("ml", num * 240)
+            for u, _, canon in UNITS:
+                if rest.startswith(u):
+                    fam, mult = QBASE[canon]
+                    return (fam, num * mult)
+            return None
+    m = re.match(r"(\d+(?:\.\d+)?)\s*(.*)$", t)
+    if not m:
+        return None
+    num = float(m.group(1)); rest = m.group(2).strip()
+    for u, _, canon in UNITS:
+        if rest.startswith(u):
+            fam, mult = QBASE[canon]
+            return (fam, num * mult)
+    if not rest:
+        return ("n", num)
+    return None
+
+
+def ratiocheck():
+    """A page scaled from a source must carry one scale factor across its rows."""
+    import json as _json
+    f = ROOT / "audit" / "srcqty.json"
+    if not f.exists() or not f.read_text(encoding="utf-8").strip():
+        warns.append("srcqty: no source rows logged, the ratio check is not checking anything")
+        return
+    spec = _json.loads(f.read_text(encoding="utf-8"))
+    for slug, entry in spec.items():
+        page = ROOT / "r" / slug / "index.html"
+        if not page.exists():
+            fails.append(f"{slug}: srcqty entry but no page")
+            continue
+        vis = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.S)
+        rows = re.findall(r'class="ing-q"><bdi>(.*?)</bdi></span> <span class="ing-n">(.*?)</span>', vis)
+        ours = [(" ".join(re.sub(r"<[^>]+>", "", q).split()), " ".join(re.sub(r"<[^>]+>", "", n).split())) for q, n in rows]
+        ratios = []
+        for r in entry["rows"]:
+            hit = next(((q, n) for q, n in ours if r["key"] in n), None)
+            if not hit:
+                fails.append(f"{slug}: source row «{r['key']}» has no ingredient on the page")
+                continue
+            a = qparse(hit[0]); b = qparse(r["src"])
+            if not a or not b or a[0] != b[0]:
+                continue
+            ratios.append((r["key"], a[1] / b[1]))
+        if len(ratios) < 2:
+            continue
+        lo = min(x[1] for x in ratios); hi = max(x[1] for x in ratios)
+        if hi > lo * 1.25:
+            fails.append(f"{slug}: rows scale differently from the source " +
+                         ", ".join(f"{k}={v:.2f}" for k, v in ratios))
+
+
+
+def liquidcheck():
+    """A step that measures a liquid the ingredient list does not carry is a hole in the recipe."""
+    NUMS = r"(?:\d+(?:[.,]\d+)?|[٠-٩]+|نص|نصف|ربع|تلات أرباع|كوب إلا ربع)"
+    UNITS = r"(?:أكواب|كوب|مل|لتر|ملاعق كبيرة|ملعقة كبيرة|ملاعق صغيرة|ملعقة صغيرة)"
+    LIQ = r"(مية|ماء|ميّة|مرقة|مرق|شوربة|شوربه|لبن|حليب|كريمة)"
+    pat = re.compile(NUMS + r"\s*" + UNITS + r"\s*(?:من\s+)?" + LIQ)
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        vis = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.S)
+        u = re.search(r'<ul class="ings">(.*?)</ul>', vis, re.S)
+        o = re.search(r'<ol class="steps">(.*?)</ol>', vis, re.S)
+        if not u or not o:
+            continue
+        ings = re.sub(r"<[^>]+>", " ", u.group(1))
+        steps = re.sub(r"<[^>]+>", " ", o.group(1))
+        for m in pat.finditer(steps):
+            liq = m.group(1)
+            key = {"ماء": "مية|ميّة|ميه|ماء", "ميّة": "مية|ميّة|ميه|ماء", "مية": "مية|ميّة|ميه|ماء", "مرق": "مرقة|مرق",
+                   "شوربه": "شوربة|شوربه", "حليب": "لبن|حليب"}.get(liq, liq)
+            if not re.search(key, ings):
+                fails.append(f"{page.parent.name}: a step measures «{m.group(0)}» but the ingredient list has no {liq}")
+
+def stepqtycheck():
+    """A step may use part of an ingredient row, but never more than the row holds.
+    A step that asks for a bigger measure than its own ingredient list gives is the
+    nagets failure: the row says two tablespoons of milk and the step says a cup."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from stepqty import hits
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        s = page.read_text(encoding="utf-8")
+        vis = re.sub(r"<script.*?</script>", "", s, flags=re.S)
+        for (i, q, name, rowq, why) in hits(vis):
+            fails.append(f"{page.parent.name}: step {i} asks «{q} {name}» but the row gives «{rowq}» ({why})")
+
+def fitcheck():
+    """A filling has to fit inside what it stuffs."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from fitcheck import check, FAMILY, LIMIT
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        s = page.read_text(encoding="utf-8")
+        vis = re.sub(r"<script.*?</script>", "", s, flags=re.S)
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", vis, re.S)
+        if not (FAMILY.search(page.parent.name) or (h1 and "محشي" in h1.group(1))):
+            continue
+        r = check(vis)
+        if r and r[4] > LIMIT:
+            fails.append(f"{page.parent.name}: filling is {r[4]:.2f}x the capacity of what it stuffs ({r[2]:.0f} جم filling vs {r[3]:.0f} جم capacity)")
+
+
+def withdrawncheck():
+    """A page the ledger records as taken down must be gone everywhere: no folder,
+    no data.js entry, no sitemap url, no card, no internal link."""
+    import json as _j
+    led = _j.load(open(str(ROOT) + "/audit/audit-verdicts.json"))
+    gone = [k for k, v in led.items() if "taken down" in v]
+    dj = (ROOT / "assets/data.js").read_text(encoding="utf-8")
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
+    hubs = {}
+    for f in list(ROOT.glob("*/index.html")) + list(ROOT.glob("index.html")):
+        hubs[f] = f.read_text(encoding="utf-8")
+    for pid in gone:
+        if (ROOT / "r" / pid).exists():
+            fails.append(f"withdrawn page still in the build: r/{pid}/")
+        if f'"id":"{pid}"' in dj:
+            fails.append(f"withdrawn page still listed in data.js: {pid}")
+        if f"/r/{pid}/" in sm:
+            fails.append(f"withdrawn page still in sitemap: {pid}")
+        for f, txt in hubs.items():
+            if f"/r/{pid}/" in txt:
+                fails.append(f"withdrawn page still linked from {f.name if f.name!='index.html' else f.parent.name}: {pid}")
+    # dead internal links: any ../r/<id>/ href whose page does not exist
+    for f, txt in hubs.items():
+        for m in re.finditer(r'\.\./r/([a-z0-9-]+)/', txt):
+            pid = m.group(1)
+            if not (ROOT / "r" / pid / "index.html").exists():
+                fails.append(f"dead recipe link in {f.parent.name or 'root'}: {pid}")
+
+
+def servescheck():
+    """The servings chip must equal the source's servings, unless a scale factor is
+    logged in srcqty. Amounts copied 1:1 from a 4-serving source cannot be sold as 6."""
+    import json as _j
+    try:
+        src = _j.load(open(str(ROOT) + "/audit/srcserves.json"))
+    except Exception:
+        warns.append("srcserves: no /tmp/site/audit/srcserves.json, servings cannot be traced")
+        return
+    guarded = _j.load(open(str(ROOT) + "/audit/sources.json"))
+    traced = mism = nderived = 0
+    for pid in guarded:
+        if pid not in src:
+            continue
+        rec = src[pid]
+        derived = isinstance(rec, dict) and bool(rec.get("basis"))
+        want = int(round(rec["serves"] * rec.get("factor", 1))) if isinstance(rec, dict) else int(rec)
+        traced += 1
+        if derived: nderived += 1
+        p = ROOT / "r" / pid / "index.html"
+        if not p.exists():
+            continue
+        vis = re.sub(r"<script.*?</script>", "", p.read_text(encoding="utf-8"), flags=re.S)
+        m = re.search(r"<bdi>([\u0660-\u0669\d]+)</bdi></b><span>أفراد</span>", vis)
+        if not m:
+            fails.append(f"serves: {pid} has no servings chip")
+            continue
+        got = int("".join(str("٠١٢٣٤٥٦٧٨٩".index(c)) if c in "٠١٢٣٤٥٦٧٨٩" else c for c in m.group(1)))
+        if got != want:
+            mism += 1
+            fails.append(f"serves: {pid} says {got} أفراد but its source gives {want}" + ("" if not isinstance(rec, dict) else " (factor %.2f)" % rec.get("factor", 1)))
+    print(f"serves: {traced} traced against their source ({traced-nderived} stated by the source, {nderived} derived from the source's own quantities), {mism} mismatched, {len(guarded)-traced} not yet traced")
+
+
+def guardcheck():
+    """A page counts as guarded only when all three artefacts exist for it: a named
+    source URL, the source's ingredient rows and the source's servings figure."""
+    import json as _j
+    def load(p, d):
+        try:
+            return _j.load(open(p, encoding="utf-8"))
+        except Exception:
+            warns.append("guard: cannot read %s" % p)
+            return d
+    src = load(str(ROOT) + "/audit/sources.json", {})
+    rows = load(str(ROOT) + "/audit/srcqty.json", {})
+    srv = load(str(ROOT) + "/audit/srcserves.json", {})
+    full = [p for p in src if p in rows and p in srv]
+    part = [p for p in src if p not in rows or p not in srv]
+    print("guarded: %d of %d pages carry a source url, its ingredient rows and its servings figure; %d have a source url but incomplete check data"
+          % (len(full), len(list((ROOT / "r").glob("*/index.html"))), len(part)))
+    if part:
+        warns.append("guard: %d page(s) are cited to a source but the ratio or serves check has no data for them: %s%s"
+                     % (len(part), ", ".join(sorted(part)[:6]), " ..." if len(part) > 6 else ""))
+
+
+def countcheck():
+    """Every published count, and every per-page number, must equal data.js."""
+    import collections
+    raw = (ROOT / "assets/data.js").read_text(encoding="utf-8")
+    a = raw.index("[")
+    recs, _ = json.JSONDecoder().raw_decode(raw[a:])
+    by = collections.defaultdict(list)
+    for r in recs:
+        by[r["slug"]].append(r)
+    total = len(recs)
+    for hub, recs_hub in by.items():
+        page = ROOT / hub / "index.html"
+        if not page.exists():
+            fails.append("count: %s has %d recipes in data.js but no hub page" % (hub, len(recs_hub)))
+            continue
+        s = page.read_text(encoding="utf-8")
+        n = len(recs_hub)
+        for num in re.findall(r'numberOfItems":(\d+)', s):
+            if int(num) != n:
+                fails.append("count: %s numberOfItems %s != %d in data.js" % (hub, num, n))
+        cards = s.count('class="rcard"')
+        if cards != n:
+            fails.append("count: %s shows %d cards but data.js has %d recipes" % (hub, cards, n))
+        for num in re.findall(r'(\d+) وصفة', s):
+            if int(num) != n:
+                fails.append("count: %s says %s وصفة but data.js has %d" % (hub, num, n))
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+        if m:
+            try:
+                d = json.loads(m.group(1))
+            except Exception as e:
+                fails.append("count: %s json-ld does not parse (%s)" % (hub, str(e)[:40])); d = None
+            if d:
+                for g in d.get("@graph", []):
+                    if g.get("@type") == "ItemList":
+                        if len(g.get("itemListElement") or []) != n:
+                            fails.append("count: %s ItemList has %d entries, data.js has %d"
+                                         % (hub, len(g.get("itemListElement") or []), n))
+    for rel in ("index.html", "search/index.html"):
+        page = ROOT / rel
+        if not page.exists():
+            continue
+        for num in re.findall(r'(\d+) وصفة', page.read_text(encoding="utf-8")):
+            if int(num) != total:
+                fails.append("count: %s says %s وصفة but data.js has %d recipes" % (rel, num, total))
+    # per-page numbers vs data.js
+    by_id = {r["id"]: r for r in recs}
+    for pid, r in by_id.items():
+        page = ROOT / "r" / pid / "index.html"
+        if not page.exists():
+            continue
+        s = page.read_text(encoding="utf-8")
+        vis = re.sub(r"<script.*?</script>", "", s, flags=re.S)
+        rows = re.findall(r'class="ing-q"><bdi>([^<]*)</bdi></span> <span class="ing-n">([^<]*)</span>', vis)
+        real = len(rows)  # every row the reader sees counts, optional rows included
+        m = re.search(r'<b><bdi>(\d+)</bdi></b><span>مكوّن</span>', vis)
+        if m and int(m.group(1)) != real:
+            fails.append("count: %s مكوّن chip %s != %d real ingredients" % (pid, m.group(1), real))
+        if re.search(r'"totalTime":"PT\d+M"', s):
+            if '"totalTime":"PT%dM"' % r["time"] not in s:
+                fails.append("count: %s json-ld totalTime != data.js %d min" % (pid, r["time"]))
+        if '"recipeYield":"%s"' % r["serves"] not in s:
+            fails.append("count: %s json-ld recipeYield != data.js %s" % (pid, r["serves"]))
+        chipm = re.search(r'<b><bdi>(\d+)</bdi></b><span>دقيقة</span>', vis)
+        if chipm and int(chipm.group(1)) != r["time"]:
+            fails.append("count: %s chip says %s دقيقة, data.js says %d" % (pid, chipm.group(1), r["time"]))
+        for tag in ('name="description" content="', 'property="og:description" content="'):
+            mm2 = re.search(re.escape(tag) + r'([^"]*)"', s)
+            if mm2:
+                nums = re.findall(r'(\d+) دقيقة', mm2.group(1))
+                if nums and int(nums[0]) != r["time"]:
+                    fails.append("count: %s meta says %s دقيقة, data.js says %d" % (pid, nums[0], r["time"]))
+        ldm = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+        if ldm:
+            try:
+                ldd = json.loads(ldm.group(1))
+            except Exception:
+                ldd = None
+            for g in (ldd or {}).get("@graph", []):
+                if g.get("@type") != "Recipe":
+                    continue
+                nums = re.findall(r'(\d+) دقيقة', g.get("description") or "")
+                if nums and int(nums[0]) != r["time"]:
+                    fails.append("count: %s json-ld description says %s دقيقة, data.js says %d" % (pid, nums[0], r["time"]))
+
+
+def linkcheck():
+    """Every relative href on every recipe page and hub resolves to a real file."""
+    pages = list((ROOT / "r").glob("*/index.html")) + list(ROOT.glob("*/index.html")) + [ROOT / "index.html", ROOT / "404.html"]
+    bad = 0
+    for page in pages:
+        s = page.read_text(encoding="utf-8")
+        for href in re.findall(r'href="([^"]+)"', s):
+            if href.startswith(("#", "mailto:", "http", "tel:")):
+                continue
+            h = href.split("#")[0].split("?")[0]
+            if not h:
+                continue
+            if h.startswith("/akl-el-naharda/"):
+                target = ROOT / h[len("/akl-el-naharda/"):]
+            elif h.startswith("/"):
+                continue
+            else:
+                target = (page.parent / h).resolve()
+            if not target.exists():
+                bad += 1
+                if bad <= 8:
+                    fails.append("link: %s -> %s (404)" % (page.relative_to(ROOT), href))
+    if bad > 8:
+        fails.append("link: %d dead relative hrefs in total" % bad)
+
+
+def canoncheck():
+    # every recipe page must declare its own directory url as canonical, og:url and og:image
+    import re as _re
+    base = "https://anobosha1998-cloud.github.io/akl-el-naharda/"
+    base = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
+    try:
+        aliases = json.loads((ROOT / "audit" / "canonical-aliases.json").read_text(encoding="utf-8"))
+    except Exception:
+        aliases = {}
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        pid = page.parent.name
+        h = page.read_text(encoding="utf-8")
+        want = base + "r/%s/" % pid
+        if pid in aliases:
+            # a deliberately merged duplicate: it must point at the page we kept
+            want = base + "r/%s/" % aliases[pid]["target"]
+        can = _re.search(r'<link rel="canonical" href="([^"]+)"', h)
+        ogu = _re.search(r'<meta property="og:url" content="([^"]+)"', h)
+        ogi = _re.search(r'<meta property="og:image" content="([^"]+)"', h)
+        if not can:
+            fails.append("canonical: %s has no canonical link" % pid); continue
+        if can.group(1) != want:
+            fails.append("canonical: %s points at %s, should be %s" % (pid, can.group(1), want))
+        if not ogu:
+            fails.append("canonical: %s has no og:url" % pid)
+        elif ogu.group(1) != want:
+            fails.append("canonical: %s og:url is %s, should be %s" % (pid, ogu.group(1), want))
+        if ogi and pid not in aliases and ("assets/og/%s.jpg" % pid) not in ogi.group(1):
+            fails.append("canonical: %s og:image is %s" % (pid, ogi.group(1)))
+    # internal links must use directory urls, never /index.html
+    for page in sorted(ROOT.rglob("*.html")):
+        h = page.read_text(encoding="utf-8")
+        for m in _re.finditer(r'href="([^"]*index\.html)"', h):
+            href = m.group(1)
+            fails.append("dirlink: %s links to %s" % (page.relative_to(ROOT), href))
+            break
+
+
+def stepcountcheck():
+    """The steps a page shows and the steps data.js hands to search and the planner must be the same list."""
+    import re as _re
+    try:
+        raw = (ROOT / "assets/data.js").read_text(encoding="utf-8")
+        recs, _ = json.JSONDecoder().raw_decode(raw[raw.index("["):])
+    except Exception:
+        return
+    byid = {r.get("id"): r for r in recs}
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        pid = page.parent.name
+        vis = _re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=_re.S)
+        ol = _re.search(r'<ol[^>]*steps[^>]*>(.*?)</ol>', vis, _re.S)
+        if not ol or pid not in byid:
+            continue
+        page_steps = [x for x in _re.findall(r"<li>(.*?)</li>", ol.group(1), _re.S)]
+        data_steps = byid[pid].get("steps") or []
+        if len(page_steps) != len(data_steps):
+            fails.append("stepcount: %s page shows %d steps, data.js has %d" % (pid, len(page_steps), len(data_steps)))
+
+
+def punctcheck():
+    """No double space or space before a full stop in any meta or og description."""
+    import re as _re
+    for page in sorted(ROOT.rglob("*.html")):
+        h = page.read_text(encoding="utf-8")
+        for m in _re.finditer(r'<meta[^>]+content="([^"]*)"', h):
+            c = m.group(1)
+            if _re.search(r"\s+\.", c) or "  " in c:
+                fails.append("punct: %s has a stray space before a full stop or a double space" % page.relative_to(ROOT))
+                break
+
+
+def sitemapcheck():
+    """The sitemap must list every recipe page and hub, and must not list noindex tool pages."""
+    import re as _re
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    locs = set(_re.findall(r"<loc>([^<]+)</loc>", sm))
+    base = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        pid = page.parent.name
+        u = base + "r/%s/" % pid
+        h = page.read_text(encoding="utf-8")
+        try:
+            aliases = json.loads((ROOT / "audit" / "canonical-aliases.json").read_text(encoding="utf-8"))
+        except Exception:
+            aliases = {}
+        indexed = ('name="robots" content="noindex' not in h) and (pid not in aliases)
+        if indexed and u not in locs:
+            fails.append("sitemap: %s is missing" % u)
+    for sec in ("masry","helw","snacks","italy","faransi","lubnani","iraqi","turath","saudi","badayel","boaqy","hiyal","advertise"):
+        u = base + sec + "/"
+        if (ROOT / sec / "index.html").exists() and u not in locs:
+            fails.append("sitemap: hub %s is missing" % u)
+    for sec in ("search","mafdalat","andiaeh","planner","wheel","nafsi"):
+        u = base + sec + "/"
+        if u in locs:
+            fails.append("sitemap: noindex page %s is still listed" % u)
+    # a listed url must exist on disk
+    for u in locs:
+        rel = u[len(base):]
+        p2 = ROOT / rel / "index.html" if rel else ROOT / "index.html"
+        if not p2.exists():
+            fails.append("sitemap: %s does not exist" % u)
+
+
+def metagapscheck():
+    """Share tags and structured data must be complete on every page."""
+    import re as _re
+    for page in sorted(ROOT.rglob("*.html")):
+        h = page.read_text(encoding="utf-8")
+        for tag in ('name="twitter:card"', 'name="twitter:title"', 'name="twitter:description"', 'name="twitter:image"', 'property="og:title"', 'property="og:description"', 'property="og:image"'):
+            if tag not in h:
+                fails.append("meta: %s has no %s" % (page.relative_to(ROOT), tag))
+        if '"recipeCategory"' in h:
+            fails.append("meta: %s still carries recipeCategory" % page.relative_to(ROOT))
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    h1 = _re.search(r"<h1[^>]*>(.*?)</h1>", home, _re.S)
+    if h1 and 'class="sr-only"' not in h1.group(1):
+        fails.append("meta: the homepage h1 carries no real text")
+
+
+if __name__ == "__main__":
+    mode = "live" if "--live" in sys.argv else "local"
+    n = live() if mode == "live" else None
+    if mode == "local":
+        urls, ids = local()
+        ortho()
+        metacheck()
+        yieldcheck()
+        hubcheck()
+        datacheck()
+        numeralcheck()
+        ratiocheck()
+        liquidcheck()
+        stepqtycheck()
+        fitcheck()
+        withdrawncheck()
+        servescheck()
+        guardcheck()
+        guardintegrity()
+        countcheck()
+        canoncheck()
+        stepcountcheck()
+        punctcheck()
+        sitemapcheck()
+        metagapscheck()
+        linkcheck()
+        try:
+            import json as _j
+            _al = _j.loads((ROOT / "audit" / "canonical-aliases.json").read_text(encoding="utf-8"))
+        except Exception:
+            _al = {}
+        _pages = len(list((ROOT / "r").glob("*/index.html")))
+        print(f"local: {ids} recipes in data.js, {urls} sitemap urls, {_pages} recipe urls on disk")
+        for _pid, _v in _al.items():
+            warns.append("merged duplicate: r/%s is a live url whose canonical points at r/%s" % (_pid, _v["target"]))
+        if _pages != ids + len(_al):
+            fails.append("count: %d recipe urls on disk, expected %d data.js recipes + %d merged duplicates" % (_pages, ids, len(_al)))
+    else:
+        print(f"live: {n} urls fetched")
+    for w in warns[:10]:
+        print("warn:", w)
+    for f in fails[:40]:
+        print("FAIL:", f)
+    print(f"{mode} gate: {'FAIL' if fails else 'PASS'} ({len(fails)} failures)")
+    sys.exit(1 if fails else 0)
