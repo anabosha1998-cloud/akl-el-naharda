@@ -364,7 +364,7 @@
       var pre = document.getElementById('qfilter');
       if (pre) pre.remove();  // the pre-paint query filter; app.js filters for real from here on
       var q = norm(input.value);
-      if (!q && !cuisine && list.children.length) {
+      if (!q && !cuisine && list.children.length === R.length) {
         count.textContent = 'عدد الوصفات: ' + list.children.length;
         paintFavs();
         return;
