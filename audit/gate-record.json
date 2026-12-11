@@ -87,6 +87,7 @@
   "foul-medammes": true,
   "gambari-banieh": true,
   "gambari-thoum": true,
+  "gazar-mokhallal": true,
   "halawet-el-gazar": true,
   "halawet-el-matbaq": true,
   "hamam-kedab": true,
@@ -202,6 +203,7 @@
   "salat-zabadi-khiar": true,
   "salata-baladi": true,
   "salatet-ads": true,
+  "salsa-bayti": true,
   "samak-bouri": true,
   "samak-mousa-maqli": true,
   "samak-singari": true,
@@ -3738,6 +3740,54 @@
     {
      "key": "بقدونس",
      "src": "25 جم"
+    }
+   ]
+  },
+  "gazar-mokhallal": {
+   "rows": [
+    {
+     "key": "جزر",
+     "src": "2 كجم"
+    },
+    {
+     "key": "ميّة",
+     "src": "2 لتر"
+    },
+    {
+     "key": "خل أبيض",
+     "src": "2 كأس كبير"
+    },
+    {
+     "key": "ملح",
+     "src": "4 ملاعق كبيرة"
+    },
+    {
+     "key": "سكر أبيض",
+     "src": "ربع كأس كبير"
+    },
+    {
+     "key": "ثوم صحيح",
+     "src": "4 قطع كبيرة"
+    },
+    {
+     "key": "لورا",
+     "src": "3 ورقات"
+    },
+    {
+     "key": "كرفس",
+     "src": "4 أعواد"
+    },
+    {
+     "key": "بقدونس أخضر",
+     "src": "4 أعواد"
+    },
+    {
+     "key": "فلفل أحمر حار",
+     "src": "1 حبة"
+    },
+    {
+     "key": "فلفل أخضر حار",
+     "src": "1 حبة"
     }
    ]
   },
@@ -8573,6 +8623,34 @@
     }
    ]
   },
+  "salsa-bayti": {
+   "rows": [
+    {
+     "key": "طماطم ناضجة",
+     "src": "5 كجم"
+    },
+    {
+     "key": "ملح",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "زيت زيتون",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "ثوم",
+     "src": "2 فص"
+    },
+    {
+     "key": "فلفل أسود أو توابل مفضلة",
+     "src": "1 ملعقة صغيرة"
+    }
+   ]
+  },
   "samak-bouri": {
    "rows": [
     {
@@ -10008,11 +10086,11 @@
      "src": "1 ملعقة كبيرة"
     },
     {
-     "key": "كاكاو",
+     "key": "كاكاو الصوص",
      "src": "1 ملعقة كبيرة"
     },
     {
-     "key": "سكر (للوجه)",
+     "key": "سكر الصوص",
      "src": "1 ملعقة كبيرة"
     }
    ]
@@ -11418,6 +11496,10 @@
   "foul-medammes": 5,
   "gambari-banieh": 4,
   "gambari-thoum": 6,
+  "gazar-mokhallal": {
+   "serves": 12,
+   "basis": "المصدر بيقول 2 كجم جزر من غير عدد أفراد؛ 12 حصة متحسبين على برطمان عائلي"
+  },
   "halawet-el-gazar": 4,
   "halawet-el-matbaq": {
    "serves": 12,
@@ -11691,6 +11773,10 @@
   },
   "salata-baladi": 4,
   "salatet-ads": 4,
+  "salsa-bayti": {
+   "serves": 20,
+   "basis": "المصدر بيقول 5 كيلو طماطم للتخزين من غير عدد أفراد؛ 20 حصة متحسبين على 5 كجم طماطم بتطلع حوالي 3 لتر صلصة"
+  },
   "samak-bouri": 4,
   "samak-singari": 4,
   "saman-mashwi": 3,
