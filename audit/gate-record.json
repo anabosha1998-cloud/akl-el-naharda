@@ -22,6 +22,7 @@
   "basbousa-bil-laban-mubakhar": true,
   "basbousa-tamr": true,
   "basela-bel-gazar": true,
+  "bastorma-masry": true,
   "bat-bortoqan": true,
   "batarkh-samak": true,
   "batata-mishwiyya": true,
@@ -130,6 +131,7 @@
   "lobia-bil-lahma": true,
   "maamoul-tamar": true,
   "maftouqa": true,
+  "maghat-masry": true,
   "mahshi-basal": true,
   "mahshi-batenjan": true,
   "mahshi-felfel": true,
@@ -175,6 +177,7 @@
   "roz-bil-laban": true,
   "roz-moammar": true,
   "sable-murraba": true,
+  "sadd-el-hanak": true,
   "sahlab": true,
   "salat-bangar-tahina": true,
   "salat-koromb": true,
@@ -208,6 +211,7 @@
   "siniyet-goulash-bil-gibn": true,
   "siniyet-kousa-bil-ferakh": true,
   "siniyet-sardine": true,
+  "sinyet-bouri-servis": true,
   "sodoor-tasa": true,
   "sogok-bil-basal-wa-tamatim": true,
   "sogok-iskandarani": true,
@@ -1116,6 +1120,46 @@
     {
      "key": "مية أو مرق",
      "src": "كوب"
+    }
+   ]
+  },
+  "bastorma-masry": {
+   "rows": [
+    {
+     "key": "لحم عرق (فلتو أو أنتركوت)",
+     "src": "2 كجم"
+    },
+    {
+     "key": "ملح خشن",
+     "src": "1 كوب كبير"
+    },
+    {
+     "key": "حلبة مطحونة ناعم",
+     "src": "ثلاثة أرباع كوب"
+    },
+    {
+     "key": "ثوم مفروم ناعم جداً",
+     "src": "1 رأس"
+    },
+    {
+     "key": "بابريكا مدخنة أو عادية",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "كمون مطحون",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "كزبرة جافة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "شطة حارة",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "ميّة دافية",
+     "src": "حسب الحاجة"
     }
    ]
   },
@@ -5691,6 +5735,30 @@
     }
    ]
   },
+  "maghat-masry": {
+   "rows": [
+    {
+     "key": "بودرة مغات",
+     "src": "4 ملاعق كبيرة"
+    },
+    {
+     "key": "سمن بلدي",
+     "src": "4 ملاعق كبيرة"
+    },
+    {
+     "key": "ميّة مغلية أو لبن",
+     "src": "4 أكواب"
+    },
+    {
+     "key": "سكر أو عسل أبيض",
+     "src": "3 لـ 4 ملاعق كبيرة"
+    },
+    {
+     "key": "سمسم محمص وفول سوداني مجروش وجوز هند وزبيب",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "mahshi-basal": {
    "rows": [
     {
@@ -7447,6 +7515,38 @@
     }
    ]
   },
+  "sadd-el-hanak": {
+   "rows": [
+    {
+     "key": "دقيق أبيض منخول",
+     "src": "1 كوب"
+    },
+    {
+     "key": "سمن بلدي",
+     "src": "3 لـ 4 ملاعق كبيرة"
+    },
+    {
+     "key": "سكر أبيض",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ميّة أو لبن سخن",
+     "src": "1 كوب ونصف"
+    },
+    {
+     "key": "فانيليا سائلة أو رشة قرفة",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "ليمونة صغيرة",
+     "src": "عصير نصف"
+    },
+    {
+     "key": "مكسرات أو فول سوداني أو جوز هند أو سمسم محمص",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "sahlab": {
    "rows": [
     {
@@ -8796,6 +8896,62 @@
     {
      "key": "مية",
      "src": "½ كوب"
+    }
+   ]
+  },
+  "sinyet-bouri-servis": {
+   "rows": [
+    {
+     "key": "سمك بوري طازة كبير",
+     "src": "3 لـ 4 حبات"
+    },
+    {
+     "key": "بطاطس متوسطة شرائح دائرية سميكة",
+     "src": "3 حبات"
+    },
+    {
+     "key": "طماطم شرائح دائرية",
+     "src": "2 حبة"
+    },
+    {
+     "key": "بصل شرائح دائرية",
+     "src": "3 حبات"
+    },
+    {
+     "key": "ثوم مهروس ناعم",
+     "src": "1 رأس"
+    },
+    {
+     "key": "فلفل أخضر وأحمر حار مفروم ناعم",
+     "src": "2 قرن"
+    },
+    {
+     "key": "كمون مطحون",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "كزبرة جافة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "ملح وفلفل أسود",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "ليمون معصور",
+     "src": "3 حبات"
+    },
+    {
+     "key": "زيت نباتي أو زيت زيتون",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "ميّة سخنة",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "شرائح ليمون وفلفل أخضر صحيح",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -10154,6 +10310,10 @@
    "serves": 4,
    "basis": "نصف كيلو بسلة خضراء وربع كيلو جزر في مصدر فيتو، والمصدر ما بيقولش عدد الأفراد"
   },
+  "bastorma-masry": {
+   "serves": 10,
+   "basis": "المصدر بيكتب الحصة 50 لـ 70 جم والعرق يكفي عدة وجبات؛ 2 كجم ÷ 60 جم = حوالي 10 حصص"
+  },
   "bat-bortoqan": {
    "serves": 4,
    "basis": "بطة كاملة واحدة في مصدر أنا حوا، والمصدر ما بيقولش عدد الأفراد"
@@ -10341,6 +10501,10 @@
    "serves": 15,
    "basis": "المصدر بيقول الكمية برطمانان كبيران؛ 15 حصة متحسبين على ملعقتين للفرد"
   },
+  "maghat-masry": {
+   "serves": 4,
+   "basis": "المصدر بيقول تكفي 4 أفراد"
+  },
   "mahshi-basal": 6,
   "mahshi-batenjan": {
    "serves": 4,
@@ -10443,6 +10607,10 @@
   "roz-bil-laban": 6,
   "roz-moammar": 6,
   "sable-murraba": 4,
+  "sadd-el-hanak": {
+   "serves": 4,
+   "basis": "المصدر بيقول تكفي 4 أفراد"
+  },
   "sahlab": 3,
   "salat-bangar-tahina": 3,
   "salat-koromb": 4,
@@ -10493,6 +10661,10 @@
   "siniyet-goulash-bil-gibn": 6,
   "siniyet-kousa-bil-ferakh": 4,
   "siniyet-sardine": 5,
+  "sinyet-bouri-servis": {
+   "serves": 6,
+   "basis": "المصدر بيقول صينية عائلية تكفي 6 أفراد"
+  },
   "sodoor-tasa": 4,
   "sogok-bil-basal-wa-tamatim": 6,
   "sogok-iskandarani": {
