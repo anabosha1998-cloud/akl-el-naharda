@@ -262,7 +262,6 @@
   "sinyet-batates-khodaar": true,
   "sinyet-bouri-servis": true,
   "sodoor-tasa": true,
-  "sogok-bil-basal-wa-tamatim": true,
   "sogok-iskandarani": true,
   "spanakh-lahma": true,
   "sponge-cake-no-eggs": true,
@@ -302,7 +301,8 @@
   "zarb-bedawi": true,
   "zaytoun-mashwi-mokhallal": true,
   "zaytoun-mokhallal-bet": true,
-  "roz-maamar-hadeq": true
+  "roz-maamar-hadeq": true,
+  "sogok-bil-basal-wa-tamatim": true
  },
  "qty": {
   "aish-shawarma": {
@@ -11241,54 +11241,6 @@
     }
    ]
   },
-  "sogok-bil-basal-wa-tamatim": {
-   "rows": [
-    {
-     "key": "سجق",
-     "src": "ثلاثة أرباع كيلو (750 جم)"
-    },
-    {
-     "key": "بصل",
-     "src": "1 ثمرة"
-    },
-    {
-     "key": "طماطم",
-     "src": "1 ثمرة"
-    },
-    {
-     "key": "فلفل رومي",
-     "src": "1 ثمرة"
-    },
-    {
-     "key": "فلفل أخضر حار",
-     "src": "1 ثمرة"
-    },
-    {
-     "key": "ثوم",
-     "src": "3 فصوص"
-    },
-    {
-     "key": "زيت",
-     "src": "2 ملعقة كبيرة (30 مل)"
-    },
-    {
-     "key": "ورق غار",
-     "src": "2 ورقة"
-    },
-    {
-     "key": "بهارات سبعة",
-     "src": "نصف ملعقة صغيرة (2.5 جم)"
-    },
-    {
-     "key": "كمون",
-     "src": "ربع ملعقة صغيرة (1.25 جم)"
-    },
-    {
-     "key": "ملح وفلفل",
-     "src": "حسب الرغبة"
-    }
-   ]
-  },
   "sogok-iskandarani": {
    "rows": [
     {
@@ -13076,6 +13028,54 @@
      "src": "حسب الرغبة"
     }
    ]
+  },
+  "sogok-bil-basal-wa-tamatim": {
+   "rows": [
+    {
+     "key": "سجق",
+     "src": "ثلاثة أرباع كيلو (750 جم)"
+    },
+    {
+     "key": "بصل",
+     "src": "1 ثمرة"
+    },
+    {
+     "key": "طماطم",
+     "src": "1 ثمرة"
+    },
+    {
+     "key": "فلفل رومي",
+     "src": "1 ثمرة"
+    },
+    {
+     "key": "فلفل أخضر حار",
+     "src": "1 ثمرة"
+    },
+    {
+     "key": "ثوم",
+     "src": "3 فصوص"
+    },
+    {
+     "key": "زيت",
+     "src": "2 ملعقة كبيرة (30 مل)"
+    },
+    {
+     "key": "ورق غار",
+     "src": "2 ورقة"
+    },
+    {
+     "key": "بهارات سبعة",
+     "src": "نصف ملعقة صغيرة (2.5 جم)"
+    },
+    {
+     "key": "كمون",
+     "src": "ربع ملعقة صغيرة (1.25 جم)"
+    },
+    {
+     "key": "ملح وفلفل",
+     "src": "حسب الرغبة"
+    }
+   ]
   }
  },
  "serves": {
@@ -13664,7 +13664,6 @@
    "basis": "المصدر بيقول صينية عائلية تكفي 6 أفراد"
   },
   "sodoor-tasa": 4,
-  "sogok-bil-basal-wa-tamatim": 6,
   "sogok-iskandarani": {
    "serves": 4,
    "basis": "نصف كيلو سجق بلدي في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
@@ -13773,7 +13772,8 @@
   "roz-maamar-hadeq": {
    "serves": 6,
    "basis": "المصدر: طاجن فخار عائلي يكفي 5 لـ 6 أفراد"
-  }
+  },
+  "sogok-bil-basal-wa-tamatim": 6
  },
  "withdrawn": [
   "fatir-meshaltet",
