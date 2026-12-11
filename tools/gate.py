@@ -437,6 +437,10 @@ QBASE = {"كيلو": ("g", 1000), "جم": ("g", 1), "لتر": ("ml", 1000), "م�
         "حبة": ("n", 1), "بصلة": ("n", 1), "فص": ("n", 1), "مثلث": ("n", 1), "حزمة": ("n", 1), "رأس": ("n", 1)}
 
 
+def dig(s):
+    return "".join(str(AR_DIG.index(c)) if c in AR_DIG else c for c in s)
+
+
 def qparse(text):
     """quantity string -> (base unit family, amount) or None."""
     t = text.strip()
@@ -490,7 +494,9 @@ def ratiocheck():
         ours = [(" ".join(re.sub(r"<[^>]+>", "", q).split()), " ".join(re.sub(r"<[^>]+>", "", n).split())) for q, n in rows]
         ratios = []
         for r in entry["rows"]:
-            hit = next(((q, n) for q, n in ours if r["key"] in n), None)
+            # digits are compared in ASCII on both sides: fix_numerals.py rewrites the page to ASCII,
+            # so a source row written in Arabic-Indic digits must still match its ingredient
+            hit = next(((q, n) for q, n in ours if dig(r["key"]) in dig(n)), None)
             if not hit:
                 fails.append(f"{slug}: source row «{r['key']}» has no ingredient on the page")
                 continue

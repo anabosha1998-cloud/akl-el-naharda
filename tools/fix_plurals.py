@@ -20,7 +20,7 @@ PLURAL = {"وصفة": "وصفات", "مكوّن": "مكوّنات", "مكون": 
 SINGULAR = {"وصفات": "وصفة", "مكوّنات": "مكوّن", "مكونات": "مكون", "دقائق": "دقيقة", "أفراد": "فرد",
             "وصفتين": "وصفة", "مكوّنين": "مكوّن", "دقيقتين": "دقيقة", "فردين": "فرد"}
 FORMS = list(PLURAL) + list(SINGULAR)
-PAT = re.compile(r"(?<![\d\u0660-\u0669\-\u2013])(\d+)(\s*)(" + "|".join(sorted(FORMS, key=len, reverse=True)) + r")(?![\u0600-\u06FF])")
+PAT = re.compile(r"(?<![\d\u0660-\u0669\-\u2013])(\d+)(\s*)(" + "|".join(sorted(FORMS, key=len, reverse=True)) + r")(?![\u0621-\u064A])")
 CHIP = re.compile(r"(<b><bdi>)([\d\u0660-\u0669]+)(</bdi></b><span>)(" + "|".join(sorted(FORMS, key=len, reverse=True)) + r")(</span>)")
 AR = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"
 
