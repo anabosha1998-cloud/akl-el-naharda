@@ -42,7 +42,7 @@
  "kousa-bechamel": "corrected",
  "makarona-lahma": "corrected",
  "batates-maqlia-mtabla": "verified",
- "eish-shamsi": "rebuilt 1:1 from supermama (كوب 150 جم دقيق + كوب ميّة مغلية + رشة ملح لعجينة الخميرة، كيلو دقيق، 2 كوب ميّة دافية، 2 كوب ردة، ربع كوب خميرة العيش الشمسي، 2 م.ص خميرة فورية، 6 أفراد). Source error logged: supermama states 180 دقيقة while its own steps need 24 ساعة + 3 + 3 + ساعة ونص + خبيز, so the time chip carries the sum of its steps (1950) and a tip says the starter needs a day",
+ "eish-shamsi": "rebuilt 1:1 from supermama (كوب 150 جم دقيق + كوب ميّة مغلية + رشة ملح لعجينة الخميرة، كيلو دقيق، 2 كوب ميّة دافية، 2 كوب ردة، ربع كوب خميرة العيش الشمسي، 2 م.ص خميرة فورية، 6 أفراد). Source error logged: supermama states 180 دقيقة while its own steps need 24 ساعة للخميرة + 3 + 3 + ساعة ونص + خبيز. The time chip is 510 دقيقة, the sum of the source steps after the starter; the 24-hour ferment is a wait, not cooking, so it lives in the steps and the tip and the chip excludes it",
  "fatayer-sabanekh": "verified, note logged",
  "focaccia": "corrected",
  "koshari": "corrected",
@@ -55,7 +55,7 @@
  "popcorn-chicken": "corrected",
  "nagets-dajaj": "corrected",
  "shibsi-bayti": "corrected",
- "bolti-maqli": "corrected",
+ "bolti-maqli": "verified: rows 1:1 with cairo24 (كيلو بلطي، كوب دقيق، نص كوب نشا، بابريكا، ليمون، ملح وفلفل، زيت). Source states no servings; 4 derived from its whole kilo of fish",
  "foul-bel-zait": "corrected",
  "baba-ghanoug": "corrected",
  "daqqa-tahini": "corrected",
@@ -71,7 +71,7 @@
  "batates-mahshiya": "corrected",
  "kofta-hati": "corrected",
  "shorbet-ads": "rebuilt 1:1 from cairo24 (كوب عدس، 4 أكواب مرق)",
- "fasolia-khadra": "rebuilt 1:1 from cairo24 فاطمة أبو حاتي",
+ "fasolia-khadra": "verified: 9 rows 1:1 with cairo24 فاطمة أبو حاتي (نصف كيلو فاصوليا، نصف كيلو عصير طماطم، سمن، سكر، كمون، كوب ميّة مغلية). Source states no servings; 4 derived from its half kilo of beans",
  "fasolia-bayda": "rebuilt 1:1 from lahloba (كوب فاصوليا جافة، كوب طماطم مهروسة)",
  "eggplant-khal-w-toum": "rebuilt 1:1 from supermama (500 جم باذنجان، 60 مل خل)",
  "basara": "rebuilt 1:1 from elbalad (دعاء السمنودي)",
@@ -114,5 +114,8 @@
  "beid-basturma": "verified",
  "farkha-mashwiya": "verified",
  "khabeisa": "verified",
- "shorbet-lisan": "corrected"
+ "shorbet-lisan": "corrected",
+ "ashura": "verified: 6 rows 1:1 with cairo24 (نجلاء الشرشابي: كوبان قمح، 2 لتر ميّة، سكر، 3 م.ك نشا، نصف كوب ميّة باردة، زبيب أو مكسرات). Source states no servings; 8 derived from its two cups of wheat",
+ "fatta-khal-toum": "corrected: the page carried 2 كوب عصير طماطم مركز against the source لتر عصير طماطم, and a صلصة طماطم row the source never lists; both fixed to the source (1 لتر، والصلصة اتشالت). 11 rows + the سلق aromatics the source gives inside its steps. Source states no servings; 6 derived from its kilo of meat and half kilo of rice",
+ "kofta-mashwiya": "verified: 10 rows 1:1 with cairo24 (كيلو لحم، 2 بصلة مبشورة، بقسماط، ملح، فلفل، بهارات، قرفة، بابريكا، بقدونس، لية اختياري). Source states no servings; 4 derived from its kilo of minced meat"
 }
