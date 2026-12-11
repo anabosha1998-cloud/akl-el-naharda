@@ -36,7 +36,8 @@ def wanted(n, word):
     if n == 1:
         return base
     if n == 2:
-        return base                      # 2 فرد: the numeral is already on screen (ChatGPT review 11 Dec)
+        # the dual is a choice, not a rule: leave «2 فردين» alone, never rewrite it back to «2 فرد»
+        return word if word in DUAL.values() else base
     if 3 <= n <= 10:
         return PLURAL[base]
     return base
