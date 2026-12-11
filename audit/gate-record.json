@@ -11,6 +11,7 @@
   "ashura": true,
   "azizia-damietta": true,
   "baba-ghanoug": true,
+  "baladi-bread": true,
   "bamia": true,
   "bamia-bil-toum": true,
   "bamia-wika": true,
@@ -70,6 +71,7 @@
   "fattet-kawareh": true,
   "fattet-maqadem": true,
   "feteer-khafif": true,
+  "fino-bread": true,
   "focaccia": true,
   "foul-bel-zait": true,
   "foul-medammes": true,
@@ -111,8 +113,10 @@
   "kousa-mahshi": true,
   "kouskousi-bil-lahma": true,
   "kunafa-cupcake": true,
+  "kunafa-mango": true,
   "lafaif-batenjan-lahma": true,
   "layali-lubnan": true,
+  "left-mekhalel": true,
   "lobia-bil-lahma": true,
   "maamoul-tamar": true,
   "maftouqa": true,
@@ -166,6 +170,7 @@
   "salat-makarona-mayonnaise": true,
   "salat-zabadi-khiar": true,
   "salata-baladi": true,
+  "salatet-ads": true,
   "samak-bouri": true,
   "samak-mousa-maqli": true,
   "samak-singari": true,
@@ -656,6 +661,38 @@
     },
     {
      "key": "ملح",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "baladi-bread": {
+   "rows": [
+    {
+     "key": "دقيق قمح كامل (سن)",
+     "src": "4 أكواب"
+    },
+    {
+     "key": "خميرة فورية",
+     "src": "1 معلقة كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "1 معلقة صغيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "1 معلقة صغيرة"
+    },
+    {
+     "key": "ميّة دافية",
+     "src": "1 كوب ونص"
+    },
+    {
+     "key": "زيت زيتون",
+     "src": "1 معلقة كبيرة"
+    },
+    {
+     "key": "ردة (نخالة)",
      "src": "حسب الرغبة"
     }
    ]
@@ -3088,6 +3125,42 @@
     }
    ]
   },
+  "fino-bread": {
+   "rows": [
+    {
+     "key": "دقيق",
+     "src": "4 أكواب"
+    },
+    {
+     "key": "خميرة فورية",
+     "src": "1 معلقة كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "2 معلقة كبيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "1 معلقة صغيرة"
+    },
+    {
+     "key": "لبن دافي",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ميّة دافية",
+     "src": "نص كوب"
+    },
+    {
+     "key": "زيت أو زبدة سايحة",
+     "src": "3 معلقة كبيرة"
+    },
+    {
+     "key": "بيضة",
+     "src": "1"
+    }
+   ]
+  },
   "focaccia": {
    "rows": [
     {
@@ -4788,6 +4861,50 @@
     }
    ]
   },
+  "kunafa-mango": {
+   "rows": [
+    {
+     "key": "كنافة مجمدة (سنبلة)",
+     "src": "500 جرام"
+    },
+    {
+     "key": "سمن سايح",
+     "src": "150 جرام"
+    },
+    {
+     "key": "سكر بودرة",
+     "src": "2 معلقة كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ميّة",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ليمون",
+     "src": "عصرة"
+    },
+    {
+     "key": "كريمة خفق ساقعة",
+     "src": "2 كوب"
+    },
+    {
+     "key": "لبن مثلّج أو عصير مانجا ثقيل",
+     "src": "100 مل"
+    },
+    {
+     "key": "قشطة",
+     "src": "1 علبة"
+    },
+    {
+     "key": "مانجا",
+     "src": "3 لـ 4 حبات"
+    }
+   ]
+  },
   "lafaif-batenjan-lahma": {
    "rows": [
     {
@@ -4901,6 +5018,46 @@
     {
      "key": "فستق حلبي مجروش",
      "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "left-mekhalel": {
+   "rows": [
+    {
+     "key": "لفت صغير متماسك مقشر ومقطع أصابع",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "شمندر (بنجر) متوسط مقشر ومقطع شرايح",
+     "src": "1"
+    },
+    {
+     "key": "ثوم مقشرة",
+     "src": "4 فصوص"
+    },
+    {
+     "key": "ميّة فلتر أو مغلية ومبردة",
+     "src": "1 لتر"
+    },
+    {
+     "key": "ملح مخلل أو ملح خشن من غير يود",
+     "src": "1 معلقة كبيرة"
+    },
+    {
+     "key": "خل أبيض",
+     "src": "1 معلقة كبيرة"
+    },
+    {
+     "key": "حبهان",
+     "src": "5 حبات"
+    },
+    {
+     "key": "حبة البركة",
+     "src": "نص معلقة صغيرة"
+    },
+    {
+     "key": "لورا",
+     "src": "1 ورقة"
     }
    ]
   },
@@ -6917,6 +7074,46 @@
     {
      "key": "كمون",
      "src": "نص معلقة صغيرة"
+    },
+    {
+     "key": "ملح وفلفل",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "salatet-ads": {
+   "rows": [
+    {
+     "key": "عدس بني مغسول",
+     "src": "1 كوب"
+    },
+    {
+     "key": "خيارة مقطعة مكعبات",
+     "src": "1"
+    },
+    {
+     "key": "طماطم مقطعة مكعبات",
+     "src": "2"
+    },
+    {
+     "key": "بصلة حمرا مفرومة",
+     "src": "نص"
+    },
+    {
+     "key": "بقدونس مفروم",
+     "src": "نص كوب"
+    },
+    {
+     "key": "زيت زيتون",
+     "src": "2 معلقة كبيرة"
+    },
+    {
+     "key": "ليمونة",
+     "src": "عصير 1"
+    },
+    {
+     "key": "كمون",
+     "src": "1 معلقة صغيرة"
     },
     {
      "key": "ملح وفلفل",
@@ -9158,6 +9355,7 @@
   },
   "azizia-damietta": 8,
   "baba-ghanoug": 4,
+  "baladi-bread": 8,
   "bamia": 5,
   "bamia-bil-toum": 4,
   "bamia-wika": 6,
@@ -9234,6 +9432,7 @@
   "fattet-kawareh": 4,
   "fattet-maqadem": 6,
   "feteer-khafif": 6,
+  "fino-bread": 10,
   "focaccia": 8,
   "foul-bel-zait": 6,
   "foul-medammes": 5,
@@ -9304,8 +9503,13 @@
   "kousa-mahshi": 6,
   "kouskousi-bil-lahma": 6,
   "kunafa-cupcake": 6,
+  "kunafa-mango": 10,
   "lafaif-batenjan-lahma": 4,
   "layali-lubnan": 8,
+  "left-mekhalel": {
+   "serves": 10,
+   "basis": "المصدر بيقول الكمية برطمان 1 لتر؛ 10 حصص متحسبين على الكمية"
+  },
   "lobia-bil-lahma": 5,
   "maamoul-tamar": {
    "serves": 10,
@@ -9422,6 +9626,7 @@
    "basis": "كوب لبن زبادي و3 حبات خيار في المصدر، والمصدر ما بيقولش عدد الأفراد"
   },
   "salata-baladi": 4,
+  "salatet-ads": 4,
   "samak-bouri": 4,
   "samak-singari": 4,
   "saman-mashwi": 3,
