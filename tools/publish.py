@@ -25,7 +25,7 @@ tt = subprocess.run(["node", str(ROOT / "tools/test_plan_allocate.js")], capture
 print(tt.stdout.strip().splitlines()[-1] if tt.stdout.strip() else tt.stderr[-200:])
 if tt.returncode != 0:
     sys.exit("plan-allocate tests FAILED, nothing pushed")
-for step in ("meal_tags.py", "hubsync.py", "fix_plurals.py", "fix_numerals.py", "fix_alias_recipe.py", "fix_section.py", "fix_breadcrumb.py", "fix_keywords_section.py", "fix_keywords.py", "fix_twitter.py", "planlist.py", "deploy_docs.py"):
+for step in ("meal_tags.py", "hubsync.py", "fix_plurals.py", "fix_numerals.py", "fix_alias_recipe.py", "fix_section.py", "fix_breadcrumb.py", "fix_keywords_section.py", "fix_keywords.py", "fix_twitter.py", "planlist.py", "fix_ingsub.py", "homefix.py", "deploy_docs.py"):
     r2 = subprocess.run([sys.executable, str(ROOT / "tools" / step)], capture_output=True, text=True, cwd=str(ROOT))
     print(r2.stdout.strip() or r2.stderr.strip()[-200:])
     if r2.returncode != 0:

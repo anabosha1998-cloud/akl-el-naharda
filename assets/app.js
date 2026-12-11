@@ -75,10 +75,13 @@
   }, true);
 
   /* ---------- قائمة المشتريات ---------- */
+  // an ingredient is either a plain string or a [quantity, name] pair; a pair must read
+  // as "quantity name" everywhere it is shown or copied, never "quantity,name"
+  function ingText(n) { return Array.isArray(n) ? n.join(' ') : String(n); }
   function shopList(id) {
     var r = byId[id]; if (!r) return;
     var lines = ['🛒 قائمة مشتريات: ' + r.t, 'لـ ' + serveTxt(r.serves), ''];
-    r.ings.forEach(function (n) { lines.push('• ' + n); });
+    r.ings.forEach(function (n) { lines.push('• ' + ingText(n)); });
     lines.push('', 'من موقع ناكل إيه النهاردة');
     var text = lines.join('\n');
     var copied = 'قائمة المشتريات اتنسخت ✓';
@@ -389,7 +392,7 @@
       var out = R.filter(function (r) {
         if (cuisine && r.c !== cuisine) return false;
         if (!q) return true;
-        var hay = norm(r.t + ' ' + r.cname + ' ' + r.ings.join(' ') + ' ' + (r.tags || []).join(' '));
+        var hay = norm(r.t + ' ' + r.cname + ' ' + r.ings.map(ingText).join(' ') + ' ' + (r.tags || []).join(' '));
         return hay.indexOf(q) > -1;
       });
     list.innerHTML = '';
