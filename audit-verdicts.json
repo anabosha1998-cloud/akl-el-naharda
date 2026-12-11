@@ -41,7 +41,7 @@
  "hommos-sham": "verified",
  "kousa-bechamel": "corrected",
  "makarona-lahma": "corrected",
- "batates-maqlia-mtabla": "corrected",
+ "batates-maqlia-mtabla": "verified",
  "eish-shamsi": "corrected",
  "fatayer-sabanekh": "verified, note logged",
  "focaccia": "corrected",
@@ -112,5 +112,6 @@
  "kabed": "rebuilt 1:1 from tableya (Nuba House method: 200 جم دقيق، 400 جم ميّة، 5 جم ملح). The page was a yeasted corn-flour bread under the same name; the documented كابد is an unleavened wheat batter bread, so the title is now كابد نوبي مسطّح",
  "lobia-bil-lahma": "new page 11 Dec, built 1:1 from supermama (3 أكواب ميّة، ربع كيلو لوبيا، نص كيلو لحم، 5 أشخاص، 90 دقيقة); replaces the slot freed by taking رقاق صعيدي down",
  "beid-basturma": "verified",
- "farkha-mashwiya": "verified"
+ "farkha-mashwiya": "verified",
+ "khabeisa": "verified"
 }
