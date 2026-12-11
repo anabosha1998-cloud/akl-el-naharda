@@ -51,6 +51,7 @@
   "biscuit-batata": true,
   "biscuit-chocolate": true,
   "biscuit-oats": true,
+  "bodret-toum-basal": true,
   "bolti-maqli": true,
   "bolti-mashwi-bil-rada": true,
   "broasted-fil-forn": true,
@@ -61,6 +62,7 @@
   "cake-moz-bil-shofan": true,
   "cake-tamr": true,
   "cake-zabadi": true,
+  "cake-zabib": true,
   "chicken-mushroom-cream": true,
   "cookies-chocolate-chips": true,
   "creme-caramel": true,
@@ -297,12 +299,11 @@
   "warak-enab": true,
   "warak-enab-kawareh": true,
   "wizza-mashwiya": true,
+  "zabib-bayti": true,
   "zalabya": true,
   "zarb-bedawi": true,
   "zaytoun-mashwi-mokhallal": true,
-  "zaytoun-mokhallal-bet": true,
-  "roz-maamar-hadeq": true,
-  "sogok-bil-basal-wa-tamatim": true
+  "zaytoun-mokhallal-bet": true
  },
  "qty": {
   "aish-shawarma": {
@@ -2141,6 +2142,22 @@
     }
    ]
   },
+  "bodret-toum-basal": {
+   "rows": [
+    {
+     "key": "ثوم طازج",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "بصل",
+     "src": "2 كيلو"
+    },
+    {
+     "key": "نشا الذرة أو أرز مطحون",
+     "src": "1 ملعقة صغيرة"
+    }
+   ]
+  },
   "bolti-maqli": {
    "rows": [
     {
@@ -2626,6 +2643,54 @@
     {
      "key": "ملح",
      "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "cake-zabib": {
+   "rows": [
+    {
+     "key": "دقيق أبيض",
+     "src": "2 كوب"
+    },
+    {
+     "key": "بيكنج بودر",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "رشة"
+    },
+    {
+     "key": "زبيب أسود أو ذهبي",
+     "src": "1 كوب"
+    },
+    {
+     "key": "دقيق إضافي",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "زبدة طرية",
+     "src": "ثلاثة أرباع كوب"
+    },
+    {
+     "key": "سكر أبيض ناعم",
+     "src": "1 كوب"
+    },
+    {
+     "key": "بيض طازج",
+     "src": "3 حبات"
+    },
+    {
+     "key": "حليب سائل أو لبن رايب",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "فانيليا أو بشر قشر ليمون",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "خل أبيض",
+     "src": "1 ملعقة صغيرة"
     }
    ]
   },
@@ -12813,6 +12878,30 @@
     }
    ]
   },
+  "zabib-bayti": {
+   "rows": [
+    {
+     "key": "عنب طازج متماسك",
+     "src": "3 كيلو"
+    },
+    {
+     "key": "ميّة نقية",
+     "src": "2 لتر"
+    },
+    {
+     "key": "زبدة أو زيت زيتون",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "بيكربونات الصوديوم",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "عصير ليمون",
+     "src": "1 ملعقة كبيرة"
+    }
+   ]
+  },
   "zalabya": {
    "rows": [
     {
@@ -12988,94 +13077,6 @@
      "src": "3 ملاعق كبيرة"
     }
    ]
-  },
-  "roz-maamar-hadeq": {
-   "rows": [
-    {
-     "key": "أرز مصري",
-     "src": "2 كوب"
-    },
-    {
-     "key": "حليب كامل الدسم",
-     "src": "3 أكواب"
-    },
-    {
-     "key": "شوربة لحم أو فراخ",
-     "src": "1 كوب"
-    },
-    {
-     "key": "سمن بلدي",
-     "src": "3 ملاعق كبيرة"
-    },
-    {
-     "key": "قشطة بلدي",
-     "src": "3 ملاعق كبيرة"
-    },
-    {
-     "key": "ملح",
-     "src": "1 ملعقة صغيرة ونصف"
-    },
-    {
-     "key": "فلفل أسود",
-     "src": "نصف ملعقة صغيرة"
-    },
-    {
-     "key": "سكر",
-     "src": "رشة"
-    },
-    {
-     "key": "قطع لحم مسلوق أو فراخ",
-     "src": "حسب الرغبة"
-    }
-   ]
-  },
-  "sogok-bil-basal-wa-tamatim": {
-   "rows": [
-    {
-     "key": "سجق",
-     "src": "ثلاثة أرباع كيلو (750 جم)"
-    },
-    {
-     "key": "بصل",
-     "src": "1 ثمرة"
-    },
-    {
-     "key": "طماطم",
-     "src": "1 ثمرة"
-    },
-    {
-     "key": "فلفل رومي",
-     "src": "1 ثمرة"
-    },
-    {
-     "key": "فلفل أخضر حار",
-     "src": "1 ثمرة"
-    },
-    {
-     "key": "ثوم",
-     "src": "3 فصوص"
-    },
-    {
-     "key": "زيت",
-     "src": "2 ملعقة كبيرة (30 مل)"
-    },
-    {
-     "key": "ورق غار",
-     "src": "2 ورقة"
-    },
-    {
-     "key": "بهارات سبعة",
-     "src": "نصف ملعقة صغيرة (2.5 جم)"
-    },
-    {
-     "key": "كمون",
-     "src": "ربع ملعقة صغيرة (1.25 جم)"
-    },
-    {
-     "key": "ملح وفلفل",
-     "src": "حسب الرغبة"
-    }
-   ]
   }
  },
  "serves": {
@@ -13179,6 +13180,10 @@
   },
   "biscuit-chocolate": 8,
   "biscuit-oats": 4,
+  "bodret-toum-basal": {
+   "serves": 30,
+   "basis": "المصدر: كل كيلو ثوم ينتج 200-250 جرام بودرة وكل 2 كيلو بصل ينتج 200 جرام؛ 30 حصة متحسبين من الكمية"
+  },
   "bolti-maqli": {
    "serves": 4,
    "basis": "كيلو سمك بلطي كامل في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
@@ -13192,6 +13197,10 @@
   "cake-moz-bil-shofan": 10,
   "cake-tamr": 8,
   "cake-zabadi": 8,
+  "cake-zabib": {
+   "serves": 6,
+   "basis": "المصدر: الكمية تكفي عائلة من 6 لـ 8 أفراد"
+  },
   "chicken-mushroom-cream": 2,
   "cookies-chocolate-chips": 6,
   "creme-caramel": 8,
@@ -13759,6 +13768,10 @@
    "basis": "المصدر قال Servings 4"
   },
   "wizza-mashwiya": 10,
+  "zabib-bayti": {
+   "serves": 40,
+   "basis": "المصدر: 3 كيلو عنب ينتج حوالي 1 كيلو زبيب؛ 40 حصة متحسبين من الكمية"
+  },
   "zalabya": 8,
   "zarb-bedawi": 8,
   "zaytoun-mashwi-mokhallal": {
@@ -13768,12 +13781,7 @@
   "zaytoun-mokhallal-bet": {
    "serves": 24,
    "basis": "المصدر: الكمية برطمانين كبيرين 3 لتر لكل واحد؛ 24 حصة متحسبين من الكمية"
-  },
-  "roz-maamar-hadeq": {
-   "serves": 6,
-   "basis": "المصدر: طاجن فخار عائلي يكفي 5 لـ 6 أفراد"
-  },
-  "sogok-bil-basal-wa-tamatim": 6
+  }
  },
  "withdrawn": [
   "fatir-meshaltet",
