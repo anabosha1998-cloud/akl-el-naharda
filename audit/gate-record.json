@@ -124,6 +124,7 @@
   "khabeisa": true,
   "khad-el-gamil": true,
   "kharshof-bechamel": true,
+  "kheyar-mokhallal": true,
   "khoshaf": true,
   "kishk-mazia": true,
   "kobeba-bulgur": true,
@@ -146,6 +147,7 @@
   "kousa-lahma-tahina": true,
   "kousa-mahshi": true,
   "kouskousi-bil-lahma": true,
+  "kromb-mokhallal": true,
   "kunafa-cupcake": true,
   "kunafa-mango": true,
   "labaniya-bikaraa": true,
@@ -229,6 +231,7 @@
   "sayyadiya": true,
   "sebiit-maqli": true,
   "shakshuka": true,
+  "shatta-masry": true,
   "shawarma-firakh": true,
   "shawarma-lahma-masry": true,
   "shibsi-bayti": true,
@@ -287,7 +290,8 @@
   "wizza-mashwiya": true,
   "zalabya": true,
   "zarb-bedawi": true,
-  "zaytoun-mashwi-mokhallal": true
+  "zaytoun-mashwi-mokhallal": true,
+  "zaytoun-mokhallal-bet": true
  },
  "qty": {
   "aish-shawarma": {
@@ -5342,6 +5346,42 @@
     }
    ]
   },
+  "kheyar-mokhallal": {
+   "rows": [
+    {
+     "key": "خيار صغير",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "ثوم صحيح مقشر",
+     "src": "4 فصوص"
+    },
+    {
+     "key": "فلفل حار",
+     "src": "2 حبة"
+    },
+    {
+     "key": "نعناع طازج أو كرفس",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "ميّة مغلية ومبردة",
+     "src": "4 أكواب"
+    },
+    {
+     "key": "ملح خشن بحري",
+     "src": "4 ملاعق كبيرة"
+    },
+    {
+     "key": "خل أبيض",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر أبيض",
+     "src": "نصف ملعقة صغيرة"
+    }
+   ]
+  },
   "khoshaf": {
    "rows": [
     {
@@ -6391,6 +6431,50 @@
     {
      "key": "ماء مغلي",
      "src": "1 لتر"
+    }
+   ]
+  },
+  "kromb-mokhallal": {
+   "rows": [
+    {
+     "key": "ملفوف متوسط",
+     "src": "1 حبة"
+    },
+    {
+     "key": "شمندر صغير",
+     "src": "1 حبة"
+    },
+    {
+     "key": "جزر",
+     "src": "2 حبة"
+    },
+    {
+     "key": "ثوم",
+     "src": "4 فصوص"
+    },
+    {
+     "key": "فلفل حار",
+     "src": "1 حبة"
+    },
+    {
+     "key": "ميّة معقمة",
+     "src": "4 أكواب"
+    },
+    {
+     "key": "ملح خشن",
+     "src": "4 ملاعق كبيرة"
+    },
+    {
+     "key": "خل أبيض أو خل تفاح",
+     "src": "4 ملاعق كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "حبوب كزبرة يابسة أو فلفل أسود حب",
+     "src": "1 ملعقة صغيرة"
     }
    ]
   },
@@ -9746,6 +9830,34 @@
     }
    ]
   },
+  "shatta-masry": {
+   "rows": [
+    {
+     "key": "فلفل أحمر بارد",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "فلفل أحمر حار جداً",
+     "src": "10 حبات"
+    },
+    {
+     "key": "زيت نباتي",
+     "src": "1 كوب"
+    },
+    {
+     "key": "خل أبيض",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ملح",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "1 ملعقة كبيرة"
+    }
+   ]
+  },
   "shawarma-firakh": {
    "rows": [
     {
@@ -12417,6 +12529,54 @@
      "src": "1 لـ 1½ كوب"
     }
    ]
+  },
+  "zaytoun-mokhallal-bet": {
+   "rows": [
+    {
+     "key": "زيتون",
+     "src": "2 كيلو"
+    },
+    {
+     "key": "ليمون طازج معصور",
+     "src": "نصف كيلو"
+    },
+    {
+     "key": "فلفل حار أخضر أو قرمزلي",
+     "src": "ربع كيلو"
+    },
+    {
+     "key": "جزر مبشور خشن",
+     "src": "2 حبة"
+    },
+    {
+     "key": "كرفس مفروم خشن",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ميّة",
+     "src": "1 لتر"
+    },
+    {
+     "key": "ملح خشن",
+     "src": "4 ملاعق كبيرة"
+    },
+    {
+     "key": "عصفور (أصفر الحصى)",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "حبة البركة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "خل أبيض",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "زيت زيتون",
+     "src": "3 ملاعق كبيرة"
+    }
+   ]
   }
  },
  "serves": {
@@ -12668,6 +12828,10 @@
    "serves": 4,
    "basis": "نصف كيلو خرشوف في مصدر طب 21، والمصدر ما بيقولش عدد الأفراد"
   },
+  "kheyar-mokhallal": {
+   "serves": 10,
+   "basis": "المصدر محددش عدد أفراد؛ 10 حصص متحسبين من كيلو خيار"
+  },
   "khoshaf": {
    "serves": 6,
    "basis": "المصدر بيقول 6 أفراد"
@@ -12719,6 +12883,10 @@
   },
   "kousa-mahshi": 6,
   "kouskousi-bil-lahma": 6,
+  "kromb-mokhallal": {
+   "serves": 12,
+   "basis": "المصدر: الكمية مرطبان عائلي 2 لتر؛ 12 حصة متحسبين من حجم المرطبان"
+  },
   "kunafa-cupcake": 6,
   "kunafa-mango": 10,
   "labaniya-bikaraa": {
@@ -12918,6 +13086,10 @@
    "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من كيلو سبيط"
   },
   "shakshuka": 5,
+  "shatta-masry": {
+   "serves": 20,
+   "basis": "المصدر محددش عدد أفراد؛ 20 حصة متحسبين من كيلو فلفل وكوب زيت"
+  },
   "shawarma-firakh": 6,
   "shawarma-lahma-masry": {
    "serves": 6,
@@ -13054,6 +13226,10 @@
   "zaytoun-mashwi-mokhallal": {
    "serves": 10,
    "basis": "المصدر بيقول تكفي برطمانين كبيرين؛ 10 حصص متحسبين على برطمان لكل 5 حصص"
+  },
+  "zaytoun-mokhallal-bet": {
+   "serves": 24,
+   "basis": "المصدر: الكمية برطمانين كبيرين 3 لتر لكل واحد؛ 24 حصة متحسبين من الكمية"
   }
  },
  "withdrawn": [
