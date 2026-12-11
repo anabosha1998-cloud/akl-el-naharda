@@ -467,7 +467,7 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
   main > *:not(.hero){max-width:1000px;margin-inline:auto;width:100%}
   .rc-block,.ings li{padding-inline:18px}
   .ings li{gap:10px}
-  .steps li{padding-inline:18px}
+  .steps li{padding-inline-start:48px;padding-inline-end:18px}
 }
 
 /* لوحة اسم الموقع زي لافتة محل */
@@ -759,3 +759,25 @@ body.menu-open{overflow:hidden}
 /* 404: readable text on the photo background */
 .notfound h1,.notfound p{color:#FFF7EC}
 .notfound{padding:24px 18px;text-align:center}
+
+
+/* v3.0 — تمريرة الوصول (11 ديسمبر): أسطح النص معتمة، لوحة الأقسام أغمق، حلقات تركيز باينة، سكيب لينك متصلح */
+.rcard,.ccard,.dcard,.tcard,.hack-card,.rc-block,.facts li,.chip,.chip-btn,.left-item,.opt-list li,.plan-row,.plan-cell input,.pantry-search input,.subs-search input,.suggest,.match,.food-note,.cost-note,.wheel-panel,.wheel-result,.ad-contact,.ad-slot,.opt-add input,.sub-item,.fav-btn,.icon-btn,.btn-ghost,.hero-kicker{
+  background:rgba(255,250,242,.97)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+.ings li{background:transparent!important}
+.ing-q bdi{color:#2B3F1D!important}
+.facts b bdi{color:#5C150F!important}
+.share-row span{color:#F7E2C6!important;text-shadow:0 1px 7px rgba(0,0,0,.75)}
+.search-count{color:#F7E2C6!important;text-shadow:0 1px 7px rgba(0,0,0,.75)}
+.ad-label{color:#6B4A2A!important}
+.brand-text i{color:#2F451F!important}
+.btn-fb{background:#1466C8!important}
+.skip{position:absolute!important;right:-9999px!important;top:8px}
+.skip:focus{right:8px!important;top:8px!important}
+:focus-visible{outline:3px solid #823427;outline-offset:2px}
+.tabbar :focus-visible,.topbar :focus-visible,.menu-panel :focus-visible,.site-foot :focus-visible{outline-color:#FFE6A1}
+.plan-cell input:focus{outline:3px solid #823427;outline-offset:2px}
+.page-head .crumb a,.recipe>.crumb a{text-decoration:underline;text-underline-offset:3px}
+.ad-page p a{text-decoration:underline;color:#221610!important}
+.steps li{overflow-wrap:anywhere}

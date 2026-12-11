@@ -33,8 +33,43 @@
     }).join('');
   }
 
-  function open(){ panel.hidden = false; btn.setAttribute('aria-expanded','true'); document.body.classList.add('menu-open'); }
-  function close(){ panel.hidden = true; btn.setAttribute('aria-expanded','false'); document.body.classList.remove('menu-open'); }
+  function focusables(){
+    return Array.prototype.slice.call(panel.querySelectorAll('a[href],button:not([disabled])'))
+      .filter(function(el){ return el.offsetParent !== null; });
+  }
+  function setBackgroundInert(on){
+    ['topbar','main','site-foot','tabbar'].forEach(function(){});
+    Array.prototype.forEach.call(document.querySelectorAll('.topbar,main,.site-foot,.tabbar'), function(el){
+      if(on){ el.setAttribute('inert',''); el.setAttribute('aria-hidden','true'); }
+      else { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); }
+    });
+  }
+  function open(){
+    panel.hidden = false;
+    panel.setAttribute('role','dialog');
+    panel.setAttribute('aria-modal','true');
+    panel.setAttribute('aria-label','أقسام الموقع');
+    btn.setAttribute('aria-expanded','true');
+    document.body.classList.add('menu-open');
+    setBackgroundInert(true);
+    var f = focusables();
+    if(f.length) f[0].focus();
+  }
+  function close(){
+    panel.hidden = true;
+    panel.removeAttribute('role'); panel.removeAttribute('aria-modal');
+    btn.setAttribute('aria-expanded','false');
+    document.body.classList.remove('menu-open');
+    setBackgroundInert(false);
+  }
+  panel.addEventListener('keydown', function(e){
+    if(e.key !== 'Tab' || panel.hidden) return;
+    var f = focusables();
+    if(!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
 
   btn.addEventListener('click', function(e){
     e.stopPropagation();
