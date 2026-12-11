@@ -361,6 +361,8 @@
     if (initial) input.value = initial;
 
     function render() {
+      var pre = document.getElementById('qfilter');
+      if (pre) pre.remove();  // the pre-paint query filter; app.js filters for real from here on
       var q = norm(input.value);
       if (!q && !cuisine && list.children.length) {
         count.textContent = 'عدد الوصفات: ' + list.children.length;
@@ -384,6 +386,7 @@
           '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span></span>' +
           '<span class="rcard-cuis">' + r.cname + '</span></span>';
         var wrap = el('div', 'rcard-wrap');
+        wrap.setAttribute('data-id', r.id);
         var fav = el('button', 'fav-btn', '♡');
         fav.type = 'button';
         fav.setAttribute('data-fav', r.id);

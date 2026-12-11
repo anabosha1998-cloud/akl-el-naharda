@@ -615,7 +615,7 @@ body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
 html{background:#0e120e}
 body{background:#0e120e url(bg-photo.jpg) center top/cover no-repeat fixed;color:#0A0603}
 body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(10,16,11,.62),rgba(10,16,11,.50));z-index:0;pointer-events:none}
-.topbar,main,footer,.tabbar,.skip{position:relative;z-index:1}
+main,footer,.skip{position:relative;z-index:1} /* الهيدر sticky والتاب بار fixed — سايبينهم بقواعدهم */
 .rcard,.ccard,.dcard,.tcard,.hack-card,.rc-block,.facts li,.chip,.chip-btn,.left-item,.opt-list li,.plan-row,.plan-cell input,.pantry-search input,.subs-search input,.suggest,.match,.food-note,.cost-note,.wheel-panel,.wheel-result,.ad-contact,.ad-slot,.opt-add input,.sub-item,.fav-btn,.icon-btn,.btn-ghost,.hero-kicker{
   backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);
   border-color:rgba(255,255,255,.45);
