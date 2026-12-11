@@ -10,7 +10,8 @@
   --shadow-s:0 2px 8px rgba(120,84,52,.08);
   --r:20px; --r-s:14px;
   --tabbar-h:64px;
-  --font:"Noto Kufi Arabic","Noto Sans Arabic","Cairo","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+  /* no webfont is loaded, so the stack lists only families that exist on the device */
+  --font:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
