@@ -354,6 +354,7 @@
     var input = document.getElementById('searchInput');
     if (!input) return;
     var list = document.getElementById('searchResults');
+    if(list) list.classList.add('loading');
     var count = document.getElementById('searchCount');
     var chips = document.getElementById('searchChips');
     var cuisine = '';
@@ -368,7 +369,8 @@
         var hay = norm(r.t + ' ' + r.cname + ' ' + r.ings.join(' ') + ' ' + (r.tags || []).join(' '));
         return hay.indexOf(q) > -1;
       });
-      list.innerHTML = '';
+      list.classList.remove('loading');
+    list.innerHTML = '';
       count.textContent = out.length ? 'عدد الوصفات: ' + out.length : 'مفيش نتايج، جرّبي كلمة تانية';
       out.forEach(function (r) {
         var a = el('a', 'rcard');

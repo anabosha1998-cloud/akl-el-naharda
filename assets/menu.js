@@ -28,7 +28,7 @@
       {slug:'italy',name:'إيطالي'},{slug:'faransi',name:'فرنسي'},{slug:'lubnani',name:'لبناني'},
       {slug:'iraqi',name:'عراقي'},{slug:'saudi',name:'سعودي'},{slug:'snacks',name:'سناكس'}]; }
     box.innerHTML = secs.map(function(s){
-      return '<a href="' + base + s.slug + '/index.html">' + s.name +
+      return '<a href="' + base + s.slug + '/">' + s.name +
         '<span class="menu-n">' + (s.n ? s.n : '') + '</span></a>';
     }).join('');
   }
