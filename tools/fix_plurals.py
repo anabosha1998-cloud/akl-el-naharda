@@ -72,6 +72,8 @@ def main():
             changes.append((str(page.relative_to(ROOT)), m.group(0), m.group(1) + m.group(2) + m.group(3) + want + m.group(5)))
             return m.group(1) + m.group(2) + m.group(3) + want + m.group(5)
         new = CHIP.sub(chip, new)
+        # the noun went plural for 3-10, so its adjective has to agree: «8 مكوّنات أساسية»
+        new = new.replace("مكوّنات أساسي", "مكوّنات أساسية").replace("مكونات أساسي", "مكونات أساسية")
         if new != txt and not dry:
             page.write_text(new, encoding="utf-8")
     print("plurals: %d rewrite(s)%s" % (len(changes), " (dry run, nothing written)" if dry else ""))
