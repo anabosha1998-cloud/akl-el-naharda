@@ -781,3 +781,11 @@ body.menu-open{overflow:hidden}
 .page-head .crumb a,.recipe>.crumb a{text-decoration:underline;text-underline-offset:3px}
 .ad-page p a{text-decoration:underline;color:#221610!important}
 .steps li{overflow-wrap:anywhere}
+
+/* v3.1 — نفس الأسطح المعتمة لكن بأولوية أعلى من قواعد v2.1/v2.5 */
+body .dcard,body .dcard:nth-child(1),body .dcard:nth-child(2),body .dcard:nth-child(3),body .dcard-pantry,
+body .ccard,body .rcard,body .tcard,body .hack-card,body .rc-block,body .facts li,body .chip,body .chip-btn,
+body .match,body .match.best,body .suggest,body .left-item,body .sub-item{
+  background:rgba(255,250,242,.97)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+body .dcard .dtitle,body .ccard b{color:#0A0603!important}
