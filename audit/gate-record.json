@@ -48,6 +48,7 @@
   "beid-mokhallal": true,
   "biftik-masri": true,
   "biscoff-cookies": true,
+  "biscuit-batata": true,
   "biscuit-chocolate": true,
   "biscuit-oats": true,
   "bolti-maqli": true,
@@ -92,6 +93,7 @@
   "gambari-banieh": true,
   "gambari-thoum": true,
   "gazar-mokhallal": true,
+  "golash-krema-tamr": true,
   "halawet-el-gazar": true,
   "halawet-el-matbaq": true,
   "hamam-kedab": true,
@@ -199,6 +201,7 @@
   "roz-belsheareya": true,
   "roz-bil-kebda": true,
   "roz-bil-laban": true,
+  "roz-bil-takleya": true,
   "roz-moammar": true,
   "sable-murraba": true,
   "sadd-el-hanak": true,
@@ -1998,6 +2001,34 @@
     {
      "key": "فانيليا",
      "src": "1 ملعقة صغيرة (5 جم)"
+    }
+   ]
+  },
+  "biscuit-batata": {
+   "rows": [
+    {
+     "key": "بطاطا كبيرة مسلوقة",
+     "src": "2 حبة"
+    },
+    {
+     "key": "بيض",
+     "src": "1 حبة"
+    },
+    {
+     "key": "شوفان",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "زبدة",
+     "src": "1 مكعب"
+    },
+    {
+     "key": "قرفة بودرة",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "مكسرات",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -3954,6 +3985,42 @@
     {
      "key": "فلفل أخضر حار",
      "src": "1 حبة"
+    }
+   ]
+  },
+  "golash-krema-tamr": {
+   "rows": [
+    {
+     "key": "جلاش",
+     "src": "1 لفة"
+    },
+    {
+     "key": "حليب",
+     "src": "2 كوب"
+    },
+    {
+     "key": "دقيق سميد",
+     "src": "1½ ملعقة كبيرة"
+    },
+    {
+     "key": "دقيق",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "فانيليا",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "تمر طري من غير نوى",
+     "src": "1 كوب"
+    },
+    {
+     "key": "سمن مذاب",
+     "src": "1 كوب"
     }
    ]
   },
@@ -8501,6 +8568,62 @@
     }
    ]
   },
+  "roz-bil-takleya": {
+   "rows": [
+    {
+     "key": "أرز",
+     "src": "1 كوب"
+    },
+    {
+     "key": "عصير طماطم مركز",
+     "src": "نصف لتر"
+    },
+    {
+     "key": "ميّة مغلية",
+     "src": "حسب الحاجة"
+    },
+    {
+     "key": "صلصة طماطم",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "فلفل حار مفروم",
+     "src": "1 حبة"
+    },
+    {
+     "key": "بصل كبير",
+     "src": "2 حبة"
+    },
+    {
+     "key": "فول مدشوش منقوع",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "بيض",
+     "src": "5 حبات"
+    },
+    {
+     "key": "ملح",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "فلفل أسود",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "بهارات",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "شطة",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "بقدونس",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "roz-moammar": {
    "rows": [
     {
@@ -9800,7 +9923,7 @@
      "src": "نصف كوب"
     },
     {
-     "key": "سكر",
+     "key": "سكر (للوجه)",
      "src": "3 ملاعق كبيرة"
     },
     {
@@ -11825,6 +11948,10 @@
   },
   "biftik-masri": 6,
   "biscoff-cookies": 5,
+  "biscuit-batata": {
+   "serves": 8,
+   "basis": "المصدر محددش عدد أفراد؛ 8 حصص متحسبين من بطاطتين كبيرتين"
+  },
   "biscuit-chocolate": 8,
   "biscuit-oats": 4,
   "bolti-maqli": {
@@ -11889,6 +12016,10 @@
   "gazar-mokhallal": {
    "serves": 12,
    "basis": "المصدر بيقول 2 كجم جزر من غير عدد أفراد؛ 12 حصة متحسبين على برطمان عائلي"
+  },
+  "golash-krema-tamr": {
+   "serves": 8,
+   "basis": "المصدر محددش عدد أفراد؛ 8 حصص متحسبين من لفة جلاش"
   },
   "halawet-el-gazar": 4,
   "halawet-el-matbaq": {
@@ -12155,6 +12286,10 @@
    "basis": "نصف كيلو كبدة ونصف كيلو قوانص في مصدر أوكلات، والمصدر ما بيقولش عدد الأفراد"
   },
   "roz-bil-laban": 6,
+  "roz-bil-takleya": {
+   "serves": 6,
+   "basis": "المصدر محددش عدد أفراد؛ 6 أفراد متحسبين من كوب أرز و5 بيضات"
+  },
   "roz-moammar": 6,
   "sable-murraba": 4,
   "sadd-el-hanak": {
