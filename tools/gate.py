@@ -20,6 +20,11 @@ fails, warns = [], []
 _REC_CACHE = None
 
 
+def _html():
+    """Every page of the site, never the docs/ publishing mirror."""
+    return [q for q in ROOT.rglob("*.html") if "docs" not in q.parts]
+
+
 def _record():
     """The tracked audit record: the same fields the private ledger carries, without source urls."""
     global _REC_CACHE
@@ -790,7 +795,7 @@ def canoncheck():
         if ogi and pid not in aliases and ("assets/og/%s.jpg" % pid) not in ogi.group(1):
             fails.append("canonical: %s og:image is %s" % (pid, ogi.group(1)))
     # internal links must use directory urls, never /index.html
-    for page in sorted(ROOT.rglob("*.html")):
+    for page in sorted(_html()):
         h = page.read_text(encoding="utf-8")
         for m in _re.finditer(r'href="([^"]*index\.html)"', h):
             href = m.group(1)
@@ -822,7 +827,7 @@ def stepcountcheck():
 def punctcheck():
     """No double space or space before a full stop in any meta or og description."""
     import re as _re
-    for page in sorted(ROOT.rglob("*.html")):
+    for page in sorted(_html()):
         h = page.read_text(encoding="utf-8")
         for m in _re.finditer(r'<meta[^>]+content="([^"]*)"', h):
             c = m.group(1)
@@ -867,7 +872,7 @@ def sitemapcheck():
 def metagapscheck():
     """Share tags and structured data must be complete on every page."""
     import re as _re
-    for page in sorted(ROOT.rglob("*.html")):
+    for page in sorted(_html()):
         h = page.read_text(encoding="utf-8")
         for tag in ('name="twitter:card"', 'name="twitter:title"', 'name="twitter:description"', 'name="twitter:image"', 'property="og:title"', 'property="og:description"', 'property="og:image"'):
             if tag not in h:
@@ -888,7 +893,7 @@ def metaparitycheck():
     """
     pairs = (("og:title", "twitter:title"), ("og:description", "twitter:description"),
              ("og:image", "twitter:image"))
-    for page in sorted(ROOT.rglob("*.html")):
+    for page in sorted(_html()):
         if "/audit/" in str(page):
             continue
         h = page.read_text(encoding="utf-8")

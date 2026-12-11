@@ -25,11 +25,17 @@ tt = subprocess.run(["node", str(ROOT / "tools/test_plan_allocate.js")], capture
 print(tt.stdout.strip().splitlines()[-1] if tt.stdout.strip() else tt.stderr[-200:])
 if tt.returncode != 0:
     sys.exit("plan-allocate tests FAILED, nothing pushed")
-for step in ("meal_tags.py", "hubsync.py", "fix_plurals.py", "fix_numerals.py", "fix_alias_recipe.py", "fix_section.py", "fix_breadcrumb.py", "fix_keywords_section.py", "fix_keywords.py", "fix_twitter.py", "planlist.py"):
+for step in ("meal_tags.py", "hubsync.py", "fix_plurals.py", "fix_numerals.py", "fix_alias_recipe.py", "fix_section.py", "fix_breadcrumb.py", "fix_keywords_section.py", "fix_keywords.py", "fix_twitter.py", "planlist.py", "deploy_docs.py"):
     r2 = subprocess.run([sys.executable, str(ROOT / "tools" / step)], capture_output=True, text=True, cwd=str(ROOT))
     print(r2.stdout.strip() or r2.stderr.strip()[-200:])
     if r2.returncode != 0:
         sys.exit("%s FAILED, nothing pushed" % step)
+
+# the publishing mirror must be byte-identical to the tree, or Pages would serve something stale
+dc = subprocess.run([sys.executable, str(ROOT / "tools/deploy_docs.py"), "--check"], capture_output=True, text=True, cwd=str(ROOT))
+print(dc.stdout.strip().splitlines()[-1] if dc.stdout.strip() else dc.stderr[-200:])
+if dc.returncode != 0:
+    sys.exit("docs mirror is stale, nothing pushed")
 
 # the page-level gate: canonical/og:url/og:image per page, directory links, menu sections
 pf=subprocess.run([sys.executable,str(ROOT/"preflight.py")],capture_output=True,text=True,cwd=str(ROOT))

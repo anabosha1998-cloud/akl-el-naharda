@@ -35,7 +35,7 @@ def og_image_exists(url):
         return False
     return (ROOT / url[len(BASE):]).is_file()
 
-pages = sorted(ROOT.rglob("*.html"))
+pages = sorted(p for p in ROOT.rglob("*.html") if "docs" not in p.parts)
 for page in pages:
     name = page.relative_to(ROOT).as_posix()
     h = page.read_text(encoding="utf-8")
