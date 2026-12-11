@@ -802,3 +802,8 @@ body .dcard .dtitle,body .ccard b{color:#0A0603!important}
 .page-head,.search-head,.page-head.has-img{background:#f4d9a7!important}
 .page-head.has-img .head-img{border-radius:0 0 var(--r) var(--r)}
 .save-note{background:#fff9ec;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink);font-weight:700}
+
+/* الهيدر بقى ورقي، فالنص عليه غامق مش فاتح */
+.page-head h1{color:var(--tomato-d)!important;text-shadow:none!important}
+.page-head p,.page-head .crumb,.page-head .crumb a,.search-head p{color:#3A2A1E!important;text-shadow:none!important}
+.page-head .crumb a{text-decoration:underline;text-underline-offset:3px}
