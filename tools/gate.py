@@ -17,6 +17,65 @@ fails, warns = [], []
 
 
 
+def hackcheck():
+    """Every hack on /hiyal/ must carry a ledger entry with a source url behind it.
+
+    The hacks page states numbers a reader acts on (ساعتين، 74 درجة، 3-7 أيام). Unlike a recipe
+    page it has no per-item source line, so the ledger is the only record of where each claim
+    came from. A hack without an entry, or an entry without a source, is an unsourced number
+    on a live page.
+    """
+    page = ROOT / "hiyal" / "index.html"
+    led = ROOT / "audit" / "hacks.json"
+    if not page.exists():
+        fails.append("hacks: hiyal/index.html is missing")
+        return
+    if not led.exists():
+        fails.append("hacks: audit/hacks.json is missing")
+        return
+    try:
+        ledger = json.loads(led.read_text(encoding="utf-8"))
+    except Exception as e:
+        fails.append("hacks: audit/hacks.json does not parse (%s)" % e)
+        return
+    h = page.read_text(encoding="utf-8")
+    titles = [re.sub(r"<[^>]+>", "", t).strip()
+              for t in re.findall(r'<article class="hack-card">.*?<h2>(.*?)</h2>', h, re.S)]
+    i = h.find('id="safety"')
+    if i > 0:
+        seg = h[i:h.find("</section>", i)]
+        m = re.search(r"<ul>(.*?)</ul>", seg, re.S)
+        if m:
+            safety_items = [re.sub(r"<[^>]+>", "", t).strip()
+                            for t in re.findall(r"<li>(.*?)</li>", m.group(1), re.S)]
+            titles += safety_items
+    by_title = {v["title"].strip(): v for v in ledger.values()}
+    by_text = {(v.get("text") or "").strip(): v for v in ledger.values()}
+    for t in titles:
+        e = by_title.get(t) or by_text.get(t)
+        if not e:
+            fails.append("hacks: no ledger entry for «%s»" % t)
+            continue
+        if not (e.get("source") or "").startswith("http"):
+            fails.append("hacks: «%s» has no source url in the ledger" % t)
+        if e.get("kind") not in ("authority", "culinary", "practice"):
+            fails.append("hacks: «%s» has no kind (authority/culinary/practice)" % t)
+        if e.get("kind") == "practice" and not e.get("claim"):
+            fails.append("hacks: «%s» is a practice entry with no recorded basis" % t)
+    live = set(titles)
+    for e in ledger.values():
+        if e["title"].strip() in live:
+            continue
+        if (e.get("text") or "").strip() and (e.get("text") or "").strip() in live:
+            continue
+        fails.append("hacks: ledger entry «%s» is not on the page" % e["title"])
+    print("hacks: %d on the page, %d in the ledger, %d authority / %d culinary / %d practice"
+          % (len(titles), len(ledger),
+             sum(1 for e in ledger.values() if e.get("kind") == "authority"),
+             sum(1 for e in ledger.values() if e.get("kind") == "culinary"),
+             sum(1 for e in ledger.values() if e.get("kind") == "practice")))
+
+
 _REC_CACHE = None
 
 
@@ -982,6 +1041,7 @@ if __name__ == "__main__":
         metagapscheck()
         metaparitycheck()
         linkcheck()
+        hackcheck()
         try:
             import json as _j
             _al = _j.loads((ROOT / "audit" / "canonical-aliases.json").read_text(encoding="utf-8"))
