@@ -474,13 +474,16 @@
       toast('الجدول اتمسح');
     };
     document.getElementById('planFill').onclick = function () {
-      var p = pools();
-      var arr = p.quick.concat(p.cheap).concat(p.simple);
+      var arr = (window.RECIPES || []).map(function (r) { return r.t; }).filter(Boolean);
+      if (!arr.length) { toast('قايمة الوصفات لسه ما اتحملتش، جربي تاني.'); return; }
+      for (var k = arr.length - 1; k > 0; k--) {
+        var j = Math.floor(Math.random() * (k + 1)), tmp = arr[k]; arr[k] = arr[j]; arr[j] = tmp;
+      }
       var i = 0;
       inputs.forEach(function (inp) {
-        var r = arr[i % arr.length]; i++;
-        inp.value = r.t;
-        plan[inp.getAttribute('data-day') + '|' + inp.getAttribute('data-meal')] = r.t;
+        var t = arr[i % arr.length]; i++;
+        inp.value = t;
+        plan[inp.getAttribute('data-day') + '|' + inp.getAttribute('data-meal')] = t;
       });
       var saved = LS.set(KEY, plan);
       toast(saved ? 'الجدول اتملى واتحفظ' : 'الاقتراحات ظهرت، بس المتصفح ما سمحش بالحفظ.');
