@@ -474,19 +474,38 @@
       toast('الجدول اتمسح');
     };
     document.getElementById('planFill').onclick = function () {
-      var arr = (window.RECIPES || []).map(function (r) { return r.t; }).filter(Boolean);
-      if (!arr.length) { toast('قايمة الوصفات لسه ما اتحملتش، جربي تاني.'); return; }
-      for (var k = arr.length - 1; k > 0; k--) {
-        var j = Math.floor(Math.random() * (k + 1)), tmp = arr[k]; arr[k] = arr[j]; arr[j] = tmp;
+      var empty = [];
+      inputs.forEach(function (inp) { if (!inp.value.trim()) empty.push(inp); });
+      if (!empty.length) {
+        toast('الجدول مليان — امسحي الخانة اللي عايزة تغيّريها.');
+        return;
       }
-      var i = 0;
-      inputs.forEach(function (inp) {
-        var t = arr[i % arr.length]; i++;
+      var all = window.RECIPES || [];
+      function pool(tag) {
+        return all.filter(function (r) { return (r.tags || []).indexOf(tag) > -1; }).map(function (r) { return r.t; });
+      }
+      var byMeal = { 'فطار': pool('فطار'), 'غدا': pool('غدا'), 'عشا': pool('عشاء').concat(pool('عشا')) };
+      var used = {};
+      inputs.forEach(function (inp) { if (inp.value.trim()) used[inp.value.trim()] = 1; });
+      function pick(meal) {
+        var cand = (byMeal[meal] || []).filter(function (n) { return !used[n]; });
+        if (!cand.length) {
+          cand = all.map(function (r) { return r.t; }).filter(function (n) { return n && !used[n]; });
+        }
+        if (!cand.length) return null;
+        var t = cand[Math.floor(Math.random() * cand.length)];
+        used[t] = 1;
+        return t;
+      }
+      empty.forEach(function (inp) {
+        var meal = inp.getAttribute('data-meal');
+        var t = pick(meal);
+        if (!t) return;
         inp.value = t;
-        plan[inp.getAttribute('data-day') + '|' + inp.getAttribute('data-meal')] = t;
+        plan[inp.getAttribute('data-day') + '|' + meal] = t;
       });
       var saved = LS.set(KEY, plan);
-      toast(saved ? 'الجدول اتملى واتحفظ' : 'الاقتراحات ظهرت، بس المتصفح ما سمحش بالحفظ.');
+      toast(saved ? 'امتلا اللي فاضي واتحفظ' : 'الاقتراحات ظهرت، بس المتصفح ما سمحش بالحفظ.');
     };
   }
 
