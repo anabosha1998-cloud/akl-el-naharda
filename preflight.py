@@ -80,6 +80,18 @@ for m in re.finditer(r"\{slug:'([a-z0-9-]+)'", menu):
 for s in slugs:
     if not (ROOT / s / "index.html").is_file():
         fails.append("menu section '%s' has no page at %s/index.html" % (s, s))
+# the search page carries its results in the HTML (that is what keeps CLS at zero), so it
+# must list exactly the recipes data.js has, in the same order
+search = ROOT / "search" / "index.html"
+if search.is_file():
+    sh = search.read_text(encoding="utf-8")
+    ids = re.findall(r'data-fav="([^"]+)"', sh)
+    want = re.findall(r'"id":"([^"]+)"', data)
+    if ids != want:
+        only_page = [i for i in ids if i not in want][:3]
+        only_data = [i for i in want if i not in ids][:3]
+        fails.append("search/index.html has %d recipe cards but data.js has %d (stale: %s / missing: %s) - run node prerender_search.js"
+                     % (len(ids), len(want), only_page, only_data))
 print("checked %d page(s), %d menu section(s)" % (len(pages), len(slugs)))
 for f in fails[:40]:
     print("FAIL:", f)
