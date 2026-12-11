@@ -13,6 +13,7 @@
   "asaleya": true,
   "ashura": true,
   "asiir-kharroub": true,
+  "asiir-qamar-eldeen": true,
   "atayef-gebn": true,
   "atayef-mokassarat": true,
   "azizia-damietta": true,
@@ -116,6 +117,7 @@
   "hommos-sham": true,
   "hommos-tahina": true,
   "honey-cake-russian": true,
+  "hummus-el-sham": true,
   "ice-cream-bayti": true,
   "kabed": true,
   "kaborya-iskandarani": true,
@@ -794,6 +796,34 @@
     },
     {
      "key": "مكعبات تلج",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "asiir-qamar-eldeen": {
+   "rows": [
+    {
+     "key": "قمر الدين",
+     "src": "1 لفة"
+    },
+    {
+     "key": "ميّة",
+     "src": "5 أكواب"
+    },
+    {
+     "key": "سكر",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "ماورد",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "تلج",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "مكسرات وزبيب",
      "src": "حسب الرغبة"
     }
    ]
@@ -5087,6 +5117,50 @@
     {
      "key": "بكينج صودا",
      "src": "1 ملعقة صغيرة (5 جم)"
+    }
+   ]
+  },
+  "hummus-el-sham": {
+   "rows": [
+    {
+     "key": "حمص ناشف",
+     "src": "2 كوب"
+    },
+    {
+     "key": "ميّة",
+     "src": "8 كوب"
+    },
+    {
+     "key": "بصل صغيرة",
+     "src": "1 حبة"
+    },
+    {
+     "key": "طماطم كبيرة",
+     "src": "1 حبة"
+    },
+    {
+     "key": "ثوم مهروس",
+     "src": "3 فصوص"
+    },
+    {
+     "key": "فلفل حامي",
+     "src": "1 حبة"
+    },
+    {
+     "key": "ليمون",
+     "src": "عصير 2 ليمونة"
+    },
+    {
+     "key": "كمون",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ملح وفلفل أسود",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "بقدونس مفروم",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -13874,6 +13948,10 @@
    "serves": 8,
    "basis": "المصدر بيقول تكفي 8 أكواب"
   },
+  "asiir-qamar-eldeen": {
+   "serves": 6,
+   "basis": "المصدر قال تكفي 6 أفراد"
+  },
   "atayef-gebn": {
    "serves": 6,
    "basis": "المصدر بيقول 6 أفراد"
@@ -14087,6 +14165,10 @@
   },
   "hommos-tahina": 4,
   "honey-cake-russian": 12,
+  "hummus-el-sham": {
+   "serves": 6,
+   "basis": "المصدر قال تكفي 6 أفراد"
+  },
   "ice-cream-bayti": {
    "serves": 8,
    "basis": "المصدر: الكمية تكفي 8 لـ 10 كوبات"
