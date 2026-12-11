@@ -811,3 +811,7 @@ body .dcard .dtitle,body .ccard b{color:#0A0603!important}
 .block-head{background:#f4d9a7;border-radius:var(--r-s);padding:8px 12px}
 .block-head h2,.block-head h3,.block-head p,.block-head .bhead-sub,.block-head a{color:#3A2A1E!important;text-shadow:none!important}
 .block-head h2,.block-head h3{color:var(--tomato-d)!important}
+
+/* hero-date chip */
+.hero .hero-date{display:inline-block;margin:10px 0 0;padding:4px 12px;border-radius:999px;
+  background:#793327;border:1px solid #d89443;color:#fff0bd;font-size:.78rem;font-weight:800;text-shadow:none}
