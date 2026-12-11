@@ -797,3 +797,8 @@ body .dcard .dtitle,body .ccard b{color:#0A0603!important}
 .rcard-wrap .fav-btn{position:absolute;top:8px;inset-inline-end:8px;z-index:3}
 .plan-head{display:none}
 
+
+/* النص مايقعدش على الصورة: سطح ورقي صريح للهيدر وللنص الحر */
+.page-head,.search-head,.page-head.has-img{background:#f4d9a7!important}
+.page-head.has-img .head-img{border-radius:0 0 var(--r) var(--r)}
+.save-note{background:#fff9ec;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink);font-weight:700}
