@@ -57,6 +57,7 @@
   "broasted-fil-forn": true,
   "brownies": true,
   "cake-chocolate": true,
+  "cake-cinnamon-layers": true,
   "cake-gazar-bil-qirfa": true,
   "cake-lemon": true,
   "cake-moz-bil-shofan": true,
@@ -90,6 +91,7 @@
   "fattet-maqadem": true,
   "feseekh-masry": true,
   "feteer-khafif": true,
+  "fillet-bolti-toum-lemon": true,
   "fino-bread": true,
   "focaccia": true,
   "foul-bel-zait": true,
@@ -274,6 +276,7 @@
   "tagen-batates-lahma": true,
   "tagen-foul-basturma": true,
   "tagen-lahm-fakhar": true,
+  "tagen-roz-firakh-mushroom": true,
   "tagin-arnabit-lahma": true,
   "tagin-gambari-sabyt": true,
   "tagin-telqeya": true,
@@ -2378,6 +2381,42 @@
     }
    ]
   },
+  "cake-cinnamon-layers": {
+   "rows": [
+    {
+     "key": "طحين",
+     "src": "2 كوب"
+    },
+    {
+     "key": "بيض",
+     "src": "5 حبات"
+    },
+    {
+     "key": "سكر",
+     "src": "2 كوب"
+    },
+    {
+     "key": "زيت",
+     "src": "1 كوب"
+    },
+    {
+     "key": "حليب",
+     "src": "1 كوب وربع"
+    },
+    {
+     "key": "حليب مكثف غير محلى",
+     "src": "1 كوب"
+    },
+    {
+     "key": "بيكنج بودر",
+     "src": "2 ملعقة صغيرة"
+    },
+    {
+     "key": "قرفة مطحونة",
+     "src": "نصف كوب"
+    }
+   ]
+  },
   "cake-gazar-bil-qirfa": {
    "rows": [
     {
@@ -3910,6 +3949,34 @@
     },
     {
      "key": "حبة البركة",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "fillet-bolti-toum-lemon": {
+   "rows": [
+    {
+     "key": "فيليه سمك بلطي",
+     "src": "4 قطع"
+    },
+    {
+     "key": "زبدة ذائبة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "عصير ليمون",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "ثوم مدقوق",
+     "src": "1 فص"
+    },
+    {
+     "key": "بقدونس مجفف مفروم",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "فلفل",
      "src": "حسب الرغبة"
     }
    ]
@@ -11762,6 +11829,50 @@
     }
    ]
   },
+  "tagen-roz-firakh-mushroom": {
+   "rows": [
+    {
+     "key": "أرز مطبوخ",
+     "src": "1.5 كوب"
+    },
+    {
+     "key": "دجاجة مسلوق",
+     "src": "1 صدر"
+    },
+    {
+     "key": "مشروم طازج",
+     "src": "100 جرام"
+    },
+    {
+     "key": "ثوم مفروم",
+     "src": "4 فصوص"
+    },
+    {
+     "key": "كريمة",
+     "src": "1 كوب"
+    },
+    {
+     "key": "مرقة دجاج",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "ملح",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "فلفل أسود",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "جبنة موزاريلا مبشورة",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "بقدونس مجفف",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "tagin-arnabit-lahma": {
    "rows": [
     {
@@ -13192,6 +13303,10 @@
   "broasted-fil-forn": 4,
   "brownies": 16,
   "cake-chocolate": 10,
+  "cake-cinnamon-layers": {
+   "serves": 6,
+   "basis": "المصدر قال تكفي 6 أفراد"
+  },
   "cake-gazar-bil-qirfa": 8,
   "cake-lemon": 6,
   "cake-moz-bil-shofan": 10,
@@ -13249,6 +13364,10 @@
    "basis": "المصدر بيقول تكفي عائلة 6 لـ 8 أفراد"
   },
   "feteer-khafif": 6,
+  "fillet-bolti-toum-lemon": {
+   "serves": 4,
+   "basis": "المصدر قال تكفي 4 أفراد"
+  },
   "fino-bread": 10,
   "focaccia": 8,
   "foul-bel-zait": 6,
@@ -13698,6 +13817,10 @@
   "tagen-batates-lahma": 4,
   "tagen-foul-basturma": 6,
   "tagen-lahm-fakhar": 6,
+  "tagen-roz-firakh-mushroom": {
+   "serves": 6,
+   "basis": "المصدر قال تكفي 6 أفراد"
+  },
   "tagin-arnabit-lahma": {
    "serves": 4,
    "basis": "المصدر بيقول 4 أفراد"
