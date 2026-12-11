@@ -93,6 +93,7 @@
   "honey-cake-russian": true,
   "kabed": true,
   "kaborya-iskandarani": true,
+  "kabsa-gambari": true,
   "kalimari-maqli": true,
   "kashk-gambari": true,
   "kashk-saidi": true,
@@ -162,6 +163,8 @@
   "muraba-farawla": true,
   "muraba-karaz": true,
   "muraba-mishmish": true,
+  "murabba-lareng": true,
+  "murabba-lemoon": true,
   "mushroom-cream-soup": true,
   "nagets-dajaj": true,
   "negresco": true,
@@ -3982,6 +3985,90 @@
     }
    ]
   },
+  "kabsa-gambari": {
+   "rows": [
+    {
+     "key": "زيت",
+     "src": "ربع كوب"
+    },
+    {
+     "key": "جمبري",
+     "src": "نصف كيلو"
+    },
+    {
+     "key": "بصل مبشور",
+     "src": "1 حبة"
+    },
+    {
+     "key": "جزر مبشور",
+     "src": "1 حبة"
+    },
+    {
+     "key": "ثوم مفروم",
+     "src": "3 فص"
+    },
+    {
+     "key": "فلفل أخضر",
+     "src": "1 حبة"
+    },
+    {
+     "key": "طماطم مبشورة",
+     "src": "1 حبة"
+    },
+    {
+     "key": "ملح",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "فلفل أسود",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "كركم",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "بهارات",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "مرقة",
+     "src": "1 مكعب"
+    },
+    {
+     "key": "أرز بسمتي",
+     "src": "نصف كيلو"
+    },
+    {
+     "key": "قشور الجمبري",
+     "src": "حسب الحاجة"
+    },
+    {
+     "key": "بصل (للشوربة)",
+     "src": "1 حبة"
+    },
+    {
+     "key": "ثوم (للشوربة)",
+     "src": "2 فص"
+    },
+    {
+     "key": "جزر (للشوربة)",
+     "src": "1 حبة"
+    },
+    {
+     "key": "ورق لورا",
+     "src": "2 ورقة"
+    },
+    {
+     "key": "حبهان",
+     "src": "2 فص"
+    },
+    {
+     "key": "ميّة مغلية",
+     "src": "حسب الحاجة"
+    }
+   ]
+  },
   "kalimari-maqli": {
    "rows": [
     {
@@ -6955,6 +7042,42 @@
     {
      "key": "ليمونة",
      "src": "عصير نصف"
+    }
+   ]
+  },
+  "murabba-lareng": {
+   "rows": [
+    {
+     "key": "لارنج",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "سكر",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "عصير ليمون",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "عصير برتقال",
+     "src": "ربع كوب"
+    }
+   ]
+  },
+  "murabba-lemoon": {
+   "rows": [
+    {
+     "key": "ليمون كبير الحجم",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "سكر",
+     "src": "1¼ كيلو"
+    },
+    {
+     "key": "ميّة",
+     "src": "2½ لتر"
     }
    ]
   },
@@ -10728,6 +10851,10 @@
    "basis": "الخليط 600 مل تقريبًا بمغرفة 100 مل في المصدر، يعني حوالي 5 أرغفة، والعدد 4 مشتق منها"
   },
   "kaborya-iskandarani": 4,
+  "kabsa-gambari": {
+   "serves": 4,
+   "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من نص كيلو جمبري ونص كيلو أرز"
+  },
   "kalimari-maqli": 4,
   "kashk-gambari": {
    "serves": 4,
@@ -10891,6 +11018,14 @@
   "muraba-mishmish": {
    "serves": 15,
    "basis": "المصدر بيقول الكمية تكفي لعمل 800 جرام مربى؛ 15 حصة متحسبين على ملعقتين للفرد"
+  },
+  "murabba-lareng": {
+   "serves": 8,
+   "basis": "المصدر بيقول 8 أفراد"
+  },
+  "murabba-lemoon": {
+   "serves": 8,
+   "basis": "المصدر بيقول 8 أفراد"
   },
   "mushroom-cream-soup": 6,
   "nagets-dajaj": {
