@@ -1,49 +1,54 @@
 {
-"mahshi-felfel": 6,
-"mahshi-kromb": 6,
-"fasolia-bayda": 4,
-"eggplant-khal-w-toum": 4,
-"duqqa": 6,
-"reshta": 8,
-"hommos-tahina": 4,
-"biftik-masri": 6,
-"denis-bil-zeit": 2,
-"tagine-akawi": 6,
-"kofta-daoud": 8,
-"gambari-thoum": 6,
-"bania-frakh": 4,
-"kofta-roz": 6,
-"shorbet-frakh-sheeriya": 6,
-"batates-bechamel": 6,
-"spanakh-lahma": 4,
-"batates-frakh-forn": 4,
-"tagine-gambari-gebn": 4,
-"makarona-gambari": 4,
-"shorbet-khodar-frakh": 6,
-"gambari-banieh": 4,
-"kaborya-iskandarani": 4,
-"kalimari-maqli": 4,
-"shorbet-kawareh": 4,
-"sayniya-kofta-batates": 4,
-"tagine-lisan-asfour": {
-"serves": 4,
-"basis": "4 دبابيس دجاج في مصدر فتافيت، والمصدر ما بيقولش عدد الأفراد"
-},
-"bat-bortoqan": {
-"serves": 4,
-"basis": "بطة كاملة واحدة في مصدر أنا حوا، والمصدر ما بيقولش عدد الأفراد"
-},
-"fasolia-beida-lahma": 5,
-"saman-mashwi": 3,
-"bamia-wika": 6,
-"roz-bel-khalta": 4,
-"wakee": {
-"serves": 4,
-"basis": "نص كيلو بامية في مصدر البلد (شيف نرمين هنو)، والمصدر ما بيقولش عدد الأفراد"
-},
-"kabed": {
-"serves": 4,
-"basis": "الخليط 600 مل تقريبًا بمغرفة 100 مل في المصدر، يعني حوالي 5 أرغفة، والعدد 4 مشتق منها"
-},
-"lobia-bil-lahma": 5
+ "mahshi-felfel": 6,
+ "mahshi-kromb": 6,
+ "fasolia-bayda": 4,
+ "eggplant-khal-w-toum": 4,
+ "duqqa": 6,
+ "reshta": 8,
+ "hommos-tahina": 4,
+ "biftik-masri": 6,
+ "denis-bil-zeit": 2,
+ "tagine-akawi": 6,
+ "kofta-daoud": 8,
+ "gambari-thoum": 6,
+ "bania-frakh": 4,
+ "kofta-roz": 6,
+ "shorbet-frakh-sheeriya": 6,
+ "batates-bechamel": 6,
+ "spanakh-lahma": 4,
+ "batates-frakh-forn": 4,
+ "tagine-gambari-gebn": 4,
+ "makarona-gambari": 4,
+ "shorbet-khodar-frakh": 6,
+ "gambari-banieh": 4,
+ "kaborya-iskandarani": 4,
+ "kalimari-maqli": 4,
+ "shorbet-kawareh": 4,
+ "sayniya-kofta-batates": 4,
+ "tagine-lisan-asfour": {
+  "serves": 4,
+  "basis": "4 دبابيس دجاج في مصدر فتافيت، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "bat-bortoqan": {
+  "serves": 4,
+  "basis": "بطة كاملة واحدة في مصدر أنا حوا، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "fasolia-beida-lahma": 5,
+ "saman-mashwi": 3,
+ "bamia-wika": 6,
+ "roz-bel-khalta": 4,
+ "wakee": {
+  "serves": 4,
+  "basis": "نص كيلو بامية في مصدر البلد (شيف نرمين هنو)، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "kabed": {
+  "serves": 4,
+  "basis": "الخليط 600 مل تقريبًا بمغرفة 100 مل في المصدر، يعني حوالي 5 أرغفة، والعدد 4 مشتق منها"
+ },
+ "lobia-bil-lahma": 5,
+ "baba-ghanoug": 4,
+ "batates-fil-forn": 5,
+ "beid-basturma": 3,
+ "farkha-mashwiya": 4,
+ "foul-bel-zait": 6
 }
