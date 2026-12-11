@@ -64,7 +64,7 @@
 "mahshi-kromb": "corrected, source error fixed (foodtodayeg 1 كيلو رز لحبة كرنب واحدة; tahwa.app 1 رأس كبير : 2 كوب 400 جم رز; capacity factor كرنب 1.00)",
 "salata-baladi": "corrected",
 "hawawshi": "corrected",
-"bamia-wika": "unsourced",
+"bamia-wika": "rebuilt 1:1 from fifi.cooking (recipe 261, from Samia Abdennour, Egyptian Cooking, AUC Press: كيلو بامية، 2 كوب مرقة، نص كيلو لحم، 2 شطة، 5 فصوص ثوم، 6 حصص)",
 "mahshi-basal": "corrected, source error fixed",
 "samak-singari": "corrected",
 "kebda-qawanes-khodar": "corrected",
@@ -106,5 +106,6 @@
 "tagine-lisan-asfour": "rebuilt 1:1 from fatafeat (شيف عمرو حلمي: 2 م.ك سمنة، كوب لسان عصفور، 4 دبابيس، 2 كوب شوربة، 30 دقيقة). Source states no servings; 4 set from its 4 دبابيس دجاج, inference logged",
 "bat-bortoqan": "rebuilt 1:1 from anahwa (بطة كاملة، 18 مكوّن، صلصة كراميل البرتقال). Source states no servings; 4 derived from one whole duck, basis logged",
 "fasolia-beida-lahma": "rebuilt 1:1 from supermama (2 كوب فاصوليا، نص كيلو لحم، كوب بصل، لتر ميّة، 15 مكوّن، 5 أشخاص)",
-"saman-mashwi": "rebuilt 1:1 from foodtodayeg (شيف سالي فؤاد: 3 طيور سمان، بصلة مبشورة، 2 طماطم، 3 فصوص ثوم، صويا صوص، 3 أفراد); steps drop the source's tap-rinsing of raw poultry, 74C doneness added"
+"saman-mashwi": "rebuilt 1:1 from foodtodayeg (شيف سالي فؤاد: 3 طيور سمان، بصلة مبشورة، 2 طماطم، 3 فصوص ثوم، صويا صوص، 3 أفراد); steps drop the source's tap-rinsing of raw poultry, 74C doneness added",
+"roz-bel-khalta": "rebuilt 1:1 from elwasfa (غادة الطحان: 2 كوب أرز، 500 جم كبد وقوانص، 4 أفراد). Source lists 12 ingredients and gives the water only inside its steps, so the ميّة row (ربع + نص + 2 كوب) was added from those steps"
 }
