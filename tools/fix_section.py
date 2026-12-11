@@ -28,6 +28,10 @@ SECTIONS = {
     "snacks": ("سناكس", ""),
 }
 EGYPT_LEADS = {"مصر", "مصري", "الصعيد", "الصعيد وأسوان", "النوبة", "أسوان"}
+# country words that may sit in a lead line; a section with no country keeps none of them
+COUNTRIES = EGYPT_LEADS | {"لبنان", "لبناني", "فرنسا", "فرنسي", "إيطاليا", "إيطالي", "العراق", "عراقي",
+                         "السعودية", "سعودي", "سوريا", "سوري", "تركيا", "تركي", "المغرب", "مغربي",
+                         "خليجي", "حلو مصري", "أكل مصري"}
 CUISINES = {"مصري", "مصر", "لبناني", "لبنان", "فرنسي", "فرنسا", "إيطالي", "إيطاليا", "عراقي",
             "العراق", "سعودي", "السعودية", "خليجي", "مغربي", "المغرب", "تركي", "سوري", "سوريا",
             "أكلات تراثية", "تراثي", "سناكس", "حلو مصري", "أكل مصري"}
@@ -65,11 +69,16 @@ def main():
                 # an Egyptian page keeps whatever Egyptian label it carries: مصر، حلو مصري، صعيدي، النوبة
                 return m.group(0)
             if not country:
-                return m.group(0)
+                # a section that names no country (سناكس، أكلات تراثية) makes no country claim in its lead
+                return m.group(0) if cur not in COUNTRIES else m.group(1) + m.group(3).lstrip()
             return m.group(0) if cur in (country, label) else m.group(1) + country + " " + m.group(3)
         new = LEAD.sub(lead, new, count=1)
         # spacing around the separator, so a rewritten lead reads like the rest of the site
-        new = re.sub(r'(class="rlead">)([^<]*)', lambda m: m.group(1) + re.sub(r'\s*·\s*', ' · ', m.group(2)), new, count=1)
+        def tidy(m):
+            body = re.sub(r'\s*·\s*', ' · ', m.group(2)).strip()
+            body = re.sub(r'^(·\s*)+', '', body)
+            return m.group(1) + body
+        new = re.sub(r'(class="rlead">)([^<]*)', tidy, new, count=1)
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", new, re.S)
         dish = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else rec.get("t", "")
 
@@ -85,7 +94,9 @@ def main():
             for node in graph:
                 types = node.get("@type")
                 types = types if isinstance(types, list) else [types]
-                if "Recipe" in types and country and node.get("recipeCuisine") != label:
+                cur_cu = node.get("recipeCuisine")
+                stray = cur_cu in COUNTRIES or cur_cu in CUISINES
+                if "Recipe" in types and cur_cu != label and (country or stray):
                     node["recipeCuisine"] = label
                     changed = True
                 kw = node.get("keywords")
