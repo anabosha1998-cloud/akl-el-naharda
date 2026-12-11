@@ -215,6 +215,7 @@
   "sable-murraba": true,
   "sadd-el-hanak": true,
   "sahlab": true,
+  "sakhina-bil-samn": true,
   "salat-bangar-tahina": true,
   "salat-koromb": true,
   "salat-makarona-mayonnaise": true,
@@ -227,6 +228,7 @@
   "samak-singari": true,
   "saman-mashwi": true,
   "sardine-maqli": true,
+  "sawabe3-zainab": true,
   "sayniya-kofta-batates": true,
   "sayyadiya": true,
   "sebiit-maqli": true,
@@ -280,6 +282,7 @@
   "tasa-foul-sogok": true,
   "tasa-sogok-gebna": true,
   "tasa-taati-madbah": true,
+  "terms-beldi": true,
   "thoumia": true,
   "torly-tajine": true,
   "torshi": true,
@@ -9206,6 +9209,30 @@
     }
    ]
   },
+  "sakhina-bil-samn": {
+   "rows": [
+    {
+     "key": "خبز بر أسود أو خبز صاج",
+     "src": "4 أرغفة"
+    },
+    {
+     "key": "سمن بلدي",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "سكر أبيض أو بني",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "ميّة دافية أو حليب دافي",
+     "src": "1 كوب ونصف"
+    },
+    {
+     "key": "هيل مطحون أو قرفة",
+     "src": "رشة"
+    }
+   ]
+  },
   "salat-bangar-tahina": {
    "rows": [
     {
@@ -9663,6 +9690,62 @@
     {
      "key": "زيت",
      "src": "زيت غزير للقلي، من الطريقة"
+    }
+   ]
+  },
+  "sawabe3-zainab": {
+   "rows": [
+    {
+     "key": "دقيق أبيض",
+     "src": "2 كوب"
+    },
+    {
+     "key": "سميد بسبوسة ناعم",
+     "src": "1 كوب"
+    },
+    {
+     "key": "سمنة بلدي دافية",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "خميرة فورية",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "سكر أبيض",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "نشا الذرة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "رشة"
+    },
+    {
+     "key": "ميّة دافية",
+     "src": "ثلاثة أرباع كوب"
+    },
+    {
+     "key": "سكر أبيض",
+     "src": "2 كوب ونصف"
+    },
+    {
+     "key": "ميّة",
+     "src": "1 كوب وربع"
+    },
+    {
+     "key": "عسل جلوكوز",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "عصير ليمون",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "زيت نباتي",
+     "src": "حسب الحاجة"
     }
    ]
   },
@@ -11978,6 +12061,38 @@
     }
    ]
   },
+  "terms-beldi": {
+   "rows": [
+    {
+     "key": "ترمس",
+     "src": "500 جرام"
+    },
+    {
+     "key": "ميّة",
+     "src": "حسب الحاجة"
+    },
+    {
+     "key": "ميّة مغلية ومبردة",
+     "src": "5 أكواب"
+    },
+    {
+     "key": "ملح بحري ناعم",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "عصير ليمون طازج",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "كمون مطحون",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "بابريكا حلوة أو شطة",
+     "src": "1 ملعقة صغيرة"
+    }
+   ]
+  },
   "thoumia": {
    "rows": [
     {
@@ -13059,6 +13174,10 @@
    "basis": "المصدر بيقول تكفي 4 أفراد"
   },
   "sahlab": 3,
+  "sakhina-bil-samn": {
+   "serves": 4,
+   "basis": "المصدر: الكمية طبق يكفي 3 لـ 4 أفراد"
+  },
   "salat-bangar-tahina": 3,
   "salat-koromb": 4,
   "salat-makarona-mayonnaise": 6,
@@ -13078,6 +13197,10 @@
   "sardine-maqli": {
    "serves": 4,
    "basis": "كيلو سمك سردين في مصدر فيتو (الشيف سناء بغدادي)، والمصدر ما بيقولش عدد الأفراد"
+  },
+  "sawabe3-zainab": {
+   "serves": 10,
+   "basis": "المصدر: الكمية تنتج 35 لـ 40 قطعة؛ 10 حصص متحسبين من عدد القطع"
   },
   "sayniya-kofta-batates": 4,
   "sayyadiya": 6,
@@ -13203,6 +13326,10 @@
   "tasa-taati-madbah": {
    "serves": 5,
    "basis": "المصدر محددش عدد أفراد؛ 5 أفراد متحسبين من 1½ كيلو تقاطيع"
+  },
+  "terms-beldi": {
+   "serves": 12,
+   "basis": "المصدر: الكمية تنتج حوالي 1.2 كيلو ترمس جاهز؛ 12 حصة متحسبين من الكمية"
   },
   "thoumia": 8,
   "torly-tajine": 6,
