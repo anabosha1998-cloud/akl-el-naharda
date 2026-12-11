@@ -107,6 +107,7 @@
   "shorbet-ads": true,
   "shorbet-cream-frakh": true,
   "shorbet-frakh-sheeriya": true,
+  "shorbet-freeka-lahma": true,
   "shorbet-kawareh": true,
   "shorbet-khodar-frakh": true,
   "shorbet-lisan": true,
@@ -4303,6 +4304,42 @@
     }
    ]
   },
+  "shorbet-freeka-lahma": {
+   "rows": [
+    {
+     "key": "لحم بقري مقطع مكعبات",
+     "src": "ربع كيلو"
+    },
+    {
+     "key": "بصل مفروم",
+     "src": "1 كوب"
+    },
+    {
+     "key": "فريك",
+     "src": "1 كوب"
+    },
+    {
+     "key": "زيت زيتون",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "سبع بهارات",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "حبهان مطحون",
+     "src": "ربع ملعقة صغيرة"
+    },
+    {
+     "key": "ملح وفلفل",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "مرق لحم",
+     "src": "2 لتر"
+    }
+   ]
+  },
   "shorbet-kawareh": {
    "rows": [
     {
@@ -5195,6 +5232,7 @@
   },
   "shorbet-cream-frakh": 6,
   "shorbet-frakh-sheeriya": 6,
+  "shorbet-freeka-lahma": 4,
   "shorbet-kawareh": 4,
   "shorbet-khodar-frakh": 6,
   "shorbet-lisan": 4,
