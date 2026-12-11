@@ -390,7 +390,7 @@
         return;
       }
       var out = R.filter(function (r) {
-        if (cuisine && r.c !== cuisine) return false;
+        if (cuisine && r.slug !== cuisine) return false;
         if (!q) return true;
         var hay = norm(r.t + ' ' + r.cname + ' ' + r.ings.map(ingText).join(' ') + ' ' + (r.tags || []).join(' '));
         return hay.indexOf(q) > -1;
