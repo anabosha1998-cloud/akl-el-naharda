@@ -85,7 +85,7 @@
  "denis-bil-zeit": "rebuilt 1:1 from hiamag (2 دنيس، ثوم، كمون، ليمون)",
  "tagine-akawi": "rebuilt 1:1 from supermama (كيلو عكاوي، 2 بصلة، 3 م.ك زيت)",
  "kofta-daoud": "rebuilt 1:1 from supermama (كيلو لحم، 200 جم أرز، 2 م.ك سمن)",
- "roz-bil-kebda": "rebuilt 1:1 from ouklat (نص كيلو كبدة، نص كيلو قوانص، 2 كوب رز)",
+ "roz-bil-kebda": "verified: 7 rows 1:1 with ouklat (نصف كيلو كبدة، نصف كيلو قوانص، 2 كوب أرز مصري، 2 كوب وربع ميّة، 3 بصلات، ملح وفلفل وقرفة، زيت نباتي). Source states no servings; 4 derived from its half kilo of liver and half kilo of gizzards",
  "gambari-thoum": "rebuilt 1:1 from supermama جمبري بالزبدة والثوم (750 جم جمبري، 100 جم زبد)",
  "bania-frakh": "rebuilt 1:1 from supermama فراخ بانيه (نصف كيلو، تتبيلة لبن ساعتين)",
  "kofta-roz": "rebuilt 1:1 from supermama كفتة الأرز (نصف كيلو لحم، 200 جم أرز، صلصة طماطم)",
@@ -94,7 +94,6 @@
  "batates-bechamel": "rebuilt 1:1 from supermama (كيلو بطاطس، نص كيلو لحم، 4 أكواب حليب)",
  "spanakh-lahma": "rebuilt 1:1 from lahloba (1 كجم سبانخ، 350 جم لحم)",
  "batates-frakh-forn": "rebuilt 1:1 from supermama (3 بطاطس، فرخة، كوب مرقة)",
- "kharshof-bechamel": "rebuilt 1:1 from teb21 (نص كيلو خرشوف، نص كيلو لحمة، 2 كوب حليب)",
  "tagine-gambari-gebn": "checked against ouklat 1:1 (1 كيلو جمبري، كوب بشاميل، 2 كوب شيدر، 4 أشخاص)",
  "makarona-gambari": "checked against supermama 1:1 (كيس مكرونة، 225 جم جمبري، 170 جم صلصة، 4 أشخاص)",
  "shorbet-khodar-frakh": "checked against supermama 1:1 (750 مل مرق، 500 جم صدور، 6 أشخاص)",
@@ -121,5 +120,7 @@
  "maamoul-tamar": "verified: 9 rows 1:1 with cairo24 (منال العالم: 3 أكواب دقيق، نص كوب زبادي، كوب زبدة لينة، ربع كوب سكر بودرة، ربع م.ص محلب، نصف كيلو تمر، زيت زيتون، هيل، قرفة). Source states no servings; 10 derived from its three cups of flour and half kilo of dates",
  "sogok-iskandarani": "verified: 11 rows 1:1 with cairo24 (نصف كيلو سجق، 2 بصلة، 2 فص ثوم، فلفل حار ورومي، 2 طماطم مبشورة، 2 م.ك صلصة، كمون، بابريكا، ملح وفلفل، 2 م.ك زيت). Source states no servings; 4 derived from its half kilo of sausage",
  "hamam-mahshi": "verified: 8 rows against vetogate (الشيف نيفين عباس): جوز حمام، كوب أرز، كبد وقوانص، بصلة، نصف م.ص قرفة، ملح وفلفل، ومقادير السلق (ميّة، حبهان، ورق لورا، مستكة، بصل، جزر، كرفس) مجموعة في صف واحد زي ما المصدر بيسميها. The سمنة row is the source step «يحمر بالسمن». Source states no servings; 4 derived from its pair of pigeons",
- "kebda-reda": "verified: 11 rows 1:1 with almasryalyoum (نص كيلو كبدة، كوب ردة، 3 ملاعق دقيق، 4 فصوص ثوم، عصير 2 ليمونة، كمون، كزبرة ناشفة، شطة اختياري، ملح، فلفل، زيت غزير). Source states no servings; 4 derived from its half kilo of liver"
+ "kebda-reda": "verified: 11 rows 1:1 with almasryalyoum (نص كيلو كبدة، كوب ردة، 3 ملاعق دقيق، 4 فصوص ثوم، عصير 2 ليمونة، كمون، كزبرة ناشفة، شطة اختياري، ملح، فلفل، زيت غزير). Source states no servings; 4 derived from its half kilo of liver",
+ "mahshi-batenjan": "verified: 15 rows 1:1 with teb21 (كيلو باذنجان طويل صغير، 200 جم لحمة، نصف كوب أرز، بصلة، طماطم، م.ك زيت، ملح، فلفل، قرفة، 2 م.ك معجون طماطم، 3 فصوص ثوم، عصير 2 ليمون، 4 أكواب ميّة أو مرقة، زعتر مجفف). Source states no servings; 4 derived from its kilo of aubergine and 200 جم of mince",
+ "makarona-salsa": "verified: 6 source rows 1:1 with ouklat (500 جرام مكرونة، 500 جرام طماطم، ملعقة صلصة مركزة، ميّة، ملح وفلفل، توابل) + the زيت والزبدة its method uses. Time 40 matches the source (30 تحضير + 10 طهي). Source states no servings; 4 derived from its 500 جرام of pasta"
 }
