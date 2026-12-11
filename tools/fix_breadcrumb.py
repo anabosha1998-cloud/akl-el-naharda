@@ -52,7 +52,52 @@ def main():
         new = LD.sub(fix, txt)
         if new != txt and not dry:
             page.write_text(new, encoding="utf-8")
-    print("breadcrumb: %d page(s) realigned to their section%s" % (len(fixed), " (dry run)" if dry else ""))
+    # section pages: the structured breadcrumb takes the label the visitor sees, not a longer name
+    hubs = []
+    for page in sorted(ROOT.glob("*/index.html")):
+        if page.parent.name in ("r", "assets", "audit"):
+            continue
+        txt = page.read_text(encoding="utf-8")
+        m = re.search(r'class="crumb"[^>]*>(.*?)</p>', txt, re.S)
+        if not m:
+            continue
+        segs = [s.strip() for s in re.sub(r"<[^>]+>", "|", m.group(1)).split("|")]
+        segs = [s for s in segs if s and s != "/" and not s.startswith("/")]
+        if not segs:
+            continue
+        name = segs[-1]
+        want = "https://anabosha1998-cloud.github.io/akl-el-naharda/%s/" % page.parent.name
+
+        def fixhub(mm, name=name, want=want):
+            try:
+                data = json.loads(mm.group(2))
+            except Exception:
+                return mm.group(0)
+            graph = data.get("@graph")
+            if not isinstance(graph, list):
+                return mm.group(0)
+            changed = False
+            for node in graph:
+                types = node.get("@type")
+                types = types if isinstance(types, list) else [types]
+                if "BreadcrumbList" not in types:
+                    continue
+                for item in node.get("itemListElement") or []:
+                    if item.get("position") == 2 and (item.get("name") != name or item.get("item") != want):
+                        item["name"] = name
+                        item["item"] = want
+                        changed = True
+            if not changed:
+                return mm.group(0)
+            hubs.append((page.parent.name, name))
+            return mm.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + mm.group(3)
+
+        new = LD.sub(fixhub, txt)
+        if new != txt and not dry:
+            page.write_text(new, encoding="utf-8")
+
+    print("breadcrumb: %d recipe page(s) and %d section page(s) realigned%s" % (
+        len(fixed), len(hubs), " (dry run)" if dry else ""))
     for name, slug in fixed[:8]:
         print("   %s -> /%s/" % (name, slug))
     return 0
