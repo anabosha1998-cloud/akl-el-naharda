@@ -8,6 +8,12 @@ g=subprocess.run([sys.executable,str(ROOT/"tools/gate.py")],capture_output=True,
 print(g.stdout.strip())
 if g.returncode!=0:
     sys.exit("gate FAILED locally, nothing pushed")
+# one cache key per asset across every page, computed from the asset's own bytes
+st = subprocess.run([sys.executable, str(ROOT / "tools/stamp_assets.py")], capture_output=True, text=True, cwd=str(ROOT))
+print(st.stdout.strip() or st.stderr.strip()[-300:])
+if st.returncode != 0:
+    sys.exit("stamp FAILED, nothing pushed")
+
 # the search page's static cards are generated, so regenerate them before the gate
 pr=subprocess.run(["node",str(ROOT/"prerender_search.js")],capture_output=True,text=True,cwd=str(ROOT))
 print(pr.stdout.strip() or pr.stderr.strip()[-300:])

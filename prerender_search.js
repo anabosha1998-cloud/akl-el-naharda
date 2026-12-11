@@ -11,6 +11,8 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = __dirname;
+const crypto = require('crypto');
+const dataHash = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets/data.js'))).digest('hex').slice(0, 8);
 global.window = {};
 eval(fs.readFileSync(path.join(ROOT, 'assets/data.js'), 'utf8'));
 const R = global.window.RECIPES;
@@ -48,14 +50,16 @@ const countScript = '<script id="qcount">if(typeof window.__QKEPT==="number"){va
 const p = path.join(ROOT, 'search/index.html');
 let h = fs.readFileSync(p, 'utf8');
 
-// strip whatever a previous run injected, so regenerating is idempotent (no second copy of the
-// filter, no second data.js tag)
-h = h.replace(/<script id="qfilter-boot">[\s\S]*?<\/script>/g, '');
-h = h.replace(/<script id="qcount">[\s\S]*?<\/script>/g, '');
-h = h.replace(/<script>\(function\(\)\{var q=\(new URLSearchParams\(location\.search\)\.get\("q"\)[\s\S]*?<\/script>/g, '');
+// strip whatever a previous run injected, so regenerating is idempotent: any inline block this
+// generator ever wrote (filter, counter, in every past shape) is removed by its signature
+h = h.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, function (m) {
+  if (/\ssrc=/.test(m)) return m;
+  if (/__QKEPT|qfilter|URLSearchParams\(location\.search\)/.test(m)) return '';
+  return m;
+});
 // data.js must be parsed before the filter can read RECIPES, so it moves into <head>
 h = h.replace(/<script src="\.\.\/assets\/data\.js[^"]*"><\/script>\n?/g, '');
-const dataTag = '<script src="../assets/data.js?v=' + (h.match(/assets\/app\.js\?v=([0-9a-f]+)/) || [, ''])[1] + '"></script>';
+const dataTag = '<script src="../assets/data.js?v=' + dataHash + '"></script>';
 h = h.replace('</head>', dataTag + filter + '\n</head>');
 
 // the cards themselves
