@@ -230,7 +230,11 @@
       var missing = need.filter(function (t) { return !set[t]; });
       var have = need.length - missing.length;
       return { recipe: r, need: need, missing: missing, have: have, ratio: need.length ? have / need.length : 0 };
+    }).filter(function (m) {
+      // a recipe with none of the picked ingredients is not a suggestion, however few it is missing
+      return m.have > 0 || m.missing.length === 0;
     }).sort(function (a, b) {
+      if (b.have !== a.have) return b.have - a.have;              // most matched ingredients first
       if (a.missing.length !== b.missing.length) return a.missing.length - b.missing.length;
       if (b.ratio !== a.ratio) return b.ratio - a.ratio;
       return a.recipe.time - b.recipe.time;
@@ -290,9 +294,14 @@
       var strict = all.filter(function (m) { return m.missing.length <= 2; });
       var good = (strict.length >= 4 ? strict : all).slice(0, 10);
       var perfect = all.filter(function (m) { return m.missing.length === 0; }).length;
+      if (!good.length) {
+        hint.textContent = 'مفيش وصفة فيها حاجة من اللي علّمتي عليها. جرّبي مكوّن تاني، أو شوفي الاقتراحات تحت.';
+        results.innerHTML = '<p class="miss">مفيش تطابق حقيقي مع اختياراتك.</p>';
+        return;
+      }
       hint.textContent = perfect
         ? 'عندك ' + perfect + ' وصفة تقدري تعمليها كاملة دلوقتي، وأقرب ' + good.length + ' ليكي تحت.'
-        : 'أقرب ' + good.length + ' وصفة لمطبخك دلوقتي، مرتبة بالأقل ناقص.';
+        : 'أقرب ' + good.length + ' وصفة لمطابخك دلوقتي، اللي عندك فيه أكتر مكوّنات الأول.';
       good.forEach(function (m, idx) {
         var r = m.recipe;
         var a = el('a', 'match' + (idx === 0 && m.missing.length === 0 ? ' best' : ''));
