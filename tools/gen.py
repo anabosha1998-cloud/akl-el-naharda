@@ -4,7 +4,7 @@ TPL = (ROOT / "r/duqqa/index.html").read_text()
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
 # refuse to build a dish the site already has, before anything is written
 import subprocess
-if subprocess.run([sys.executable, str(ROOT / "tools/collide.py"), sys.argv[1]]).returncode != 0:
+if subprocess.run([sys.executable, str(ROOT / "tools/collide.py")] + sys.argv[1:]).returncode != 0:
     sys.exit("collide: nothing written")
 R = json.loads(pathlib.Path(sys.argv[1]).read_text())
 for _r in R: _r["ings"] = [tuple(x) for x in _r["ings"]]

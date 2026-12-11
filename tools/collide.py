@@ -10,6 +10,10 @@ section, not just the one the batch is going into.
 A spec entry may carry "aka": ["اسم تاني", ...] for the other names people use for the dish.
 
     python3 tools/collide.py /tmp/gen_batch.json     # exit 1 on any collision
+
+Pass --update when deliberately regenerating a recipe already in the spec's own id: the id/folder
+check is skipped and a title match against that same id is allowed, so an edit can be rebuilt
+without weakening the guard for a new dish.
 """
 import json, pathlib, re, sys, unicodedata
 
@@ -60,6 +64,7 @@ def main():
         print("usage: collide.py <spec.json>")
         return 2
     spec = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+    update = "--update" in sys.argv
     rows = existing()
     by_title = {norm(r["t"]): r for r in rows}
     by_id = {r["id"]: r for r in rows}
@@ -68,9 +73,9 @@ def main():
     for rec in spec:
         rid, title = rec.get("id", ""), rec.get("t", "")
         names = [title] + list(rec.get("aka") or [])
-        if rid in by_id:
+        if rid in by_id and not update:
             bad.append((rid, "id already used by «%s» (%s)" % (by_id[rid]["t"], by_id[rid]["c"])))
-        elif (ROOT / "r" / rid).exists():
+        elif (ROOT / "r" / rid).exists() and not update:
             bad.append((rid, "folder /r/%s/ already exists" % rid))
         for n in names:
             hit = by_title.get(norm(n))
