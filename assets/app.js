@@ -380,7 +380,7 @@
           '<span class="rcard-body"><b class="rcard-title">' + r.t + '</b>' +
           '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span></span>' +
           '<span class="rcard-cuis">' + r.cname + '</span></span>' +
-          '<button class="fav-btn" data-fav="' + r.id + '" aria-label="أضيفي للمفضلة" type="button">♡</button>';
+          '<button class="fav-btn" data-fav="' + r.id + '" aria-label="أضيفي للمفضلة" aria-pressed="false" type="button">♡</button>';
         list.appendChild(a);
       });
       paintFavs();
@@ -411,7 +411,7 @@
         '<span class="rcard-body"><b class="rcard-title">' + r.t + '</b>' +
         '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span></span>' +
         '<span class="rcard-cuis">' + r.cname + '</span></span>' +
-        '<button class="fav-btn" data-fav="' + r.id + '" aria-label="أضيفي للمفضلة" type="button">♡</button>';
+        '<button class="fav-btn" data-fav="' + r.id + '" aria-label="أضيفي للمفضلة" aria-pressed="false" type="button">♡</button>';
       list.appendChild(a);
     });
     empty.hidden = ids.length > 0;

@@ -792,3 +792,8 @@ body .match,body .match.best,body .suggest,body .left-item,body .sub-item{
 body .dcard .dtitle,body .ccard b{color:#0A0603!important}
 
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.rcard-wrap{position:relative;display:block}
+.rcard-wrap .rcard{height:100%}
+.rcard-wrap .fav-btn{position:absolute;top:8px;inset-inline-end:8px;z-index:3}
+.plan-head{display:none}
