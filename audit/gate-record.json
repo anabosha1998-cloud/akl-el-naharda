@@ -106,6 +106,7 @@
   "kaborya-iskandarani": true,
   "kabsa-gambari": true,
   "kalimari-maqli": true,
+  "karkade-aswani": true,
   "kashk-gambari": true,
   "kashk-saidi": true,
   "kawareh": true,
@@ -256,6 +257,7 @@
   "tagine-gambari-gebn": true,
   "tagine-kebda-tamatim": true,
   "tagine-lisan-asfour": true,
+  "tamar-hendi": true,
   "tamatem-mahshi": true,
   "tamatim-mogaffafa": true,
   "tamreya": true,
@@ -4583,6 +4585,30 @@
     {
      "key": "ملح",
      "src": "1 ملعقة صغيرة"
+    }
+   ]
+  },
+  "karkade-aswani": {
+   "rows": [
+    {
+     "key": "كركديه ناشف",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ميّة",
+     "src": "6 أكواب"
+    },
+    {
+     "key": "سكر أو 4 ملاعق عسل",
+     "src": "نصف كوب"
+    },
+    {
+     "key": "قرفة أو شوية نعناع",
+     "src": "1 عود"
+    },
+    {
+     "key": "شرايح ليمون وتلج",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -10862,6 +10888,26 @@
     }
    ]
   },
+  "tamar-hendi": {
+   "rows": [
+    {
+     "key": "تمر هندي ناشف",
+     "src": "250 جم"
+    },
+    {
+     "key": "ميّة",
+     "src": "6 أكواب"
+    },
+    {
+     "key": "سكر",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ميّة ورد",
+     "src": "1 ملعقة كبيرة"
+    }
+   ]
+  },
   "tamatem-mahshi": {
    "rows": [
     {
@@ -11829,6 +11875,10 @@
    "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من نص كيلو جمبري ونص كيلو أرز"
   },
   "kalimari-maqli": 4,
+  "karkade-aswani": {
+   "serves": 6,
+   "basis": "المصدر بيقول 6 أفراد"
+  },
   "kashk-gambari": {
    "serves": 4,
    "basis": "المصدر بيقول 4 أفراد"
@@ -12165,6 +12215,10 @@
   "tagine-lisan-asfour": {
    "serves": 4,
    "basis": "4 دبابيس دجاج في مصدر فتافيت، والمصدر ما بيقولش عدد الأفراد"
+  },
+  "tamar-hendi": {
+   "serves": 8,
+   "basis": "المصدر بيقول 8 أفراد"
   },
   "tamatem-mahshi": 6,
   "tamatim-mogaffafa": {
