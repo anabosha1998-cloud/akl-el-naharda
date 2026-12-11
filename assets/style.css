@@ -648,7 +648,7 @@ main,footer,.skip{position:relative;z-index:1} /* الهيدر sticky والتا
 .dcard .dlabel{background:rgba(255,255,255,.62)!important;color:#6B3A12!important;border:1px solid rgba(255,255,255,.7)}
 .block-head h2,.block-head h3,.block-head p,.block-head .bhead-sub,.block-head a{color:#FFF8EC!important;text-shadow:0 2px 10px rgba(0,0,0,.75)}
 .rhead h1{color:#FFF8EC!important;text-shadow:0 2px 12px rgba(0,0,0,.8)}
-.rhead .rlead,.rhead .crumb,.rhead .crumb a,.recipe>.crumb,.recipe>.crumb a{color:#F7E2C6!important;text-shadow:0 1px 7px rgba(0,0,0,.75)}
+.rhead .rabout,.rhead .rlead,.rhead .crumb,.rhead .crumb a,.recipe>.crumb,.recipe>.crumb a{color:#F7E2C6!important;text-shadow:0 1px 7px rgba(0,0,0,.75)}
 .rbig{background:rgba(255,255,255,.42)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.55)}
 .ing-sub{background:none!important;color:#6B4A2A!important;border:0!important}
 .ings li,.steps li{color:#0A0603}
