@@ -176,7 +176,7 @@ def local():
         rows = len(chunks)
         if rows == 0:
             fails.append(f"{p.parent.name}: ingredient list has no rows")
-        fact = re.search(r"<b><bdi>(\d+)</bdi></b><span>مكوّن</span>", vis)
+        fact = re.search(r"<b><bdi>(\d+)</bdi></b><span>(?:مكوّن|مكوّنات)</span>", vis)
         if fact and int(fact.group(1)) != rows:
             fails.append(f"{p.parent.name}: facts say {fact.group(1)} ingredients, page has {rows} rows")
         lead = re.search(r'<p class="rlead">.*?(\d+)\s*مكوّن', vis, re.S)
@@ -309,7 +309,7 @@ def yieldcheck():
     for page in sorted((ROOT / "r").glob("*/index.html")):
         raw = page.read_text(encoding="utf-8")
         vis = re.sub(r"<script.*?</script>", "", raw, flags=re.S)
-        chip = re.search(r"<bdi>([٠-٩0-9]+)</bdi></b><span>أفراد</span>", vis)
+        chip = re.search(r"<bdi>([٠-٩0-9]+)</bdi></b><span>(?:أفراد|فرد|فردين)</span>", vis)
         y = re.search(r'"recipeYield":"?([^",}]*)"?', raw)
         if not chip or not y:
             continue
@@ -388,7 +388,7 @@ def datacheck():
         vis = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.S)
         for key, pat, label in (
             ("time", r'<bdi>([٠-٩0-9]+)</bdi></b><span>دقيقة</span>', "time"),
-            ("serves", r'<bdi>([٠-٩0-9]+)</bdi></b><span>أفراد</span>', "serves"),
+            ("serves", r'<bdi>([٠-٩0-9]+)</bdi></b><span>(?:أفراد|فرد|فردين)</span>', "serves"),
         ):
             m = re.search(pat, vis)
             if not m:
@@ -609,7 +609,7 @@ def servescheck():
         if not p.exists():
             continue
         vis = re.sub(r"<script.*?</script>", "", p.read_text(encoding="utf-8"), flags=re.S)
-        m = re.search(r"<bdi>([\u0660-\u0669\d]+)</bdi></b><span>أفراد</span>", vis)
+        m = re.search(r"<bdi>([\u0660-\u0669\d]+)</bdi></b><span>(?:أفراد|فرد|فردين)</span>", vis)
         if not m:
             fails.append(f"serves: {pid} has no servings chip")
             continue
@@ -697,7 +697,7 @@ def countcheck():
         vis = re.sub(r"<script.*?</script>", "", s, flags=re.S)
         rows = re.findall(r'class="ing-q"><bdi>([^<]*)</bdi></span> <span class="ing-n">([^<]*)</span>', vis)
         real = len(rows)  # every row the reader sees counts, optional rows included
-        m = re.search(r'<b><bdi>(\d+)</bdi></b><span>مكوّن</span>', vis)
+        m = re.search(r'<b><bdi>(\d+)</bdi></b><span>(?:مكوّن|مكوّنات)</span>', vis)
         if m and int(m.group(1)) != real:
             fails.append("count: %s مكوّن chip %s != %d real ingredients" % (pid, m.group(1), real))
         if re.search(r'"totalTime":"PT\d+M"', s):
@@ -705,7 +705,7 @@ def countcheck():
                 fails.append("count: %s json-ld totalTime != data.js %d min" % (pid, r["time"]))
         if '"recipeYield":"%s"' % r["serves"] not in s:
             fails.append("count: %s json-ld recipeYield != data.js %s" % (pid, r["serves"]))
-        chipm = re.search(r'<b><bdi>(\d+)</bdi></b><span>دقيقة</span>', vis)
+        chipm = re.search(r'<b><bdi>(\d+)</bdi></b><span>(?:دقيقة|دقائق)</span>', vis)
         if chipm and int(chipm.group(1)) != r["time"]:
             fails.append("count: %s chip says %s دقيقة, data.js says %d" % (pid, chipm.group(1), r["time"]))
         for tag in ('name="description" content="', 'property="og:description" content="'):
