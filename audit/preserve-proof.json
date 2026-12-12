@@ -1,32 +1,44 @@
 {
  "check": "preservecheck (tools/gate.py), runs inside the local gate beside hackcheck",
- "keyed_on": "the instructions, not the dish name: a step or tip that keeps meat, fish, dairy, offal or egg out of the fridge for a day or more, with no fridge word in the same instruction",
+ "keyed_on": "the instructions, not the dish name: anything a cook reads inside the recipe content container - description, steps, tip, any note - that keeps a meat, fish, dairy, offal or egg item out of the fridge for a day or more, with no refrigeration word in the same instruction. Nav, header, footer, shopping list, share row, ad slot, ingredient table and the related-recipes block are excluded, so it reads what a cook reads and not other pages' words or UI chrome.",
  "behaviour": "fails the gate for a decision; a warning would publish",
  "proved": "2026-12-12",
  "proofs": [
   {
-   "kind": "in-gate, page that must trip",
-   "how": "a room-temperature cure sentence injected into the tip of the live r/torshi page, then tools/gate.py",
-   "result": "FAIL: preserve: torshi instructs keeping meat/fish/dairy out of the fridge for days — exactly 1 failure, so nothing else fired"
+   "n": 1,
+   "kind": "fixture pair (built in, gate.py --prove-preserve)",
+   "how": "a synthetic room-temperature meat cure, and a clean fixture that presses cheese in the fridge and cools soup ten minutes at room temperature",
+   "result": "the cure TRIPS; the clean fixture does not trip"
   },
   {
-   "kind": "in-gate, page that must not trip",
-   "how": "same page reverted, tools/gate.py over the whole site",
-   "result": "PASS, 0 failures"
+   "n": 2,
+   "kind": "hazard in the description, not the steps (built in)",
+   "how": "a recipe page whose rabout says the cheese is left in a warm place for 10 days while its steps are harmless",
+   "result": "TRIPS - so a hazard cannot hide outside the steps list"
   },
   {
-   "kind": "built-in fixtures",
-   "how": "python3 tools/gate.py --prove-preserve",
-   "result": "synthetic room-temperature meat cure TRIPS; fridge/room-temp-cooling fixture does not trip"
+   "n": 3,
+   "kind": "the two pages production removed tonight, read from git history",
+   "how": "preserve_hits(recipe_body(...)) over r/feseekh-masry at 01ba1ea32^ and r/bastorma-masry at 930e7793e^",
+   "result": "both TRIP, one line each: «سيب الفسيخ في مكان بارد ومظلل 15 لـ 20 يوم…» and «علّق البسطرمة المغلفة تاني في مكان جاف وبارد ومتهوي كويس 7 لـ 10 أيام…»"
   },
   {
-   "kind": "the two real pages production removed tonight, from git history",
-   "how": "preserve_hits() over r/feseekh-masy and r/bastorma-masy as they were",
-   "result": "both TRIP, on «سيب الفسيخ في مكان بارد ومظلل 15 لـ 20 يوم…» and «علّق البسطرمة المغلفة تاني في مكان جاف وبارد ومتهوي كويس 7 لـ 10 أيام…»"
+   "n": 4,
+   "kind": "live page injection, then reverted",
+   "how": "one room-temperature cure sentence injected into the tip of r/torshi, tools/gate.py over the whole site, then the page restored",
+   "result": "FAIL: preserve: torshi … exactly 1 failure; after the revert, PASS with 0 failures"
+  },
+  {
+   "n": 5,
+   "kind": "the whole catalogue, widened scan",
+   "how": "tools/gate.py over all 455 recipe pages with the body-wide scan",
+   "result": "0 pages trip"
   }
  ],
  "notes": [
   "ordinary cooking waits do not trip it: the check needs a day or more",
   "a step that names the fridge in the same instruction never trips"
- ]
+ ],
+ "whole_word": "animal words match as whole words only, with or without ال: «بصل أبيض» is not eggs, «ملحمة» is not meat",
+ "scope_change": "2026-12-12 03:21: widened from the steps list and the first tip paragraph to the whole recipe body, after the narrow version caught only the two pages already known. Animal matching made whole-word in the same pass, which removed a false positive on البصل المخلل («بصل أبيض» read as eggs)."
 }

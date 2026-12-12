@@ -18,8 +18,12 @@ fails, warns = [], []
 
 
 
-ANIMAL = re.compile(r"لحم|لحمة|بسطرمة|فسيخ|سمك|سمكة|سردين|بوري|بلطي|جمبري|فراخ|فرخة|دجاج|كبدة|كلاوي|قوانص|"
-                    r"لبن|حليب|جبنة|زبادي|بيض|زبدة|سمنة|قشطة|مورتاديلا|لانشون|سجق")
+# a whole word only: «بصل أبيض» must not read as eggs, «ملحمة» must not read as meat
+AR = "[\u0621-\u064A]"
+ANIMALS = ["لحم", "لحمة", "بسطرمة", "فسيخ", "سمك", "سمكة", "سردين", "بوري", "بلطي", "جمبري",
+           "فراخ", "فرخة", "دجاج", "كبدة", "كلاوي", "قوانص", "لبن", "حليب", "جبنة", "زبادي",
+           "بيض", "بيضة", "زبدة", "سمنة", "قشطة", "مورتاديلا", "لانشون", "سجق"]
+ANIMAL = re.compile(r"(?<!%s)(?:ال)?(?:%s)(?!%s)" % (AR, "|".join(ANIMALS), AR))
 PRESERVE = re.compile(r"تمليح|ملّحي|ملحي|ملح خشن|مخلل|تخمير|خمّري|تعليق|علّقي|علّق|تنشيف|نشّفي|تجفيف|جفّفي|تدخين|"
                       r"عتّقي|عتقي|مونة")
 ROOMTEMP = re.compile(r"مكان دافي|مكان دافئ|دافي|دافئ|حرارة الغرفة|في الشمس|للشمس|في الهوا|في الهواء|في مكان جاف|"
@@ -56,6 +60,25 @@ def preserve_hits(text):
     return out
 
 
+def recipe_body(vis):
+    """The text a cook actually reads on a recipe page.
+
+    Header, description, facts, steps, tip and any note inside the recipe content container - but
+    not the nav, the chrome, the shopping list, the share row, the ad slot, the ingredient table or
+    the related-recipes block, which carry other pages' words or no instructions at all.
+    """
+    m = re.search(r'<main id="main"[^>]*>(.*)</main>', vis, re.S)
+    body = m.group(1) if m else vis
+    for pat in (r'<section class="rc-block related">.*?</section>',
+                r'<aside class="ad-slot".*?</aside>',
+                r'<nav class="recipe-jumps".*?</nav>',
+                r'<div class="actions">.*?</div>',
+                r'<section class="share-row">.*?</section>',
+                r'<ul class="ings">.*?</ul>'):
+        body = re.sub(pat, " ", body, flags=re.S)
+    return body
+
+
 def preservecheck():
     """A publish stops when a page instructs preserving meat, fish or dairy outside refrigeration.
 
@@ -66,9 +89,7 @@ def preservecheck():
     """
     for page in sorted((ROOT / "r").glob("*/index.html")):
         vis = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.S)
-        ol = re.search(r'<ol[^>]*steps[^>]*>(.*?)</ol>', vis, re.S)
-        tip = re.search(r'id="recipe-tip".*?<p>(.*?)</p>', vis, re.S)
-        body = " ".join(x for x in (ol.group(1) if ol else "", tip.group(1) if tip else "") if x)
+        body = recipe_body(vis)
         for hit in preserve_hits(body):
             fails.append(f"preserve: {page.parent.name} instructs keeping meat/fish/dairy out of the fridge for days "
                          f"«{hit}» - a person has to decide this page, the publish does not go through")
@@ -79,14 +100,21 @@ def prove_preserve():
     trip = ("سيب اللحمة المملحة معلقة في مكان دافي 10 أيام لحد ما تنشف، وبعدها قطعها.")
     clean = ("سيب الجبنة تحت الكبس 48 لـ 72 ساعة في التلاجة، وغيّر القماش كل 12 ساعة. "
              "وسيب الشوربة تبرد على حرارة الغرفة 10 دقايق قبل ما تحطها التلاجة.")
+    desc = ('<main id="main" class="recipe-page"><article class="recipe">'
+            '<p class="rabout">الجبنة البلدية بتتقفل وتتساب في مكان دافي 10 أيام بعد التمليح، وبعدها تتقدم.</p>'
+            '<ol class="steps"><li>اغسل الإيد وحضّر القماش النضيف.</li></ol></article></main>')
     a, b = preserve_hits(trip), preserve_hits(clean)
-    print("prove: fixture that should trip ->", "TRIPS" if a else "did not trip", "|", a[0][:70] if a else "")
-    print("prove: fixture that should not  ->", "TRIPS" if b else "does not trip")
+    c = preserve_hits(recipe_body(desc))
+    print("prove: fixture that should trip            ->", "TRIPS" if a else "did not trip", "|", a[0][:70] if a else "")
+    print("prove: fixture that should not             ->", "TRIPS" if b else "does not trip")
+    print("prove: hazard in the description, not steps ->", "TRIPS" if c else "did not trip")
     if not a:
         fails.append("preserve proof: the fixture that should trip did not")
     if b:
         fails.append("preserve proof: the clean fixture tripped: %s" % b[0][:80])
-    return not a or bool(b)
+    if not c:
+        fails.append("preserve proof: a hazard written into the description did not trip")
+    return not a or bool(b) or not c
 
 
 def hackcheck():
