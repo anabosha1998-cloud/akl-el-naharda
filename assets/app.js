@@ -196,7 +196,7 @@
     }
     if (!best) {
       best=pickFrom(options.filter(function(x){return x.meal!==fast && x.meal!==cheap;}).sort(function(a,b){return a.meal.need.length-b.meal.need.length;}).slice(0,6),d+1);
-      why=picks.length ? 'مفيش تطابق مع اللي علّمتي عليه. ده اقتراح عام.' : 'اختاري اللي عندك في «عندي إيه؟» عشان نطابق المكونات.';
+      why=picks.length ? 'مفيش تطابق مع اللي علّمتي عليه. ده اقتراح عام.' : 'اختاري اللي عندك في «مطبخ الإنقاذ» عشان نطابق المكونات.';
     }
     setCard('dcard-fast', fast, fast.time + ' دقيقة تقريبًا');
     setCard('dcard-cheap', cheap, 'من الأكل الاقتصادي');
