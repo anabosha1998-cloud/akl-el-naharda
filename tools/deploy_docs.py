@@ -17,7 +17,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
 # never published: the tools, the private audit ledger, the build scripts and the repo's own files
-EXCLUDE_TOP = {".git", "docs", "tools", "audit", "node_modules"}
+# .github and .githooks are repo machinery: a workflow file and the pre-push hook must never be
+# served as site files
+EXCLUDE_TOP = {".git", ".github", ".githooks", "docs", "tools", "audit", "node_modules"}
 EXCLUDE_FILES = {"README.md", ".gitignore", ".nojekyll", "preflight.py", "prerender_search.js"}
 
 

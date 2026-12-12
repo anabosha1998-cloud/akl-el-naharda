@@ -1,0 +1,14 @@
+#!/bin/sh
+# Refuse a push that has not passed the checks.
+#
+# GitHub runs the same gate as a workflow, but a red workflow does not stop a direct push to main.
+# This does: install it once in the publishing clone with
+#     git config core.hooksPath .githooks
+# and every push runs the gate, preflight and the docs-mirror check first.
+set -e
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+python3 tools/gate.py || { echo "pre-push: the gate FAILED, nothing was pushed"; exit 1; }
+python3 preflight.py || { echo "pre-push: preflight FAILED, nothing was pushed"; exit 1; }
+python3 tools/deploy_docs.py --check || { echo "pre-push: the docs mirror is stale, nothing was pushed"; exit 1; }
+echo "pre-push: gate, preflight and docs mirror all pass"
