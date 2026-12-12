@@ -95,6 +95,43 @@ def preservecheck():
                          f"«{hit}» - a person has to decide this page, the publish does not go through")
 
 
+
+def recordcheck():
+    """The tracked gate record must match the private ledger it is generated from.
+
+    A fresh clone has no audit/sources.json, so the gate reads audit/gate-record.json instead. When
+    that record goes stale the clean clone fails on rows the ledger already changed - which is exactly
+    how 34 checks failed in a clean clone on 12 Dec. Regenerate with tools/make_gate_record.py.
+    """
+    import json as _j
+    A = ROOT / "audit"
+    if not (A / "sources.json").exists():
+        return  # a clean clone: the record is all there is, nothing to compare it with
+
+    def load(name, default):
+        try:
+            return _j.loads((A / name).read_text(encoding="utf-8"))
+        except Exception:
+            return default
+
+    src, qty = load("sources.json", {}), load("srcqty.json", {})
+    srv, ver = load("srcserves.json", {}), load("audit-verdicts.json", {})
+    want = {"sources": {p: True for p in sorted(src)},
+            "qty": {p: v for p, v in sorted(qty.items())},
+            "serves": {p: v for p, v in sorted(srv.items())},
+            "withdrawn": sorted(k for k, v in ver.items() if isinstance(v, str) and "taken down" in v)}
+    try:
+        have = _j.loads((A / "gate-record.json").read_text(encoding="utf-8"))
+    except Exception:
+        fails.append("record: audit/gate-record.json is unreadable; run tools/make_gate_record.py")
+        return
+    for key, value in want.items():
+        if have.get(key) != value:
+            fails.append("record: audit/gate-record.json is stale in «%s» (%d entries on record, %d in the ledger) "
+                         "- run tools/make_gate_record.py and commit it, or a clean clone checks the old rows"
+                         % (key, len(have.get(key) or {}), len(value)))
+
+
 def prove_preserve():
     """Two fixtures: one that must trip the preservation gate, one that must not."""
     trip = ("سيب اللحمة المملحة معلقة في مكان دافي 10 أيام لحد ما تنشف، وبعدها قطعها.")
@@ -1162,6 +1199,7 @@ if __name__ == "__main__":
         withdrawncheck()
         servescheck()
         guardcheck()
+        recordcheck()
         guardintegrity()
         countcheck()
         canoncheck()
