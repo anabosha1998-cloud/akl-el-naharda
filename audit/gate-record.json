@@ -31,6 +31,7 @@
   "basbousa-bil-laban-mubakhar": true,
   "basbousa-tamr": true,
   "basela-bel-gazar": true,
+  "bastorma-masry": true,
   "bat-bortoqan": true,
   "batarkh-samak": true,
   "batata-mishwiyya": true,
@@ -96,6 +97,7 @@
   "fattet-kawareh": true,
   "fattet-maqadem": true,
   "fattet-shawarma": true,
+  "feseekh-masry": true,
   "feteer-khafif": true,
   "fillet-bolti-toum-lemon": true,
   "fino-bread": true,
@@ -1500,6 +1502,46 @@
     {
      "key": "مية أو مرق",
      "src": "كوب"
+    }
+   ]
+  },
+  "bastorma-masry": {
+   "rows": [
+    {
+     "key": "لحم عرق (فلتو أو أنتركوت)",
+     "src": "2 كجم"
+    },
+    {
+     "key": "ملح خشن",
+     "src": "1 كوب كبير"
+    },
+    {
+     "key": "حلبة مطحونة ناعم",
+     "src": "ثلاثة أرباع كوب"
+    },
+    {
+     "key": "ثوم مفروم ناعم جداً",
+     "src": "1 رأس"
+    },
+    {
+     "key": "بابريكا مدخنة أو عادية",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "كمون مطحون",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "كزبرة جافة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "شطة حارة",
+     "src": "نصف ملعقة صغيرة"
+    },
+    {
+     "key": "ميّة دافية",
+     "src": "حسب الحاجة"
     }
    ]
   },
@@ -4256,6 +4298,38 @@
     {
      "key": "أرز بسمتي أصفر",
      "src": "يكفي 5 أفراد"
+    }
+   ]
+  },
+  "feseekh-masry": {
+   "rows": [
+    {
+     "key": "سمك بوري طازة جداً كبير",
+     "src": "3 لـ 4 حبات"
+    },
+    {
+     "key": "ملح خشن (ملح رشيدي أو بحر)",
+     "src": "1½ كوب"
+    },
+    {
+     "key": "شطة حمرا حارة مطحونة",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "كركم",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "عصير ليمون طازة",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "زيت زيتون أو زيت عباد الشمس",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "بصل أخضر وطحينة وعيش بلدي",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -14680,6 +14754,10 @@
    "serves": 4,
    "basis": "نصف كيلو بسلة خضراء وربع كيلو جزر في مصدر فيتو، والمصدر ما بيقولش عدد الأفراد"
   },
+  "bastorma-masry": {
+   "serves": 10,
+   "basis": "المصدر بيكتب الحصة 50 لـ 70 جم والعرق يكفي عدة وجبات؛ 2 كجم ÷ 60 جم = حوالي 10 حصص"
+  },
   "bat-bortoqan": {
    "serves": 4,
    "basis": "بطة كاملة واحدة في مصدر أنا حوا، والمصدر ما بيقولش عدد الأفراد"
@@ -14804,6 +14882,10 @@
   "fattet-kawareh": 4,
   "fattet-maqadem": 6,
   "fattet-shawarma": 5,
+  "feseekh-masry": {
+   "serves": 6,
+   "basis": "المصدر بيقول تكفي عائلة 6 لـ 8 أفراد"
+  },
   "feteer-khafif": 6,
   "fillet-bolti-toum-lemon": {
    "serves": 4,
@@ -15405,9 +15487,7 @@
   "zebdet-folsodani": "برطمان عائلي"
  },
  "withdrawn": [
-  "bastorma-masry",
   "fatir-meshaltet",
-  "feseekh-masry",
   "khamrid",
   "reqaq-saidi",
   "rosto-lahma"

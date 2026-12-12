@@ -79,6 +79,18 @@ def hackcheck():
 _REC_CACHE = None
 
 
+def info_pages():
+    """Pages that explain instead of instruct: a url that used to be a recipe, kept live and linked
+    but out of the catalogue. A page declares itself with data-kind="info" on <body>; this gate
+    then holds it to the opposite rules - no recipe record, no ingredient list, no Recipe data,
+    noindex so the recipe sitemap cannot list it - so the marker cannot be used to hide a bad recipe."""
+    out = set()
+    for p in ROOT.glob("r/*/index.html"):
+        if 'data-kind="info"' in p.read_text(encoding="utf-8"):
+            out.add(p.parent.name)
+    return out
+
+
 def _html():
     """Every page of the site, never the docs/ publishing mirror."""
     return [q for q in ROOT.rglob("*.html") if "docs" not in q.parts]
@@ -116,6 +128,18 @@ def local():
         p = ROOT / "r" / rid / "index.html"
         if not p.exists() or p.stat().st_size < 2000:
             fails.append(f"no page for recipe {rid}")
+    # an informational page is the inverse of a recipe page, and is held to that
+    info = info_pages()
+    for pid in sorted(info):
+        h = (ROOT / "r" / pid / "index.html").read_text(encoding="utf-8")
+        if pid in set(ids):
+            fails.append(f"info page {pid} is still a recipe in data.js")
+        if '<ul class="ings">' in h:
+            fails.append(f"info page {pid} carries an ingredient list")
+        if '"@type":"Recipe"' in h:
+            fails.append(f"info page {pid} carries Recipe structured data")
+        if 'name="robots" content="noindex' not in h:
+            fails.append(f"info page {pid} is not noindex, so the sitemap would list it as a recipe")
     # every card link resolves
     for sec in [d.name for d in ROOT.iterdir() if d.is_dir()]:
         idx = ROOT / sec / "index.html"
@@ -145,6 +169,8 @@ def local():
             warns.append(f"page not in sitemap: {u}")
     # ingredient rows must have both a quantity and a name
     for p in list(ROOT.glob("r/*/index.html")):
+        if p.parent.name in info:
+            continue
         vis = re.sub(r"<script.*?</script>", "", p.read_text(encoding="utf-8"), flags=re.S)
         ul = re.search(r'<ul class="ings">(.*?)</ul>', vis, re.S)
         if not ul:
@@ -1051,8 +1077,10 @@ if __name__ == "__main__":
         print(f"local: {ids} recipes in data.js, {urls} sitemap urls, {_pages} recipe urls on disk")
         for _pid, _v in _al.items():
             warns.append("merged duplicate: r/%s is a live url whose canonical points at r/%s" % (_pid, _v["target"]))
-        if _pages != ids + len(_al):
-            fails.append("count: %d recipe urls on disk, expected %d data.js recipes + %d merged duplicates" % (_pages, ids, len(_al)))
+        _info = info_pages()
+        if _pages != ids + len(_al) + len(_info):
+            fails.append("count: %d recipe urls on disk, expected %d data.js recipes + %d merged duplicates + %d informational pages"
+                         % (_pages, ids, len(_al), len(_info)))
     else:
         print(f"live: {n} urls fetched")
     for w in warns[:10]:
