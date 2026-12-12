@@ -1,5 +1,6 @@
 audit/*
 !audit/canonical-aliases.json
 !audit/gate-record.json
+!audit/preserve-proof.json
 __pycache__/
 *.pyc

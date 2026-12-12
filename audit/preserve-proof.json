@@ -1,0 +1,32 @@
+{
+ "check": "preservecheck (tools/gate.py), runs inside the local gate beside hackcheck",
+ "keyed_on": "the instructions, not the dish name: a step or tip that keeps meat, fish, dairy, offal or egg out of the fridge for a day or more, with no fridge word in the same instruction",
+ "behaviour": "fails the gate for a decision; a warning would publish",
+ "proved": "2026-12-12",
+ "proofs": [
+  {
+   "kind": "in-gate, page that must trip",
+   "how": "a room-temperature cure sentence injected into the tip of the live r/torshi page, then tools/gate.py",
+   "result": "FAIL: preserve: torshi instructs keeping meat/fish/dairy out of the fridge for days — exactly 1 failure, so nothing else fired"
+  },
+  {
+   "kind": "in-gate, page that must not trip",
+   "how": "same page reverted, tools/gate.py over the whole site",
+   "result": "PASS, 0 failures"
+  },
+  {
+   "kind": "built-in fixtures",
+   "how": "python3 tools/gate.py --prove-preserve",
+   "result": "synthetic room-temperature meat cure TRIPS; fridge/room-temp-cooling fixture does not trip"
+  },
+  {
+   "kind": "the two real pages production removed tonight, from git history",
+   "how": "preserve_hits() over r/feseekh-masy and r/bastorma-masy as they were",
+   "result": "both TRIP, on «سيب الفسيخ في مكان بارد ومظلل 15 لـ 20 يوم…» and «علّق البسطرمة المغلفة تاني في مكان جاف وبارد ومتهوي كويس 7 لـ 10 أيام…»"
+  }
+ ],
+ "notes": [
+  "ordinary cooking waits do not trip it: the check needs a day or more",
+  "a step that names the fridge in the same instruction never trips"
+ ]
+}
