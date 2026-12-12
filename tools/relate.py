@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Rewrite the «جرّبي كمان» block on every recipe page: same section first, then the
+closest neighbour section, Egyptian trio only when nothing better is left."""
+import json, re, pathlib, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# closest neighbours, in order, for a thin section
+NEIGHBOURS = {
+    "saudi":   ["lubnani", "iraqi", "masry"],
+    "lubnani": ["saudi", "iraqi", "masry"],
+    "iraqi":   ["saudi", "lubnani", "masry"],
+    "masry":   ["lubnani", "saudi", "iraqi"],
+    "faransi": ["italy", "masry"],
+    "italy":   ["faransi", "masry"],
+    "helw":    ["masry", "snacks"],
+    "snacks":  ["masry", "helw"],
+    "turath":  ["masry", "helw"],
+}
+FALLBACK = ["koshari", "bamia", "molokhia"]
+WANT = 3
+SWEET = {"حلو", "حلويات", "تحلية", "حلى"}
+
+
+def sweet(rec):
+    return bool(SWEET & set(rec.get("tags") or []))
+
+
+def serve_txt(serves):
+    return "%d أفراد" % serves if isinstance(serves, int) else str(serves)
+
+
+def rcard(rid, title, time, serves, cname, color="#D7442B"):
+    return ('<a class="rcard" href="../../r/%s/" style="--c:%s">\n'
+            '  <span class="rcard-emoji" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 18h28a14 14 0 0 1-28 0Zm8-5q-2-3 0-7m6 7q-2-3 0-8m6 8q-2-3 0-7m-14 25h16" stroke-linecap="round" stroke-linejoin="round"/></svg></span>\n'
+            '  <span class="rcard-body">\n'
+            '    <b class="rcard-title">%s</b>\n'
+            '    <span class="rcard-meta">\n'
+            '      <span>%d دقيقة</span>\n      <span>الكمية: %s</span>\n'
+            '    </span>\n    <span class="rcard-cuis">%s</span>\n  </span>\n'
+            '  <button class="fav-btn" data-fav="%s" aria-label="أضيفي للمفضلة" type="button">♡</button>\n</a>' %
+            (rid, color, title, time, serve_txt(serves), cname, rid))
+
+
+def pick(rec, pool_by_id, all_recs):
+    """Same section, then neighbour sections, then the Egyptian trio, then anything."""
+    tags = set(rec.get("ingTags") or [])
+    chosen, seen = [], {rec["id"]}
+
+    def take(rids):
+        scored = []
+        for r in rids:
+            if r["id"] in seen:
+                continue
+            pen = 50 if sweet(r) != sweet(rec) else 0
+            pen += 100 if (r.get("slug") == "helw" and rec.get("slug") != "helw") else 0
+            scored.append((pen - len(tags & set(r.get("ingTags") or [])), r["id"], r))
+        scored.sort(key=lambda t: (t[0], t[1]))
+        for _, _, r in scored:
+            if len(chosen) < WANT and r["id"] not in seen:
+                chosen.append(r)
+                seen.add(r["id"])
+
+    take([r for r in all_recs if r.get("slug") == rec.get("slug")])
+    for slug in NEIGHBOURS.get(rec.get("slug"), ["masry"]):
+        if len(chosen) >= WANT:
+            break
+        take([r for r in all_recs if r.get("slug") == slug])
+    if len(chosen) < WANT:
+        take([pool_by_id[i] for i in FALLBACK if i in pool_by_id])
+    if len(chosen) < WANT:
+        take(all_recs)
+    return chosen
+
+
+def main():
+    src = (ROOT / "assets/data.js").read_text(encoding="utf-8")
+    recs = json.loads(src.split("window.RECIPES = ", 1)[1].split(";\n", 1)[0])
+    by_id = {r["id"]: r for r in recs}
+    changed = same = 0
+    for rec in recs:
+        p = ROOT / "r" / rec["id"] / "index.html"
+        if not p.exists():
+            continue
+        html = p.read_text(encoding="utf-8")
+        m = re.search(r'<section class="rc-block related">.*?</section>', html, re.S)
+        if not m:
+            continue
+        picks = pick(rec, by_id, recs)
+        cards = "\n".join(rcard(x["id"], x["t"], x["time"], x["serves"], x["cname"], x.get("color", "#D7442B")) for x in picks)
+        head = re.search(r'<h2>.*?</h2>', m.group(0), re.S)
+        block = ('<section class="rc-block related">\n    %s\n    <div class="rlist">\n%s\n    </div>\n  </section>'
+                 % (head.group(0) if head else "<h2>جرّبي كمان</h2>", cards))
+        new = html[:m.start()] + block + html[m.end():]
+        if new != html:
+            p.write_text(new, encoding="utf-8")
+            changed += 1
+        else:
+            same += 1
+    print("relate: %d page(s) rewritten, %d already right" % (changed, same))
+
+
+if __name__ == "__main__":
+    main()

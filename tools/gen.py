@@ -189,8 +189,11 @@ existing = json.loads(s[a:end])
 by_id = {r["id"]: r for r in existing}
 
 new_objs = []
+import importlib.util as _iu
+_spec = _iu.spec_from_file_location("relate", ROOT / "tools/relate.py")
+_rel = _iu.module_from_spec(_spec); _spec.loader.exec_module(_rel)
 for rec in R:
-    pool = [by_id["koshari"], by_id["bamia"], by_id["molokhia"]]
+    pool = _rel.pick(rec, by_id, existing)
     out, desc = page(rec, related_for(rec, pool))
     print("wrote", out, len(desc))
     new_objs.append({"id": rec["id"], "t": rec["t"], "c": rec["cpage"], "cname": rec["cname"], "slug": rec["cpage"],
