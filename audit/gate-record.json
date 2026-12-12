@@ -97,7 +97,6 @@
   "fattet-kawareh": true,
   "fattet-maqadem": true,
   "fattet-shawarma": true,
-  "feseekh-masry": true,
   "feteer-khafif": true,
   "fillet-bolti-toum-lemon": true,
   "fino-bread": true,
@@ -338,9 +337,7 @@
   "zarb-bedawi": true,
   "zaytoun-mashwi-mokhallal": true,
   "zaytoun-mokhallal-bet": true,
-  "zebdet-folsodani": true,
-  "roz-maamar-hadeq": true,
-  "sogok-bil-basal-wa-tamatim": true
+  "zebdet-folsodani": true
  },
  "qty": {
   "aish-shawarma": {
@@ -4300,38 +4297,6 @@
     {
      "key": "أرز بسمتي أصفر",
      "src": "يكفي 5 أفراد"
-    }
-   ]
-  },
-  "feseekh-masry": {
-   "rows": [
-    {
-     "key": "سمك بوري طازة جداً كبير",
-     "src": "3 لـ 4 حبات"
-    },
-    {
-     "key": "ملح خشن (ملح رشيدي أو بحر)",
-     "src": "1½ كوب"
-    },
-    {
-     "key": "شطة حمرا حارة مطحونة",
-     "src": "3 ملاعق كبيرة"
-    },
-    {
-     "key": "كركم",
-     "src": "1 ملعقة كبيرة"
-    },
-    {
-     "key": "عصير ليمون طازة",
-     "src": "حسب الرغبة"
-    },
-    {
-     "key": "زيت زيتون أو زيت عباد الشمس",
-     "src": "حسب الرغبة"
-    },
-    {
-     "key": "بصل أخضر وطحينة وعيش بلدي",
-     "src": "حسب الرغبة"
     }
    ]
   },
@@ -14690,94 +14655,6 @@
      "src": "1 إلى 2 ملعقة كبيرة"
     }
    ]
-  },
-  "roz-maamar-hadeq": {
-   "rows": [
-    {
-     "key": "أرز مصري",
-     "src": "2 كوب"
-    },
-    {
-     "key": "حليب كامل الدسم",
-     "src": "3 أكواب"
-    },
-    {
-     "key": "شوربة لحم أو فراخ",
-     "src": "1 كوب"
-    },
-    {
-     "key": "سمن بلدي",
-     "src": "3 ملاعق كبيرة"
-    },
-    {
-     "key": "قشطة بلدي",
-     "src": "3 ملاعق كبيرة"
-    },
-    {
-     "key": "ملح",
-     "src": "1 ملعقة صغيرة ونصف"
-    },
-    {
-     "key": "فلفل أسود",
-     "src": "نصف ملعقة صغيرة"
-    },
-    {
-     "key": "سكر",
-     "src": "رشة"
-    },
-    {
-     "key": "قطع لحم مسلوق أو فراخ",
-     "src": "حسب الرغبة"
-    }
-   ]
-  },
-  "sogok-bil-basal-wa-tamatim": {
-   "rows": [
-    {
-     "key": "سجق",
-     "src": "ثلاثة أرباع كيلو (750 جم)"
-    },
-    {
-     "key": "بصل",
-     "src": "1 ثمرة"
-    },
-    {
-     "key": "طماطم",
-     "src": "1 ثمرة"
-    },
-    {
-     "key": "فلفل رومي",
-     "src": "1 ثمرة"
-    },
-    {
-     "key": "فلفل أخضر حار",
-     "src": "1 ثمرة"
-    },
-    {
-     "key": "ثوم",
-     "src": "3 فصوص"
-    },
-    {
-     "key": "زيت",
-     "src": "2 ملعقة كبيرة (30 مل)"
-    },
-    {
-     "key": "ورق غار",
-     "src": "2 ورقة"
-    },
-    {
-     "key": "بهارات سبعة",
-     "src": "نصف ملعقة صغيرة (2.5 جم)"
-    },
-    {
-     "key": "كمون",
-     "src": "ربع ملعقة صغيرة (1.25 جم)"
-    },
-    {
-     "key": "ملح وفلفل",
-     "src": "حسب الرغبة"
-    }
-   ]
   }
  },
  "serves": {
@@ -14972,10 +14849,6 @@
   "fattet-kawareh": 4,
   "fattet-maqadem": 6,
   "fattet-shawarma": 5,
-  "feseekh-masry": {
-   "serves": 6,
-   "basis": "المصدر بيقول تكفي عائلة 6 لـ 8 أفراد"
-  },
   "feteer-khafif": 6,
   "fillet-bolti-toum-lemon": {
    "serves": 4,
@@ -15574,12 +15447,7 @@
    "serves": 24,
    "basis": "المصدر: الكمية برطمانين كبيرين 3 لتر لكل واحد؛ 24 حصة متحسبين من الكمية"
   },
-  "zebdet-folsodani": "برطمان عائلي",
-  "roz-maamar-hadeq": {
-   "serves": 6,
-   "basis": "المصدر: طاجن فخار عائلي يكفي 5 لـ 6 أفراد"
-  },
-  "sogok-bil-basal-wa-tamatim": 6
+  "zebdet-folsodani": "برطمان عائلي"
  },
  "withdrawn": [
   "fatir-meshaltet",
