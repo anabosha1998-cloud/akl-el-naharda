@@ -117,10 +117,13 @@ def recordcheck():
     src, qty = load("sources.json", {}), load("srcqty.json", {})
     hacks = load("hacks.json", {})
     srv, ver = load("srcserves.json", {}), load("audit-verdicts.json", {})
+    drv = load("derived.json", {})
     want = {"sources": {p: True for p in sorted(src)},
             "qty": {p: v for p, v in sorted(qty.items())},
             "serves": {p: v for p, v in sorted(srv.items())},
             "withdrawn": sorted(k for k, v in ver.items() if isinstance(v, str) and "taken down" in v),
+            "derived": sorted(({"page": p, "field": r["field"], "value": r["value"], "basis": r["basis"]}
+                               for p, rows in drv.items() for r in rows), key=lambda e: (e["page"], e["field"])),
             "hacks": sorted(({"title": v.get("title", "").strip(), "text": (v.get("text") or "").strip(),
                               "kind": v.get("kind"), "claim": v.get("claim"),
                               "sourced": bool((v.get("source") or "").startswith("http"))}
