@@ -15292,5 +15292,273 @@
   "khamrid",
   "reqaq-saidi",
   "rosto-lahma"
+ ],
+ "hacks": [
+  {
+   "title": "البرطمان الزجاج: متحطّيش فيه سخن وهو ساقع",
+   "text": "متحطّيش ميّة سخنة في برطمان زجاج وهو ساقع، ولا العكس، عشان ما يتشقّقش. سخّني البرطمان شوية الأول أو سيبه يبرد بالتدريج. ونفس الفكرة لو هتحطي أكل سخن في علبة زجاج ساقعة: برّدي الأكل شوية الأول أو سخّني العلبة.",
+   "kind": "authority",
+   "claim": "One common cause for jar breakage is thermal shock, caused by a temperature differential between hot and cold… Jars should always be hot before filling.",
+   "sourced": true
+  },
+  {
+   "title": "البصل بيخلّيك تدمّعي؟",
+   "text": "الدموع سببها مركب بيتكوّن لما إنزيمات البصل تختلط بالهوا وتوصل لعينك. فكل ما قلّلتي التكسير — سكينة حادة وقطعة أكبر — قلّت الكمية اللي بتطير، ومفيش طريقة بتمنعها خالص.",
+   "kind": "authority",
+   "claim": "Exposing allinase enzymes in onions to air generates 1-propenesulfenic acid… When it hits your eyes, it stimulates the lachrymal glands to produce tears.",
+   "sourced": true
+  },
+  {
+   "title": "البقوليات الجافة: برطمان مقفول في مكان جاف وبارد",
+   "text": "الهوا والضوء والحرارة هما اللي بيخلّوها تبوظ أو تتسوّس. برطمان محكم في دولاب بعيد عن البوتاجاز، والجودة بتقعد حوالي سنة. وكل ما البقولة تقدّم، كل ما تحتاج سلق أطول، فاستخدمي الأقدم الأول.",
+   "kind": "authority",
+   "claim": "Peas, beans—dried | 12 months | Store in airtight container in cool place.",
+   "sourced": true
+  },
+  {
+   "title": "البهارات المطحونة محتاجة تحميص في الزيت",
+   "text": "الكمون والكزبرة والبابريكا طعمهم بيطلع أكتر لو حمّصتهم في الزيت شوية قبل ما تحطي الأكل: حوالي 30 ثانية على نار هادية مع التقليب. التحميص بيفتح الزيوت العطرية، والزيادة بتحرقها وتبقى مرّة.",
+   "kind": "culinary",
+   "claim": "Frying ground spices in hot fat both releases fat-soluble flavor compounds and disperses the spices' flavor more efficiently throughout the final dish… cook briefly, about 30 seconds.",
+   "sourced": true
+  },
+  {
+   "title": "البيض في الكرتونة على رف، مش في باب التلاجة",
+   "text": "باب التلاجة أحر من الرفوف وحرارته بتتغير كل ما يتفتح، فحطي البيض في كرتونته على رف. العادة إنه في باب التلاجة منتشرة في بيوت كتير، والسبب إن ده أسهل مكان — بس مش أبردهم.",
+   "kind": "authority",
+   "claim": "Don't store perishable foods in the door. Eggs should be stored in the carton on a shelf. The temperature of the storage bins in the door fluctuate more than the temperature in the cabinet.",
+   "sourced": true
+  },
+  {
+   "title": "التسييح في التلاجة مش على الرصيف",
+   "text": "اللحمة والفراخ تتسيح في التلاجة مش على الرصيف. لو اتسيحت في التلاجة ينفع ترجعيها الفريزر تاني (الجودة بتقل شوية)، لكن لو اتسيحت برّه التلاجة مترجعيهاش الفريزر.",
+   "kind": "authority",
+   "claim": "Safe ways to thaw leftovers include the refrigerator, cold water and the microwave… After thawing, the food should be used within 3 to 4 days or can be refrozen.",
+   "sourced": true
+  },
+  {
+   "title": "التلاجة كام والفريزر كام؟",
+   "text": "التلاجة 4 درجات مئوية (40 فهرنهايت) أو أقل، والفريزر -18 درجة (0 فهرنهايت) أو أقل. دي الأرقام اللي كل حاجة تانية مبنية عليها، وترمومتر صغير جوه التلاجة أرخص من أكل بيترمي.",
+   "kind": "authority",
+   "claim": "Make sure the refrigerator temperature is at 40 °F or below and the freezer is at 0°F or below.",
+   "sourced": true
+  },
+  {
+   "title": "التلج اللي على اللحمة مش خطر",
+   "text": "الحرق بالتجميد — البقع الرمادي الجاف اللي بتظهر على اللحمة في الفريزر — بيغيّر الجودة مش السلامة. شيليه بالسكينة أو بعد الطبخ، واللحمة تفضل سليمة.",
+   "kind": "authority",
+   "claim": "Freezer burn does not make food unsafe, merely dry in spots… Cut freezer-burned portions away either before or after cooking the food.",
+   "sourced": true
+  },
+  {
+   "title": "الخضار في الفرن بيطرى بدل ما يتحمّر؟",
+   "text": "افرشيه في طبقة واحدة وسيبي فراغات صغيرة بين القطع، وجفّفيه كويس قبل ما يدخل الفرن. لو الصينية زحمة، قسّميها على صينيتين أو على دفعتين عشان البخار ما يتحبسش.",
+   "kind": "culinary",
+   "claim": "Steam is the enemy of crispness. If vegetables are piled on top of each other or jammed too closely, they trap moisture and end up steaming rather than roasting.",
+   "sourced": true
+  },
+  {
+   "title": "الرز المطبوخ ميسيبش برّه",
+   "text": "الرز المطبوخ ميسيبش برّه أكتر من ساعتين، ولو هتحفظيه برّديه بسرعة وحطيه في التلاجة.",
+   "kind": "authority",
+   "claim": "Foods held at temperatures above 40 °F for more than 2 hours should not be consumed.",
+   "sourced": true
+  },
+  {
+   "title": "الرز بيطلع ملزق أو متكتّل؟",
+   "text": "غطي الحلة وهدّي النار، ومتقلّبيهوش وهو مستوي: التقليب بيطلّع النشا والرز بيلزق. وبعد ما يستوي فكّيه بشوكة عشان البخار يطلع والحبات تفضل منفصلة. ونسبة الميّة اتبعي اللي مكتوب على علبة الرز اللي عندك.",
+   "kind": "authority",
+   "claim": "Do not stir—stirring releases the starch, resulting in rice that is sticky… When rice is cooked, fluff with a fork… Keep lid on pot during cooking.",
+   "sourced": true
+  },
+  {
+   "title": "الزيت المفتوح بيزنخ",
+   "text": "الزيت المفتوح من شهر لـ 3 شهور، وزيت السمسم والجوز مكانهم التلاجة. والدقيق الأسمر أحسن في التلاجة كمان لأنه بيزنخ أسرع من الأبيض. ولو الريحة بقت زي الدهان أو الصابون، ارميه.",
+   "kind": "authority",
+   "claim": "Salad oils (opened) | 1 to 3 months | Refrigerate after opening. / Whole wheat flour | 6 to 8 months | Keep refrigerated. / Sesame and walnut oil go in the refrigerator.",
+   "sourced": true
+  },
+  {
+   "title": "الزيت بيرشّ عليكِ وانتِ بتحمّري؟",
+   "text": "جفّفي الأكل بمنديل ورقي قبل ما ينزل الزيت، ومتحطّيش ميّة جوه الزيت السخن، وحطي الأكل في طبقة واحدة مش أكوام عشان ما يطفحش. نزّلي النار لحظة ما تحطي الأكل، واستخدمي مصفاة رشّ، ولو هتغطي حطي الغطا مايل وشوية بعيد عنك.",
+   "kind": "authority",
+   "claim": "When water encounters very hot oil (about 350 °F) water vaporizes instantaneously turning into super heated steam… which can cause oil to splatter… do not overcrowd the frying basket.",
+   "sourced": true
+  },
+  {
+   "title": "الزيت للقلي بين 175 و190 درجة",
+   "text": "الزيت للقلي بين 175 و190 درجة مئوية (350–375 فهرنهايت). أقل من كده الأكل بيشرب زيت، وأعلى من كده بيتحرق من بره قبل ما يستوي من جوه. ولو مش عندك ترمومتر، دي حاجة تستاهل تجيبيها.",
+   "kind": "authority",
+   "claim": "The page's own frying chart: Chicken Fingers 6–8 minutes at 350 °F، Chicken Pieces 13–20 minutes at 375 °F. «about 350 °F» is the temperature it names for hot frying oil.",
+   "sourced": true
+  },
+  {
+   "title": "الطماطم والبصل والبطاطس برّه التلاجة",
+   "text": "البصل والبطاطس والبطاطا في مكان جاف ومتهوّي وضلمة، والطماطم على الرصيف مش في التلاجة. والعيش في الفريزر أحسن من التلاجة.",
+   "kind": "authority",
+   "claim": "Store garlic, onions, potatoes, and sweet potatoes in a cool, dry, dark area where air can get to them… Keep apples, bananas, oranges, tomatoes, and squash on the counter.",
+   "sourced": true
+  },
+  {
+   "title": "العسل اتسكّر",
+   "text": "القطرنة مش بوظ: العسل بيتسكّر مع الوقت وخصوصاً في الجو البارد، ومش لازم ترميه. حط البرطمان في حلة ميّة سخنة لحد ما يرجع سايل تاني.",
+   "kind": "authority",
+   "claim": "Honey | 12 months | Cover tightly; if crystallizes, warm jar in pan of hot water.",
+   "sourced": true
+  },
+  {
+   "title": "العصير طلع مر",
+   "text": "المرارة مش من الليمون نفسه: القشر الأبيض اللي بيتضرب مع العصير، والنعناع اللي بيتضرب كتير، هما السبب. اعصري الليمون لوحده، واضربي النعناع 20 ثانية بس، وصفّي على طول.",
+   "kind": "culinary",
+   "claim": "متحطيش الليمون بقشره في الخلاط، القشر الأبيض هو اللي بيطلع المرار. متضربيش النعناع كتير، الضرب الطويل بيخلي العصير مر ولونه غامق.",
+   "sourced": true
+  },
+  {
+   "title": "العفن: الطري بيترمي، والصلب بيتشال منه",
+   "text": "العفن على حاجة طرية زي العيش والجبنة الطرية والمربى الطري معناه ارميها كلها. الجبنة الصلبة ينفع تشيلي الجزء المصاب ومعاه حوالي 2.5 سم من حواليه وتحته بسكينة نضيفة.",
+   "kind": "authority",
+   "claim": "Foods with high moisture content can be contaminated below the surface… Hard cheese: Use. Cut off at least 1 inch around and below the mold spot.",
+   "sourced": true
+  },
+  {
+   "title": "العيش نشف قبل ما يخلص؟",
+   "text": "رشّي عليه شوية مية، ولفيه في فويل، وحطيه في فرن على 150 درجة 5 لـ 10 دقايق. ولو عايزة تحفظيه طازة، الفريزر أحسن من التلاجة — التلاجة هي اللي بتسحب ميّته وتخليه ينشف أسرع.",
+   "kind": "culinary",
+   "claim": "Storing bread in the refrigerator is not a good idea… The refrigerator draws moisture out of the bread causing it to go stale faster… flicking a little water on the crust; wrapping it in foil; and heating it in a 300 degree F. oven for 5-10 minutes.",
+   "sourced": true
+  },
+  {
+   "title": "الفريزر قبل التخزين: للبقوليات والدقيق الجديد",
+   "text": "حطي البقوليات الجافة أو الدقيق في الفريزر 3 لـ 7 أيام قبل ما تنقليهم للبرطمان. ده بيقلّل فرصة إن حشرات صغيرة أو بويضات موجودة تفقس بعدين في الدولاب، وكل ما كان الفريزر أبرد كان أحسن.",
+   "kind": "authority",
+   "claim": "By freezing at 27°F or colder (colder the better) for at least 3-7 days (the longer, the better).",
+   "sourced": true
+  },
+  {
+   "title": "الكبدة نشفت",
+   "text": "الكبدة عايزة نار عالية ووقت قصير: دقيقتين لحد ما لونها يتغير وبس. لو سبتها تنزّل ميّتها أو طولت عليها، بتنشف وتبقى زي الليف.",
+   "kind": "culinary",
+   "claim": "ضعي مكعبات الكبدة وشوحيها سريعاً لمدة دقيقتين فقط حتى يتغير لونها دون أن تنزل ماءها.",
+   "sourced": true
+  },
+  {
+   "title": "اللحمة النيّئة تحت، والمستوي فوق",
+   "text": "اللحمة والفراخ والسمك النيّئ في علبة مقفولة أو ملفوفة كويس على الرف التحتاني، والأكل المستوي أو اللي مش هيتطبخ تاني فوقهم، عشان العصارة ما تسيلش عليهم. العادة إن كله بيتحط جنب بعض في التلاجة، والفرق إن العصارة سايلة ومش باينة.",
+   "kind": "authority",
+   "claim": "Raw meat, poultry, and seafood should be in a sealed container or wrapped securely to prevent raw juices from contaminating other foods.",
+   "sourced": true
+  },
+  {
+   "title": "المسلوق جاهز: نصيبة في الفريزر",
+   "text": "اسلقي كمية كبيرة من البقوليات مرة واحدة، وبرّديها بسرعة في علب ضحلة مفتوحة لحد ما تهدى، وبعد كده قسّميها على علب أو أكياس مسطحة واكتبي التاريخ. تسييحها بعد كده في التلاجة، والاستخدام الأمثل خلال 3 لـ 4 شهور.",
+   "kind": "authority",
+   "claim": "Leftovers can be kept in the refrigerator for 3 to 4 days or frozen for 3 to 4 months.",
+   "sourced": true
+  },
+  {
+   "title": "المكرونة بتلزق مع بعضها؟",
+   "text": "مية كتير على النار، وقلّبي أول شوية وبعد كده سيبها في حالها. متحطّيش زيت في مية السلق: مش بيمنع اللزق، وبيخلّي الصوص يزحلق عن المكرونة. واحتفظي بكوباية من مية السلق النشوية عشان تفتّحي بيها الصوص.",
+   "kind": "culinary",
+   "claim": "Adding oil to pasta water… won't stop sticking and only sets you up for slippery, sauce-repelling noodles.",
+   "sourced": true
+  },
+  {
+   "title": "المكرونة: بعيدة عن البخار والحرارة",
+   "text": "متخزّنيها فوق البوتاجاز ولا في كيسها المفتوح: الدولاب اللي فوق البوتاجاز أو جنب التلاجة حرّ زيادة على تخزين الأكل. برطمان مقفول في دولاب جاف، والمكرونة الجافة بتقعد حوالي سنتين.",
+   "kind": "authority",
+   "claim": "Cabinets tend to be warmer above the range, near the dishwasher, or next to the refrigerator exhaust… too warm for keeping food safe… Pasta | 2 years | Once opened, store in airtight container.",
+   "sourced": true
+  },
+  {
+   "title": "المكسرات والبذور: كمية صغيرة والتلاجة أرحم",
+   "text": "الزيت اللي فيها بيزنخ مع الوقت والحرارة، والزنخ ريحته وطعمه باين. اشتري كميات صغيرة: المكسرات بقشرها بتقعد حوالي 4 شهور في الدولاب، وبعد ما تتفتح حطيها في التلاجة، والفريزر لمدة أطول. ولو الطعم بقى مرّ أو ريحته زي الصابون، ارميهم.",
+   "kind": "authority",
+   "claim": "Nuts, in-shell (unopened) | 4 months | Refrigerate after opening. Freeze for longer storage.",
+   "sourced": true
+  },
+  {
+   "title": "الملح زاد في الشوربة أو الصوص؟",
+   "text": "زوّدي شوية مرقة من غير ملح أو شوية من نفس الصوص، وقلّبي ودوقي، وكرّري بالتدريج بدل ما تزودي كتير مرة واحدة. البطاطس مش بتشيل الملح: هي بتشرب من السائل المالح نفسه، والملح ما بيتشالش من الأكل، اللي ينفع إنك تخفّفيه.",
+   "kind": "culinary",
+   "claim": "Potatoes don't pull salt out of anything… there's no way to remove salt from something. All you can do is dilute it.",
+   "sourced": true
+  },
+  {
+   "title": "النور قطع",
+   "text": "التلاجة المقفولة بتفضل آمنة 4 ساعات، والفريزر المليان 48 ساعة، والنص مليان 24 ساعة. لو القطع طول، انقلي الأكل لكولر بتلج، ولو التلاجة عدّت 4 ساعات من غير كهربا، الأكل اللي فيها بيتشال.",
+   "kind": "authority",
+   "claim": "The refrigerator will keep food safe for up to 4 hours… A full freezer will hold the temperature for approximately 48 hours (24 hours if it is half full).",
+   "sourced": true
+  },
+  {
+   "title": "برّدي الأكل المطبوخ بسرعة",
+   "text": "قسّميه على علب ضحلة أو أوعية صغيرة وحطيه في التلاجة على طول. ساعتين هو أقصى وقت يفضل فيه الأكل برّه، مش وقت تستني فيه لحد ما يبرد على الرخامة.",
+   "kind": "authority",
+   "claim": "Foods held at temperatures above 40 °F for more than 2 hours should not be consumed… A large pot of food like soup or stew should be divided into small portions and put in shallow containers before being refrigerated.",
+   "sourced": true
+  },
+  {
+   "title": "زيت السلطة والخل بيفصلوا بسرعة؟",
+   "text": "اضربي الخل مع شوية مستردة الأول، وبعدين انزلي بالزيت بالتدريج مع التقليب. المستردة بتساعدهم يمسكوا مع بعض. ولو فصل بعد ما وقف، رجّيه تاني قبل ما تصبّيه.",
+   "kind": "culinary",
+   "claim": "Adding Dijon mustard acts as a natural emulsifier, binding oil and vinegar into a stable mixture… a 3-to-1 ratio of oil to vinegar makes for a smooth, thick emulsion.",
+   "sourced": true
+  },
+  {
+   "title": "سخّني البواقي لـ 74 درجة",
+   "text": "سخّني البواقي لحد ما توصل لحوالي 74 درجة في كل حتة، وقلّبيها وهي بتسخن، خصوصًا في الميكروويف لأن فيه بقع باردة. البخار لوحده مش دليل إنها سخنت من جوه.",
+   "kind": "authority",
+   "claim": "Leftovers | 165 degrees F (73.9 degrees C).",
+   "sourced": true
+  },
+  {
+   "title": "سمّطي الخضار قبل الفريزر",
+   "text": "البسلة والفاصوليا والبامية والسبانخ محتاجين سلق سريع قبل الفريزر: دقيقة لـ 3 دقايق على حسب النوع، وبعدها على طول في ميّة تلج، وبكده يعيشوا 8 لـ 12 شهر. والملوخية والفلفل والبصل بيتخزنوا نيّين من غير سلق.",
+   "kind": "culinary",
+   "claim": "البسلة والفاصوليا والبامية والسبانخ محتاجين تسميط (سلق سريع دقيقة لـ 3 دقايق ثم ميّة بتلج) قبل الفريزر، وبكده بيعيشوا 8 – 12 شهر. الملوخية والفلفل والبصل بيتخزنوا نيّين من غير سلق.",
+   "sourced": true
+  },
+  {
+   "title": "لوح للحمة ولوح للخضار",
+   "text": "لوح للحمة والفراخ والسمك النيّئ، ولوح تاني للخضار والعيش. وبعد كل استخدام غسيل بميّة سخنة وصابون وتجفيف. واللوح اللي فيه خدوش عميقة بيتشال، لأن البكتيريا بتستخبى فيها ومش بتنضف.",
+   "kind": "authority",
+   "claim": "Consider using one cutting board for fresh produce and bread and a separate one for raw meat, poultry, and seafood… washing them with hot, soapy water after each use… Once cutting boards become excessively worn or develop hard-to-clean grooves, they should be discarded.",
+   "sourced": true
+  },
+  {
+   "title": "ليبل بسيط: الاسم والتاريخ، والقديم الأول",
+   "text": "شريط لاصق وقلم على كل برطمان: الاسم وتاريخ الشراء أو الفتح. وحط الجديد ورا والقديم قدام، عشان اللي اتشترى الأول يخرج الأول.",
+   "kind": "practice",
+   "claim": "Check date on package. (The rotation habit is the site's own practice, recorded here so it is not mistaken for a sourced claim.)",
+   "sourced": true
+  },
+  {
+   "title": "ليه البرطمان المحكم أحسن من الكيس؟",
+   "text": "المهم إن العلبة تتقفل محكم وتكون ناشفة تمامًا من جوه: أي نقطة مية جوه بتعمل عفن. والبرطمان الزجاج بيفضل أحسن لأنك بتشوفي الكمية الباقية من برّه، بس لازم ينشف خالص قبل ما تعمّريه.",
+   "kind": "authority",
+   "claim": "Keep dry and covered. / Store in airtight container in cool place.",
+   "sourced": true
+  },
+  {
+   "title": "متغسليش الفرخة قبل الطبخ",
+   "text": "غسيل الفرخة النيّئة بيرشّ البكتيريا على الحوض والحيطة والفرش، والطبخ نفسه هو اللي بيقتلها. العادة دي في بيوت كتير، والفرق إن الغسيل مش بينضّف أكتر: اللي بينضّف فعلًا إنك تنشّفي الفرخة بمنديل وتتطبخ كويس. ولو لسه عايزة تغسليها، نضّفي الحوض والحيط بعدها بميّة وصابون.",
+   "kind": "authority",
+   "claim": "A study from the U.S. Department of Agriculture (USDA) reveals that individuals are putting themselves at risk of illness when they wash or rinse raw poultry.",
+   "sourced": true
+  },
+  {
+   "title": "مفيش أكل فوق البوتاجاز ولا جنب التلاجة",
+   "text": "الدولاب اللي فوق البوتاجاز أو جنب التلاجة حرّ زيادة على تخزين الأكل، وسيبه للحلل والصواني. والأكل كله في علب مقفولة في دولاب جاف وبارد.",
+   "kind": "authority",
+   "claim": "Cabinets tend to be warmer above the range, near the dishwasher, or next to the refrigerator exhaust. These are good places to store dishes, pots, and pans, but these cabinets are too warm for keeping food safe.",
+   "sourced": true
+  },
+  {
+   "title": "ينفع أرجّع البواقي الفريزر بعد التسخين؟",
+   "text": "أيوه: لو سخّنتي البواقي لـ 74 درجة، اللي يفضل منها ينفع يتجمّد تاني. ولو جمّدتي كمية كبيرة وطلعتي جزء بس، ينفع تسيحيها في التلاجة وتاخدي اللي محتاجاه وترجّعي الباقي الفريزر من غير تسخين.",
+   "kind": "authority",
+   "claim": "It is safe to refreeze any food remaining after reheating previously frozen leftovers to the safe temperature of 165 °F… it is safe to thaw the leftovers in the refrigerator, remove the needed portion and refreeze the remainder of the thawed leftovers without reheating it.",
+   "sourced": true
+  }
  ]
 }

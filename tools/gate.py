@@ -115,11 +115,16 @@ def recordcheck():
             return default
 
     src, qty = load("sources.json", {}), load("srcqty.json", {})
+    hacks = load("hacks.json", {})
     srv, ver = load("srcserves.json", {}), load("audit-verdicts.json", {})
     want = {"sources": {p: True for p in sorted(src)},
             "qty": {p: v for p, v in sorted(qty.items())},
             "serves": {p: v for p, v in sorted(srv.items())},
-            "withdrawn": sorted(k for k, v in ver.items() if isinstance(v, str) and "taken down" in v)}
+            "withdrawn": sorted(k for k, v in ver.items() if isinstance(v, str) and "taken down" in v),
+            "hacks": sorted(({"title": v.get("title", "").strip(), "text": (v.get("text") or "").strip(),
+                              "kind": v.get("kind"), "claim": v.get("claim"),
+                              "sourced": bool((v.get("source") or "").startswith("http"))}
+                             for v in hacks.values()), key=lambda e: e["title"])}
     try:
         have = _j.loads((A / "gate-record.json").read_text(encoding="utf-8"))
     except Exception:
@@ -167,14 +172,23 @@ def hackcheck():
     if not page.exists():
         fails.append("hacks: hiyal/index.html is missing")
         return
-    if not led.exists():
-        fails.append("hacks: audit/hacks.json is missing")
-        return
-    try:
-        ledger = json.loads(led.read_text(encoding="utf-8"))
-    except Exception as e:
-        fails.append("hacks: audit/hacks.json does not parse (%s)" % e)
-        return
+    if led.exists():
+        try:
+            ledger = json.loads(led.read_text(encoding="utf-8"))
+        except Exception as e:
+            fails.append("hacks: audit/hacks.json does not parse (%s)" % e)
+            return
+        entries = []
+        for v in ledger.values():
+            e = dict(v)
+            e["sourced"] = bool((v.get("source") or "").startswith("http"))
+            entries.append(e)
+    else:
+        # a fresh clone has no private ledger: the tracked record carries the same entries without urls
+        entries = [dict(e) for e in (_record().get("hacks") or [])]
+        if not entries:
+            fails.append("hacks: no audit/hacks.json and no hacks in audit/gate-record.json - run tools/make_gate_record.py")
+            return
     h = page.read_text(encoding="utf-8")
     titles = [re.sub(r"<[^>]+>", "", t).strip()
               for t in re.findall(r'<article class="hack-card">.*?<h2>(.*?)</h2>', h, re.S)]
@@ -186,31 +200,31 @@ def hackcheck():
             safety_items = [re.sub(r"<[^>]+>", "", t).strip()
                             for t in re.findall(r"<li>(.*?)</li>", m.group(1), re.S)]
             titles += safety_items
-    by_title = {v["title"].strip(): v for v in ledger.values()}
-    by_text = {(v.get("text") or "").strip(): v for v in ledger.values()}
+    by_title = {v["title"].strip(): v for v in entries}
+    by_text = {(v.get("text") or "").strip(): v for v in entries}
     for t in titles:
         e = by_title.get(t) or by_text.get(t)
         if not e:
             fails.append("hacks: no ledger entry for «%s»" % t)
             continue
-        if not (e.get("source") or "").startswith("http"):
+        if not e.get("sourced"):
             fails.append("hacks: «%s» has no source url in the ledger" % t)
         if e.get("kind") not in ("authority", "culinary", "practice"):
             fails.append("hacks: «%s» has no kind (authority/culinary/practice)" % t)
         if e.get("kind") == "practice" and not e.get("claim"):
             fails.append("hacks: «%s» is a practice entry with no recorded basis" % t)
     live = set(titles)
-    for e in ledger.values():
+    for e in entries:
         if e["title"].strip() in live:
             continue
         if (e.get("text") or "").strip() and (e.get("text") or "").strip() in live:
             continue
         fails.append("hacks: ledger entry «%s» is not on the page" % e["title"])
     print("hacks: %d on the page, %d in the ledger, %d authority / %d culinary / %d practice"
-          % (len(titles), len(ledger),
-             sum(1 for e in ledger.values() if e.get("kind") == "authority"),
-             sum(1 for e in ledger.values() if e.get("kind") == "culinary"),
-             sum(1 for e in ledger.values() if e.get("kind") == "practice")))
+          % (len(titles), len(entries),
+             sum(1 for e in entries if e.get("kind") == "authority"),
+             sum(1 for e in entries if e.get("kind") == "culinary"),
+             sum(1 for e in entries if e.get("kind") == "practice")))
 
 
 _REC_CACHE = None
