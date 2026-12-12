@@ -474,6 +474,19 @@
 
   function render() {
     if (!out) return;
+    /* صندوق فاضي مالوش حكم: مفيش نتيجة، ولا عدّاد، ولا طبق مقترح — بس التوضيح والشرح.
+       كلمة مش معروفة تفضل ليها ملاحظة، لأن دي مش إجابة برضه لكنها مفيدة. */
+    if (!state.tags.length) {
+      out.innerHTML = '';
+      out.classList.remove('swapping');
+      if (countEl) countEl.textContent = '';
+      if (tipEl) {
+        tipEl.textContent = state.unknown.length
+          ? 'مش عارفين «' + state.unknown.slice(0, 2).join('»، «') + '». جرّبي كلمة تانية زي سمك، رنجة، أو تونة.'
+          : '';
+      }
+      return;
+    }
     var ranked = rank(state), ok = [], i, gap = 1, headNote = '', cuisineNote = '';
     var maxGap = state.tags.length <= 2 ? 6 : 5;
     /* المطبخ اللي اختارته مش بنغيّره من ورا ضهرها: لو مفيش فيه حاجة، بنقولها في اللوحة */
