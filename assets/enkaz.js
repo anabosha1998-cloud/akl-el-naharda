@@ -3,7 +3,12 @@
 (function () {
   'use strict';
   var R = window.RECIPES || [], P = window.PANTRY || [], S = window.SUBS || [];
-  var STAPLES = { salt: 1, oil: 1, water: 1, ice: 1 };
+  /* أساسيات أي مطبخ مصري: مش بنعدّها ناقصة، ومش بنقول لحد «ناقصك خل».
+     لو مكوّن منها هو نفسه هوية الطبق (دقيق في الكيك مثلاً) بيرجع مكوّن عادي. */
+  var STAPLES = { salt: 1, oil: 1, 'olive-oil': 1, water: 1, ice: 1, blackpepper: 1, whitepepper: 1,
+    vinegar: 1, sugar: 1, cumin: 1, chili: 1, spice: 1, flour: 1, cornstarch: 1, bakingpowder: 1,
+    bakingsoda: 1, garlic: 1, stock: 1, allspice: 1, bayleaf: 1, corianderpowder: 1, paprika: 1,
+    turmeric: 1, cinnamon: 1, cardamom: 1, nutmeg: 1, sesame: 1, coriander: 1, parsley: 1 };
   var HEAVY = { beef: 1, lamb: 1, shrimp: 1, duck: 1, pigeon: 1, trotters: 1, crab: 1, quail: 1, goose: 1, rabbit: 1, steak: 1, calamari: 1, herring: 1, heart: 1, kidney: 1, spleen: 1 };
   var EGY = { 'مصري': 1, 'حلو مصري': 1, 'أكلات تراثية': 1 };
   var SWEET = 'حلو مصري', SNACK = 'سناكس';
@@ -66,15 +71,23 @@
 
   function matchWord(w) {
     if (!w || w.length < 2) return null;
-    if (tagOfKey[w]) return tagOfKey[w];
-    var best = null, bestLen = 0, i, k;
-    for (i = 0; i < keys.length; i++) {
-      k = keys[i];
-      if (k.length >= 3 && (k.indexOf(w) === 0 || (w.length >= 3 && w.indexOf(k) === 0))) {
-        if (k.length > bestLen) { bestLen = k.length; best = k; }
+    /* «رز ولبن» = رز + لبن: الواو بتلزق في الكلمة اللي بعدها، و«ال» برضه */
+    var cands = [w];
+    if (w.length > 2 && w.charAt(0) === 'و') cands.push(w.slice(1));
+    if (w.length > 3 && w.slice(0, 2) === 'ال') cands.push(w.slice(2));
+    if (w.length > 4 && w.slice(0, 3) === 'وال') cands.push(w.slice(3));
+    var i, k, c, best, bestLen;
+    for (c = 0; c < cands.length; c++) {
+      if (tagOfKey[cands[c]]) return tagOfKey[cands[c]];
+      best = null; bestLen = 0;
+      for (i = 0; i < keys.length; i++) {
+        k = keys[i];
+        if (k.length >= 3 && (k.indexOf(cands[c]) === 0 || (cands[c].length >= 3 && cands[c].indexOf(k) === 0))) {
+          if (k.length > bestLen) { bestLen = k.length; best = k; }
+        }
       }
+      if (best) return tagOfKey[best];
     }
-    if (best) return tagOfKey[best];
     if (w.length >= 4) {
       for (i = 0; i < keys.length; i++) {
         k = keys[i];
@@ -150,24 +163,28 @@
   var state = { text: '', tags: [], without: [], unknown: [], time: 'tany', mood: 'any', budget: 'mid', skip: [] };
 
   function evaluate(r, st) {
-    var need = [], have = [], missing = [], bad = [], i, t;
+    var main = [], mainSet = {}, need = [], have = [], missingMain = [], missingSup = [], bad = [], i, t;
+    for (i = 0; i < r.ingTags.length && main.length < 3; i++) { main.push(r.ingTags[i]); mainSet[r.ingTags[i]] = 1; }
     for (i = 0; i < r.ingTags.length; i++) {
       t = r.ingTags[i];
-      if (STAPLES[t]) continue;
+      if (STAPLES[t] && !mainSet[t]) continue;   /* أساسي في المطبخ ومش هوية الطبق: مش بنحاسبه */
       need.push(t);
+    }
+    for (i = 0; i < need.length; i++) {
+      t = need[i];
       if (st.tags.indexOf(t) > -1) have.push(t);
       else if (st.without.indexOf(t) > -1) bad.push(t);
-      else missing.push(t);
+      else if (mainSet[t]) missingMain.push(t);
+      else missingSup.push(t);
     }
+    var haveMain = 0;
+    for (i = 0; i < have.length; i++) if (mainSet[have[i]]) haveMain++;
     var s = 0;
     if (st.tags.length) {
-      s += have.length * 7 - missing.length * 2.5;
-      s += need.length ? (have.length / need.length) * 13 : 0;
-      if (missing.length === 0) s += 10;
-      if (need.length && have.length / need.length < 0.5) s -= 6;
-      /* مكوّن أساسي في أول الوصفة أهم من مكوّن ثانوي في آخرها */
-      for (i = 0; i < need.length && i < 3; i++) if (st.tags.indexOf(need[i]) > -1) s += 5;
-      if (st.tags.length >= 2 && have.length === 0) s -= 60;
+      s += haveMain * 9 - missingMain.length * 6.5;
+      s += main.length ? (haveMain / main.length) * 14 : 0;
+      s += have.length * 2 - missingSup.length * 1.2;
+      if (!missingMain.length) s += 12;
     }
     if (bad.length) s -= 18 * bad.length;
     var T = byId(TIMES, st.time);
@@ -197,8 +214,9 @@
       if (r.tags.indexOf('رخيص') > -1) s -= 3;
     }
     if (EGY[r.cname]) s += 3;
-    s += (hash(r.id + dayNo()) % 100) / 40; /* كسر التعادل بيتغيّر كل يوم */
-    return { r: r, s: s, have: have, missing: missing, bad: bad, need: need };
+    s += (hash(r.id + dayNo()) % 100) / 40;
+    return { r: r, s: s, have: have, haveMain: haveMain, main: main, need: need,
+             missingMain: missingMain, missingSup: missingSup, missing: missingMain.concat(missingSup), bad: bad };
   }
 
   function mix(st, over) {
@@ -225,41 +243,36 @@
     var T = byId(TIMES, st.time);
     gap = gap || 1;
     if (!allowSide && st.mood !== 'light' && (isSide(x.r) || x.r.cname === SNACK)) return false;
-    if (st.tags.length && x.have.length === 0) return false;
-    if (x.missing.length > gap) return false;
+    if (st.tags.length) {
+      if (x.haveMain === 0) return false;                        /* لازم يستخدم هوية الطبق */
+      if (st.tags.length >= 2 && x.have.length < 2) return false; /* وعندها اتنين، يستخدم اتنين */
+      if (x.missingMain.length > gap) return false;
+    }
     if (x.bad.length) return false;
     if (T.max < 9999 && x.r.time > T.max) return false;
     if (st.mood === 'sweet' && x.r.cname !== SWEET) return false;
     return true;
   }
 
-  /* اللي ناقص لوحده وتغييره يفتح أطباق: بنجرّب كل مكوّن مش عندها ونشوف كام طبق هيبقى جاهز */
   function unlocks(st) {
-    var i, t, out = [], tried = {}, T = byId(TIMES, st.time);
+    var tally = {}, i, k, x, t;
     for (i = 0; i < R.length; i++) {
-      var x = evaluate(R[i], st);
-      if (x.bad.length || x.missing.length !== 1 || x.have.length === 0) continue;
-      t = x.missing[0];
-      if (tried[t]) continue;
-      tried[t] = 1;
-      out.push({ tag: t, n: 1, time: x.r.time });
-    }
-    var more = {};
-    for (i = 0; i < R.length; i++) {
-      var y = evaluate(R[i], st);
-      for (var k = 0; k < y.missing.length; k++) {
-        var tt = y.missing[k];
-        if (tt === 'salt' || tt === 'oil' || tt === 'water' || tt === 'ice') continue;
-        more[tt] = (more[tt] || 0) + 1;
+      x = evaluate(R[i], st);
+      if (x.bad.length || !x.haveMain) continue;
+      if (x.missingMain.length === 1) {
+        t = x.missingMain[0];
+        tally[t] = (tally[t] || 0) + 1;
       }
     }
-    out.forEach(function (o) { o.n = more[o.tag] || o.n; });
+    var out = [];
+    for (t in tally) if (Object.prototype.hasOwnProperty.call(tally, t)) out.push({ tag: t, n: tally[t] });
     out.sort(function (a, b) { return b.n - a.n; });
-    var timeGain = 0;
+    var T = byId(TIMES, st.time), timeGain = 0;
     if (T.max < 9999) {
+      var wide = mix(st, { time: 'tany' });
       for (i = 0; i < R.length; i++) {
-        var z = evaluate(R[i], st);
-        if (z.missing.length <= 1 && !z.bad.length && z.r.time > T.max && z.r.time <= 60) timeGain++;
+        x = evaluate(R[i], wide);
+        if (!x.bad.length && x.haveMain && x.missingMain.length <= 1 && x.r.time > T.max && x.r.time <= 60) timeGain++;
       }
     }
     return { ings: out.slice(0, 2), timeGain: timeGain };
@@ -391,8 +404,7 @@
     }
     /* القاعدة: الطبق لازم يستخدم اللي عندها، والأولوية للي بيستخدم أكتر --- */
     if (ok.length) ok.sort(function (a, b) { return b.have.length - a.have.length || b.s - a.s; });
-    /* عندها مكوّنين أو أكتر والطبق بيستخدم واحد؟ ده مش إجابة، ده اقتراح عام */
-    if (ok.length && state.tags.length >= 2 && ok[0].have.length < 2) ok = [];
+
     var html;
     if (!ok.length) {
       html = emptyHtml(state, ranked);
