@@ -21,7 +21,14 @@ TAG = re.compile(r'<script data-goatcounter="[^"]*"[^>]*></script>\n?')
 key = hashlib.md5((ROOT / ASSET).read_bytes()).hexdigest()[:8]
 
 
+# the 404 page is served for a missing path at any depth, so a relative asset path under it
+# resolves inside the missing path and 404s. That one page gets an absolute path from the site root.
+SITE_ROOT = "/akl-el-naharda"
+
+
 def snippet(page):
+    if page.name == "404.html":
+        return '<script data-goatcounter="%s" async src="%s/%s?v=%s"></script>\n' % (SITE, SITE_ROOT, ASSET, key)
     rel = page.parent.relative_to(ROOT).as_posix()
     prefix = "./" if rel == "." else "../" * len(rel.split("/"))
     return '<script data-goatcounter="%s" async src="%s%s?v=%s"></script>\n' % (SITE, prefix, ASSET, key)
