@@ -269,9 +269,11 @@
     for (var j = 0; j < r.tags.length; j++) if (SIDE_TAGS[r.tags[j]]) return true;
     return false;
   }
-  function viable(x, st, gap, allowSide) {
+  function viable(x, st, gap, allowSide, relaxHead) {
     var T = byId(TIMES, st.time);
     gap = gap || 1;
+    /* مكوّن واحد: الطبق لازم يبدأ بيه، مش يستخدمه وبس */
+    if (st.tags.length === 1 && !relaxHead && x.r.ingTags[0] !== st.tags[0]) return false;
     if (!allowSide && st.mood !== 'light' && (isSide(x.r) || x.r.cname === SNACK)) return false;
     if (st.tags.length) {
       if (x.haveMain === 0) return false;                        /* لازم يستخدم هوية الطبق */
@@ -355,7 +357,7 @@
     return h;
   }
 
-  function heroCard(x, st, best) {
+  function heroCard(x, st, best, note) {
     var r = x.r;
     return '<article class="enk-card' + (best ? ' best' : '') + '" data-id="' + esc(r.id) + '">' +
       (best ? '<span class="enk-badge">ده اللي تعمليه دلوقتي</span>' : '') +
@@ -364,6 +366,7 @@
       '<p class="enk-meta">' + esc(r.cname) + ' · ⏱ ' + r.time + ' دقيقة · ' + esc(String(r.serves)) + ' أفراد · ' + esc(r.diff) + '</p>' +
       (st.tags.length ? '<p class="enk-match">عندك ' + x.have.length + ' من ' + x.need.length + ' مكوّنات</p>' : '') + '</div></div>' +
       '<p class="enk-why">' + esc(whyLine(x, st)) + '</p>' +
+      (note ? '<p class="enk-note">' + esc(note) + '</p>' : '') +
       (x.have.length ? '<p class="enk-have"><span>عندك:</span> ' + x.have.slice(0, 4).map(function (t) { return esc(label(t)); }).join('، ') + (x.have.length > 4 ? ' وغيرها' : '') + '</p>' : '') +
       missHtml(x) +
       '<div class="enk-acts"><a class="btn btn-primary" href="' + href(r) + '">افتحي الوصفة</a>' +
@@ -416,25 +419,30 @@
 
   function render() {
     if (!out) return;
-    var ranked = rank(state), ok = [], i, gap = 1;
-    /* لو مفيش طبق ناقصه مكوّن واحد، بنوسّع لاتنين، وبعدها لتلاتة، بدل شاشة فاضية */
+    var ranked = rank(state), ok = [], i, gap = 1, headNote = '';
     var maxGap = state.tags.length <= 2 ? 6 : 5;
-    for (gap = 1; gap <= maxGap; gap++) {
-      ok = [];
-      for (i = 0; i < ranked.length && ok.length < 6; i++) if (viable(ranked[i], state, gap)) ok.push(ranked[i]);
-      if (ok.length) break;
-    }
-    /* طبق جانبي مش إجابة على «هناكل إيه»: بنعرضه بس لو مفيش وجبة خالص */
-    if (!ok.length) {
+    var headStrict = state.tags.length === 1;
+    var passes = headStrict ? 2 : 1;
+    for (var hp = 0; hp < passes; hp++) {
+      var relax = hp === 1;
       for (gap = 1; gap <= maxGap; gap++) {
         ok = [];
-        for (i = 0; i < ranked.length && ok.length < 6; i++) if (viable(ranked[i], state, gap, true)) ok.push(ranked[i]);
+        for (i = 0; i < ranked.length && ok.length < 6; i++) if (viable(ranked[i], state, gap, false, relax)) ok.push(ranked[i]);
         if (ok.length) break;
       }
+      /* طبق جانبي مش إجابة على «هناكل إيه»: بنعرضه بس لو مفيش وجبة خالص */
+      if (!ok.length) {
+        for (gap = 1; gap <= maxGap; gap++) {
+          ok = [];
+          for (i = 0; i < ranked.length && ok.length < 6; i++) if (viable(ranked[i], state, gap, true, relax)) ok.push(ranked[i]);
+          if (ok.length) break;
+        }
+      }
+      if (ok.length) {
+        if (relax) headNote = 'مفيش طبق في الموقع بيبدأ بـ«' + label(state.tags[0]) + '»، فده أقرب طبق بيستخدمه.';
+        break;
+      }
     }
-    /* القاعدة: الطبق لازم يستخدم اللي عندها، والأولوية للي بيستخدم أكتر --- */
-    if (ok.length) ok.sort(function (a, b) { return b.have.length - a.have.length || b.s - a.s; });
-
     var html;
     if (!ok.length) {
       html = emptyHtml(state, ranked);
@@ -457,7 +465,7 @@
       if (countEl) countEl.textContent = ready
         ? dish(ready) + ' جاهزة دلوقتي' + (n - ready ? '، و' + dish(n - ready) + ' ناقصة ' + (gap > 1 ? 'حاجتين' : 'مكوّن') : '')
         : dish(n) + ' ناقصة ' + (gap > 1 ? 'حاجتين' : 'مكوّن واحد') + ' بس';
-      html = heroCard(hero, state, true) +
+      html = heroCard(hero, state, true, headNote) +
         (alts.length ? '<h3 class="enk-alts-h">ولو مش عاجبك</h3><div class="enk-alts">' + alts.map(function (x) { return altCard(x, state); }).join('') + '</div>' : '');
     }
     out.innerHTML = html;
