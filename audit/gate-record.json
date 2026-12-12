@@ -31,7 +31,6 @@
   "basbousa-bil-laban-mubakhar": true,
   "basbousa-tamr": true,
   "basela-bel-gazar": true,
-  "bastorma-masry": true,
   "bat-bortoqan": true,
   "batarkh-samak": true,
   "batata-mishwiyya": true,
@@ -1501,46 +1500,6 @@
     {
      "key": "مية أو مرق",
      "src": "كوب"
-    }
-   ]
-  },
-  "bastorma-masry": {
-   "rows": [
-    {
-     "key": "لحم عرق (فلتو أو أنتركوت)",
-     "src": "2 كجم"
-    },
-    {
-     "key": "ملح خشن",
-     "src": "1 كوب كبير"
-    },
-    {
-     "key": "حلبة مطحونة ناعم",
-     "src": "ثلاثة أرباع كوب"
-    },
-    {
-     "key": "ثوم مفروم ناعم جداً",
-     "src": "1 رأس"
-    },
-    {
-     "key": "بابريكا مدخنة أو عادية",
-     "src": "2 ملعقة كبيرة"
-    },
-    {
-     "key": "كمون مطحون",
-     "src": "1 ملعقة كبيرة"
-    },
-    {
-     "key": "كزبرة جافة",
-     "src": "1 ملعقة كبيرة"
-    },
-    {
-     "key": "شطة حارة",
-     "src": "نصف ملعقة صغيرة"
-    },
-    {
-     "key": "ميّة دافية",
-     "src": "حسب الحاجة"
     }
    ]
   },
@@ -14721,10 +14680,6 @@
    "serves": 4,
    "basis": "نصف كيلو بسلة خضراء وربع كيلو جزر في مصدر فيتو، والمصدر ما بيقولش عدد الأفراد"
   },
-  "bastorma-masry": {
-   "serves": 10,
-   "basis": "المصدر بيكتب الحصة 50 لـ 70 جم والعرق يكفي عدة وجبات؛ 2 كجم ÷ 60 جم = حوالي 10 حصص"
-  },
   "bat-bortoqan": {
    "serves": 4,
    "basis": "بطة كاملة واحدة في مصدر أنا حوا، والمصدر ما بيقولش عدد الأفراد"
@@ -15450,7 +15405,9 @@
   "zebdet-folsodani": "برطمان عائلي"
  },
  "withdrawn": [
+  "bastorma-masry",
   "fatir-meshaltet",
+  "feseekh-masry",
   "khamrid",
   "reqaq-saidi",
   "rosto-lahma"
