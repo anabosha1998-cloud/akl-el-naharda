@@ -55,6 +55,25 @@
   }
 
   /* ---------- فهارس ---------- */
+  /* «الأشيع» مش إحساس، ده تلات إشارات محسوبة:
+     1) أطباق الموقع اللي هو نفسه حاططها في «أطباق بنحبها» في index.html (ستة أطباق).
+     2) كام وصفة تانية في الكتالوج بتشترك معاها في نفس المكوّن الأساسي (أول مكوّن).
+     3) طول قايمة المكوّنات: الأقصر أسهل وأشيع.
+     والترتيب: الأقل ناقص الأول، وبعدها الأشيع، وبعدها النتيجة. */
+  var FEATURED = { koshari: 1, molokhia: 1, bolognese: 1, 'shish-tawook': 1, dolma: 1, 'fatta-lahma': 1 };
+  var mainCount = {};
+  (window.RECIPES || []).forEach(function (r) { var k = r.ingTags[0]; if (k) mainCount[k] = (mainCount[k] || 0) + 1; });
+  var EVERYDAY = { 'بيتي': 1, 'شعبي': 1, 'غدا': 1, 'فطار': 1, 'عشاء': 1, 'سريع': 1, 'رخيص': 1, 'بيت': 1 };
+  var OCCASION = { 'تراثي': 1, 'عيد': 1, 'رمضان': 1, 'عزومة': 1, 'مونة': 1, 'فاخر': 1 };
+  function ordinariness(r, need) {
+    var base = mainCount[r.ingTags[0]] || 1, i, s2 = 0;
+    for (i = 0; i < r.tags.length; i++) {
+      if (EVERYDAY[r.tags[i]]) s2 += 4;
+      if (OCCASION[r.tags[i]]) s2 -= 2;
+    }
+    return (FEATURED[r.id] ? 30 : 0) + Math.log(1 + base) * 6 + Math.max(0, 9 - need.length) * 1.2 + s2;
+  }
+
   var labelOf = {}, keys = [];
   P.forEach(function (p) {
     p.tags.forEach(function (t) {
@@ -177,8 +196,12 @@
       else if (mainSet[t]) missingMain.push(t);
       else missingSup.push(t);
     }
-    var haveMain = 0;
-    for (i = 0; i < have.length; i++) if (mainSet[have[i]]) haveMain++;
+    var haveMain = 0, cent = 99;
+    for (i = 0; i < have.length; i++) {
+      if (mainSet[have[i]]) haveMain++;
+      var at = r.ingTags.indexOf(have[i]);
+      if (at > -1 && at < cent) cent = at;
+    }
     var s = 0;
     if (st.tags.length) {
       s += haveMain * 9 - missingMain.length * 6.5;
@@ -215,7 +238,7 @@
     }
     if (EGY[r.cname]) s += 3;
     s += (hash(r.id + dayNo()) % 100) / 40;
-    return { r: r, s: s, have: have, haveMain: haveMain, main: main, need: need,
+    return { r: r, s: s, ord: ordinariness(r, need), cent: cent, have: have, haveMain: haveMain, main: main, need: need,
              missingMain: missingMain, missingSup: missingSup, missing: missingMain.concat(missingSup), bad: bad };
   }
 
@@ -230,7 +253,14 @@
       if (st.skip.indexOf(R[i].id) > -1) continue;
       out.push(evaluate(R[i], st));
     }
-    out.sort(function (a, b) { return b.s - a.s || a.r.time - b.r.time; });
+    out.sort(function (a, b) {
+      return a.missingMain.length - b.missingMain.length
+        || a.cent - b.cent                                     /* مكوّنها هو أساس الطبق، مش حاجة جانبية */
+        || a.missing.length - b.missing.length
+        || b.ord - a.ord
+        || b.s - a.s
+        || a.r.time - b.r.time;
+    });
     return out;
   }
 
@@ -351,7 +381,7 @@
 
   function nearest(st, ranked) {
     for (var i = 0; i < ranked.length; i++) {
-      if (!st.tags.length || ranked[i].have.length > 0) return ranked[i];
+      if (!st.tags.length || ranked[i].haveMain > 0) return ranked[i];
     }
     return null;
   }
