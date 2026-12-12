@@ -17,6 +17,78 @@ fails, warns = [], []
 
 
 
+
+ANIMAL = re.compile(r"لحم|لحمة|بسطرمة|فسيخ|سمك|سمكة|سردين|بوري|بلطي|جمبري|فراخ|فرخة|دجاج|كبدة|كلاوي|قوانص|"
+                    r"لبن|حليب|جبنة|زبادي|بيض|زبدة|سمنة|قشطة|مورتاديلا|لانشون|سجق")
+PRESERVE = re.compile(r"تمليح|ملّحي|ملحي|ملح خشن|مخلل|تخمير|خمّري|تعليق|علّقي|علّق|تنشيف|نشّفي|تجفيف|جفّفي|تدخين|"
+                      r"عتّقي|عتقي|مونة")
+ROOMTEMP = re.compile(r"مكان دافي|مكان دافئ|دافي|دافئ|حرارة الغرفة|في الشمس|للشمس|في الهوا|في الهواء|في مكان جاف|"
+                      r"مكان مظلم|مكان معتم|برّه التلاجة|بره التلاجة|على الرصيف|في المطبخ")
+FRIDGE = re.compile(r"التلاجة|تلاجة|الفريزر|فريزر|التبريد")
+LONG = re.compile(r"(?:\d+|[٠-٩]+)(?:\s*لـ\s*(?:\d+|[٠-٩]+))?\s*(يوم|أيام|ايام|أسبوع|اسبوع|أسابيع|اسابيع|شهر|شهور)")
+UNIT_DAYS = {"يوم": 1, "أيام": 1, "ايام": 1, "أسبوع": 7, "اسبوع": 7, "أسابيع": 7, "اسابيع": 7, "شهر": 30, "شهور": 30}
+
+
+def preserve_hits(text):
+    """Steps that keep meat, fish or dairy out of the fridge for a day or more.
+
+    Keyed on the instruction, not the dish: the reader is being told to leave an animal protein at
+    room temperature long enough for it to be a preservation step rather than a cooking wait.
+    """
+    out = []
+    for piece in re.split(r"(?<=[.!؟])\s+|\n|<li>|</li>", text):
+        t = re.sub(r"<[^>]+>", " ", piece).strip()
+        if len(t) < 12:
+            continue
+        if not ANIMAL.search(t):
+            continue
+        if FRIDGE.search(t):
+            continue
+        m = LONG.search(t)
+        if not m:
+            continue
+        days = int("".join(str("٠١٢٣٤٥٦٧٨٩".index(c)) if c in "٠١٢٣٤٥٦٧٨٩" else c for c in m.group(0).split("لـ")[0].split()[0]))
+        days *= UNIT_DAYS[m.group(1)]
+        if days < 1:
+            continue
+        if ROOMTEMP.search(t) or PRESERVE.search(t):
+            out.append(t[:160])
+    return out
+
+
+def preservecheck():
+    """A publish stops when a page instructs preserving meat, fish or dairy outside refrigeration.
+
+    This is a decision gate, not a warning: a page that tells a reader to salt, hang, dry or ferment
+    an animal protein somewhere warm for days is the فسيخ and البسطرمة failure, and it must not
+    reach the site without a person looking at it. `gate.py --prove-preserve` feeds it one page that
+    should trip it and one that should not.
+    """
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        vis = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.S)
+        ol = re.search(r'<ol[^>]*steps[^>]*>(.*?)</ol>', vis, re.S)
+        tip = re.search(r'id="recipe-tip".*?<p>(.*?)</p>', vis, re.S)
+        body = " ".join(x for x in (ol.group(1) if ol else "", tip.group(1) if tip else "") if x)
+        for hit in preserve_hits(body):
+            fails.append(f"preserve: {page.parent.name} instructs keeping meat/fish/dairy out of the fridge for days "
+                         f"«{hit}» - a person has to decide this page, the publish does not go through")
+
+
+def prove_preserve():
+    """Two fixtures: one that must trip the preservation gate, one that must not."""
+    trip = ("سيب اللحمة المملحة معلقة في مكان دافي 10 أيام لحد ما تنشف، وبعدها قطعها.")
+    clean = ("سيب الجبنة تحت الكبس 48 لـ 72 ساعة في التلاجة، وغيّر القماش كل 12 ساعة. "
+             "وسيب الشوربة تبرد على حرارة الغرفة 10 دقايق قبل ما تحطها التلاجة.")
+    a, b = preserve_hits(trip), preserve_hits(clean)
+    print("prove: fixture that should trip ->", "TRIPS" if a else "did not trip", "|", a[0][:70] if a else "")
+    print("prove: fixture that should not  ->", "TRIPS" if b else "does not trip")
+    if not a:
+        fails.append("preserve proof: the fixture that should trip did not")
+    if b:
+        fails.append("preserve proof: the clean fixture tripped: %s" % b[0][:80])
+    return not a or bool(b)
+
+
 def hackcheck():
     """Every hack on /hiyal/ must carry a ledger entry with a source url behind it.
 
@@ -1040,6 +1112,10 @@ def metaparitycheck():
 
 
 if __name__ == "__main__":
+    if "--prove-preserve" in sys.argv:
+        bad = prove_preserve()
+        print("prove-preserve:", "FAIL" if fails else "PASS")
+        sys.exit(1 if fails else 0)
     mode = "live" if "--live" in sys.argv else "local"
     n = live() if mode == "live" else None
     if mode == "local":
@@ -1068,6 +1144,7 @@ if __name__ == "__main__":
         metaparitycheck()
         linkcheck()
         hackcheck()
+        preservecheck()
         try:
             import json as _j
             _al = _j.loads((ROOT / "audit" / "canonical-aliases.json").read_text(encoding="utf-8"))
