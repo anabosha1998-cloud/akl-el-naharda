@@ -174,13 +174,50 @@
     { id: 'any', label: 'مش فارقة', tags: [] }
   ];
   var BUDGETS = [{ id: 'cheap', label: 'على قد الإيد' }, { id: 'mid', label: 'عادي' }, { id: 'rich', label: 'فاخر' }];
+  /* المطابخ: الشامي عندنا هو القسم اللبناني، والمصري بيضم التراثي والحلو المصري */
+  var CUISINES = [
+    { id: 'egy', label: 'مصري', names: ['مصري', 'أكلات تراثية', 'حلو مصري'] },
+    { id: 'saudi', label: 'سعودي', names: ['سعودي'] },
+    { id: 'iraqi', label: 'عراقي', names: ['عراقي'] },
+    { id: 'shami', label: 'شامي', names: ['لبناني'] },
+    { id: 'any', label: 'أي حاجة', names: null }
+  ];
+  function cuisineOf(id) { return byId(CUISINES, id); }
+  function inCuisine(r, id) {
+    var c = cuisineOf(id);
+    return !c.names || c.names.indexOf(r.cname) > -1;
+  }
+
+  /* مفيش اختيارات: الوقت والمزاج والميزانية بيتقروا من الكلام نفسه */
+  var INFER = [
+    { k: ['سريع', 'بسرعه', 'مستعجل', 'على السريع', 'نص ساعه', 'نص ساعة', '20 دقيقه', '20 دقيقة', 'مفيش وقت', 'جعان', 'جعانه'], set: { time: 't30' } },
+    { k: ['مش مستعجل', 'براحتي', 'عندي وقت', 'فاضي', 'فاضيه', 'مش ورايا حاجه'], set: { time: 'tany' } },
+    { k: ['خفيف', 'ساقع', 'ساقعه', 'سقعه', 'ساقعين', 'سلطه', 'صحي', 'دايت'], set: { mood: 'light' } },
+    { k: ['دافي', 'دافئ', 'مشبع', 'سخن', 'سخنه'], set: { mood: 'warm' } },
+    { k: ['حلو', 'حلوه', 'تحليه', 'ديسير', 'حلويات'], set: { mood: 'sweet' } },
+    { k: ['حار', 'حارق', 'حراق'], set: { mood: 'spicy' } },
+    { k: ['على قد الايد', 'رخيص', 'مش معايا', 'ميزانيه', 'اقتصادي', 'قليل'], set: { budget: 'cheap' } },
+    { k: ['فاخر', 'عزومه', 'مناسبه', 'ضيوف'], set: { budget: 'rich' } }
+  ];
+  function infer(text) {
+    var n = norm(text), out = { time: 'tany', mood: 'any', budget: 'mid' }, i, j, k;
+    for (i = 0; i < INFER.length; i++) {
+      for (j = 0; j < INFER[i].k.length; j++) {
+        if (n.indexOf(norm(INFER[i].k[j])) > -1) {
+          for (k in INFER[i].set) if (Object.prototype.hasOwnProperty.call(INFER[i].set, k)) out[k] = INFER[i].set[k];
+          break;
+        }
+      }
+    }
+    return out;
+  }
 
   function byId(a, id) { for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return a[0]; }
   function dayNo() { return Math.floor(Date.now() / 864e5); }
   function hash(s) { var h = 0, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 997; return h; }
 
   /* ---------- الحساب ---------- */
-  var state = { text: '', tags: [], without: [], unknown: [], time: 'tany', mood: 'any', budget: 'mid', skip: [] };
+  var state = { text: '', tags: [], without: [], unknown: [], time: 'tany', mood: 'any', budget: 'mid', cuisine: 'any', skip: [] };
 
   function evaluate(r, st) {
     var main = [], mainSet = {}, need = [], have = [], missingMain = [], missingSup = [], bad = [], i, t;
@@ -244,7 +281,7 @@
   }
 
   function mix(st, over) {
-    var o = { text: st.text, tags: st.tags, without: st.without, unknown: st.unknown, time: st.time, mood: st.mood, budget: st.budget, skip: st.skip };
+    var o = { text: st.text, tags: st.tags, without: st.without, unknown: st.unknown, time: st.time, mood: st.mood, budget: st.budget, cuisine: st.cuisine, skip: st.skip };
     for (var k in over) if (Object.prototype.hasOwnProperty.call(over, k)) o[k] = over[k];
     return o;
   }
@@ -271,7 +308,7 @@
     for (var j = 0; j < r.tags.length; j++) if (SIDE_TAGS[r.tags[j]]) return true;
     return false;
   }
-  function viable(x, st, gap, allowSide, relaxHead) {
+  function viable(x, st, gap, allowSide, relaxHead, relaxCuisine) {
     var T = byId(TIMES, st.time);
     gap = gap || 1;
     /* الطبق لازم يكون اسمه فيه حاجة من اللي عندها (أو، لمكوّن واحد، يبدأ بيه) */
@@ -289,6 +326,7 @@
       if (st.tags.length >= 2 && x.have.length < 2) return false; /* وعندها اتنين، يستخدم اتنين */
       if (x.missingMain.length > gap) return false;
     }
+    if (!relaxCuisine && st.cuisine && st.cuisine !== 'any' && !inCuisine(x.r, st.cuisine)) return false;
     if (x.bad.length) return false;
     if (T.max < 9999 && x.r.time > T.max) return false;
     if (st.mood === 'sweet' && x.r.cname !== SWEET) return false;
@@ -332,7 +370,7 @@
       for (i = 0; i < M.tags.length; i++) if (x.r.tags.indexOf(M.tags[i]) > -1) hit = true;
       if (hit) parts.push('وجاي على مزاجك');
     }
-    if (!parts.length) parts.push('أقرب حاجة للي عندك');
+    if (!parts.length) parts.push('بيستخدم اللي عندك، وناقصه شوية حاجات');
     return parts.join('، ') + '.';
   }
 
@@ -399,6 +437,13 @@
   }
   function emptyHtml(st, ranked) {
     var near = nearest(st, ranked), bits = [], head = 'مفيش طبق جاهز بالحاجات دي', why = '';
+    var otherKitchen = '';
+    if (st.cuisine && st.cuisine !== 'any') {
+      head = 'مفيش ' + cuisineOf(st.cuisine).label + ' ينفع بالحاجات دي';
+      var wide = rank(mix(st, { cuisine: 'any' }));
+      var alt = nearest(st, wide);
+      if (alt && !inCuisine(alt.r, st.cuisine)) { near = alt; otherKitchen = 'أقرب حاجة من مطبخ تاني:'; }
+    }
     var noMatch = st.tags.length > 0 && !near;
     if (noMatch) {
       head = 'مفيش ولا وصفة في الموقع فيها ' + st.tags.map(function (t) { return '«' + label(t) + '»'; }).join(' أو ');
@@ -406,6 +451,7 @@
     } else {
       /* بنقول الشروط اللي واقفة في الطريق، ونقترح نلغي واحد منها بالتحديد */
       var trials = [];
+      if (st.cuisine && st.cuisine !== 'any') trials.push({ what: 'المطبخ', st: mix(st, { cuisine: 'any' }) });
       if (st.mood !== 'any') trials.push({ what: 'المزاج', st: mix(st, { mood: 'any' }) });
       if (st.time !== 'tany') trials.push({ what: 'الوقت', st: mix(st, { time: 'tany' }) });
       if (st.budget !== 'mid') trials.push({ what: 'الميزانية', st: mix(st, { budget: 'mid' }) });
@@ -422,35 +468,40 @@
     return '<div class="enk-empty"><h3>' + esc(head) + '</h3>' +
       (why ? '<p>' + esc(why) + '</p>' : '<p>بس قريبين. أقرب حاجة محتاجة تعديل صغير:</p>') +
       '<ul>' + bits.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>' +
-      (near ? '<div class="enk-near">' + altCard(near, st) + '</div>' : '') +
+      (near ? (otherKitchen ? '<p class="enk-hintline">' + esc(otherKitchen) + '</p>' : '') + '<div class="enk-near">' + altCard(near, st) + '</div>' : '') +
       '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
   }
 
   function render() {
     if (!out) return;
-    var ranked = rank(state), ok = [], i, gap = 1, headNote = '';
+    var ranked = rank(state), ok = [], i, gap = 1, headNote = '', cuisineNote = '';
     var maxGap = state.tags.length <= 2 ? 6 : 5;
-    var passes = 2;
-    for (var hp = 0; hp < passes; hp++) {
-      var relax = hp === 1;
-      for (gap = 1; gap <= maxGap; gap++) {
-        ok = [];
-        for (i = 0; i < ranked.length && ok.length < 6; i++) if (viable(ranked[i], state, gap, false, relax)) ok.push(ranked[i]);
-        if (ok.length) break;
-      }
-      /* طبق جانبي مش إجابة على «هناكل إيه»: بنعرضه بس لو مفيش وجبة خالص */
-      if (!ok.length) {
+    /* المطبخ اللي اختارته مش بنغيّره من ورا ضهرها: لو مفيش فيه حاجة، بنقولها في اللوحة */
+    var cPasses = 1;
+    find:
+    for (var cp = 0; cp < cPasses; cp++) {
+      var relaxC = cp === 1;
+      for (var hp = 0; hp < 2; hp++) {
+        var relax = hp === 1;
         for (gap = 1; gap <= maxGap; gap++) {
           ok = [];
-          for (i = 0; i < ranked.length && ok.length < 6; i++) if (viable(ranked[i], state, gap, true, relax)) ok.push(ranked[i]);
+          for (i = 0; i < ranked.length && ok.length < 6; i++) if (viable(ranked[i], state, gap, false, relax, relaxC)) ok.push(ranked[i]);
           if (ok.length) break;
         }
-      }
-      if (ok.length) {
-        if (relax) headNote = state.tags.length === 1
-          ? 'مفيش طبق في الموقع اسمه فيه «' + label(state.tags[0]) + '»، فده أقرب طبق بيستخدمه.'
-          : 'مفيش طبق اسمه فيه حاجة من اللي كتبتيها، فده أقرب طبق بيستخدمها.';
-        break;
+        if (!ok.length) {
+          for (gap = 1; gap <= maxGap; gap++) {
+            ok = [];
+            for (i = 0; i < ranked.length && ok.length < 6; i++) if (viable(ranked[i], state, gap, true, relax, relaxC)) ok.push(ranked[i]);
+            if (ok.length) break;
+          }
+        }
+        if (ok.length) {
+          if (relax) headNote = state.tags.length === 1
+            ? 'مفيش طبق في الموقع اسمه فيه «' + label(state.tags[0]) + '»، فده أقرب طبق بيستخدمه.'
+            : 'مفيش طبق اسمه فيه حاجة من اللي كتبتيها، فده أقرب طبق بيستخدمها.';
+          if (relaxC) cuisineNote = 'مفيش ' + cuisineOf(state.cuisine).label + ' ينفع بالحاجات دي، فده أقرب حاجة من مطبخ تاني.';
+          break find;
+        }
       }
     }
     var html;
@@ -471,11 +522,12 @@
         n++;
         if (!ranked[i].missing.length) ready++;
       }
-      var dish = function (k) { return k === 1 ? 'طبق واحد' : k + ' أطباق'; };
-      if (countEl) countEl.textContent = ready
-        ? dish(ready) + ' جاهزة دلوقتي' + (n - ready ? '، و' + dish(n - ready) + ' ناقصة ' + (gap > 1 ? 'حاجتين' : 'مكوّن') : '')
-        : dish(n) + ' ناقصة ' + (gap > 1 ? 'حاجتين' : 'مكوّن واحد') + ' بس';
-      html = heroCard(hero, state, true, headNote) +
+      var one = gap > 1 ? 'حاجتين' : 'مكوّن واحد';
+      var readyTxt = ready === 1 ? 'طبق واحد جاهز' : ready + ' أطباق جاهزة';
+      var nearTxt = (n - ready) === 1 ? 'طبق واحد ناقصه ' + one : (n - ready) === 2 ? 'طبقين ناقصهم ' + one : (n - ready) + ' أطباق ناقصة ' + one;
+      var allTxt = n === 1 ? 'طبق واحد ناقصه ' + one : n === 2 ? 'طبقين ناقصهم ' + one : n + ' أطباق ناقصة ' + one;
+      if (countEl) countEl.textContent = ready ? readyTxt + (n - ready ? '، و' + nearTxt : '') : allTxt + ' بس';
+      html = heroCard(hero, state, true, [headNote, cuisineNote].filter(Boolean).join(' ')) +
         (alts.length ? '<h3 class="enk-alts-h">ولو مش عاجبك</h3><div class="enk-alts">' + alts.map(function (x) { return altCard(x, state); }).join('') + '</div>' : '');
     }
     out.innerHTML = html;
@@ -530,20 +582,15 @@
     chipsBox.innerHTML = h;
     chipsBox.hidden = !h;
     if (sugBox) {
-      var s = '', i;
-      for (i = 0; i < COMMON.length; i++) {
-        var t = COMMON[i];
-        if (state.tags.indexOf(t) > -1) continue;
-        s += '<button type="button" class="enk-sg" data-add="' + esc(t) + '">' + esc(label(t)) + '</button>';
-      }
-      sugBox.innerHTML = s;
+      /* مفيش قايمة مكوّنات جاهزة: اللي في المطبخ بيتكتب بالإيد */
     }
   }
 
   function commit(text, rerender) {
     state.text = text;
-    var p = parse(text);
+    var p = parse(text), inf = infer(text);
     state.tags = p.tags; state.without = p.without; state.unknown = p.unknown;
+    state.time = inf.time; state.mood = inf.mood; state.budget = inf.budget;
     state.skip = [];
     drawChips();
     if (rerender !== false) render();
@@ -555,21 +602,19 @@
   var LSKEY = 'nakel_enkaz_v1';
   function save() {
     try {
-      localStorage.setItem(LSKEY, JSON.stringify({ t: state.text, tm: state.time, m: state.mood, b: state.budget }));
+      localStorage.setItem(LSKEY, JSON.stringify({ t: state.text, c: state.cuisine }));
     } catch (e) {}
   }
   function load() {
     var v = null;
     try { v = JSON.parse(localStorage.getItem(LSKEY) || 'null'); } catch (e) {}
-    if (v) { state.text = v.t || ''; state.time = v.tm || state.time; state.mood = v.m || state.mood; state.budget = v.b || state.budget; }
+    if (v) { state.text = v.t || ''; state.cuisine = v.c || state.cuisine; }
   }
   function syncUrl() {
     try {
       var q = [];
       if (state.text.trim()) q.push('p=' + encodeURIComponent(state.text.trim()));
-      if (state.time !== 'tany') q.push('t=' + state.time);
-      if (state.mood !== 'any') q.push('m=' + state.mood);
-      if (state.budget !== 'mid') q.push('b=' + state.budget);
+      if (state.cuisine !== 'any') q.push('c=' + state.cuisine);
       history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : ''));
     } catch (e) {}
   }
@@ -578,11 +623,9 @@
       var q = location.search.replace(/^\?/, ''), o = {};
       if (!q) return false;
       q.split('&').forEach(function (kv) { var p = kv.split('='); o[p[0]] = decodeURIComponent(p[1] || ''); });
-      if (!o.p && !o.t && !o.m && !o.b) return false;
+      if (!o.p && !o.c) return false;
       if (o.p) state.text = o.p;
-      if (o.t && byId(TIMES, o.t).id === o.t) state.time = o.t;
-      if (o.m && byId(MOODS, o.m).id === o.m) state.mood = o.m;
-      if (o.b && byId(BUDGETS, o.b).id === o.b) state.budget = o.b;
+      if (o.c && byId(CUISINES, o.c).id === o.c) state.cuisine = o.c;
       return true;
     } catch (e) { return false; }
   }
@@ -619,12 +662,13 @@
     fromUrl();
     input.value = state.text;
     Array.prototype.forEach.call(document.querySelectorAll('.enk-dial input'), function (r) { r.checked = false; });
-    ['time', 'mood', 'budget'].forEach(function (n) {
+    ['cuisine'].forEach(function (n) {
       var el2 = document.querySelector('.enk-dial input[name="' + n + '"][value="' + state[n] + '"]');
       if (el2) el2.checked = true;
     });
-    var p = parse(state.text);
+    var p = parse(state.text), inf0 = infer(state.text);
     state.tags = p.tags; state.without = p.without; state.unknown = p.unknown;
+    state.time = inf0.time; state.mood = inf0.mood; state.budget = inf0.budget;
     drawChips();
     render();
 

@@ -26,7 +26,7 @@ except Exception:
 
 # pages retired on purpose: url stays live, canonical points at the page that replaced it.
 # nothing else may point its canonical away from its own path.
-SECTION_REDIRECTS = {"andiaeh": "enkaz/"}
+SECTION_REDIRECTS = {}
 
 def expected(page):
     rel = page.parent.relative_to(ROOT).as_posix()
