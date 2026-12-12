@@ -5,6 +5,9 @@ Fails (exit 1) when any page disagrees with its own path on disk:
   * canonical or og:url pointing at another page (audit/canonical-aliases.json lists the
     deliberately merged duplicates, e.g. r/hummus -> r/hommos-tahina)
   * an og:image that is not the page's own share image (recipe pages) or does not exist (other pages)
+  * a retired page that is meant to redirect: the only allowed canonicals that point
+    somewhere else, listed in SECTION_REDIRECTS below, and only when the page really
+    carries a meta refresh to that target
   * internal links that end in /index.html instead of a directory URL
   * a missing twitter/og share tag
   * a section the header menu builds from data.js that has no page on disk
@@ -21,12 +24,18 @@ try:
 except Exception:
     ALIASES = {}
 
+# pages retired on purpose: url stays live, canonical points at the page that replaced it.
+# nothing else may point its canonical away from its own path.
+SECTION_REDIRECTS = {"andiaeh": "enkaz/"}
+
 def expected(page):
     rel = page.parent.relative_to(ROOT).as_posix()
     rel = "" if rel == "." else rel + "/"
     parts = rel.split("/")
     if parts[0] == "r" and len(parts) > 2 and parts[1] in ALIASES:
         rel = "r/%s/" % ALIASES[parts[1]]["target"]
+    if rel.endswith("/") and rel[:-1] in SECTION_REDIRECTS:
+        rel = SECTION_REDIRECTS[rel[:-1]]
     return BASE + rel
 
 def og_image_exists(url):
@@ -58,6 +67,13 @@ for page in pages:
             fails.append("%s og:image %s is not its own share image" % (name, url))
         if not og_image_exists(url):
             fails.append("%s og:image %s does not exist on disk" % (name, url))
+    sec = name[:-len("/index.html")] if name.endswith("/index.html") else ""
+    if sec in SECTION_REDIRECTS:
+        want = BASE + SECTION_REDIRECTS[sec]
+        refresh = re.search(r'<meta http-equiv="refresh" content="0;url=([^"]+)"', h)
+        resolved = (page.parent / refresh.group(1)).resolve() if refresh else None
+        if not refresh or resolved != (ROOT / SECTION_REDIRECTS[sec]).resolve():
+            fails.append("%s is listed as a redirect but does not meta-refresh to %s" % (name, want))
     for m in re.finditer(r'href="([^"]*index\.html[^"]*)"', h):
         fails.append("%s links to %s" % (name, m.group(1)))
     for tag in ('name="twitter:card"', 'name="twitter:title"', 'name="twitter:description"',
