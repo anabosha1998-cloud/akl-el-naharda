@@ -7,13 +7,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # closest neighbours, in order, for a thin section
 NEIGHBOURS = {
-    "saudi":   ["lubnani", "iraqi", "masry"],
+    "saudi":   ["saudi-helw", "lubnani", "iraqi", "masry"],
+    "saudi-helw": ["helw", "saudi", "lubnani"],
     "lubnani": ["saudi", "iraqi", "masry"],
     "iraqi":   ["saudi", "lubnani", "masry"],
     "masry":   ["lubnani", "saudi", "iraqi"],
     "faransi": ["italy", "masry"],
     "italy":   ["faransi", "masry"],
-    "helw":    ["masry", "snacks"],
+    "helw":    ["saudi-helw", "masry", "snacks"],
     "snacks":  ["masry", "helw"],
     "turath":  ["masry", "helw"],
 }

@@ -26,7 +26,7 @@
     if(!secs.length){ secs = [
       {slug:'masry',name:'مصري'},{slug:'helw',name:'حلو مصري'},{slug:'turath',name:'أكلات تراثية'},
       {slug:'italy',name:'إيطالي'},{slug:'faransi',name:'فرنسي'},{slug:'lubnani',name:'لبناني'},
-      {slug:'iraqi',name:'عراقي'},{slug:'saudi',name:'سعودي'},{slug:'snacks',name:'سناكس'}]; }
+      {slug:'iraqi',name:'عراقي'},{slug:'saudi',name:'سعودي'},{slug:'saudi-helw',name:'حلو سعودي'},{slug:'snacks',name:'سناكس'}]; }
     box.innerHTML = secs.map(function(s){
       return '<a href="' + base + s.slug + '/">' + s.name +
         '<span class="menu-n">' + (s.n ? s.n : '') + '</span></a>';

@@ -1,7 +1,7 @@
 """Rebuild hub cards, ItemList and recipe counters from data.js; sync index/search totals."""
 import json, re, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SECS = ["masry","helw","snacks","italy","faransi","lubnani","iraqi","turath","saudi"]
+SECS = ["masry","helw","snacks","italy","faransi","lubnani","iraqi","turath","saudi","saudi-helw"]
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
 
 def rcard(r):
