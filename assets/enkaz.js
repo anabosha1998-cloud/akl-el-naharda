@@ -61,7 +61,8 @@
      3) طول قايمة المكوّنات: الأقصر أسهل وأشيع.
      والترتيب: الأقل ناقص الأول، وبعدها الأشيع، وبعدها النتيجة. */
   var FEATURED = { koshari: 1, molokhia: 1, bolognese: 1, 'shish-tawook': 1, dolma: 1, 'fatta-lahma': 1 };
-  var mainCount = {};
+  var mainCount = {}, titleOf = {};
+  (window.RECIPES || []).forEach(function (r) { titleOf[r.id] = norm(r.t); });
   (window.RECIPES || []).forEach(function (r) { var k = r.ingTags[0]; if (k) mainCount[k] = (mainCount[k] || 0) + 1; });
   var EVERYDAY = { 'بيتي': 1, 'شعبي': 1, 'غدا': 1, 'فطار': 1, 'عشاء': 1, 'سريع': 1, 'رخيص': 1, 'بيت': 1 };
   var OCCASION = { 'تراثي': 1, 'عيد': 1, 'رمضان': 1, 'عزومة': 1, 'مونة': 1, 'فاخر': 1 };
@@ -254,7 +255,8 @@
       out.push(evaluate(R[i], st));
     }
     out.sort(function (a, b) {
-      return a.missingMain.length - b.missingMain.length
+      return b.have.length - a.have.length                     /* يستخدم أكتر من اللي كتبته */
+        || a.missingMain.length - b.missingMain.length
         || a.cent - b.cent                                     /* مكوّنها هو أساس الطبق، مش حاجة جانبية */
         || a.missing.length - b.missing.length
         || b.ord - a.ord
@@ -272,8 +274,15 @@
   function viable(x, st, gap, allowSide, relaxHead) {
     var T = byId(TIMES, st.time);
     gap = gap || 1;
-    /* مكوّن واحد: الطبق لازم يبدأ بيه، مش يستخدمه وبس */
-    if (st.tags.length === 1 && !relaxHead && x.r.ingTags[0] !== st.tags[0]) return false;
+    /* الطبق لازم يكون اسمه فيه حاجة من اللي عندها (أو، لمكوّن واحد، يبدأ بيه) */
+    if (st.tags.length && !relaxHead) {
+      var named = false, q;
+      for (q = 0; q < st.tags.length; q++) {
+        if (titleOf[x.r.id].indexOf(norm(label(st.tags[q]))) > -1) { named = true; break; }
+      }
+      if (!named && st.tags.length === 1 && x.r.ingTags[0] === st.tags[0]) named = true;
+      if (!named) return false;
+    }
     if (!allowSide && st.mood !== 'light' && (isSide(x.r) || x.r.cname === SNACK)) return false;
     if (st.tags.length) {
       if (x.haveMain === 0) return false;                        /* لازم يستخدم هوية الطبق */
@@ -421,8 +430,7 @@
     if (!out) return;
     var ranked = rank(state), ok = [], i, gap = 1, headNote = '';
     var maxGap = state.tags.length <= 2 ? 6 : 5;
-    var headStrict = state.tags.length === 1;
-    var passes = headStrict ? 2 : 1;
+    var passes = 2;
     for (var hp = 0; hp < passes; hp++) {
       var relax = hp === 1;
       for (gap = 1; gap <= maxGap; gap++) {
@@ -439,7 +447,9 @@
         }
       }
       if (ok.length) {
-        if (relax) headNote = 'مفيش طبق في الموقع بيبدأ بـ«' + label(state.tags[0]) + '»، فده أقرب طبق بيستخدمه.';
+        if (relax) headNote = state.tags.length === 1
+          ? 'مفيش طبق في الموقع اسمه فيه «' + label(state.tags[0]) + '»، فده أقرب طبق بيستخدمه.'
+          : 'مفيش طبق اسمه فيه حاجة من اللي كتبتيها، فده أقرب طبق بيستخدمها.';
         break;
       }
     }
