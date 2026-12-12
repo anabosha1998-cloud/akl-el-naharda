@@ -391,6 +391,8 @@
     }
     /* القاعدة: الطبق لازم يستخدم اللي عندها، والأولوية للي بيستخدم أكتر --- */
     if (ok.length) ok.sort(function (a, b) { return b.have.length - a.have.length || b.s - a.s; });
+    /* عندها مكوّنين أو أكتر والطبق بيستخدم واحد؟ ده مش إجابة، ده اقتراح عام */
+    if (ok.length && state.tags.length >= 2 && ok[0].have.length < 2) ok = [];
     var html;
     if (!ok.length) {
       html = emptyHtml(state, ranked);
@@ -556,6 +558,7 @@
     load();
     fromUrl();
     input.value = state.text;
+    Array.prototype.forEach.call(document.querySelectorAll('.enk-dial input'), function (r) { r.checked = false; });
     ['time', 'mood', 'budget'].forEach(function (n) {
       var el2 = document.querySelector('.enk-dial input[name="' + n + '"][value="' + state[n] + '"]');
       if (el2) el2.checked = true;
