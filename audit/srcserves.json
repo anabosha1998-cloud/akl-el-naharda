@@ -1,0 +1,797 @@
+{
+ "aish-shawarma": {
+  "serves": 6,
+  "basis": "المصدر محددش عدد أفراد؛ 6 أفراد متحسبين من 4 أكواب دقيق اللي بتطلع حوالي 10 أرغفة"
+ },
+ "aish-suhoor": {
+  "serves": 4,
+  "basis": "المصدر قال Servings 4"
+ },
+ "aish-tasa": {
+  "serves": 6,
+  "basis": "المصدر محددش عدد أفراد؛ 6 أفراد متحسبين من 3 أكواب دقيق اللي بتطلع حوالي 10 أرغفة"
+ },
+ "apple-pie": 8,
+ "araies": 6,
+ "arnab-mohammar": 4,
+ "arnabit-bechamel": 6,
+ "arnabit-bil-tahina": 5,
+ "arnabit-maqli": 4,
+ "asaleya": {
+  "serves": 10,
+  "basis": "المصدر بيقول الكمية تنتج حوالي 30 إلى 35 أصبع؛ 10 أفراد متحسبين على 3 أصابع للفرد"
+ },
+ "ashura": {
+  "serves": 8,
+  "basis": "كوبين قمح (حوالي 400 جم) و2 لتر ميّة في مصدر كايرو 24 (الشيف نجلاء الشرشابي)، والمصدر ما بيقولش عدد الأفراد؛ 8 حصص بمعدل 50 جم قمح للحصة"
+ },
+ "asiir-kharroub": {
+  "serves": 8,
+  "basis": "المصدر بيقول تكفي 8 أكواب"
+ },
+ "asiir-laymoun-na3na3": 4,
+ "asiir-qamar-eldeen": {
+  "serves": 6,
+  "basis": "المصدر قال تكفي 6 أفراد"
+ },
+ "atayef-gebn": {
+  "serves": 6,
+  "basis": "المصدر بيقول 6 أفراد"
+ },
+ "atayef-mokassarat": {
+  "serves": 8,
+  "basis": "المصدر بيقول 8 أفراد"
+ },
+ "azizia-damietta": 8,
+ "baba-ghanoug": 4,
+ "baladi-bread": 8,
+ "balonat-batatis": 5,
+ "bamia": 5,
+ "bamia-bil-toum": 4,
+ "bamia-wika": 6,
+ "bania-frakh": 4,
+ "baqlawa": 8,
+ "basal-mokhallal": {
+  "serves": 15,
+  "basis": "المصدر بيقول 3 كجم بصل من غير عدد أفراد؛ 15 حصة متحسبين على برطمان عائلي كبير"
+ },
+ "basara": 5,
+ "basbousa-bil-laban-mubakhar": 10,
+ "basbousa-tamr": 6,
+ "basela-bel-gazar": {
+  "serves": 4,
+  "basis": "نصف كيلو بسلة خضراء وربع كيلو جزر في مصدر فيتو، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "bat-bortoqan": {
+  "serves": 4,
+  "basis": "بطة كاملة واحدة في مصدر أنا حوا، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "batarkh-samak": 4,
+ "batata-mishwiyya": 4,
+ "batates-bechamel": 6,
+ "batates-fil-forn": 5,
+ "batates-frakh-forn": 4,
+ "batates-mahshiya": {
+  "serves": 4,
+  "basis": "نصف كيلو لحم مفروم ناعم في مصدر foodtodayeg، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "batates-maqlia-mtabla": 6,
+ "batates-mokhallala": {
+  "serves": 4,
+  "basis": "المصدر بيقول تكفي 4 أفراد"
+ },
+ "batates-muhamara-mat3am": 5,
+ "batates-puree": 5,
+ "batates-zaatar": {
+  "serves": 4,
+  "basis": "المصدر بيقول تكفي 3 لـ 4 أفراد"
+ },
+ "batengan-bania": {
+  "serves": 4,
+  "basis": "المصدر بيقول تكفي 4 أفراد"
+ },
+ "bechamel-pasta": 6,
+ "beid-basturma": 3,
+ "beid-bil-sogok": 4,
+ "beid-mokhallal": {
+  "serves": 6,
+  "basis": "المصدر بيقول برطمان متوسط من 10-12 بيضة؛ 6 حصص متحسبين على بيضتين للحصة"
+ },
+ "biftik-masri": 6,
+ "biscoff-cookies": 5,
+ "biscuit-batata": {
+  "serves": 8,
+  "basis": "المصدر محددش عدد أفراد؛ 8 حصص متحسبين من بطاطتين كبيرتين"
+ },
+ "biscuit-chocolate": 8,
+ "biscuit-oats": 4,
+ "bodret-toum-basal": {
+  "serves": 30,
+  "basis": "المصدر: كل كيلو ثوم ينتج 200-250 جرام بودرة وكل 2 كيلو بصل ينتج 200 جرام؛ 30 حصة متحسبين من الكمية"
+ },
+ "bolti-maqli": {
+  "serves": 4,
+  "basis": "كيلو سمك بلطي كامل في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "bolti-mashwi-bil-rada": 6,
+ "broasted-fil-forn": 4,
+ "brownies": 16,
+ "burger-bayti": {
+  "serves": 4,
+  "basis": "المصدر قال تكفي 4 أفراد"
+ },
+ "cake-chocolate": 10,
+ "cake-cinnamon-layers": {
+  "serves": 6,
+  "basis": "المصدر قال تكفي 6 أفراد"
+ },
+ "cake-gazar-bil-qirfa": 8,
+ "cake-lemon": 6,
+ "cake-moz-bil-shofan": 10,
+ "cake-tamr": 8,
+ "cake-zabadi": 8,
+ "cake-zabib": {
+  "serves": 6,
+  "basis": "المصدر: الكمية تكفي عائلة من 6 لـ 8 أفراد"
+ },
+ "chicken-mushroom-cream": 2,
+ "cinnabon": {
+  "serves": 12,
+  "basis": "المصدر: الكمية صينية كبيرة 12 لـ 15 لفة"
+ },
+ "cookies-chocolate-chips": 6,
+ "creme-caramel": 8,
+ "croissant-gibna": {
+  "serves": 12,
+  "basis": "المصدر: الكمية تنتج 12 لـ 14 قطعة كرواسون كبيرة"
+ },
+ "custard": 4,
+ "dababis-broasted": 4,
+ "dani-fil-forn": {
+  "serves": 6,
+  "basis": "المصدر قال تكفي 6 أفراد"
+ },
+ "daqqa-tahini": 6,
+ "denis-bil-zeit": 2,
+ "dibyaza": 8,
+ "donuts-nutella": 4,
+ "duqqa": 6,
+ "egga-masriya": {
+  "serves": 4,
+  "basis": "المصدر قال تكفي 4 أفراد"
+ },
+ "eggplant-khal-w-toum": 4,
+ "eish-shamsi": 6,
+ "erqsoos": {
+  "serves": 6,
+  "basis": "المصدر بيقول 6 أفراد"
+ },
+ "farkha-mashwiya": 4,
+ "fasolia-bayda": 4,
+ "fasolia-beida-lahma": 5,
+ "fasolia-khadra": {
+  "serves": 4,
+  "basis": "نصف كيلو فاصوليا خضراء ونصف كيلو عصير طماطم في مصدر كايرو 24 (فاطمة أبو حاتي)، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "fatair-bil-lahma": 6,
+ "fatayer-sabanekh": 10,
+ "fatayer-sabanekh-masry": "12-14 فطيرة",
+ "fatta-khal-toum": {
+  "serves": 6,
+  "basis": "كيلو لحمة مسلوقة ونصف كيلو أرز مصري في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "fattet-batenjan": {
+  "serves": 6,
+  "basis": "المصدر بيقول 6 أفراد"
+ },
+ "fattet-kawareh": 4,
+ "fattet-maqadem": 6,
+ "fattet-shawarma": 5,
+ "feteer-khafif": 6,
+ "fillet-bolti-toum-lemon": {
+  "serves": 4,
+  "basis": "المصدر قال تكفي 4 أفراد"
+ },
+ "fino-bread": 10,
+ "focaccia": 8,
+ "foul-bel-zait": 6,
+ "foul-medammes": 5,
+ "gambari-banieh": 4,
+ "gambari-thoum": 6,
+ "gambari-toum-zebda": {
+  "serves": 4,
+  "basis": "المصدر قال تكفي 4 أفراد"
+ },
+ "gazar-mokhallal": {
+  "serves": 12,
+  "basis": "المصدر بيقول 2 كجم جزر من غير عدد أفراد؛ 12 حصة متحسبين على برطمان عائلي"
+ },
+ "gebna-kasat-karima": "2 برطمان (500 جم)",
+ "gebna-turki-romy": "قالب جبنة",
+ "golash-krema-tamr": {
+  "serves": 8,
+  "basis": "المصدر محددش عدد أفراد؛ 8 حصص متحسبين من لفة جلاش"
+ },
+ "halawet-el-gazar": 4,
+ "halawet-el-matbaq": {
+  "serves": 12,
+  "basis": "المصدر محددش عدد أفراد؛ 12 حصة متحسبين من 4 أكواب جوز هند"
+ },
+ "hamam-kedab": {
+  "serves": 4,
+  "basis": "المصدر بيكتب 4 أوراك من غير عدد أفراد؛ 4 أفراد متحسبين على ورك لكل فرد"
+ },
+ "hamam-mahshi": {
+  "serves": 4,
+  "basis": "جوز حمام (حوالي حَمامتين) في مصدر فيتو (الشيف نيفين عباس)، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "harees": 6,
+ "hawawshi": {
+  "serves": 4,
+  "basis": "نصف كيلو لحم مفروم في مصدر فيتو، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "hegazeya": {
+  "serves": 8,
+  "basis": "المصدر محددش عدد أفراد؛ 8 أفراد متحسبين من مقادير الصينية المتوسطة"
+ },
+ "higazia-iskandarani": {
+  "serves": 8,
+  "basis": "المصدر: الكمية تكفي 8 لـ 10 أفراد"
+ },
+ "hommos-sham": {
+  "serves": 8,
+  "basis": "كيلو حمص شام في مصدر manos، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "hommos-tahina": 4,
+ "honey-cake-russian": 12,
+ "hummus-el-sham": {
+  "serves": 6,
+  "basis": "المصدر قال تكفي 6 أفراد"
+ },
+ "ice-cream-bayti": {
+  "serves": 8,
+  "basis": "المصدر: الكمية تكفي 8 لـ 10 كوبات"
+ },
+ "kaak-maleh-zayt-zaytoun": "40 إلى 50 حبة",
+ "kabed": {
+  "serves": 4,
+  "basis": "الخليط 600 مل تقريبًا بمغرفة 100 مل في المصدر، يعني حوالي 5 أرغفة، والعدد 4 مشتق منها"
+ },
+ "kaborya-iskandarani": 4,
+ "kabsa-gambari": {
+  "serves": 4,
+  "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من نص كيلو جمبري ونص كيلو أرز"
+ },
+ "kahk-el-eid": {
+  "serves": 60,
+  "basis": "المصدر قال تكفي 60 أفراد"
+ },
+ "kalimari-maqli": 4,
+ "karkade-aswani": {
+  "serves": 6,
+  "basis": "المصدر بيقول 6 أفراد"
+ },
+ "kasat-konafa-farawla": {
+  "serves": 6,
+  "basis": "المصدر: الكمية تكفي 6 لـ 8 كاسات متوسطة"
+ },
+ "kashk-gambari": {
+  "serves": 4,
+  "basis": "المصدر بيقول 4 أفراد"
+ },
+ "kashk-saidi": 4,
+ "kawareh": 6,
+ "kebab-halla": {
+  "serves": 4,
+  "basis": "نصف كيلو لحم مقطع مكعبات في مصدر المصري اليوم، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "kebab-mashwi": 4,
+ "kebda-iskandarani": 4,
+ "kebda-maqlia": {
+  "serves": 5,
+  "basis": "المصدر بيقول تكفي 4 لـ 6 أفراد؛ 5 أفراد متوسط المدى"
+ },
+ "kebda-mashwia": 5,
+ "kebda-qawanes-khodar": 4,
+ "kebda-reda": {
+  "serves": 4,
+  "basis": "نصف كيلو كبدة في مصدر المصري اليوم، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "kebdet-firakh-mahallat": {
+  "serves": 4,
+  "basis": "المصدر قال تكفي 4 أفراد"
+ },
+ "kersha-basalta": {
+  "serves": 4,
+  "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين على مقادير الوزن المضبوطة للوصفة"
+ },
+ "khabeisa": 6,
+ "khad-el-gamil": {
+  "serves": 6,
+  "basis": "المصدر بيقول 6 لـ 8 حبات"
+ },
+ "kharshof-bechamel": {
+  "serves": 4,
+  "basis": "نصف كيلو خرشوف في مصدر طب 21، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "kheyar-mokhallal": {
+  "serves": 10,
+  "basis": "المصدر محددش عدد أفراد؛ 10 حصص متحسبين من كيلو خيار"
+ },
+ "khoshaf": {
+  "serves": 6,
+  "basis": "المصدر بيقول 6 أفراد"
+ },
+ "kishk-mazia": {
+  "serves": 4,
+  "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من نص عدد صدور دجاج و2 كوب مرقة و2 كوب زبادي"
+ },
+ "kleija": 8,
+ "kobeba-bulgur": "20 قطعة",
+ "kofta-daoud": 8,
+ "kofta-diet-kousa": 4,
+ "kofta-mashwiya": {
+  "serves": 4,
+  "basis": "كيلو لحم مفروم في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "kofta-roz": 6,
+ "kofta-tahina": 4,
+ "koftet-batates": 5,
+ "koftet-el3ads": 5,
+ "koftet-firakh-fil-forn": 6,
+ "koftet-samak": 6,
+ "koftet-sardine": {
+  "serves": 4,
+  "basis": "المصدر بيقول 4 أفراد"
+ },
+ "konafa-mabrouma-fostok": {
+  "serves": 8,
+  "basis": "المصدر: الكمية تكفي 8 لـ 10 أفراد"
+ },
+ "konafa-naema": {
+  "serves": 4,
+  "basis": "المصدر بيقول 4 أفراد"
+ },
+ "korat-gawz-hend": {
+  "serves": 10,
+  "basis": "المصدر بيقول 20 لـ 25 كرة والحصة كرتين؛ 20 ÷ 2 = 10 حصص"
+ },
+ "koshari": 6,
+ "koshari-iskandarani": {
+  "serves": 5,
+  "basis": "المصدر محددش عدد أفراد؛ 5 أفراد متحسبين من 2 كوب أرز و1½ كوب عدس أصفر"
+ },
+ "kousa-bechamel": {
+  "serves": 10,
+  "basis": "3 كيلو كوسة في مصدر كايرو 24 (الشيف هالة فهمي)، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "kousa-lahma-tahina": {
+  "serves": 6,
+  "basis": "المصدر محددش عدد أفراد؛ 6 أفراد متحسبين من كيلو كوسة ونص كيلو لحمة"
+ },
+ "kousa-mahshi": 6,
+ "kouskousi-bil-lahma": 6,
+ "kromb-mokhallal": {
+  "serves": 12,
+  "basis": "المصدر: الكمية مرطبان عائلي 2 لتر؛ 12 حصة متحسبين من حجم المرطبان"
+ },
+ "kunafa-cupcake": 6,
+ "kunafa-mango": 10,
+ "labaniya-bikaraa": {
+  "serves": 6,
+  "basis": "المصدر بيقول قدر عائلي يكفي 4 لـ 6 أفراد؛ 6 أفراد أعلى المدى"
+ },
+ "lafaif-batenjan-lahma": 4,
+ "lahmet-ras": {
+  "serves": 6,
+  "basis": "المصدر بيقول وجبة عائلية غنية تكفي 6 أفراد"
+ },
+ "lanchon-firakh-bayti": 6,
+ "layali-lubnan": 8,
+ "left-mekhalel": {
+  "serves": 10,
+  "basis": "المصدر بيقول الكمية برطمان 1 لتر؛ 10 حصص متحسبين على الكمية"
+ },
+ "lobia-bil-lahma": 5,
+ "maamoul-tamar": {
+  "serves": 10,
+  "basis": "3 أكواب دقيق (حوالي 360 جم) ونصف كيلو تمر في مصدر كايرو 24 (منال العالم)، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "maamoul-tamr-gawz": {
+  "serves": 10,
+  "basis": "المصدر: الكمية تكفي حوالي 40 قطعة؛ 10 حصص متحسبين من عدد القطع"
+ },
+ "maftouqa": {
+  "serves": 15,
+  "basis": "المصدر بيقول الكمية برطمانان كبيران؛ 15 حصة متحسبين على ملعقتين للفرد"
+ },
+ "maghat-masry": {
+  "serves": 4,
+  "basis": "المصدر بيقول تكفي 4 أفراد"
+ },
+ "mahalabeya-amar-eldeen": {
+  "serves": 8,
+  "basis": "المصدر: الكمية 6 لـ 8 أكواب تقديم عائلية"
+ },
+ "mahshi-basal": 6,
+ "mahshi-batenjan": {
+  "serves": 4,
+  "basis": "كيلو باذنجان و200 جم لحمة مفرومة في مصدر طب 21، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "mahshi-felfel": 6,
+ "mahshi-kalamari": {
+  "serves": 4,
+  "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من كيلو كاليماري وكوب أرز"
+ },
+ "mahshi-kromb": 6,
+ "mahshi-salak": {
+  "serves": 8,
+  "basis": "المصدر بيقول قدر عائلي يكفي 8 أفراد"
+ },
+ "mahshi-waraq-khas": 5,
+ "mahwaga": {
+  "serves": 12,
+  "basis": "الوصفة مش بتذكر عدد الأفراد. نص كيلو دقيق في صينية متوسطة بيتقسم حوالي 24 قطعة، فالكمية تكفي حوالي 12 فرد بمعدل قطعتين للفرد."
+ },
+ "makarona-gambari": 4,
+ "makarona-gambari-sous-abyad": 1,
+ "makarona-lahma": {
+  "serves": 8,
+  "basis": "نصف كيلو مكرونة و250 جم لحمة مفرومة في مصدر فيتو، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "makarona-salsa": {
+  "serves": 4,
+  "basis": "500 جرام مكرونة في مصدر أوكلات، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "makarona-sharea": {
+  "serves": 4,
+  "basis": "المصدر قال Servings 4"
+ },
+ "makhrota-saidi": 4,
+ "makserat-siniya-moqarmesha": 6,
+ "malban": {
+  "serves": 8,
+  "basis": "المصدر محددش عدد أفراد؛ 8 أفراد متحسبين من الكمية (قالب كيك صغير)"
+ },
+ "malfouf-batenjan": {
+  "serves": 5,
+  "basis": "المصدر محددش عدد أفراد؛ 5 أفراد متحسبين من 3 باذنجانات ونص كيلو لحمة"
+ },
+ "mandi": 4,
+ "maqluba": {
+  "serves": 5,
+  "basis": "فرخة كاملة مقطعة 4 قطع ونصف كيلو أرز بسمتي في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "marqooq": 6,
+ "masoub": 6,
+ "mekhalel-batenjan": 10,
+ "mekhalel-lemon": {
+  "serves": 10,
+  "basis": "المصدر: برطمان كوارت واحد (حوالي لتر)؛ 10 حصص محسوبة من عدد الليمونات"
+ },
+ "membar": 6,
+ "mesaa-bechamel": 6,
+ "mokh-bania": {
+  "serves": 4,
+  "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من 2 مخ بقري"
+ },
+ "molokhia": 4,
+ "molokhia-bil-arnab": {
+  "serves": 5,
+  "basis": "المصدر: قدر عائلي يكفي 4 لـ 6 أفراد"
+ },
+ "moussaka": {
+  "serves": 4,
+  "basis": "كيلو باذنجان رومي في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "mousse-chocolate": 8,
+ "muraba-balh": {
+  "serves": 15,
+  "basis": "المصدر محددش عدد أفراد؛ 15 حصة متحسبين على الكمية (كيلو بلح + 2½ كوب سكر)"
+ },
+ "muraba-batenjan": {
+  "serves": 15,
+  "basis": "المصدر بيقول الكمية تنتج حوالي 1.5 كيلو مربى جاهز؛ 15 حصة متحسبين على ملعقتين للفرد"
+ },
+ "muraba-farawla": {
+  "serves": 15,
+  "basis": "المصدر بيقول الكمية برطمانين حوالي 500 جرام؛ 15 حصة متحسبين على ملعقتين للفرد"
+ },
+ "muraba-karaz": {
+  "serves": 15,
+  "basis": "المصدر محددش عدد أفراد؛ 15 حصة متحسبين على ملعقتين للفرد من كيلو كرز و2 كوب سكر"
+ },
+ "muraba-mishmish": {
+  "serves": 15,
+  "basis": "المصدر بيقول الكمية تكفي لعمل 800 جرام مربى؛ 15 حصة متحسبين على ملعقتين للفرد"
+ },
+ "muraba-toffah": {
+  "serves": 20,
+  "basis": "المصدر: الكمية برطمانان وسط؛ 20 حصة متحسبين من الكمية"
+ },
+ "murabba-lareng": {
+  "serves": 8,
+  "basis": "المصدر بيقول 8 أفراد"
+ },
+ "murabba-lemoon": {
+  "serves": 8,
+  "basis": "المصدر بيقول 8 أفراد"
+ },
+ "mushroom-cream-soup": 6,
+ "nagets-dajaj": {
+  "serves": 4,
+  "basis": "نص كيلو صدور دجاج في مصدر سوبر ماما (الشيف ديانا)، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "negresco": 6,
+ "om-ali": 6,
+ "omelet-bil-baqdounes": {
+  "serves": 4,
+  "basis": "5 بيضات في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "pancake": 2,
+ "pasta-alfredo-firakh": {
+  "serves": 4,
+  "basis": "المصدر قال تكفي 4 أشخاص"
+ },
+ "pasta-tuna-saria": {
+  "serves": 4,
+  "basis": "المصدر: تكفي 3 لـ 4 أشخاص"
+ },
+ "popcorn-chicken": 6,
+ "pudding-chocolate": 4,
+ "qara3-bil-bechamel": 4,
+ "qarasya-bayti": {
+  "serves": 30,
+  "basis": "المصدر: 2 كيلو برقوق ينتج 600 لـ 700 جرام قراصيا؛ 30 حصة متحسبين من الكمية"
+ },
+ "qolqas-belsalaq": {
+  "serves": 5,
+  "basis": "نصف كيلو قلقاس في مصدر كايرو 24 (الشيف نجلاء الشرشابي)، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "rawani-cake": 6,
+ "reqaq-bechamel": {
+  "serves": 4,
+  "basis": "نص كيلو رقاق ونص كيلو لحمة مفرومة في المصدر، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "reqaq-lahma": {
+  "serves": 4,
+  "basis": "8 فطائر رقاق ناشف في مصدر كايرو 24 والمصدر بيقسّمها 8 قطع، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "reshta": 8,
+ "ringa-mashwiya": {
+  "serves": 3,
+  "basis": "2 أو 3 سمكات رنجة في مصدر فيتو (الشيف نورهان القاضي)، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "roll-lahma-marouma": {
+  "serves": 6,
+  "basis": "المصدر محددش عدد أفراد؛ 6 أفراد متحسبين من نص كيلو لحمة"
+ },
+ "roz-bel-khalta": 4,
+ "roz-belsheareya": 4,
+ "roz-bil-kebda": {
+  "serves": 4,
+  "basis": "نصف كيلو كبدة ونصف كيلو قوانص في مصدر أوكلات، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "roz-bil-laban": 6,
+ "roz-bil-takleya": {
+  "serves": 6,
+  "basis": "المصدر محددش عدد أفراد؛ 6 أفراد متحسبين من كوب أرز و5 بيضات"
+ },
+ "roz-moammar": 6,
+ "sable-murraba": 4,
+ "sadd-el-hanak": {
+  "serves": 4,
+  "basis": "المصدر بيقول تكفي 4 أفراد"
+ },
+ "sahlab": 3,
+ "sakhina-bil-samn": {
+  "serves": 4,
+  "basis": "المصدر: الكمية طبق يكفي 3 لـ 4 أفراد"
+ },
+ "salat-bangar-tahina": 3,
+ "salat-koromb": 4,
+ "salat-makarona-mayonnaise": 6,
+ "salat-zabadi-khiar": {
+  "serves": 4,
+  "basis": "كوب لبن زبادي و3 حبات خيار في المصدر، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "salata-baladi": 4,
+ "salatet-ads": 4,
+ "salona-dajaj": 4,
+ "salsa-bayti": {
+  "serves": 20,
+  "basis": "المصدر بيقول 5 كيلو طماطم للتخزين من غير عدد أفراد؛ 20 حصة متحسبين على 5 كجم طماطم بتطلع حوالي 3 لتر صلصة"
+ },
+ "samak-bouri": 4,
+ "samak-singari": 4,
+ "saman-mashwi": 3,
+ "sambousek-lahma": {
+  "serves": 8,
+  "basis": "المصدر قال تكفي 8 أفراد"
+ },
+ "samna-baladi": "800 جرام",
+ "sardine-maqli": {
+  "serves": 4,
+  "basis": "كيلو سمك سردين في مصدر فيتو (الشيف سناء بغدادي)، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "sayniya-kofta-batates": 4,
+ "sayyadiya": 6,
+ "sebiit-maqli": {
+  "serves": 4,
+  "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من كيلو سبيط"
+ },
+ "sh3reyya-bel-laban": 4,
+ "shakshuka": 5,
+ "shatta-masry": {
+  "serves": 20,
+  "basis": "المصدر محددش عدد أفراد؛ 20 حصة متحسبين من كيلو فلفل وكوب زيت"
+ },
+ "shawarma-firakh": 6,
+ "shawarma-lahma-masry": {
+  "serves": 6,
+  "basis": "المصدر بيقول وجبة عائلية 4 لـ 6 أفراد بتطلع 10 لـ 12 سندوتش؛ 6 أفراد متحسبين على سندوتشين للفرد"
+ },
+ "shibsi-bayti": {
+  "serves": 4,
+  "basis": "كيلو بطاطس في مصدر المصري اليوم، والمصدر ما بيقولش عدد الأفراد؛ 4 حصص بمعدل 250 جم للحصة"
+ },
+ "shorba-gambari": {
+  "serves": 4,
+  "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من كوب جمبري وكوب أرز وكوب ذرة"
+ },
+ "shorba-kousa-bil-crema": 6,
+ "shorbet-ads": {
+  "serves": 4,
+  "basis": "كوب عدس أصفر و4 أكواب مرق في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "shorbet-cream-frakh": 6,
+ "shorbet-frakh-sheeriya": 6,
+ "shorbet-freeka-lahma": 4,
+ "shorbet-kawareh": 4,
+ "shorbet-khodar-frakh": 6,
+ "shorbet-lisan": 4,
+ "shorbet-tamatim-creamy": {
+  "serves": 4,
+  "basis": "المصدر: تكفي 4 لـ 5 أشخاص"
+ },
+ "shorik-afran": {
+  "serves": 10,
+  "basis": "المصدر محددش عدد أفراد؛ 10 حصص متحسبين من 4 أكواب دقيق"
+ },
+ "shrimp-oven-grill": 6,
+ "siniya-samak-tahina": 6,
+ "siniyet-filet-samak": 6,
+ "siniyet-goulash-bil-gibn": 6,
+ "siniyet-goulash-laban": {
+  "serves": 8,
+  "basis": "المصدر: الكمية تكفي 8 لـ 10 أفراد"
+ },
+ "siniyet-kousa-bil-ferakh": 4,
+ "siniyet-sardine": 5,
+ "sinyet-batates-khodaar": {
+  "serves": 6,
+  "basis": "المصدر محددش عدد أفراد؛ 6 أفراد متحسبين من كيلو بطاطس و5 بيضات"
+ },
+ "sinyet-bouri-servis": {
+  "serves": 6,
+  "basis": "المصدر بيقول صينية عائلية تكفي 6 أفراد"
+ },
+ "sodoor-tasa": 4,
+ "sogok-iskandarani": {
+  "serves": 4,
+  "basis": "نصف كيلو سجق بلدي في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "spanakh-lahma": 4,
+ "sponge-cake-no-eggs": 8,
+ "subya-masrya": {
+  "serves": 4,
+  "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من 4 أكواب لبن"
+ },
+ "swiss-roll": {
+  "serves": 8,
+  "basis": "المصدر محددش عدد أفراد؛ 8 حصص متحسبين من صينية السويسرول القياسية"
+ },
+ "taameya": {
+  "serves": 4,
+  "basis": "نصف كيلو فول مدشوش في مصدر فيتو، والمصدر بيقول «تكفي عدة أفراد» من غير رقم"
+ },
+ "tagen-aramit": {
+  "serves": 6,
+  "basis": "المصدر محددش عدد أفراد؛ 6 أفراد متحسبين من 2 كيلو قراميط"
+ },
+ "tagen-batates-lahma": 4,
+ "tagen-foul-basturma": 6,
+ "tagen-kebda-lesan-asfour": 5,
+ "tagen-lahm-fakhar": 6,
+ "tagen-roz-firakh-mushroom": {
+  "serves": 6,
+  "basis": "المصدر قال تكفي 6 أفراد"
+ },
+ "tagin-arnabit-lahma": {
+  "serves": 4,
+  "basis": "المصدر بيقول 4 أفراد"
+ },
+ "tagin-gambari-sabyt": {
+  "serves": 4,
+  "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من نص كيلو جمبري ونص كيلو سبيط"
+ },
+ "tagin-telqeya": 8,
+ "tagine-akawi": 6,
+ "tagine-gambari-gebn": 4,
+ "tagine-kebda-tamatim": {
+  "serves": 4,
+  "basis": "كيلو كبدة في المصدر، وحصة الفرد 250 جم"
+ },
+ "tagine-lisan-asfour": {
+  "serves": 4,
+  "basis": "4 دبابيس دجاج في مصدر فتافيت، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "tajen-hamam": 4,
+ "tamar-hendi": {
+  "serves": 8,
+  "basis": "المصدر بيقول 8 أفراد"
+ },
+ "tamatem-mahshi": 6,
+ "tamatim-mogaffafa": {
+  "serves": 8,
+  "basis": "المصدر بيقول الكمية بتطلع برطمان 250-300 جم؛ 8 حصص متحسبين على حوالي 30 جم للحصة"
+ },
+ "tamees": 4,
+ "tamreya": {
+  "serves": 12,
+  "basis": "200 جرام سمولينا و2 كوب دقيق في مصدر مصراوي (التمرية البورسعيدية)، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "tart-biscuit-shai": 8,
+ "tasa-foul-sogok": {
+  "serves": 4,
+  "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من 2 كوب فول وربع كيلو سجق"
+ },
+ "tasa-sogok-gebna": {
+  "serves": 4,
+  "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من 250 جم سجق وكوب ونص جبنة"
+ },
+ "tasa-taati-madbah": {
+  "serves": 5,
+  "basis": "المصدر محددش عدد أفراد؛ 5 أفراد متحسبين من 1½ كيلو تقاطيع"
+ },
+ "terms-beldi": {
+  "serves": 12,
+  "basis": "المصدر: الكمية تنتج حوالي 1.2 كيلو ترمس جاهز؛ 12 حصة متحسبين من الكمية"
+ },
+ "thoumia": 8,
+ "torly-tajine": 6,
+ "torshi": {
+  "serves": 6,
+  "basis": "المصدر بيحدد المحلول لكل ربع جالون ميّة؛ 6 حصص محسوبة من كمية الخضار (حوالي 4 أكواب)"
+ },
+ "wafer-bayti": {
+  "serves": 10,
+  "basis": "المصدر: الكمية تنتج 15 لـ 20 قطعة ويفر؛ 10 حصص متحسبين من عدد القطع"
+ },
+ "waffle": 3,
+ "wakee": {
+  "serves": 4,
+  "basis": "نص كيلو بامية في مصدر البلد (شيف نرمين هنو)، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "warak-enab": {
+  "serves": 6,
+  "basis": "6 قطع لحم ريش في مصدر البلد، قطعة للفرد، والمصدر ما بيقولش عدد الأفراد"
+ },
+ "warak-enab-kawareh": {
+  "serves": 4,
+  "basis": "المصدر قال Servings 4"
+ },
+ "wizza-mashwiya": 10,
+ "zabadi-farawla": "7 أكواب",
+ "zabib-bayti": {
+  "serves": 40,
+  "basis": "المصدر: 3 كيلو عنب ينتج حوالي 1 كيلو زبيب؛ 40 حصة متحسبين من الكمية"
+ },
+ "zalabya": 8,
+ "zarb-bedawi": 8,
+ "zaytoun-mashwi-mokhallal": {
+  "serves": 10,
+  "basis": "المصدر بيقول تكفي برطمانين كبيرين؛ 10 حصص متحسبين على برطمان لكل 5 حصص"
+ },
+ "zebdet-folsodani": "برطمان عائلي"
+}

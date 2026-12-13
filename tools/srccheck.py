@@ -104,9 +104,10 @@ def check(item):
     return rid, f'ok ({len(hit)}/{len(want)} dish words)', dish
 
 if not REG.exists():
-    print("srccheck: SKIPPED — no audit/sources.json in this checkout (the source registry is kept out of the "
-          "public repo), so the source-name check could not run here. The page-level and content gates still ran.")
-    sys.exit(0)
+    print("srccheck: FAIL — audit/sources.json is missing from this checkout, so no source could be checked "
+          "against the dish it is cited for. It is tracked in git: restore it with `git checkout -- audit/`. "
+          "This is a missing input, not a source failure.")
+    sys.exit(1)
 reg = json.loads(REG.read_text(encoding='utf-8'))
 with ThreadPoolExecutor(max_workers=4) as ex:
     rows = list(ex.map(check, sorted(reg.items())))

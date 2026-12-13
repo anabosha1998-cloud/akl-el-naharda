@@ -15,6 +15,99 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda"
 fails, warns = [], []
 
+# The gate reads five files from audit/. They are tracked in this repo, because a check that cannot run
+# in a clean clone is not a gate: the clone reports every page as unguarded and every hack as unsourced,
+# which reads like a content failure and is really a missing input.
+INPUTS = {
+    "citations.json": "one row per cited page and per hack: the row id and a sha256 of its url",
+    "srcqty.json": "each source's ingredient rows",
+    "srcserves.json": "each source's servings figure",
+    "canonical-aliases.json": "the deliberately merged duplicates",
+    "gate-record.json": "the tracked record summarising the private working files",
+}
+
+
+def inputscheck():
+    """A missing input is a missing input, not a source failure: say what is missing and stop.
+
+    Without this the content checks run against empty dictionaries and report dozens of pages as
+    unguarded and unsourced, which is a wrong answer about the pages instead of the right answer
+    about the checkout.
+    """
+    A = ROOT / "audit"
+    missing = [n for n in INPUTS if not (A / n).is_file()]
+    if not missing:
+        return True
+    rec = {}
+    try:
+        rec = json.loads((A / "gate-record.json").read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    rows = {"citations.json": len(rec.get("sources") or {}) + len(rec.get("hacks") or {}),
+            "srcqty.json": len(rec.get("qty") or {}),
+            "srcserves.json": len(rec.get("serves") or {})}
+    print("gate inputs: %d of %d tracked input file(s) are missing from this checkout:" % (len(missing), len(INPUTS)))
+    for n in missing:
+        n_rows = rows.get(n)
+        print("gate inputs:   audit/%s - %s%s" % (n, INPUTS[n],
+              ", %d row(s) in the record" % n_rows if n_rows else ""))
+    print("gate inputs: these files are tracked in git - they hold the citations, the source rows and the "
+          "servings the gate checks against - so a missing one means the checkout is incomplete, "
+          "not that a source is wrong.")
+    print("gate inputs: restore them with `git checkout -- audit/` (or clone again). Nothing was checked.")
+    return False
+
+
+def url_sha(url):
+    import hashlib
+    return hashlib.sha256((url or "").strip().encode("utf-8")).hexdigest()
+
+
+def _citations():
+    """The tracked citation rows: one per cited page and per hack, each with a sha256 of its url.
+
+    The urls themselves are not in this repository. It is public, and a list of where every quantity came
+    from is a sourcing plan. A hash proves the row exists and has not changed; the working copy in the
+    publishing clone (audit/sources.json, audit/hacks.json) is where a person reads the actual url.
+    """
+    return (_audit("citations.json", "pages") or {}).get("pages") or {}
+
+
+def _citation_hacks():
+    """The tracked hash rows for the hacks and safety items, same shape as _citations()."""
+    return (_audit("citations.json", "pages") or {}).get("hacks") or {}
+
+
+def citationscheck():
+    """Where the working copy of the urls is here, every url must still hash to its tracked row.
+
+    This is what makes the hash worth carrying: a url edited in the working copy without its tracked row
+    being updated is a citation that changed under the record, and it fails here rather than passing as
+    an unchanged source.
+    """
+    cited = _citations()
+    work = ROOT / "audit" / "sources.json"
+    if not work.exists():
+        print("citations: %d page(s) carry a tracked source row; the urls are in the publishing clone only, "
+              "so they were not re-read here" % len(cited))
+        return
+    try:
+        real = json.loads(work.read_text(encoding="utf-8"))
+    except Exception as e:
+        fails.append("citations: audit/sources.json does not parse (%s)" % e)
+        return
+    for pid, url in sorted(real.items()):
+        want = cited.get(pid)
+        if not want:
+            fails.append("citations: %s has a url in the working copy but no tracked citation row - "
+                         "run tools/make_gate_record.py and commit audit/" % pid)
+        elif url_sha(url) != want:
+            fails.append("citations: %s has a different url from its tracked row - the row no longer matches "
+                         "the source it was taken from" % pid)
+    for pid in sorted(cited):
+        if pid not in real:
+            fails.append("citations: %s has a tracked citation row but no url in the working copy" % pid)
+
 
 
 
@@ -97,37 +190,44 @@ def preservecheck():
 
 
 def recordcheck():
-    """The tracked gate record must match the private ledger it is generated from.
+    """The tracked record must match the tracked inputs it summarises.
 
-    A fresh clone has no audit/sources.json, so the gate reads audit/gate-record.json instead. When
-    that record goes stale the clean clone fails on rows the ledger already changed - which is exactly
-    how 34 checks failed in a clean clone on 12 Dec. Regenerate with tools/make_gate_record.py.
+    audit/gate-record.json is generated from the inputs by tools/make_gate_record.py, and both are
+    committed. When the record drifts, every clone checks the old rows and passes pages the inputs
+    already changed - which is how 34 checks failed in a clean clone on 12 Dec. Regenerate it with
+    tools/make_gate_record.py and commit it in the same change as the input it came from.
+
+    Two fields come from private working files that stay out of the repo (audit-verdicts.json holds the
+    working verdicts, derived.json the figures that are ours rather than a source's), and the hack rows
+    come from the working hacks.json. Those are only compared where those files exist, which is the
+    publishing clone.
     """
     import json as _j
     A = ROOT / "audit"
-    if not (A / "sources.json").exists():
-        return  # a clean clone: the record is all there is, nothing to compare it with
 
-    def load(name, default):
+    def load(name, default=None):
         try:
             return _j.loads((A / name).read_text(encoding="utf-8"))
         except Exception:
             return default
 
-    src, qty = load("sources.json", {}), load("srcqty.json", {})
-    hacks = load("hacks.json", {})
-    srv, ver = load("srcserves.json", {}), load("audit-verdicts.json", {})
-    drv = load("derived.json", {})
-    want = {"sources": {p: True for p in sorted(src)},
+    cit, qty = load("citations.json", {}), load("srcqty.json", {})
+    srv = load("srcserves.json", {})
+    want = {"sources": {p: True for p in sorted((cit or {}).get("pages") or {})},
             "qty": {p: v for p, v in sorted(qty.items())},
-            "serves": {p: v for p, v in sorted(srv.items())},
-            "withdrawn": sorted(k for k, v in ver.items() if isinstance(v, str) and "taken down" in v),
-            "derived": sorted(({"page": p, "field": r["field"], "value": r["value"], "basis": r["basis"]}
-                               for p, rows in drv.items() for r in rows), key=lambda e: (e["page"], e["field"])),
-            "hacks": sorted(({"title": v.get("title", "").strip(), "text": (v.get("text") or "").strip(),
-                              "kind": v.get("kind"), "claim": v.get("claim"),
-                              "sourced": bool((v.get("source") or "").startswith("http"))}
-                             for v in hacks.values()), key=lambda e: e["title"])}
+            "serves": {p: v for p, v in sorted(srv.items())}}
+    hacks = load("hacks.json")
+    if hacks is not None:
+        want["hacks"] = sorted(({"id": k, "title": v.get("title", "").strip(), "text": (v.get("text") or "").strip(),
+                                 "kind": v.get("kind"), "claim": v.get("claim"),
+                                 "sourced": bool((v.get("source") or "").startswith("http"))}
+                                for k, v in hacks.items()), key=lambda e: e["title"])
+    ver, drv = load("audit-verdicts.json"), load("derived.json")
+    if ver is not None:
+        want["withdrawn"] = sorted(k for k, v in ver.items() if isinstance(v, str) and "taken down" in v)
+    if drv is not None:
+        want["derived"] = sorted(({"page": p, "field": r["field"], "value": r["value"], "basis": r["basis"]}
+                                  for p, rows in drv.items() for r in rows), key=lambda e: (e["page"], e["field"]))
     try:
         have = _j.loads((A / "gate-record.json").read_text(encoding="utf-8"))
     except Exception:
@@ -135,8 +235,8 @@ def recordcheck():
         return
     for key, value in want.items():
         if have.get(key) != value:
-            fails.append("record: audit/gate-record.json is stale in «%s» (%d entries on record, %d in the ledger) "
-                         "- run tools/make_gate_record.py and commit it, or a clean clone checks the old rows"
+            fails.append("record: audit/gate-record.json is stale in «%s» (%d entries on record, %d in the inputs) "
+                         "- run tools/make_gate_record.py and commit it with the input it came from"
                          % (key, len(have.get(key) or {}), len(value)))
 
 
@@ -172,6 +272,7 @@ def hackcheck():
     """
     page = ROOT / "hiyal" / "index.html"
     led = ROOT / "audit" / "hacks.json"
+    cited = _citation_hacks()
     if not page.exists():
         fails.append("hacks: hiyal/index.html is missing")
         return
@@ -182,16 +283,22 @@ def hackcheck():
             fails.append("hacks: audit/hacks.json does not parse (%s)" % e)
             return
         entries = []
-        for v in ledger.values():
-            e = dict(v)
-            e["sourced"] = bool((v.get("source") or "").startswith("http"))
-            entries.append(e)
+        for hid, v in sorted(ledger.items()):
+            url = (v.get("source") or "").strip()
+            if not url.startswith("http"):
+                fails.append("hacks: «%s» has no source url in the working ledger" % (v.get("title") or hid))
+            elif url_sha(url) != cited.get(hid):
+                fails.append("hacks: «%s» has a different url from its tracked citation row - "
+                             "run tools/make_gate_record.py and commit audit/" % (v.get("title") or hid))
+            entries.append({"id": hid, "title": v.get("title", "").strip(), "text": (v.get("text") or "").strip(),
+                            "kind": v.get("kind"), "claim": v.get("claim")})
     else:
-        # a fresh clone has no private ledger: the tracked record carries the same entries without urls
         entries = [dict(e) for e in (_record().get("hacks") or [])]
         if not entries:
-            fails.append("hacks: no audit/hacks.json and no hacks in audit/gate-record.json - run tools/make_gate_record.py")
+            fails.append("hacks: audit/gate-record.json carries no hack rows and there is no working ledger here")
             return
+    for e in entries:
+        e["sourced"] = bool(cited.get(e.get("id")))
     h = page.read_text(encoding="utf-8")
     titles = [re.sub(r"<[^>]+>", "", t).strip()
               for t in re.findall(r'<article class="hack-card">.*?<h2>(.*?)</h2>', h, re.S)]
@@ -250,28 +357,29 @@ def _html():
     return [q for q in ROOT.rglob("*.html") if "docs" not in q.parts]
 
 
+_REC_CACHE = None
+
+
 def _record():
-    """The tracked audit record: the same fields the private ledger carries, without source urls."""
+    """The tracked record: the rows the private working files carry, without the urls."""
     global _REC_CACHE
     if _REC_CACHE is None:
-        p = ROOT / "audit" / "gate-record.json"
         try:
-            _REC_CACHE = json.loads(p.read_text(encoding="utf-8"))
+            _REC_CACHE = json.loads((ROOT / "audit" / "gate-record.json").read_text(encoding="utf-8"))
         except Exception:
             _REC_CACHE = {}
     return _REC_CACHE
 
 
 def _audit(name, key):
-    """Private ledger file when it is there, else the tracked record with the same fields.
-    A fresh clone has no ledger, and the gate still has to work there."""
+    """Read a tracked input. inputscheck() has already proven every one of them is here, so a file
+    that will not parse is a broken input and is reported as one, not papered over."""
     p = ROOT / "audit" / name
-    if p.exists():
-        try:
-            return json.loads(p.read_text(encoding="utf-8"))
-        except Exception:
-            pass
-    return _record().get(key, {})
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception as e:
+        fails.append("inputs: audit/%s does not parse (%s)" % (name, e))
+        return {}
 
 
 def local():
@@ -608,7 +716,7 @@ def guardintegrity():
     """Blocked is not guarded: a page only counts if its source rows and servings really exist."""
     try:
         import json as _j
-        src = _audit('sources.json', 'sources')
+        src = _citations()
         q = _audit('srcqty.json', 'qty')
         sv = _audit('srcserves.json', 'serves')
     except Exception:
@@ -887,7 +995,7 @@ def servescheck():
     if not src:
         warns.append("srcserves: no servings record, servings cannot be traced")
         return
-    guarded = _audit("sources.json", "sources")
+    guarded = _citations()
     traced = mism = nderived = 0
     for pid in guarded:
         if pid not in src:
@@ -928,13 +1036,16 @@ def guardcheck():
         except Exception:
             warns.append("guard: cannot read %s" % p)
             return d
-    src = _audit("sources.json", "sources")
+    src = _citations()
     rows = _audit("srcqty.json", "qty")
     srv = _audit("srcserves.json", "serves")
     full = [p for p in src if p in rows and p in srv]
     part = [p for p in src if p not in rows or p not in srv]
     print("guarded: %d of %d pages carry a source url, its ingredient rows and its servings figure; %d have a source url but incomplete check data"
           % (len(full), len(list((ROOT / "r").glob("*/index.html"))), len(part)))
+    live = re.findall(r'\{"id":"([a-z0-9-]+)"', (ROOT / "assets" / "data.js").read_text(encoding="utf-8"))
+    uncited = [p for p in live if p not in src]
+    print("citations: %d of %d live recipes have a source url; %d have none" % (len(live) - len(uncited), len(live), len(uncited)))
     if part:
         warns.append("guard: %d page(s) are cited to a source but the ratio or serves check has no data for them: %s%s"
                      % (len(part), ", ".join(sorted(part)[:6]), " ..." if len(part) > 6 else ""))
@@ -1201,6 +1312,9 @@ if __name__ == "__main__":
     mode = "live" if "--live" in sys.argv else "local"
     n = live() if mode == "live" else None
     if mode == "local":
+        if not inputscheck():
+            print("local gate: FAIL (inputs missing)")
+            sys.exit(1)
         urls, ids = local()
         ortho()
         metacheck()
@@ -1209,6 +1323,7 @@ if __name__ == "__main__":
         datacheck()
         tagmapcheck()
         numeralcheck()
+        citationscheck()
         ratiocheck()
         liquidcheck()
         stepqtycheck()

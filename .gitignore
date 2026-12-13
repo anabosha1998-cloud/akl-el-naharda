@@ -1,6 +1,15 @@
+# audit/ holds the gate's inputs and its working files. The inputs the gate reads are TRACKED, because
+# a check that cannot run in a clean clone is not a gate: a clone without them reports every page as
+# unguarded and every hack as unsourced, which is a missing input dressed up as a content failure.
+# citations.json carries a sha256 per cited row, not the url: the repo is public and the urls stay in
+# the working copies below. What stays out is what is neither a citation nor checkable here: the working
+# urls, the working verdicts, the derived figures' basis notes, and the blocked list srccheck writes.
 audit/*
 !audit/canonical-aliases.json
+!audit/citations.json
 !audit/gate-record.json
 !audit/preserve-proof.json
+!audit/srcqty.json
+!audit/srcserves.json
 __pycache__/
 *.pyc
