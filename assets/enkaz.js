@@ -13,7 +13,7 @@
   var EGY = { 'مصري': 1, 'حلو مصري': 1, 'أكلات تراثية': 1 };
   var SWEET = 'حلو مصري', SNACK = 'سناكس';
   /* أطباق جانبية أو مشروبات: مش إجابة على «هناكل إيه» إلا لو الطلب خفيف */
-  var SIDE_TAGS = { 'سلطة': 1, 'مقبلات': 1, 'غميس': 1, 'مخلل': 1, 'مشروب': 1, 'عصير': 1, 'طرشي': 1, 'مونة': 1 };
+  var SIDE_TAGS = { 'سلطة': 1, 'مقبلات': 1, 'غميس': 1, 'مخلل': 1, 'مشروب': 1, 'مشروبات': 1, 'عصير': 1, 'طرشي': 1, 'مونة': 1 };
   var SIDE_IDS = { 'batates-muhamara-mat3am': 1, 'shibsi-bayti': 1, 'roz-moammar': 1, 'roz-belsheareya': 1,
     'salata-baladi': 1, 'daqqa-tahini': 1, 'duqqa': 1, 'basela-bel-gazar': 1, 'fasolia-khadra': 1,
     'fasolia-bayda': 1, 'batates-fil-forn': 1, 'eggplant-khal-w-toum': 1,
@@ -73,6 +73,14 @@
       if (OCCASION[r.tags[i]]) s2 -= 2;
     }
     return (FEATURED[r.id] ? 30 : 0) + Math.log(1 + base) * 6 + Math.max(0, 9 - need.length) * 1.2 + s2;
+  }
+
+  /* حلو أو مشروب: مش إجابة على «عندي كده هناكل إيه» إلا لو الطلب نفسه حلو */
+  var SWEET_TAGS = { 'حلويات': 1, 'حلو': 1, 'كيك': 1, 'بسكويت': 1, 'تارت': 1, 'كاسات': 1, 'مشروبات': 1, 'مشروب': 1, 'عصير': 1 };
+  function isSweetDish(r) {
+    if (r.cname === SWEET) return 1;
+    for (var i = 0; i < r.tags.length; i++) if (SWEET_TAGS[r.tags[i]]) return 1;
+    return 0;
   }
 
   var labelOf = {}, keys = [];
@@ -152,7 +160,9 @@
     for (i = 0; i < subIdx.length; i++) {
       for (j = 0; j < subIdx[i].keys.length; j++) {
         var k = subIdx[i].keys[j];
-        if (k === l || k === t || k.indexOf(l) > -1 || l.indexOf(k) > -1) return subIdx[i].s.a;
+        /* مطابقة كاملة بس: «بيض» مش «عسل أبيض»، و«سكر» مش «سكر بني»، و«لبن» مش «لبن رايب».
+           المطابقة الجزئية كانت بترجّع بديل مكوّن تاني وتقول نصيحة غلط. */
+        if (k === l || k === t) return subIdx[i].s.a;
       }
     }
     return '';
@@ -276,7 +286,7 @@
     }
     if (EGY[r.cname]) s += 3;
     s += (hash(r.id + dayNo()) % 100) / 40;
-    return { r: r, s: s, ord: ordinariness(r, need), cent: cent, have: have, haveMain: haveMain, main: main, need: need,
+    return { r: r, s: s, ord: ordinariness(r, need), cent: cent, sweet: isSweetDish(r), have: have, haveMain: haveMain, main: main, need: need,
              missingMain: missingMain, missingSup: missingSup, missing: missingMain.concat(missingSup), bad: bad };
   }
 
@@ -294,6 +304,7 @@
     out.sort(function (a, b) {
       return b.have.length - a.have.length                     /* يستخدم أكتر من اللي كتبته */
         || a.missingMain.length - b.missingMain.length
+        || (st.mood === 'sweet' ? 0 : a.sweet - b.sweet)      /* حلو مش بيجاوب على مكوّن مش حلو */
         || a.cent - b.cent                                     /* مكوّنها هو أساس الطبق، مش حاجة جانبية */
         || a.missing.length - b.missing.length
         || b.ord - a.ord
