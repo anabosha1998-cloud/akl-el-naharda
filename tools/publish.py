@@ -47,7 +47,6 @@ sc=subprocess.run([sys.executable,str(ROOT/"tools/srccheck.py")],capture_output=
 print(sc.stdout.strip())
 if sc.returncode!=0:
     sys.exit("source check FAILED, nothing pushed")
-tok=open(TOKEN_FILE).read().strip()
 repo=str(ROOT)
 def run(args, **kw):
     return subprocess.run(args, cwd=repo, capture_output=True, text=True, **kw)
@@ -57,14 +56,15 @@ run(["git","config","user.email","anabosha1998-cloud@users.noreply.github.com"])
 msg=sys.argv[1] if len(sys.argv)>1 else "update"
 r=run(["git","add","-A"]); print("add:", r.returncode, r.stderr[-300:])
 r=run(["git","commit","-m",msg]); print("commit:", r.returncode, r.stdout[-300:], r.stderr[-300:])
-hdr="AUTHORIZATION: basic "+base64.b64encode(("x-access-token:"+tok).encode()).decode()
-r=run(["git","-c","http.https://github.com/.extraheader="+hdr,"push","origin","HEAD:main"])
-out=(r.stdout+r.stderr).replace(tok,"***")
-out=re.sub(r"x-access-token:[^\s@]+","x-access-token:***",out)
-print("push:", r.returncode, out[-500:])
+# every check above exits on failure, so reaching this line means the gate passed. push_checked takes
+# that as a fact it must not assume: it refuses to push when it is told the gate did not pass, and it
+# posts the status for this commit before main is touched, never after.
+sys.path.insert(0, str(ROOT / "tools"))
+import pushflow
+pushed = pushflow.push_checked(str(ROOT), checks_ok=True) == 0
 print("head:", run(["git","log","-1","--format=%H %s"]).stdout.strip())
 # post-deploy gate: every sitemap url and hub page must answer 200 from the live site
-if r.returncode==0:
+if pushed:
     for attempt in range(4):
         time.sleep(20)
         g=subprocess.run([sys.executable,str(ROOT/"tools/gate.py"),"--live"],capture_output=True,text=True)
