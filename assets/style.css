@@ -857,7 +857,7 @@ body .dcard .dtitle,body .ccard b{color:#0A0603!important}
 /* v3: صفحة الوصفة — بطاقة «قبل ما تبدأي» وبطاقة الحفظ، تنقّل ثابت، وشكل أوسع على الديسكتوب */
 .recipe-jumps{position:sticky;top:64px;z-index:35;display:flex;flex-wrap:nowrap;gap:6px;
   width:fit-content;max-width:100%;margin:12px auto 14px;padding:6px;border-radius:18px;
-  overflow-x:auto;scrollbar-width:none;background:rgba(255,243,226,.9);
+  overflow-x:auto;scrollbar-width:none;background:#FFF4E2;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   border:1px solid rgba(255,255,255,.55);box-shadow:var(--shadow-s)}
 .recipe-jumps::-webkit-scrollbar{display:none}
