@@ -1380,6 +1380,13 @@ if __name__ == "__main__":
         print(_ccl[-1] if _ccl else "")
         if _cc.returncode != 0:
             fails.extend(l[5:].strip() for l in _ccl if l.startswith("FAIL "))
+        # data.js لازم يطابق الصفحات: أي انحراف يوقف البوابة لحد ما المولّد يزامنه
+        _sd = subprocess.run([sys.executable, str(ROOT / "tools" / "syncdata_from_pages.py"), "--check"],
+                             capture_output=True, text=True)
+        _sdl = (_sd.stdout or "").strip().splitlines()
+        print(_sdl[-1] if _sdl else "")
+        if _sd.returncode != 0:
+            fails.append("syncdata: data.js does not match the pages (run tools/syncdata_from_pages.py --write)")
         # أي ملف .js غير صالح بيوقف البحث والجدول للزائر، فالبوابة بتفشل معاه
         _jc = subprocess.run([sys.executable, str(ROOT / "tools" / "jscheck.py")],
                              capture_output=True, text=True)

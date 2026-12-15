@@ -70,6 +70,19 @@ def push_checked(root, checks_ok, target="refs/heads/main", branch_prefix="publi
     if not checks_ok:
         print("pushflow: the gate run did not pass, nothing was pushed")
         return 1
+    # data.js يتبع الصفحات: المولّد بيزامن النصوص، وبعدها لو فيه فرق باقي الدفع بيقف
+    sd = subprocess.run([sys.executable, str(pathlib.Path(root) / "tools" / "syncdata_from_pages.py"), "--write"],
+                        cwd=root, capture_output=True, text=True)
+    print((sd.stdout or sd.stderr).strip().splitlines()[-1] if (sd.stdout or sd.stderr).strip() else "")
+    if sd.returncode != 0:
+        print("pushflow: data.js could not be synced from the pages, nothing was pushed")
+        return 1
+    sdc = subprocess.run([sys.executable, str(pathlib.Path(root) / "tools" / "syncdata_from_pages.py"), "--check"],
+                         cwd=root, capture_output=True, text=True)
+    if sdc.returncode != 0:
+        print((sdc.stdout or sdc.stderr).strip()[-400:])
+        print("pushflow: data.js still differs from the pages, nothing was pushed")
+        return 1
     # the card check runs here, on the push path itself: a commit whose recipe cards do not match
     # their own dish never reaches a branch, whatever script called us
     cc = subprocess.run([sys.executable, str(pathlib.Path(root) / "tools" / "cardcheck.py")],

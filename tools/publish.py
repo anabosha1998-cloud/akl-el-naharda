@@ -32,6 +32,11 @@ for step in ("meal_tags.py", "hubsync.py", "fix_plurals.py", "fix_numerals.py", 
         sys.exit("%s FAILED, nothing pushed" % step)
 
 # the publishing mirror must be byte-identical to the tree, or Pages would serve something stale
+# data.js يتبع الصفحات دايمًا: المولّد بيزامن النصوص قبل أي فحص، والبوابة بترفض أي انحراف بعده
+sd = subprocess.run([sys.executable, str(ROOT / "tools/syncdata_from_pages.py"), "--write"], capture_output=True, text=True, cwd=str(ROOT))
+print(sd.stdout.strip().splitlines()[-1] if sd.stdout.strip() else sd.stderr[-200:])
+if sd.returncode != 0:
+    sys.exit("data.js could not be synced from the pages, nothing pushed")
 dc = subprocess.run([sys.executable, str(ROOT / "tools/deploy_docs.py"), "--check"], capture_output=True, text=True, cwd=str(ROOT))
 print(dc.stdout.strip().splitlines()[-1] if dc.stdout.strip() else dc.stderr[-200:])
 if dc.returncode != 0:

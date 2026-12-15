@@ -18,6 +18,7 @@ for i, a in enumerate(sys.argv):
     if a == "--root" and i + 1 < len(sys.argv):
         ROOT = pathlib.Path(sys.argv[i + 1]).resolve()
 WRITE = "--write" in sys.argv
+CHECK = "--check" in sys.argv
 
 
 def load(path):
@@ -86,6 +87,13 @@ def main():
             print("   OLD: %s" % old)
             print("   NEW: %s" % new)
 
+    if CHECK:
+        if diffs:
+            print("syncdata: %d field(s) in %d record(s) differ between the pages and data.js - "
+                  "run: python3 tools/syncdata_from_pages.py --write" % (len(diffs), len({d[0] for d in diffs})))
+            return 1
+        print("syncdata: data.js matches the pages (%d records)" % len(arr))
+        return 0
     if not WRITE:
         print("\n(dry run: nothing written)")
         return 0
