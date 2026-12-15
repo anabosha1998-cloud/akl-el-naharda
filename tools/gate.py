@@ -1139,6 +1139,74 @@ def numericgapcheck():
     if gaps:
         warns.append("numeric gap (known, not a failure): oven step with no temperature: " + ", ".join(gaps))
 
+def _numeric_gap_hits(entries, pages_root):
+    """(lines, bad) for the declared gaps: each one must still match the page the reader sees."""
+    lines, bad = [], []
+    for e in entries:
+        pid = e.get("page") or "?"
+        page = pathlib.Path(pages_root) / pid / "index.html"
+        if not page.is_file():
+            bad.append("%s: declared numeric gap points at a page that does not exist" % pid)
+            continue
+        vis = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.S)
+        txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", recipe_body(vis)))
+        want = re.sub(r"\s+", " ", e.get("text") or "").strip()
+        if not want:
+            bad.append("%s: declared numeric gap has no text to check against the page" % pid)
+            continue
+        if want not in txt:
+            bad.append("%s: declared numeric gap no longer matches the page text (%s)" % (pid, e.get("item") or "?"))
+            continue
+        lines.append("%s - %s" % (pid, e.get("why") or e.get("item") or "?"))
+    return lines, bad
+
+
+def numericgapfilecheck():
+    """A number the source does not give is declared, not invented.
+
+    audit/numeric-gaps.json lists every quantity a live recipe needs and its source does not supply.
+    The page states it in words a cook can measure ("مية مغلية كفاية تغمر البصل"), the entry records
+    why, and this check re-reads the rendered page: if the declared wording is gone, the gate fails,
+    so a declared gap cannot quietly turn into a made-up figure. Entries are printed on every run.
+    """
+    f = ROOT / "audit" / "numeric-gaps.json"
+    if not f.is_file():
+        fails.append("numeric gaps: audit/numeric-gaps.json is missing")
+        print("numeric gaps (declared): file missing")
+        return
+    data = json.loads(f.read_text(encoding="utf-8"))
+    entries = data.get("gaps") or []
+    lines, bad = _numeric_gap_hits(entries, ROOT / "r")
+    print("numeric gaps (declared): %d entr%s" % (len(entries), "y" if len(entries) == 1 else "ies"))
+    for ln in lines:
+        print("  numeric gap (declared): " + ln)
+    for b in bad:
+        fails.append("numeric gaps: " + b)
+        print("  FAIL: " + b)
+    if lines:
+        warns.append("numeric gap (declared, known, not a failure): " + " | ".join(lines))
+
+
+def prove_numeric_gaps():
+    """Fixtures: a declared gap whose wording is on the page passes; a drifted one fails."""
+    import tempfile
+    page = '<html><body><main id="main"><h1>x</h1><ol><li>%s</li></ol></main></body></html>'
+    with tempfile.TemporaryDirectory() as d:
+        for pid, wording in (("ok", "ضيف ميّة مغلية كفاية تغمر البصل"), ("drift", "ضيف 4 أكواب ميّة")):
+            (pathlib.Path(d) / pid).mkdir()
+            (pathlib.Path(d) / pid / "index.html").write_text(page % wording, encoding="utf-8")
+        entries = [{"page": "ok", "item": "مية النقع", "why": "w", "text": "كفاية تغمر البصل"},
+                   {"page": "drift", "item": "مية النقع", "why": "w", "text": "كفاية تغمر البصل"},
+                   {"page": "ghost", "item": "مية النقع", "why": "w", "text": "كفاية تغمر البصل"}]
+        lines, bad = _numeric_gap_hits(entries, d)
+    print("prove-numeric-gaps: matched=%d, tripped=%d" % (len(lines), len(bad)))
+    for b in bad:
+        print("  TRIP: " + b)
+    ok = len(lines) == 1 and len(bad) == 2 and lines[0].startswith("ok -")
+    print("prove-numeric-gaps:", "PASS" if ok else "FAIL")
+    return ok
+
+
 def ledgerrecordcheck():
     """الليدجر المتعقَّب (audit/withdrawn.json) لازم يطابق قايمة الـwithdrawn في gate-record.json.
 
@@ -1412,6 +1480,8 @@ def metaparitycheck():
 
 
 if __name__ == "__main__":
+    if "--prove-numeric-gaps" in sys.argv:
+        sys.exit(0 if prove_numeric_gaps() else 1)
     if "--prove-preserve" in sys.argv:
         bad = prove_preserve()
         print("prove-preserve:", "FAIL" if fails else "PASS")
@@ -1427,6 +1497,7 @@ if __name__ == "__main__":
         metacheck()
         ledgerrecordcheck()
         numericgapcheck()
+        numericgapfilecheck()
         yieldcheck()
         hubcheck()
         datacheck()
