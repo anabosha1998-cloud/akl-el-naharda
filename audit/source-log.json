@@ -585,6 +585,60 @@
    "title": "صحتين - لحم بعجين عراقي",
    "read_at": "2026-12-15",
    "note": "المصدر: 500 جم دقيق مقابل 400 جم لحم مفروم، الحشوة بتتفرد على الوش مش بتتحشي، والطهي 12 دقيقة على 250-280. ده اللي حل تعارض كمية الحشوة مع العجين. حرارة اللحمة المفرومة 71°م من جدول FoodSafety.gov المسجّل فوق."
+  },
+  {
+   "page": "kheyar-mokhallal",
+   "field": "pickling_brine",
+   "value": "ملح 5% من وزن الميّة + خل حموضة 5% بمقدار الميّة على الأقل، وتخزين في التلاجة",
+   "url": "https://extension.oregonstate.edu/food/preservation/pickle-fact-sheet-sp-50-466",
+   "title": "OSU Extension SP 50-466 — Pickle Fact Sheet",
+   "read_at": "2026-12-15",
+   "note": "خل 5% حموضة، والخل بمقدار الميّة على الأقل في المخللات السريعة، وممنوع تغيير النسب؛ المخلل المتخمر في التلاجة 4-6 شهور."
+  },
+  {
+   "page": "gazar-mokhallal",
+   "field": "pickling_brine",
+   "value": "ملح 5% من وزن الميّة + خل حموضة 5% بمقدار الميّة على الأقل، وتخزين في التلاجة",
+   "url": "https://extension.oregonstate.edu/food/preservation/pickle-fact-sheet-sp-50-466",
+   "title": "OSU Extension SP 50-466 — Pickle Fact Sheet",
+   "read_at": "2026-12-15",
+   "note": "خل 5% حموضة، والخل بمقدار الميّة على الأقل في المخللات السريعة، وممنوع تغيير النسب؛ المخلل المتخمر في التلاجة 4-6 شهور."
+  },
+  {
+   "page": "basal-mokhallal",
+   "field": "pickling_brine",
+   "value": "ملح 5% من وزن الميّة + خل حموضة 5% بمقدار الميّة على الأقل، وتخزين في التلاجة",
+   "url": "https://extension.oregonstate.edu/food/preservation/pickle-fact-sheet-sp-50-466",
+   "title": "OSU Extension SP 50-466 — Pickle Fact Sheet",
+   "read_at": "2026-12-15",
+   "note": "خل 5% حموضة، والخل بمقدار الميّة على الأقل في المخللات السريعة، وممنوع تغيير النسب؛ المخلل المتخمر في التلاجة 4-6 شهور."
+  },
+  {
+   "page": "left-mekhalel",
+   "field": "pickling_brine",
+   "value": "ملح 5% من وزن الميّة + خل حموضة 5% بمقدار الميّة على الأقل، وتخزين في التلاجة",
+   "url": "https://extension.oregonstate.edu/food/preservation/pickle-fact-sheet-sp-50-466",
+   "title": "OSU Extension SP 50-466 — Pickle Fact Sheet",
+   "read_at": "2026-12-15",
+   "note": "خل 5% حموضة، والخل بمقدار الميّة على الأقل في المخللات السريعة، وممنوع تغيير النسب؛ المخلل المتخمر في التلاجة 4-6 شهور."
+  },
+  {
+   "page": "beid-mokhallal",
+   "field": "storage",
+   "value": "تلاجة على طول؛ تتبيل 1-2 أسبوع للصغير و2-4 أسابيع للكبير؛ خل 5% حموضة",
+   "url": "https://nchfp.uga.edu/how/pickle/pickled-eggs/",
+   "title": "NCHFP — Pickled Eggs",
+   "read_at": "2026-12-15",
+   "note": "مفيش تعليب للبيض المخلل، والتخزين في التلاجة على طول، وممنوع بره التلاجة غير وقت التقديم."
+  },
+  {
+   "page": "tamatim-mogaffafa",
+   "field": "storage",
+   "value": "تلاجة 4°م أو أقل، 4 أيام لو فيها ثوم/أعشاب، أو تجميد",
+   "url": "https://extension.oregonstate.edu/catalog/pub/sp-50-701-herbs-vegetables-oil",
+   "title": "OSU Extension SP 50-701 — Herbs and vegetables in oil",
+   "read_at": "2026-12-15",
+   "note": "طماطم مجففة في زيت بثوم/أعشاب: تلاجة + 4 أيام أو تجميد."
   }
  ]
 }
