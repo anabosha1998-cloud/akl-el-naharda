@@ -1400,6 +1400,12 @@ if __name__ == "__main__":
         if _cc.returncode != 0:
             fails.extend(l[5:].strip() for l in _ccl if l.startswith("FAIL "))
         # data.js لازم يطابق الصفحات: أي انحراف يوقف البوابة لحد ما المولّد يزامنه
+        _tp = subprocess.run([sys.executable, str(ROOT / "tools" / "tipsync.py"), "--check"],
+                             capture_output=True, text=True)
+        _tpl = (_tp.stdout or "").strip().splitlines()
+        print(_tpl[0] if _tpl else "")
+        if _tp.returncode != 0:
+            fails.append("tipcheck: the visible tip and the JSON-LD tip differ (run tools/tipsync.py --write)")
         _sd = subprocess.run([sys.executable, str(ROOT / "tools" / "syncdata_from_pages.py"), "--check"],
                              capture_output=True, text=True)
         _sdl = (_sd.stdout or "").strip().splitlines()

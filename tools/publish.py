@@ -33,6 +33,7 @@ for step in ("meal_tags.py", "hubsync.py", "fix_plurals.py", "fix_numerals.py", 
 
 # the publishing mirror must be byte-identical to the tree, or Pages would serve something stale
 # data.js يتبع الصفحات دايمًا: المولّد بيزامن النصوص قبل أي فحص، والبوابة بترفض أي انحراف بعده
+ts = subprocess.run([sys.executable, str(ROOT / "tools/tipsync.py"), "--write"], capture_output=True, text=True, cwd=str(ROOT))
 sd = subprocess.run([sys.executable, str(ROOT / "tools/syncdata_from_pages.py"), "--write"], capture_output=True, text=True, cwd=str(ROOT))
 print(sd.stdout.strip().splitlines()[-1] if sd.stdout.strip() else sd.stderr[-200:])
 if sd.returncode != 0:
