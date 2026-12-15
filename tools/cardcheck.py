@@ -142,6 +142,16 @@ def main():
             fails.append((rid, "regression: food processor missing from the card"))
     # فحص الأمان: بيض نيء أو مكوّن حيواني نيء من غير طهي ولا بديل مبستر
     try:
+        import donenesscheck as _dn
+        _dnr = _dn.main()
+    except SystemExit as e:
+        _dnr = e.code
+    except Exception as e:  # noqa: BLE001
+        _dnr = None
+        fails.append(("*", "donenesscheck could not run: %s" % e))
+    if _dnr not in (0, None):
+        fails.append(("*", "donenesscheck FAILED: a recipe has no doneness criterion"))
+    try:
         import spellcheck as _sp
         _pn, _pf = _sp.check(ROOT)
         fails.extend(_pf)
