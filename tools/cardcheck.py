@@ -142,6 +142,12 @@ def main():
             fails.append((rid, "regression: food processor missing from the card"))
     # فحص الأمان: بيض نيء أو مكوّن حيواني نيء من غير طهي ولا بديل مبستر
     try:
+        import spellcheck as _sp
+        _pn, _pf = _sp.check(ROOT)
+        fails.extend(_pf)
+    except Exception as e:  # noqa: BLE001
+        fails.append(("*", "spellcheck could not run: %s" % e))
+    try:
         import safetycheck as _sc
         _n, _sf = _sc.check(ROOT)
         fails.extend(_sf)

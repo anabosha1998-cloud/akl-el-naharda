@@ -871,6 +871,24 @@ def qparse(text):
     return None
 
 
+_EXC = None
+
+
+def _excused(page, check, key):
+    """استثناء مسجّل في audit/check-exceptions.json (بصفحته ومفتاحه وسببه وتاريخه وكوميته)."""
+    global _EXC
+    if _EXC is None:
+        try:
+            import json as _j
+            _EXC = _j.loads((ROOT / "audit" / "check-exceptions.json").read_text(encoding="utf-8")).get("exceptions") or []
+        except Exception:
+            _EXC = []
+    for e in _EXC:
+        if e.get("page") == page and e.get("check") == check and e.get("key") == key:
+            return "%s (استثناء مسجّل %s، كوميت %s)" % (e.get("reason", ""), e.get("date", ""), e.get("commit", ""))
+    return None
+
+
 def ratiocheck():
     """A page scaled from a source must carry one scale factor across its rows."""
     import json as _json
@@ -892,7 +910,10 @@ def ratiocheck():
             # so a source row written in Arabic-Indic digits must still match its ingredient
             hit = next(((q, n) for q, n in ours if dig(r["key"]) in dig(n)), None)
             if not hit:
-                fails.append(f"{slug}: source row «{r['key']}» has no ingredient on the page")
+                if _excused(slug, "srcqty", r["key"]):
+                    warns.append(f"exception: {slug} «{r['key']}» - {_excused(slug, 'srcqty', r['key'])}")
+                else:
+                    fails.append(f"{slug}: source row «{r['key']}» has no ingredient on the page")
                 continue
             a = qparse(hit[0]); b = qparse(r["src"])
             if not a or not b or a[0] != b[0]:
