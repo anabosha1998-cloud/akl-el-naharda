@@ -1094,6 +1094,32 @@ def guardcheck():
                      % (len(part), ", ".join(sorted(part)[:6]), " ..." if len(part) > 6 else ""))
 
 
+def numericgapcheck():
+    """الوصفات اللي خطوة طهي فيها بتذكر الفرن من غير حرارة مئوية: بتتطبع كقايمة معروفة، مش فشل.
+
+    القاعدة: الوصفة بتتشال لو الطبق نفسه مالهوش مصدر موثوق بمقادير كاملة، أو لو الخطوة الرئيسية
+    مالهاش أي معيار استواء ولا وقت ولا حرارة خالص. نقص رقم واحد (حرارة أو وقت) معناه إنها تفضل
+    وتتكتب في القايمة دي لحد ما نلاقي مصدر.
+    """
+    gaps = []
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        s = page.read_text(encoding="utf-8")
+        vis = re.sub(r"<script.*?</script>", "", s, flags=re.S)
+        steps = [re.sub(r"<[^>]+>", "", x) for x in re.findall(r"<li>(.*?)</li>", vis, re.S)]
+        cook = [x for x in steps if not re.search(r"التسخين|تسخين|تاني يوم|إعادة|الباقي|قبل التقديم|فرن دافي|فرن دافئ|هتحتاجي", x) and not re.match(r"^\s*[\d\u0660-\u0669]+\s*دقيق", x)]
+        oven = [x for x in cook if re.search(r"(?:^|\s)(?:ال)?فرن(?![\u0621-\u064a])", x)]
+        if not oven:
+            continue
+        allcook = " ".join(cook)
+        has_temp = (re.search(r"\d{2,3}\s*(?:درجة|°)", allcook)
+                    or re.search(r"درجة[^.]{0,15}?\(?([12]\d\d|300)", allcook)
+                    or re.search(r"(?:فرن|حرارة|اخبز)[^.]{0,40}?(?<!\d)([12]\d\d|300)(?!\d)", allcook))
+        if not has_temp:
+            gaps.append(page.parent.name)
+    print("numeric gaps: %d recipe(s) have an oven cooking step with no temperature" % len(gaps))
+    if gaps:
+        warns.append("numeric gap (known, not a failure): oven step with no temperature: " + ", ".join(gaps))
+
 def countcheck():
     """Every published count, and every per-page number, must equal data.js."""
     import collections
@@ -1361,6 +1387,7 @@ if __name__ == "__main__":
         urls, ids = local()
         ortho()
         metacheck()
+        numericgapcheck()
         yieldcheck()
         hubcheck()
         datacheck()
