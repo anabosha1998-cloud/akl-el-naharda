@@ -85,6 +85,15 @@ def main():
         pbody = " ".join(prep)
         if "جهّزي بدري" in pbody and re.search(r"مش محتاج", pbody):
             fails.append((rid, "negation under prep-ahead"))
+        # بطاقة الحفظ ما تناقضش جملة تخزين في الوصفة نفسها
+        for sent in re.split(r"(?<=[.!؟])\s+", " ".join(rec["steps"])):
+            if not guide.STORAGE_STEP.search(sent) or not guide.STORAGE_CUE.search(sent):
+                continue
+            if guide.INGREDIENT_ONLY.search(sent) and not re.search(r"بعدها|بعد ما", sent):
+                continue
+            if "التلاجة" not in body:
+                fails.append((rid, "card has no fridge line but the recipe stores it in the fridge"))
+                break
         if cls == "lupini" and re.search(r"مقرمش|رخي|فرن 150", body):
             fails.append((rid, "snack wording on a lupini dish"))
         if cls == "pantry" and "مش محتاج" in body:
