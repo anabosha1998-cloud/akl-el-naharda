@@ -113,9 +113,11 @@ def nav_style(html):
                         ".recipe-jumps{display:flex;flex-wrap:nowrap;gap:7px;margin:12px auto 14px;"
                         "width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none}")
     html = html.replace(".recipe-jumps a:nth-child(2)", ".recipe-jumps a.jump-main")
-    html = re.sub(r"\.recipe-jumps a\{([^}]*)\}",
-                  lambda m: ".recipe-jumps a{%s;flex:0 0 auto;white-space:nowrap;"
-                            "font-size:.8rem;padding:3px 9px;min-height:40px}" % m.group(1).rstrip(";"),
+    html = re.sub(r"\.recipe-jumps a\{[^}]*\}",
+                  lambda _m: ".recipe-jumps a{display:inline-flex;align-items:center;min-height:40px;"
+                             "padding:3px 9px;border:1px solid #ca945a;border-radius:24px;"
+                             "background:#fff4e2;color:#762a20;font-size:.8rem;font-weight:800;"
+                             "flex:0 0 auto;white-space:nowrap}",
                   html, count=1)
     html = html.replace("#ingredients,#steps,#recipe-tip{scroll-margin-block-start:75px}",
                         "#ingredients,#steps,#recipe-tip,#prep,#keep{scroll-margin-block-start:80px}")
