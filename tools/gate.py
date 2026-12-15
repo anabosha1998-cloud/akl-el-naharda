@@ -1380,6 +1380,13 @@ if __name__ == "__main__":
         print(_ccl[-1] if _ccl else "")
         if _cc.returncode != 0:
             fails.extend(l[5:].strip() for l in _ccl if l.startswith("FAIL "))
+        # أي ملف .js غير صالح بيوقف البحث والجدول للزائر، فالبوابة بتفشل معاه
+        _jc = subprocess.run([sys.executable, str(ROOT / "tools" / "jscheck.py")],
+                             capture_output=True, text=True)
+        _jcl = (_jc.stdout or "").strip().splitlines()
+        print(_jcl[-1] if _jcl else "")
+        if _jc.returncode != 0:
+            fails.extend(l[5:].strip() for l in _jcl if l.startswith("FAIL "))
         _info = info_pages()
         if _pages != ids + len(_al) + len(_info):
             fails.append("count: %d recipe urls on disk, expected %d data.js recipes + %d merged duplicates + %d informational pages"
