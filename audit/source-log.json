@@ -1,0 +1,590 @@
+{
+ "_note": "سجل مصادر مكتوب: كل رقم اتضاف لوصفة بعد 15 ديسمبر 2026 مسجّل هنا بالصفحة والحقل والقيمة ورابط المصدر وعنوانه وتاريخ القراءة.",
+ "entries": [
+  {
+   "page": "farkha-mashwiya",
+   "field": "oven_temp",
+   "value": "200 درجة مئوية",
+   "url": "https://www.vetogate.com/5402484",
+   "title": "فيتو - طريقة تحضير الفراخ المشوية بالفرن (نقلاً عن WebMD)",
+   "read_at": "2026-12-15",
+   "note": "المصدر كمان بيقول دجاجة كاملة حوالي 1.5 كجم: ساعة لساعة وربع، والحرارة الداخلية 74°م"
+  },
+  {
+   "page": "siniyet-sardine",
+   "field": "oven_temp_time",
+   "value": "180 درجة مئوية / 20 دقيقة",
+   "url": "https://www.hiamag.com/%D9%85%D8%B7%D8%A8%D8%AE/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/%D8%A3%D8%B7%D8%A8%D8%A7%D9%82-%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/1567896-%D8%B7%D8%B1%D9%8A%D9%82%D9%87-%D8%B9%D9%85%D9%84-%D8%B5%D9%8A%D9%86%D9%8A%D8%A9-%D8%B3%D9%85%D9%83-%D8%B3%D8%B1%D8%AF%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D9%81%D8%B1%D9%86",
+   "title": "مجلة هي - طريقة عمل صينية سمك سردين بالفرن",
+   "read_at": "2026-12-15",
+   "note": "خطوة الشواية 5 دقايق موجودة أصلاً في الوصفة"
+  },
+  {
+   "page": "hamam-mahshi",
+   "field": "boil_time",
+   "value": "30 لـ 40 دقيقة على نار متوسطة",
+   "url": "https://www.vetogate.com/5601401",
+   "title": "فيتو - طريقة عمل الحمام المحشي أرز (الشيف نوال أحمد)",
+   "read_at": "2026-12-15",
+   "note": "المصدر كمان بيقول الأرز نصف تسوية، وده مطابق للوصفة"
+  },
+  {
+   "page": "sardine-maqli",
+   "field": "spice_amounts",
+   "value": "ملعقة صغيرة من كل من: كمون، خل أبيض، عصير ليمون، ثوم",
+   "url": "https://www.zahrtmasr.com/13716",
+   "title": "زهرة مصر - طريقة عمل السردين المقلي (الشيف سارة أحمد)",
+   "read_at": "2026-12-15",
+   "note": "المصدر الأصلي (فيتو 2008304) بيقول الملح والخل والليمون والكمون من غير كميات، فجبت الكميات من هنا. الملح لسه حسب الرغبة لأن المصدر مش بيحدد كمية."
+  },
+  {
+   "page": "basbousa-belshta",
+   "field": "full_recipe",
+   "value": "عجينة: 2 كوب سميد، 1 كوب سكر، 1 كوب جوز هند، 1 كوب زبادي، نصف كوب سمن، 1 ملعقة صغيرة بيكنج باودر / حشو: 2 كوب حليب، 3 ملاعق كبيرة نشا، 2 ملعقة كبيرة سكر، 1 ملعقة صغيرة فانيليا / شربات: 2 كوب سكر، 1 كوب ميّة، عصرة ليمون / فرن 180°م",
+   "url": "https://gate.ahram.org.eg/News/5270328.aspx",
+   "title": "بوابة الأهرام - في 10 دقائق.. طريقة عمل بسبوسة القشطة (سلمى الوردجي)",
+   "read_at": "2026-12-15",
+   "note": "الصفحة كانت من غير مصدر مسجّل، والمقادير القديمة كانت غير متسقة (قشطة في العجينة ولبن بودرة، شربات 2 كوب ميّة). اتكتبت من جديد على مقادير المصدر بالكامل، والشربات بارد على بسبوسة سخنة زي المصدر."
+  },
+  {
+   "page": "shawarma-firakh",
+   "field": "doneness",
+   "value": "دواجن: 74°م داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "الجدول الرسمي: دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة قطعة كاملة 63°م مع راحة 3 دقايق، جمبري وردي/أبيض ومش شفاف."
+  },
+  {
+   "page": "mandi",
+   "field": "doneness",
+   "value": "دواجن: 74°م داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "الجدول الرسمي: دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة قطعة كاملة 63°م مع راحة 3 دقايق، جمبري وردي/أبيض ومش شفاف."
+  },
+  {
+   "page": "zarb-bedawi",
+   "field": "doneness",
+   "value": "لحمة (قطعة كاملة): 63°م + راحة 3 دقايق",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "الجدول الرسمي: دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة قطعة كاملة 63°م مع راحة 3 دقايق، جمبري وردي/أبيض ومش شفاف."
+  },
+  {
+   "page": "koftet-sardine",
+   "field": "doneness",
+   "value": "سمك: 63°م أو اللحم مش شفاف وبيتفك بالشوكة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "الجدول الرسمي: دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة قطعة كاملة 63°م مع راحة 3 دقايق، جمبري وردي/أبيض ومش شفاف."
+  },
+  {
+   "page": "koftet-samak",
+   "field": "doneness",
+   "value": "سمك: 63°م أو اللحم مش شفاف وبيتفك بالشوكة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "الجدول الرسمي: دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة قطعة كاملة 63°م مع راحة 3 دقايق، جمبري وردي/أبيض ومش شفاف."
+  },
+  {
+   "page": "kebda-mashwia",
+   "field": "doneness",
+   "value": "علامة ظاهرة: اختفاء الدماء الحمرا من الوشين والتماسك",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "الجدول الرسمي: دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة قطعة كاملة 63°م مع راحة 3 دقايق، جمبري وردي/أبيض ومش شفاف."
+  },
+  {
+   "page": "kashk-gambari",
+   "field": "doneness",
+   "value": "جمبري: لون وردي أو أبيض ومش شفاف",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "الجدول الرسمي: دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة قطعة كاملة 63°م مع راحة 3 دقايق، جمبري وردي/أبيض ومش شفاف."
+  },
+  {
+   "page": "siniyet-filet-samak",
+   "field": "doneness",
+   "value": "سمك: 63°م أو اللحم مش شفاف وبيتفك بالشوكة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "الجدول الرسمي: دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة قطعة كاملة 63°م مع راحة 3 دقايق، جمبري وردي/أبيض ومش شفاف."
+  },
+  {
+   "page": "arnab-mohammar",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "bamia",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "bamia-wika",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "batates-mahshiya",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "chicken-mushroom-cream",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "fatta-khal-toum",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "fattet-kawareh",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "fattet-shawarma",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "khabeiza-lahma",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "kouskousi-bil-lahma",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "mutabbaq",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "negresco",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "saleeg",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "samak-mousa-maqli",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "sayniya-kofta-batates",
+   "field": "doneness",
+   "value": "معيار استواء مقيس أو علامة ظاهرة",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "دواجن 74°م، سمك 63°م أو مش شفاف وبيتفك بالشوكة، لحمة مفرومة 71°م، لحمة قطعة كاملة 63°م، أرنب 71°م. الكوارع علامة ظاهرة (تتفك من العضم) لأنها مش في الجدول."
+  },
+  {
+   "page": "arnab-salsa-bayda",
+   "field": "doneness",
+   "value": "أرنب 71°م / لحمة قطعة كاملة 63°م + راحة 3 دقايق",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "من نفس الجدول المسجّل فوق."
+  },
+  {
+   "page": "biftik-masri",
+   "field": "doneness",
+   "value": "أرنب 71°م / لحمة قطعة كاملة 63°م + راحة 3 دقايق",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov (USDA/HHS) - Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "من نفس الجدول المسجّل فوق."
+  },
+  {
+   "page": "shorik-afran",
+   "field": "oven_temp_time",
+   "value": "180°م / 20-25 دقيقة (من غير فتح الفرن أول 15 دقيقة)",
+   "url": "https://www.vetogate.com/5631185",
+   "title": "فيتو - طريقة عمل الشوريك، فطيرة شم النسيم",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "fatir-bel-agwa",
+   "field": "oven_temp_time",
+   "value": "270°م 5 دقايق ثم 200°م 15-20 دقيقة",
+   "url": "https://hyatoky.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%B9%D9%85%D9%84_%D9%81%D8%B7%D9%8A%D8%B1_%D8%A8%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%A9",
+   "title": "حياتكِ - طريقة عمل فطير بالعجوة",
+   "read_at": "2026-12-15",
+   "note": "المصدر فيه أكتر من طريقة؛ استخدمت اللي بتقول 270 ثم 200 لأنها الأقرب لطريقة الصاج + الفرن في وصفتنا."
+  },
+  {
+   "page": "denis-bil-zeit",
+   "field": "oven_temp_time",
+   "value": "180°م / 25-30 دقيقة",
+   "url": "https://www.supermama.me/posts/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B3%D9%85%D9%83-%D8%AF%D9%86%D9%8A%D8%B3-%D8%A8%D8%A7%D9%84%D8%B2%D9%8A%D8%AA-%D9%88%D8%A7%D9%84%D9%84%D9%8A%D9%85%D9%88%D9%86",
+   "title": "سوبر ماما - سمك دنيس بالزيت والليمون",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "egga-masriya",
+   "field": "oven_temp_time",
+   "value": "180°م / 25-30 دقيقة",
+   "url": "https://www.vetogate.com/5429267",
+   "title": "فيتو - طريقة عمل العجة المصرية فى الفرن (الشيف عواطف محمد)",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "hegazeya",
+   "field": "oven_temp_time",
+   "value": "180°م / حوالي 20 دقيقة",
+   "url": "https://www.wasvat.com/2025/01/alhijazia.html",
+   "title": "وصفات - الحجازية الأصلية (الشيف فاطمة أبو حاتي)",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "azizia-damietta",
+   "field": "oven_temp_time",
+   "value": "180°م + شواية دقايق في الآخر",
+   "url": "https://www.vetogate.com/5708994",
+   "title": "فيتو - طريقة عمل العزيزية الدمياطي",
+   "read_at": "2026-12-15",
+   "note": "المصدر بيخبزها 30-40 دقيقة لأنها بتدخل نيئة؛ وصفتنا بتتحمّر على النار الأول فبنستخدم نفس الحرارة مع شواية في الآخر زي ما المصدر بيقول."
+  },
+  {
+   "page": "aish-suhoor",
+   "field": "method_correction",
+   "value": "الخبز على صاج على البوتاجاز، ثواني لكل وش (أقل من دقيقة للرغيف)",
+   "url": "https://liveegy.com/how-to-make-quick-homemade-saj-bread-for-suhoor-and-iftar/",
+   "title": "مجلة لايف - خبز الصاج البيتي السريع للسحور والإفطار",
+   "read_at": "2026-12-15",
+   "note": "تصحيح طريقة: كل المصادر (مجلة لايف، إيناء، لهلوبة، موضوع) بتقول إن خبز الصاج على صاج/مقلاة على النار، ثواني لكل وش — مفيش مصدر بيخبزه في فرن بحرارة محددة. الخطوة اتغيرت للطريقة الصح، ومفيش أرقام فرن مأخوذة من وصفة تانية."
+  },
+  {
+   "page": "fatta-khal-toum",
+   "field": "oven_temp_time",
+   "value": "180°م / حوالي 10 دقايق لتحميص العيش",
+   "url": "https://ouklat.com/%d9%83%d9%8a%d9%81%d9%8a%d8%a9-%d8%aa%d8%ad%d9%85%d9%8a%d8%b5-%d8%a7%d9%84%d8%ae%d8%a8%d8%b2/",
+   "title": "أوكلات - كيفية تحميص الخبز",
+   "read_at": "2026-12-15",
+   "note": "الحرارة من أوكلات (تحميص الخبز 180°م)، والوقت 10 دقايق من اليوم السابع في الفتة. الرقمان مسجّلان للعملية نفسها (تحميص عيش بلدي)."
+  },
+  {
+   "page": "fatta-lahma",
+   "field": "oven_temp_time",
+   "value": "180°م / حوالي 10 دقايق لتحميص العيش",
+   "url": "https://ouklat.com/%d9%83%d9%8a%d9%81%d9%8a%d8%a9-%d8%aa%d8%ad%d9%85%d9%8a%d8%b5-%d8%a7%d9%84%d8%ae%d8%a8%d8%b2/",
+   "title": "أوكلات - كيفية تحميص الخبز",
+   "read_at": "2026-12-15",
+   "note": "الحرارة من أوكلات (تحميص الخبز 180°م)، والوقت 10 دقايق من اليوم السابع في الفتة. الرقمان مسجّلان للعملية نفسها (تحميص عيش بلدي)."
+  },
+  {
+   "page": "fattet-batenjan",
+   "field": "oven_temp_time",
+   "value": "180°م / حوالي 10 دقايق لتحميص العيش",
+   "url": "https://ouklat.com/%d9%83%d9%8a%d9%81%d9%8a%d8%a9-%d8%aa%d8%ad%d9%85%d9%8a%d8%b5-%d8%a7%d9%84%d8%ae%d8%a8%d8%b2/",
+   "title": "أوكلات - كيفية تحميص الخبز",
+   "read_at": "2026-12-15",
+   "note": "الحرارة من أوكلات (تحميص الخبز 180°م)، والوقت 10 دقايق من اليوم السابع في الفتة. الرقمان مسجّلان للعملية نفسها (تحميص عيش بلدي)."
+  },
+  {
+   "page": "fattoush",
+   "field": "oven_temp_time",
+   "value": "180°م / حوالي 10 دقايق لتحميص العيش",
+   "url": "https://ouklat.com/%d9%83%d9%8a%d9%81%d9%8a%d8%a9-%d8%aa%d8%ad%d9%85%d9%8a%d8%b5-%d8%a7%d9%84%d8%ae%d8%a8%d8%b2/",
+   "title": "أوكلات - كيفية تحميص الخبز",
+   "read_at": "2026-12-15",
+   "note": "الحرارة من أوكلات (تحميص الخبز 180°م)، والوقت 10 دقايق من اليوم السابع في الفتة. الرقمان مسجّلان للعملية نفسها (تحميص عيش بلدي)."
+  },
+  {
+   "page": "hamam-kedab",
+   "field": "oven_temp_time",
+   "value": "200°م / 25 دقيقة + شواية في الآخر",
+   "url": "https://darelhilal.com/News/1516894.aspx",
+   "title": "دار الهلال - طريقة عمل حمام كداب (الشيف ماجي محمود)",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "koftet-el3ads",
+   "field": "oven_temp_time",
+   "value": "200°م / 20-25 دقيقة",
+   "url": "https://hyatoky.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%B9%D9%85%D9%84_%D9%83%D9%81%D8%AA%D8%A9_%D8%A7%D9%84%D8%B9%D8%AF%D8%B3",
+   "title": "حياتكِ - طريقة عمل كفتة العدس",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "swiss-roll",
+   "field": "oven_temp_time",
+   "value": "180°م / 10-15 دقيقة",
+   "url": "https://www.foochia.com/recipes/ctabtn0",
+   "title": "فوشيا - طريقة تحضير السويس رول",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "torly-tajine",
+   "field": "oven_temp_time",
+   "value": "200°م / 40 دقيقة مغطى + 20-25 دقيقة مكشوف",
+   "url": "https://platemap.app/ar/recipes/egyptian-torly",
+   "title": "PlateMap - تورلي مصري بالخضار في الفرن",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "wafer-bayti",
+   "field": "bake_time",
+   "value": "دقيقة ونص لـ دقيقتين في ماكينة الويفر",
+   "url": "https://chefteta.com/%D8%A7%D9%84%D9%88%D9%8A%D9%81%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%D9%8A-%D8%A7%D9%84%D9%85%D9%82%D8%B1%D9%85%D8%B4-%D8%A8%D8%B3%D9%83%D9%88%D9%8A%D8%AA-%D8%A7%D9%84%D9%88%D9%8A%D9%81%D8%B1-%D8%A8/",
+   "title": "شيف تيتا - الويفر البيتي المقرمش",
+   "read_at": "2026-12-15",
+   "note": "الوصفة بتستخدم ماكينة ويفر مش فرن، فالمطلوب وقت الخبز مش حرارة فرن."
+  },
+  {
+   "page": "kersha-basalta",
+   "field": "oven_temp_time",
+   "value": "180°م / 30-40 دقيقة",
+   "url": "https://www.vetogate.com/5657672",
+   "title": "فيتو - طاجن الكرشة فى الفرن (الشيف انجى علاء)",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "tagin-gambari-sabyt",
+   "field": "oven_temp_time",
+   "value": "180°م / 25-30 دقيقة",
+   "url": "https://www.opinyatimes.com/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d8%b7%d8%a7%d8%ac%d9%86-%d8%a7%d9%84%d8%b3%d8%a8%d9%8a%d8%b7-%d9%88%d8%a7%d9%84%d8%ac%d9%85%d8%a8%d8%b1%d9%8a/",
+   "title": "أوبنيا تايمز - طاجن السبيط والجمبري",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "roz-bil-laban",
+   "field": "grill_time",
+   "value": "دقيقة أو دقيقتين تحت شواية شديدة الحرارة",
+   "url": "https://suhtayn.com/ar/dish/halawet-el-riz/eg",
+   "title": "صحتين - رز بلبن مصري",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "kebda-mashwia",
+   "field": "grill_time",
+   "value": "3-5 دقايق على كل وش على شواية متوسطة لعالية",
+   "url": "https://chefteta.com/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%a7%d9%84%d9%83%d8%a8%d8%af%d8%a9-%d8%a7%d9%84%d9%85%d8%b4%d9%88%d9%8a%d8%a9/",
+   "title": "شيف تيتا - طريقة الكبدة المشوية",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "om-ali",
+   "field": "oven_temp_time",
+   "value": "180°م / 20 دقيقة للعجين و15 دقيقة للتجميع",
+   "url": "https://www.atyabtabkha.com/recipe/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%ad%d9%84%d9%89-%d8%a7%d9%85-%d8%b9%d9%84%d9%8a",
+   "title": "أطيب طبخة - حلى أم علي",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "lafaif-batenjan-lahma",
+   "field": "oven_temp_time",
+   "value": "180°م / 15 دقيقة",
+   "url": "https://www.puckarabia.com/ar/recipes/stuffed-eggplant-rolls-casserole/",
+   "title": "بك العربية - صينية رولات الباذنجان المحشية",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "cake-chocolate",
+   "field": "oven_temp",
+   "value": "180°م (الوقت كان موجود: 30-35 دقيقة)",
+   "url": "https://ouklat.com/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d9%83%d9%8a%d9%83%d8%a9-%d8%a7%d9%84%d8%b4%d9%88%d9%83%d9%84%d8%a7%d8%aa%d9%87/",
+   "title": "أوكلات - طريقة عمل كيكة الشوكولاتة",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "creme-caramel",
+   "field": "oven_temp_time",
+   "value": "160-170°م / 45-60 دقيقة في حمام مائي",
+   "url": "https://www.vetogate.com/5550716",
+   "title": "فيتو - طريقة عمل الكريم كراميل",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "ratatouille",
+   "field": "oven_temp",
+   "value": "200°م (الوقت كان موجود: 30 دقيقة)",
+   "url": "https://www.lurpak.com/ar/recipes/ratatouille/",
+   "title": "لورباك - راتاتوي",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "batates-frakh-forn",
+   "field": "oven_temp",
+   "value": "200°م (الوقت كان موجود: نصف ساعة)",
+   "url": "https://platemap.app/ar/recipes/egyptian-sanyet-batates-bel-firakh",
+   "title": "PlateMap - صينية بطاطس بالدجاج في الفرن",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "fattet-hummus",
+   "field": "oven_temp_time",
+   "value": "170°م / 10 دقايق لتحميص العيش",
+   "url": "https://www.hiamag.com/",
+   "title": "مجلة هي - طريقة عمل فتة الحمص",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "reqaq-bechamel",
+   "field": "oven_temp",
+   "value": "190°م (الفرن المتوسط) — الوقت كان موجود: نصف ساعة",
+   "url": "https://www.supermama.me/posts/%D8%A8%D8%A7%D9%84%D8%AC%D8%AF%D9%88%D9%84-%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA-%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%86-%D9%84%D9%83%D9%84-%D8%A3%D9%83%D9%84%D8%A9",
+   "title": "سوبر ماما - بالجدول: درجات حرارة الفرن لكل أكلة",
+   "read_at": "2026-12-15",
+   "note": "الجدول بيحدد «الفرن المتوسط 180-190» وأطباق البشاميل 180-200، والرقاق بالبشاميل من نفس العائلة."
+  },
+  {
+   "page": "malfouf-batenjan",
+   "field": "oven_temp",
+   "value": "200°م (الوقت كان موجود: 25 + 5 دقايق)",
+   "url": "https://hyatoky.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9_%D8%B9%D9%85%D9%84_%D9%85%D9%84%D9%81%D9%88%D9%81_%D8%A7%D9%84%D8%A8%D8%A7%D8%B0%D9%86%D8%AC%D8%A7%D9%86",
+   "title": "حياتكِ - طريقة عمل ملفوف الباذنجان",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "bodret-toum-basal",
+   "field": "oven_temp_time",
+   "value": "60-90°م / 2-3 ساعات مع فتح الباب وتقليب كل 30 دقيقة",
+   "url": "https://www.vetogate.com/5543263",
+   "title": "فيتو - طريقة عمل الثوم البودر في المنزل",
+   "read_at": "2026-12-15",
+   "note": "الوقت القديم في الصفحة كان 3-5 ساعات من غير حرارة؛ اتوحّد على المصدر."
+  },
+  {
+   "page": "zabib-bayti",
+   "field": "oven_temp_time",
+   "value": "70°م / 4-5 ساعات وتقليب كل ساعة",
+   "url": "https://www.cairo24.com/2258760",
+   "title": "كايرو 24 - طريقة عمل الزبيب في الفرن",
+   "read_at": "2026-12-15",
+   "note": "الوقت القديم 12-18 ساعة كان بلا حرارة؛ اتوحّد على المصدر."
+  },
+  {
+   "page": "sinyet-batates-khodaar",
+   "field": "oven_temp",
+   "value": "180°م (الوقت كان موجود: 15 + 10 دقايق)",
+   "url": "https://ouklat.com/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d8%b5%d9%8a%d9%86%d9%8a%d8%a9-%d8%a8%d9%8a%d8%b6-%d8%a8%d8%a7%d9%84%d8%a8%d8%b7%d8%a7%d8%b7%d8%b3/",
+   "title": "أوكلات - صينية بيض بالبطاطس",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "warak-enab-kawareh",
+   "field": "oven_temp",
+   "value": "180°م (الوقت كان موجود: 45-60 دقيقة)",
+   "url": "https://www.gomhuriaonline.com/1700794",
+   "title": "الجمهورية أونلاين - طاجن ورق عنب بالكوارع",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "tagen-aramit",
+   "field": "oven_temp",
+   "value": "180°م (الوقت كان موجود: 30 دقيقة)",
+   "url": "https://www.wasvat.com/2025/01/samak-alqaramit.html",
+   "title": "وصفات - سمك القراميط في الفرن (الشيف حسن)",
+   "read_at": "2026-12-15",
+   "note": ""
+  },
+  {
+   "page": "lahm-baajin-iraqi",
+   "field": "bake_time_doneness_filling",
+   "value": "10-12 دقيقة على 250°م، حشوة مفرودة رقيقة، 71°م للحمة المفرومة",
+   "url": "https://suhtayn.com/ar/dish/sfiha/iq",
+   "title": "صحتين - لحم بعجين عراقي",
+   "read_at": "2026-12-15",
+   "note": "المصدر: 500 جم دقيق مقابل 400 جم لحم مفروم، الحشوة بتتفرد على الوش مش بتتحشي، والطهي 12 دقيقة على 250-280. ده اللي حل تعارض كمية الحشوة مع العجين. حرارة اللحمة المفرومة 71°م من جدول FoodSafety.gov المسجّل فوق."
+  }
+ ]
+}

@@ -152,6 +152,12 @@ def main():
     if _dnr not in (0, None):
         fails.append(("*", "donenesscheck FAILED: a recipe has no doneness criterion"))
     try:
+        import metacheck as _mc
+        _mh, _mp, _mf = _mc.check(ROOT)
+        fails.extend(_mf)
+    except Exception as e:  # noqa: BLE001
+        fails.append(("*", "metacheck could not run: %s" % e))
+    try:
         import spellcheck as _sp
         _pn, _pf = _sp.check(ROOT)
         fails.extend(_pf)

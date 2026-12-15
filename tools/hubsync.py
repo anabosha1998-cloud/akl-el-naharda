@@ -36,7 +36,7 @@ for sec in SECS:
     j=k-6
     h=h[:i]+'<div class="rlist">\n'+"\n".join(rcard(r) for r in recs_sec)+'\n'+h[j:]
     # counters in text
-    h=re.sub(r'(\d+) وصفة', lambda m: str(len(recs_sec))+' وصفة', h)
+    h=re.sub(r'(\d+)\s+وصفا(?:ة|ت)', lambda m: str(len(recs_sec))+' وصفة', h)
     # json-ld ItemList
     m=re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
     d=json.loads(m.group(1))
@@ -51,6 +51,20 @@ for rel in ('index.html','search/index.html'):
     p=ROOT/rel
     if not p.exists(): continue
     h=p.read_text(encoding='utf-8')
-    h=re.sub(r'(\d+) وصفة', lambda m: str(total)+' وصفة', h)
+    h=re.sub(r'(\d+)\s+وصفا(?:ة|ت)', lambda m: str(total)+' وصفة', h)
     p.write_text(h,encoding='utf-8')
+
+# عدادات الصفحة الرئيسية وكروت الأقسام من نفس البيانات اللي بتغذي ItemList
+counts = {sec: sum(1 for r in recs if r.get('slug') == sec) for sec in SECS}
+home = ROOT / 'index.html'
+if home.exists():
+    h = home.read_text(encoding='utf-8')
+    for sec, n in counts.items():
+        h = re.sub(r'(<a class="ccard" href="%s/"[^>]*>(?:(?!</a>).)*?<span class="ccount">[^<]*?:\s*)\d+' % sec,
+                   lambda m, n=n: m.group(1) + str(n), h, flags=re.S)
+    h = re.sub(r'(<p class="htotal">)\d+', lambda m: m.group(1) + str(total), h)
+    h = re.sub(r'(content=")\d+( وصفة)', lambda m: m.group(1) + str(total) + m.group(2), h)
+    home.write_text(h, encoding='utf-8')
+    print('home counters from data:', sum(counts.values()), 'across', len(counts), 'sections')
+
 print('total',total)

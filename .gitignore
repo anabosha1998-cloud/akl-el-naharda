@@ -13,3 +13,8 @@ audit/*
 !audit/srcserves.json
 __pycache__/
 *.pyc
+!audit/check-exceptions.json
+!audit/doneness-baseline.json
+!audit/source-log.json
+!audit/withdrawn.json
+!audit/recipe-cuisine.json

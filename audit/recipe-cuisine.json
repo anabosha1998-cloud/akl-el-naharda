@@ -1,0 +1,9 @@
+{
+ "_note": "مطبخ كل وصفة لما يختلف عن اسم القسم. القسم («تراثي») تصنيف موقع، مش مطبخ؛ وrecipeCuisine في الداتا المنظمة لازم يقول مطبخ الطبق نفسه. tools/fix_cuisine.py بيطبّقها، وtools/metacheck.py بيفشل لو الصفحة رجعت لاسم القسم أو اختلفت عن الملف ده.",
+ "entries": {
+  "madrouba-samak": "عراقي",
+  "mataziz": "سعودي",
+  "shafoot-yemeni": "يمني",
+  "thareed-emarati": "إماراتي"
+ }
+}
