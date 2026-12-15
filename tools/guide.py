@@ -48,8 +48,11 @@ PREP = [
      "ورق العنب محتاج سلق سريع في مية مغلية قبل الحشي لو مش مسلوق جاهز."),
     ("العدس", r"عدس",
      r"نقع|انقع|ينقع",
-     "العدس مش محتاج نقع، بس اغسليه كويس وانقّيه من الحصى قبل ما تبدأي."),
+     "العدس مش محتاج نقع، اغسليه وانقّيه من الحصى وخلاص."),
 ]
+
+# بنود بتقول «مش محتاج» مش مكانها تحت «جهّزي بدري»: دي ملاحظة، وليها سطرها لوحدها
+NOTES = {"العدس"}
 
 # تصنيف الطبخة بيحدد كلام الحفظ. الترتيب هو الأولوية: أول قسم يطابق هو اللي بيتكتب
 SWEET_TAGS = {"حلو", "حلويات", "كيك", "بسكويت"}
@@ -127,7 +130,7 @@ KEEP = {
         "قبل التقديم: قدّميه ساقع، ولو فيه طحينة قلّبيها كويس.",
     ],
     "preserve": [
-        "ده صنف مونة: مكانه التلاجة بعد ما يخلص، وبشرط إنه مغطي ومحلول الملح فوقه.",
+        "ده صنف مونة: مكانه التلاجة بعد ما يخلص، وبشرط إنه متغطي ومحلول الملح فوقه.",
         "استعملي معلقة ناشفة ونضيفة كل مرة، وما تسيبيهوش بره التلاجة.",
         "لو طلع عليه عفن أو ريحة وحشة، ارميه كله وما تدوقيهوش.",
     ],
@@ -139,7 +142,7 @@ KEEP = {
     "other": [
         "في التلاجة: يومين في علبة مقفولة.",
         "في الفريزر: حسب الطبخة، ولو فيها لبن أو بيض مش بننصح بتجميدها.",
-        "التسخين: سخّنها لآخرها قبل الأكل، ومتعيدي تسخينها أكتر من مرة.",
+        "التسخين: لازم تتسخن لآخرها قبل الأكل، ومتعيدي تسخينها أكتر من مرة.",
     ],
     "drink": [
         "في التلاجة: يوم واحد، والأحسن تشربيه في نفس اليوم.",
@@ -177,9 +180,10 @@ def blocks(rec, ing_texts=None, step_texts=None):
     steps_s = " ".join(steps)
     whole = ings_s + " " + steps_s
 
-    tools = [name for name, pat in EQUIP if re.search(pat, whole)]
+    # الأدوات بتتقرا من خطوات الوصفة بس: اسم الطبق أو اسم مكوّن (طاجن، صينية) مش دليل إن فيه فرن
+    tools = [name for name, pat in EQUIP if re.search(pat, steps_s)]
 
-    prep = []
+    prep, notes = [], []
     for name, ing_pat, step_pat, line in PREP:
         if not re.search(_word(ing_pat), ings_s):
             continue
@@ -187,11 +191,11 @@ def blocks(rec, ing_texts=None, step_texts=None):
             continue
         if re.search(step_pat, steps_s):
             continue
-        prep.append(line)
+        (notes if name in NOTES else prep).append(line)
 
     cls = _class(rec, rec.get("t", "") + " " + rec.get("id", ""), ings_s)
     keep = ([COOL] if cls in COOL_CLASSES else []) + KEEP[cls]
-    return {"tools": tools, "prep": prep, "keep": keep, "cls": cls}
+    return {"tools": tools, "prep": prep, "notes": notes, "keep": keep, "cls": cls}
 
 
 def recipes():

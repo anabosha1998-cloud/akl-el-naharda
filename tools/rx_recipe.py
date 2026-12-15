@@ -69,13 +69,21 @@ def git_dates():
 
 
 def prep_html(b):
-    if not b["tools"] and not b["prep"]:
+    """«قبل ما تبدأي»: الأدوات، وبعده الحاجات اللي فعلاً محتاجة وقت قبل الطبخ، وبعدهم الملاحظات.
+
+    كل بند تحت «جهّزي بدري» فعل بيفتكر قبلها بوقت (نقع، تخمير، سلق مسبق). الملاحظات المنفية
+    («العدس مش محتاج نقع») ليها عنوانها الخاص عشان ما تتناقضش مع العنوان.
+    """
+    if not b["tools"] and not b["prep"] and not b.get("notes"):
         return ""
     rows = []
     if b["tools"]:
-        rows.append("      <li><b>هتحتاجي:</b> %s</li>" % "، ".join(b["tools"]))
+        rows.append("      <li><b>هتحتاجي:</b> %s.</li>" % "، ".join(b["tools"]))
     for i, line in enumerate(b["prep"]):
         label = "<b>جهّزي بدري:</b> " if i == 0 else ""
+        rows.append("      <li>%s%s</li>" % (label, line))
+    for i, line in enumerate(b.get("notes") or []):
+        label = "<b>خد بالك:</b> " if i == 0 else ""
         rows.append("      <li>%s%s</li>" % (label, line))
     return ('\n  <section class="rc-block prep" id="prep">\n'
             '    <h2>قبل ما تبدأي</h2>\n'
