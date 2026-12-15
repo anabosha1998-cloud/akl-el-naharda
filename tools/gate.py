@@ -1139,6 +1139,25 @@ def numericgapcheck():
     if gaps:
         warns.append("numeric gap (known, not a failure): oven step with no temperature: " + ", ".join(gaps))
 
+def ledgerrecordcheck():
+    """الليدجر المتعقَّب (audit/withdrawn.json) لازم يطابق قايمة الـwithdrawn في gate-record.json.
+
+    السجل بيتولّد من الليدجر الشغّال بـtools/make_gate_record.py؛ لو الليدجر اتوسّع والسجل لأ،
+    الفحص بيعلن الفرق كتحذير (مش فشل) لحد ما يتولّد السجل من جديد في شجرة النشر.
+    """
+    import json as _j
+    try:
+        led = _j.loads((ROOT / "audit" / "withdrawn.json").read_text(encoding="utf-8"))
+        rec = _j.loads((ROOT / "audit" / "gate-record.json").read_text(encoding="utf-8"))
+    except Exception:
+        return
+    want = sorted(e.get("page") for e in (led.get("entries") or []) if e.get("page"))
+    have = sorted(rec.get("withdrawn") or [])
+    if want != have:
+        miss = [x for x in want if x not in have]
+        warns.append("ledger/record: audit/withdrawn.json has %d entries, audit/gate-record.json has %d%s - run tools/make_gate_record.py in the publishing clone and commit it"
+                     % (len(want), len(have), (" (missing on record: %s)" % ", ".join(miss)) if miss else ""))
+
 def countcheck():
     """Every published count, and every per-page number, must equal data.js."""
     import collections
@@ -1406,6 +1425,7 @@ if __name__ == "__main__":
         urls, ids = local()
         ortho()
         metacheck()
+        ledgerrecordcheck()
         numericgapcheck()
         yieldcheck()
         hubcheck()
