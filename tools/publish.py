@@ -42,6 +42,11 @@ pf=subprocess.run([sys.executable,str(ROOT/"preflight.py")],capture_output=True,
 print(pf.stdout.strip())
 if pf.returncode!=0:
     sys.exit("preflight FAILED, nothing pushed")
+# every card bullet must belong to its own dish (guide.py rules, checked page by page)
+cc=subprocess.run([sys.executable,str(ROOT/"tools/cardcheck.py")],capture_output=True,text=True)
+print(cc.stdout.strip())
+if cc.returncode!=0:
+    sys.exit("card check FAILED, nothing pushed")
 # every recorded source must resolve and name the dish it is cited for
 sc=subprocess.run([sys.executable,str(ROOT/"tools/srccheck.py")],capture_output=True,text=True)
 print(sc.stdout.strip())

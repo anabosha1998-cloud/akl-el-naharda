@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # أدوات مش كل بيت عندها. اللي في كل مطبخ (حلة، طاسة، مصفاة) مش مكتوب عشان ما يبقاش حشو
 EQUIP = [
     ("فرن", r"فرن|اخبزي|اخبز|أخبز|اخبزيها"),
-    ("خلاط أو كبة", r"خلاط|كبة|محضر طعام|مفرمة"),
+    ("خلاط أو كبة", r"خلاط|محضر طعام|مفرمة|(?:في|بال|ب)الكبة"),
     ("مضرب كهربائي أو عجانة", r"مضرب كهربائي|عجانة|عجّانة"),
     ("حلة ضغط", r"حلة ضغط"),
     ("ميكروويف", r"ميكروويف"),
@@ -106,9 +106,15 @@ DAIRY = re.compile(r"الجبنة .*البيتي|جبنة الكاسات|زبا�
 SAUCE = re.compile(r"صلصة الطماطم للتخزين|الشطة المصرية|الطماطم المجففة")
 PANTRY = re.compile(r"^السمنة البلدي|بودرة الثوم|زبدة الفول السوداني|الزبيب البيتي|القراصيا|"
                     r"حلاوة طحينية|^دقة$")
-SNACK = re.compile(r"فشار|شيبسي|قشور بطاطس|رقائق تورتيلا|(?:ال)?ترمس(?![ء-\u064A])|"
+SNACK = re.compile(r"فشار|شيبسي|قشور بطاطس|رقائق تورتيلا|"
                    r"بالونات البطاطس|شعرية مقرمشة|سوداني محمص|المكسرات الصينية|حمص مقرمش|فول مقرمش|"
                    r"مقرمش في الفرن")
+# حلويات بتتحفظ في علبة بره التلاجة: بسكويت ناشف وحلاوة ومكسرات. أي حلو تاني فيه شربات أو لبن أو كيك
+# مكانه التلاجة، مش العلبة
+DRY_SWEET = re.compile(r"بسكويت|كوكيز|غريبة|بيتي فور|كحك|معمول|كليجة|كليجا|قرص بالعجوة|سمسمية|"
+                       r"حمصية|فولية|الملبن|العسلية|ويفر|فشار|سوداني محمص|المكسرات|"
+                       r"الكنافة المبرومة|قطايف بالمكسرات|حلاوة طحينية")
+LUPINI = re.compile(r"(?:ال)?ترمس(?![\u0621-\u064A])")
 SALAD = re.compile(r"سلطة|تبولة|فتوش")
 DIP = re.compile(r"بابا غنوج|(?<![\u0621-\u064A])متبل(?![\u0621-\u064A])|حمص بالطحينة|الثومية|بصارة")
 SOUP = re.compile(r"شوربة|كوارع|شوربه")
@@ -171,10 +177,14 @@ def _cls(rec, ings_text):
         return "sweet_cream"
     if DRINK_COLD.search(t):
         return "drink_cold"
+    if LUPINI.search(t):
+        return "lupini"
     if SNACK.search(t):
         return "snack"
     if sweet:
-        return "sweet_cream" if CREAM.search(t) else "sweet_dry"
+        if CREAM.search(t):
+            return "sweet_cream"
+        return "sweet_dry" if DRY_SWEET.search(t) else "sweet_moist"
     if SALAD.search(t) and not BAKED.search(t):
         return "salad"
     if DIP.search(t):
@@ -212,8 +222,9 @@ P_SEA = re.compile(r"سمك|جمبري|سبيط|كاليماري|كابوريا|
 P_OFFAL = re.compile(r"كبدة|كلاوي|(?<![\u0621-\u064A])مخ(?![\u0621-\u064A])|قوانص|كرشة|عكاوي|"
                      r"لسان|ممبار")
 P_EGG = re.compile(r"(?<![\u0621-\u064A])بيض(?![\u0621-\u064A])|عجة|أومليت|اومليت|شكشوكة")
-P_MEAT = re.compile(r"فراخ|دجاج|ديك|حمام|بط(?![\u0621-\u064A])|بطة|أرانب|ارنب|لحمة|لحم|ضاني|"
-                    r"غنم|كفتة|سمان|وزة|سجق|بسطرمة|لانشون|برجر|كوارع|موزة")
+P_MEAT = re.compile(r"فراخ|فرخة|فرخ|دجاج|ديك|حمام|بط(?![\u0621-\u064A])|بطة|أرانب|ارنب|لحمة|لحم|"
+                    r"ضاني|غنم|كفتة|سمان|وزة|سجق|بسطرمة|لانشون|برجر|كوارع|موزة|طاووق|كباب|شيش|"
+                    r"شاورما|لحوم")
 
 
 def _prot(rec, ings_text=""):
@@ -292,6 +303,16 @@ SPECIAL = {
         "في الفريزر: مش مناسب، اللبن والكريمة بيفصلوا بعد ما يفكوا.",
         "قبل التقديم: طلّعيه من التلاجة بربع ساعة، وبيكون أطعم ساقع شوية مش متلج.",
     ],
+    "sweet_moist": [
+        "في التلاجة: 3 لـ4 أيام في علبة مقفولة، ولو فيها كريمة أو قشطة أو جبنة خليها يومين بالكتير.",
+        "في الفريزر: ينفع شهرين، وقطّعيه قبل ما تجمّديه وسيبيه يفك في التلاجة.",
+        "قبل التقديم: طلّعيه من التلاجة قبلها نص ساعة، وبيكون أطعم من وهو متلج.",
+    ],
+    "lupini": [
+        "في التلاجة: 3 لـ4 أيام في علبة مقفولة، وسيبي ميّة الملح تغطي الترمس.",
+        "في الفريزر: مش مناسب، هيرجع طري أوي.",
+        "لو طلع عليه عفن أو ريحته وحشة أو بقى طري أوي، ارميه.",
+    ],
     "sweet_dry": [
         "في علبة مقفولة: لحد أسبوع، وبعيد عن الشمس.",
         "في الفريزر: ينفع شهرين، وسيبيه يفك في العلبة المقفولة.",
@@ -334,7 +355,7 @@ SPECIAL = {
     ],
     "pantry": [
         "في علبة مقفولة في مكان جاف وبعيد عن الشمس: من شهر لشهرين.",
-        "في التلاجة: مش محتاج، إلا لو الجو حر أوي أو الخلطة فيها لبن.",
+        "في التلاجة: مش محتاج، مكان جاف ومقفول يكفي.",
         "لو ريحته وحشة أو طلع عليه عفن، ارميه.",
     ],
     "snack": [
@@ -346,7 +367,7 @@ SPECIAL = {
 
 COOL = "متسيبيهاش بره التلاجة أكتر من ساعتين بعد ما تجهز، وسيبيها تبرد قبل ما تدخليها."
 COOL_CLASSES = {"stew", "soup", "rice", "pasta", "baked", "stuffed", "fish", "grill", "fried",
-                "eggs", "pastry", "sweet_cream", "dairy", "salad", "dip"}
+                "eggs", "pastry", "sweet_cream", "sweet_moist", "dairy", "salad", "dip", "other"}
 
 
 def blocks(rec, ing_texts=None, step_texts=None):
@@ -377,10 +398,14 @@ def blocks(rec, ing_texts=None, step_texts=None):
         if rule.get("step") and re.search(rule["step"], steps_s):
             continue
         (notes if rule["name"] in NOTES else prep).append(rule["line"])
-    if re.search(_word("عدس"), ings_s) and not re.search(r"عدس معلب", ings_s):
+    if re.search(_word("عدس"), ings_s) and not re.search(r"عدس معلب", ings_s) \
+            and not re.search(r"نقع|انقع|منقوع", steps_s):
         notes.append(NOTE_LENTIL)
 
     cls = _cls(rec, ings_s)
+    # عيش محشو جبنة أو لحمة مش رغيف يتحفظ في كيس، ده معجنات مكانها التلاجة
+    if cls == "bread" and re.search(r"جبنة|جبن|لحمة|سجق|شوكولاتة|كريمة", ings_s):
+        cls = "pastry"
     # لو الصفحة بتخبز الطبق ومش بتقليه، كلام المقلي مش مكانه
     if cls == "fried" and _prot(rec, ings_s) in ("veg", "egg") \
             and not re.search(r"اقلي|نقلي|زيت غزير|قلي|تحمير في زيت", steps_s) \
@@ -390,8 +415,13 @@ def blocks(rec, ing_texts=None, step_texts=None):
     if cls in SPECIAL:
         keep = list(SPECIAL[cls])
     else:
-        fridge, reheat = FRIDGE[prot], KEEP[cls][1]
-        keep = [fridge, KEEP[cls][0], reheat]
+        freezer, reheat = KEEP[cls]
+        if cls == "stew" and not re.search(r"صلصة|بشاميل|مرقة|شوربة", ings_s):
+            reheat = "التسخين: على نار هادية أو في الميكروويف، وقلّبي لحد ما يسخن لآخره."
+        if cls == "grill" and prot not in ("meat", "offal", "sea"):
+            freezer = "في الفريزر: ينفع شهرين في علبة محكمة، وسيبه يبرد خالص الأول."
+            reheat = "التسخين: في فرن دافي 10 دقايق، ولو نشف رشّي شوية زيت."
+        keep = [FRIDGE[prot], freezer, reheat]
     if cls in COOL_CLASSES:
         keep = [COOL] + keep
     return {"tools": tools, "prep": prep, "notes": notes, "keep": keep, "cls": cls}
