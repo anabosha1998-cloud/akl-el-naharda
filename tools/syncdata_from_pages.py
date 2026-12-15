@@ -19,6 +19,7 @@ for i, a in enumerate(sys.argv):
         ROOT = pathlib.Path(sys.argv[i + 1]).resolve()
 WRITE = "--write" in sys.argv
 CHECK = "--check" in sys.argv
+WITH_TIME = "--with-time" in sys.argv
 IDS = set()
 if "--ids" in sys.argv:
     IDS = set(sys.argv[sys.argv.index("--ids") + 1].split(","))
@@ -44,12 +45,13 @@ def page_text(rid):
     mo = re.search(r'<ol class="steps">(.*?)</ol>', h, re.S)
     steps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x)).strip()
              for x in re.findall(r"<li>(.*?)</li>", mo.group(1), re.S)] if mo else []
+    mins = re.search(r'<b><bdi>(\d+)</bdi></b><span>دقيقة</span>', h)
     tp = re.search(r'<section class="tip"[^>]*>(.*?)</section>', h, re.S)
     tip = ""
     if tp:
         tip = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", tp.group(1))).strip()
         tip = re.sub(r"^نصيحة المطبخ\s*", "", tip)
-    return ings, steps, tip
+    return ings, steps, tip, (int(mins.group(1)) if mins else None)
 
 
 def main():
@@ -62,7 +64,7 @@ def main():
         f = page_text(rec["id"])
         if not f:
             continue
-        ings, steps, tip = f
+        ings, steps, tip, mins = f
         if not ings or not steps:
             print("skip %s: empty extraction from page" % rec["id"])
             continue
@@ -72,6 +74,9 @@ def main():
         if rec.get("steps") != steps:
             diffs.append((rec["id"], "steps", rec.get("steps"), steps))
             rec["steps"] = steps
+        if WITH_TIME and mins and rec.get("time") != mins:
+            diffs.append((rec["id"], "time", rec.get("time"), mins))
+            rec["time"] = mins
         if (rec.get("tip") or "") != tip:
             diffs.append((rec["id"], "tip", rec.get("tip"), tip))
             rec["tip"] = tip
