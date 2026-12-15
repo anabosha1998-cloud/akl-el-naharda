@@ -19,6 +19,9 @@ for i, a in enumerate(sys.argv):
         ROOT = pathlib.Path(sys.argv[i + 1]).resolve()
 WRITE = "--write" in sys.argv
 CHECK = "--check" in sys.argv
+IDS = set()
+if "--ids" in sys.argv:
+    IDS = set(sys.argv[sys.argv.index("--ids") + 1].split(","))
 
 
 def load(path):
@@ -54,6 +57,8 @@ def main():
     arr, tail = load(data)
     diffs = []
     for rec in arr:
+        if IDS and rec["id"] not in IDS:
+            continue
         f = page_text(rec["id"])
         if not f:
             continue
