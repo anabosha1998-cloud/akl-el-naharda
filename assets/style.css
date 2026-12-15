@@ -853,3 +853,33 @@ body .dcard .dtitle,body .ccard b{color:#0A0603!important}
   .dcard>.dstk i:nth-child(6){--sz:22px;left:42px}
   .dcard>.dstk i:nth-child(7){--sz:26px;left:70px}
 }
+
+/* v3: صفحة الوصفة — بطاقة «قبل ما تبدأي» وبطاقة الحفظ، تنقّل ثابت، وشكل أوسع على الديسكتوب */
+.recipe-jumps{position:sticky;top:64px;z-index:35;background:rgba(255,243,226,.93);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:7px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.55);box-shadow:var(--shadow-s);margin:12px 0 14px}
+.recipe-jumps a.jump-main{background:#742e26;color:#fff7e7;border-color:#742e26}
+.rhead .rupd{margin:5px 0 0;font-size:.78rem;font-weight:700;color:#F7E2C6!important;
+  text-shadow:0 1px 7px rgba(0,0,0,.75)}
+.rc-block.prep{background:linear-gradient(180deg,#FFF4E1 0%,#FFFDF8 100%);border-color:#F0D6AE}
+.rc-block.keep{background:linear-gradient(180deg,#F1F7E9 0%,#FFFDF8 100%);border-color:#D8E6C6}
+.guide-list,.keep-list{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:7px}
+.guide-list li,.keep-list li{position:relative;padding-right:22px;font-size:.92rem;line-height:1.7;color:#221610}
+.guide-list li::before,.keep-list li::before{content:"";position:absolute;right:4px;top:.62em;
+  width:8px;height:8px;border-radius:50%;background:var(--saffron)}
+.keep-list li::before{background:var(--olive)}
+.guide-list b,.keep-list b{color:#5C150F;font-weight:800}
+@media(min-width:900px){
+  .recipe-page{max-width:860px;margin-inline:auto;padding-inline:18px}
+  .recipe{padding:22px 24px 0}
+  .rhead h1{font-size:2.05rem}
+  .rlead{font-size:.92rem}
+  .rc-block{padding:20px 22px 12px}
+  .rc-block h2{font-size:1.28rem}
+  .ings li{font-size:1.02rem;padding:11px 0}
+  .steps li{font-size:1.04rem;line-height:1.95;padding-bottom:16px}
+  .guide-list li,.keep-list li{font-size:.98rem}
+  .facts li{padding:14px 6px}
+  .facts b{font-size:1.15rem}
+  .recipe-jumps a{font-size:.9rem}
+}

@@ -78,10 +78,37 @@
   // an ingredient is either a plain string or a [quantity, name] pair; a pair must read
   // as "quantity name" everywhere it is shown or copied, never "quantity,name"
   function ingText(n) { return Array.isArray(n) ? n.join(' ') : String(n); }
+  // the shopping list leaves out what a kitchen almost always already has, so the list you take to
+  // the market is the short one. The page's own rows carry the name, so the check reads them.
+  var STAPLE = /^(?:ملح|ملح وفلفل|ملح وفلفل أسود|مية|ميّة|ماء|زيت|زيت زيتون|سكر|خل|فلفل|فلفل أسود|فلفل أبيض|كمون|شطة|ثوم|بصل|صلصة طماطم)(?:\s|$|\()/;
+  function isStaple(name) { return STAPLE.test(String(name).trim()); }
+  function shopRows() {
+    var out = [];
+    document.querySelectorAll('.ings li').forEach(function (li) {
+      var n = li.querySelector('.ing-n'), q = li.querySelector('.ing-q');
+      if (!n) return;
+      var name = n.textContent.trim(), qty = q ? q.textContent.trim() : '';
+      out.push({ name: name, line: (qty ? qty + ' ' : '') + name });
+    });
+    return out;
+  }
   function shopList(id) {
     var r = byId[id]; if (!r) return;
+    var buy = [], have = [];
+    var rows = shopRows();
+    if (rows.length) {
+      rows.forEach(function (x) { (isStaple(x.name) ? have : buy).push(x.line); });
+    } else {
+      r.ings.forEach(function (n) { buy.push(ingText(n)); });
+    }
     var lines = ['🛒 قائمة مشتريات: ' + r.t, 'لـ ' + serveTxt(r.serves), ''];
-    r.ings.forEach(function (n) { lines.push('• ' + ingText(n)); });
+    if (buy.length) {
+      lines.push('لازم تشتريها:');
+      buy.forEach(function (x) { lines.push('• ' + x); });
+    }
+    if (have.length) {
+      lines.push('', 'غالبًا عندك في البيت: ' + have.join('، '));
+    }
     lines.push('', 'من موقع ناكل إيه النهاردة');
     var text = lines.join('\n');
     var copied = 'قائمة المشتريات اتنسخت ✓';
