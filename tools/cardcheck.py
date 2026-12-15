@@ -19,6 +19,9 @@ PERISHABLE = {"stew", "soup", "rice", "pasta", "baked", "stuffed", "fish", "gril
 DRY_ONLY = {"sweet_dry", "pantry", "snack", "jam", "pickle", "lupini", "sauce", "ice_cream",
             "drink_hot", "drink_cold", "bread"}
 MEATWORDS = re.compile(r"لحمة|فراخ|اللحمة|الفراخ|لحم")
+# صيغ الملاحظات الداخلية اللي اتسربت قبل كده لنص القارئ
+NOTE_LEAK = re.compile(r"ملاحظات على المقادير|ملحوظة على المقادير|ملاحظة على المقادير|حسب المصدر|"
+                       r"المصدر:\s|من كتاب|من الوصفة الأصلية")
 # ألفاظ الأجهزة زي ما بتظهر في خطوات الصفحة نفسها (مش من نية المولّد)
 DEVICE = {
     "فرن": r"فرن|اخبزي|اخبز|أخبز",
@@ -55,6 +58,11 @@ def main():
             continue
         n += 1
         html = page.read_text(encoding="utf-8")
+        # ملاحظات داخلية (تبرير المقادير، كلام على المصدر) ممنوعة في أي نص القارئ بيشوفه
+        vis = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ",
+                      re.sub(r"<(script|style).*?</\1>", "", html, flags=re.S)))
+        for note in NOTE_LEAK.findall(vis):
+            fails.append((rid, "internal note leaked into reader text: " + note))
         b = guide.blocks(rec)
         cls, prot = b["cls"], guide._prot(rec, " ".join(str(x) for x in rec["ings"]))
         keep = items(html, "keep")
@@ -132,6 +140,13 @@ def main():
         rec = recs.get(rid)
         if rec and "خلاط أو كبة" not in guide.blocks(rec)["tools"]:
             fails.append((rid, "regression: food processor missing from the card"))
+    # فحص الأمان: بيض نيء أو مكوّن حيواني نيء من غير طهي ولا بديل مبستر
+    try:
+        import safetycheck as _sc
+        _n, _sf = _sc.check(ROOT)
+        fails.extend(_sf)
+    except Exception as e:  # noqa: BLE001
+        fails.append(("*", "safetycheck could not run: %s" % e))
     for rid, why in fails[:40]:
         print("FAIL %-34s %s" % (rid, why))
     print("cardcheck: %d page(s) checked, %d failure(s)" % (n, len(fails)))
