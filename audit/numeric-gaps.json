@@ -1,0 +1,15 @@
+{
+ "check": "numericgapfilecheck (tools/gate.py) - the declared list of numbers a recipe needs but its source does not give. Runs in the local gate beside numericgapcheck.",
+ "behaviour": "each entry must still match the page the reader sees: the declared text is looked for in the rendered recipe page. If the page no longer says it, the gate FAILS, so a declared gap cannot quietly drift into an invented number. Entries print as their own line in every gate run; they are not failures.",
+ "rule": "الرقم اللي مفيش مصدر يديه مايتخترعش: الوصفة تفضل، والنص بيقول الكمية بوصف قابل للقياس (مثل «كفاية تغمر البصل»)، والسطر ده بيسجل النقص صريح لحد ما نلاقي مصدر.",
+ "gaps": [
+  {
+   "page": "basal-mokhallal",
+   "item": "مية النقع",
+   "why": "مية النقع: مش منصوص عليها برقم في المرجع، مكتوبة كمية تغمر البصل",
+   "text": "ميّة مغلية كفاية تغمر البصل",
+   "source": "NCHFP Pickled Pearl Onions فيه محلول التخليل بس ومفيهوش خطوة نقع، فمفيش رقم نقع في المرجع؛ خطوة النقع جزء من طريقة الصفحة الأصلية.",
+   "added": "2026-12-16"
+  }
+ ]
+}

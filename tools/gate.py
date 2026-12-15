@@ -24,6 +24,7 @@ INPUTS = {
     "srcserves.json": "each source's servings figure",
     "canonical-aliases.json": "the deliberately merged duplicates",
     "gate-record.json": "the tracked record summarising the private working files",
+    "numeric-gaps.json": "the declared list of quantities a live recipe needs and its source does not give",
 }
 
 
