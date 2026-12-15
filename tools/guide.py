@@ -83,7 +83,7 @@ KEEP = {
     ],
     "soup": [
         "في التلاجة: يومين في برطمان مقفول.",
-        "في الفريزر: ينفع لحد شهرين، والأحسن تسيبي المكرونة أو الرز على جنب لو ينفع.",
+        "في الفريزر: ينفع لحد شهرين في علبة محكمة، وسيبيه يبرد خالص الأول.",
         "التسخين: على النار لحد ما تغلي غلوة واحدة، وبعدها ظبّطي الملح.",
     ],
     "rice": [
@@ -148,7 +148,9 @@ KEEP = {
     ],
 }
 
-COOL = "سيبيها تبرد قبل ما تدخليها التلاجة، ومتسيبيهاش بره أكتر من ساعتين."
+COOL = "متسيبيهاش برّه التلاجة أكتر من ساعتين بعد ما تجهز، وسيبيها تبرد قبل ما تدخليها."
+# الأصناف اللي قاعدة الساعتين بتخصها. الفطير والحلو الناشف والمشروبات والمونة ليهم كلامهم
+COOL_CLASSES = {"stew", "soup", "rice", "fish", "salad", "baked", "stuffed", "sweet_cream", "other", "fried"}
 
 
 AR = r"[\u0621-\u064A]"
@@ -188,7 +190,7 @@ def blocks(rec, ing_texts=None, step_texts=None):
         prep.append(line)
 
     cls = _class(rec, rec.get("t", "") + " " + rec.get("id", ""), ings_s)
-    keep = [COOL] + KEEP[cls]
+    keep = ([COOL] if cls in COOL_CLASSES else []) + KEEP[cls]
     return {"tools": tools, "prep": prep, "keep": keep, "cls": cls}
 
 

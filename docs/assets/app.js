@@ -80,7 +80,7 @@
   function ingText(n) { return Array.isArray(n) ? n.join(' ') : String(n); }
   // the shopping list leaves out what a kitchen almost always already has, so the list you take to
   // the market is the short one. The page's own rows carry the name, so the check reads them.
-  var STAPLE = /^(?:ملح|ملح وفلفل|ملح وفلفل أسود|مية|ميّة|ماء|زيت|زيت زيتون|سكر|خل|فلفل|فلفل أسود|فلفل أبيض|كمون|شطة|ثوم|بصل|صلصة طماطم)(?:\s|$|\()/;
+  var STAPLE = /^(?:ملح|ملح وفلفل(?: أسود)?|مية|ميّة|ماء|زيت(?: زيتون| نباتي)?|سكر(?: بودرة)?|خل|فلفل(?: أسود| أبيض)?|كمون|شطة|ثوم(?: مفروم| مهروس)?|بصل(?:ة)?|صلصة طماطم)(?:\s|$|\()/;
   function isStaple(name) { return STAPLE.test(String(name).trim()); }
   function shopRows() {
     var out = [];

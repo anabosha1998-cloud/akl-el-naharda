@@ -855,9 +855,13 @@ body .dcard .dtitle,body .ccard b{color:#0A0603!important}
 }
 
 /* v3: صفحة الوصفة — بطاقة «قبل ما تبدأي» وبطاقة الحفظ، تنقّل ثابت، وشكل أوسع على الديسكتوب */
-.recipe-jumps{position:sticky;top:64px;z-index:35;background:rgba(255,243,226,.93);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:7px;border-radius:18px;
-  border:1px solid rgba(255,255,255,.55);box-shadow:var(--shadow-s);margin:12px 0 14px}
+.recipe-jumps{position:sticky;top:64px;z-index:35;display:flex;flex-wrap:nowrap;gap:6px;
+  width:fit-content;max-width:100%;margin:12px auto 14px;padding:6px;border-radius:18px;
+  overflow-x:auto;scrollbar-width:none;background:rgba(255,243,226,.9);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.55);box-shadow:var(--shadow-s)}
+.recipe-jumps::-webkit-scrollbar{display:none}
+.recipe-jumps a{flex:0 0 auto;min-height:40px;padding:3px 10px}
 .recipe-jumps a.jump-main{background:#742e26;color:#fff7e7;border-color:#742e26}
 .rhead .rupd{margin:5px 0 0;font-size:.78rem;font-weight:700;color:#F7E2C6!important;
   text-shadow:0 1px 7px rgba(0,0,0,.75)}
