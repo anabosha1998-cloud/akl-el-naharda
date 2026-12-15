@@ -416,7 +416,7 @@ def blocks(rec, ing_texts=None, step_texts=None):
         keep = list(SPECIAL[cls])
     else:
         freezer, reheat = KEEP[cls]
-        if cls == "stew" and not re.search(r"صلصة|بشاميل|مرقة|شوربة", ings_s):
+        if cls == "stew" and not re.search(r"صلصة|بشاميل", ings_s):
             reheat = "التسخين: على نار هادية أو في الميكروويف، وقلّبي لحد ما يسخن لآخره."
         if cls == "grill" and prot not in ("meat", "offal", "sea"):
             freezer = "في الفريزر: ينفع شهرين في علبة محكمة، وسيبه يبرد خالص الأول."
