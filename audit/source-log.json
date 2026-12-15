@@ -621,6 +621,249 @@
    "title": "ماميتو — طريقة عمل الرنجة المشوية",
    "read_at": "2026-12-15",
    "note": "المصدر مكتوب بالفهرنهايت (400) وده 200 مئوي تقريبًا؛ وقتنا 10-15 دقيقة زي ما هو، ومصدر تاني (فيتو) بيقول حرارة متوسطة من غير رقم."
+  },
+  {
+   "page": "salona-dajaj",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية للدواجن والكبدة والقوانص",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "درجة الأمان للدواجن وفرمها 74°م؛ المعيار اتكتب جوه خطوة الطهي كدرجة حرارة داخلية بترمومتر مطبخ."
+  },
+  {
+   "page": "siniyet-kousa-bil-ferakh",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية للدواجن والكبدة والقوانص",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "درجة الأمان للدواجن وفرمها 74°م؛ المعيار اتكتب جوه خطوة الطهي كدرجة حرارة داخلية بترمومتر مطبخ."
+  },
+  {
+   "page": "tagen-roz-firakh-mushroom",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية للدواجن والكبدة والقوانص",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "درجة الأمان للدواجن وفرمها 74°م؛ المعيار اتكتب جوه خطوة الطهي كدرجة حرارة داخلية بترمومتر مطبخ."
+  },
+  {
+   "page": "pasta-alfredo-firakh",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية للدواجن والكبدة والقوانص",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "درجة الأمان للدواجن وفرمها 74°م؛ المعيار اتكتب جوه خطوة الطهي كدرجة حرارة داخلية بترمومتر مطبخ."
+  },
+  {
+   "page": "roz-bil-kebda",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية للدواجن والكبدة والقوانص",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "درجة الأمان للدواجن وفرمها 74°م؛ المعيار اتكتب جوه خطوة الطهي كدرجة حرارة داخلية بترمومتر مطبخ."
+  },
+  {
+   "page": "roz-bel-khalta",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية للدواجن والكبدة والقوانص",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "درجة الأمان للدواجن وفرمها 74°م؛ المعيار اتكتب جوه خطوة الطهي كدرجة حرارة داخلية بترمومتر مطبخ."
+  },
+  {
+   "page": "bania-frakh",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "batates-frakh-forn",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "broasted-fil-forn",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "couscous",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "harees",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "kashk-saidi",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "kebda-iskandarani",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "kebda-maqlia",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "kebda-mashwia",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "kebda-reda",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "kishk-mazia",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "koftet-firakh-fil-forn",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "kousa-lahma-tahina",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "mushroom-cream-soup",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "roz-maamar-hadeq",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "shorbet-frakh-sheeriya",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "sodoor-tasa",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "tagen-kebda-lesan-asfour",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "tagine-kebda-tamatim",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "tagine-lisan-asfour",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+  },
+  {
+   "page": "tamatem-mahshi",
+   "field": "doneness_temp",
+   "value": "74 درجة مئوية داخلية",
+   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
+   "read_at": "2026-12-15",
+   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
   }
  ]
 }

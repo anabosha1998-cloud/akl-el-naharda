@@ -84,7 +84,7 @@ def page(rec, related):
              "recipeCuisine": rec["cname"],
              "keywords": "، ".join(dict.fromkeys([rec["t"], "مصري", rec["region"], "وصفات بيتي", "مقادير", "خطوات"])),
              "recipeYield": str(rec["serves"]),
-             "recipeIngredient": ["%s %s" % (q, n) for q, n, _ in rec["ings"]],
+             "recipeIngredient": ["%s %s%s" % (q, n, (" (%s)" % sub) if sub else "") for q, n, sub in rec["ings"]],
              "recipeInstructions": [{"@type": "HowToStep", "position": i + 1, "text": s}
                                    for i, s in enumerate(rec["steps"])],
              "totalTime": "PT%dM" % rec["time"],

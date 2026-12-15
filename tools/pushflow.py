@@ -71,6 +71,9 @@ def push_checked(root, checks_ok, target="refs/heads/main", branch_prefix="publi
         print("pushflow: the gate run did not pass, nothing was pushed")
         return 1
     # data.js يتبع الصفحات: المولّد بيزامن النصوص، وبعدها لو فيه فرق باقي الدفع بيقف
+    ig = subprocess.run([sys.executable, str(pathlib.Path(root) / "tools" / "ingsync.py"), "--write"],
+                        cwd=root, capture_output=True, text=True)
+    print((ig.stdout or ig.stderr).strip().splitlines()[-1] if (ig.stdout or ig.stderr).strip() else "")
     ts = subprocess.run([sys.executable, str(pathlib.Path(root) / "tools" / "tipsync.py"), "--write"],
                         cwd=root, capture_output=True, text=True)
     print((ts.stdout or ts.stderr).strip().splitlines()[-1] if (ts.stdout or ts.stderr).strip() else "")

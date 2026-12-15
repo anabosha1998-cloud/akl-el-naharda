@@ -18,11 +18,16 @@ def plain(s):
 
 
 def visible_tip(page_html):
-    m = re.search(r'<section class="tip"[^>]*>(.*?)</section>', page_html, re.S)
+    m = re.search(r'<section class="tip"([^>]*)>(.*?)</section>', page_html, re.S)
     if not m:
         return None
-    p = re.search(r"<p>(.*?)</p>", m.group(1), re.S)
+    p = re.search(r"<p>(.*?)</p>", m.group(2), re.S)
     return plain(p.group(1)) if p else None
+
+
+def tip_section_has_id(page_html):
+    m = re.search(r'<section class="tip"([^>]*)>', page_html)
+    return bool(m) and 'id="recipe-tip"' in m.group(1)
 
 
 def ldjson_span(page_html):
@@ -62,7 +67,23 @@ def main():
         h = page.read_text(encoding="utf-8")
         tip = visible_tip(h)
         if tip is None:
+            s0, e0, raw0 = ldjson_span(h)
+            if raw0:
+                try:
+                    n0 = recipe_nodes(json.loads(raw0))
+                except Exception:
+                    n0 = []
+                if n0:
+                    sub0 = n0[0].get("subjectOf")
+                    if isinstance(sub0, list):
+                        sub0 = sub0[0] if sub0 else None
+                    if isinstance(sub0, dict) and plain(sub0.get("text") or ""):
+                        bad.append((page.parent.name, "JSON-LD carries a tip the reader cannot see"))
             continue
+        if not tip_section_has_id(h):
+            bad.append((page.parent.name, "tip section without id=recipe-tip"))
+            if not WRITE:
+                continue
         s, e, raw = ldjson_span(h)
         if raw is None:
             bad.append((page.parent.name, "no JSON-LD"))

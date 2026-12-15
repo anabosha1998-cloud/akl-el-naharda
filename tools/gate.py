@@ -495,8 +495,10 @@ def local():
         for li in re.findall(r"<li>(.*?)</li>", ul.group(1), re.S):
             q = re.search(r"<bdi>(.*?)</bdi>", li)
             n = re.search(r'class="ing-n">(.*?)</span>', li)
+            sub = re.search(r'class="ing-sub">(.*?)</em>', li)
             if q and n and q.group(1).strip() and n.group(1).strip():
-                body_ings.append(f"{q.group(1).strip()} {n.group(1).strip()}")
+                body_ings.append("%s %s%s" % (q.group(1).strip(), n.group(1).strip(),
+                                              " (%s)" % sub.group(1).strip() if sub and sub.group(1).strip() else ""))
         body_steps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x)).strip()
                       for x in re.findall(r"<li>(.*?)</li>", ol.group(1), re.S)]
         for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s2, re.S):
@@ -552,6 +554,23 @@ def local():
         rows = len(chunks)
         if len(r.get("ings") or []) != rows:
             fails.append(f"{r.get('id')}: data.js lists {len(r.get('ings') or [])} ingredients, page has {rows} rows")
+
+    # أي صفحة بتطبخ دواجن أو كبدة/قوانص لازم تقول درجة الحرارة الداخلية 74 مئوية في نصها الظاهر.
+    # الغياب فشل، مش بس الرقم الغلط.
+    _poultry = re.compile(r"دجاج|فراخ|ديك رومي|كبدة|قوانص|كبد ")
+    for p3 in sorted(ROOT.glob("r/*/index.html")):
+        t3 = p3.read_text(encoding="utf-8")
+        v3 = re.sub(r"<script.*?</script>", "", t3, flags=re.S)
+        ul3 = re.search(r'<ul class="ings">(.*?)</ul>', v3, re.S)
+        ol3 = re.search(r'<ol[^>]*steps[^>]*>(.*?)</ol>', v3, re.S)
+        if not ul3 or not ol3:
+            continue
+        names = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<li>(.*?)</li>", ul3.group(1), re.S)]
+        steps3 = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<li>(.*?)</li>", ol3.group(1), re.S)]
+        if not any(_poultry.search(x) for x in names) or not any(_poultry.search(x) for x in steps3):
+            continue
+        if not re.search(r"74\s*(?:°|درجة)", v3):
+            fails.append(f"{p3.parent.name}: cooks poultry/offal but never states the 74C internal temperature")
 
     # poultry offal must carry 74C, never 71C
     offal = re.compile(r"قوانص|كبدة فراخ|كلاوي|قلب فراخ")
@@ -1430,6 +1449,12 @@ if __name__ == "__main__":
         if _cc.returncode != 0:
             fails.extend(l[5:].strip() for l in _ccl if l.startswith("FAIL "))
         # data.js لازم يطابق الصفحات: أي انحراف يوقف البوابة لحد ما المولّد يزامنه
+        _ig = subprocess.run([sys.executable, str(ROOT / "tools" / "ingsync.py"), "--check"],
+                             capture_output=True, text=True)
+        _igl = (_ig.stdout or "").strip().splitlines()
+        print(_igl[0] if _igl else "")
+        if _ig.returncode != 0:
+            fails.append("ingsync: the published ingredient rows and the JSON-LD ingredient list differ (run tools/ingsync.py --write)")
         _tp = subprocess.run([sys.executable, str(ROOT / "tools" / "tipsync.py"), "--check"],
                              capture_output=True, text=True)
         _tpl = (_tp.stdout or "").strip().splitlines()
