@@ -8,7 +8,7 @@ non-200.
 
 Exit code 1 on any failure, so a batch is never called done on a broken link.
 """
-import json, pathlib, re, subprocess, sys, urllib.request, urllib.error
+import hashlib, json, pathlib, re, subprocess, sys, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -1114,6 +1114,74 @@ def guardcheck():
                      % (len(part), ", ".join(sorted(part)[:6]), " ..." if len(part) > 6 else ""))
 
 
+def assetstampcheck():
+    """كل صفحة منشورة لازم تشاور على نفس نسخة assets/data.js اللي هتتنشر.
+
+    الكاش 600 ثانية: لو التوكن ما اتغيّرش مع محتوى الملف، الزاير بيفضل شايف كتالوج قديم
+    ومقادير قديمة في قايمة المشتريات. التوكن = أول 8 حروف من md5 محتوى data.js
+    (tools/stamp_assets.py)، والفحص ده بيمنع أي دفعة توكنها قديم.
+    """
+    d = ROOT / "assets" / "data.js"
+    if not d.is_file():
+        fails.append("stamp: assets/data.js is missing")
+        return
+    key = hashlib.md5(d.read_bytes()).hexdigest()[:8]
+    bad, n = [], 0
+    for page in sorted(ROOT.rglob("*.html")):
+        if "docs" in page.relative_to(ROOT).parts:
+            continue
+        txt = page.read_text(encoding="utf-8")
+        if "assets/data.js" not in txt:
+            continue
+        n += 1
+        got = set(re.findall(r"assets/data\.js\?v=([0-9a-f]*)", txt))
+        if got != {key}:
+            bad.append("%s: %s" % (page.relative_to(ROOT), ",".join(sorted(got)) or "(no token)"))
+    print("stamp: data.js=%s on %d page(s); %d with a different token" % (key, n, len(bad)))
+    for b in bad[:6]:
+        fails.append("stamp: %s != %s" % (b, key))
+
+
+def ingshaperowscheck():
+    """صفوف المكوّنات بتتقري في الشكلين: الأزواج (ing-q + ing-n) والنص الجديد في خلية واحدة.
+
+    الفحص بيتأكد إن كل صف طالع منه كمية واسم، عشان أي فحص بيقرا المقادير (العدّاد، النسب،
+    المقارنة مع المصدر) مايفوّتش صف مكتوب بشكل تاني. الصفوف الناقصة بتفشل، والشكلين بيتطبعوا.
+    """
+    QTY = re.compile(r"^\s*(?:[\d\u0660-\u0669\u00bd\u00bc\u00be\u2153\u2154]|نصف|ربع|تلت|حسب|رشة|حفنة|كوب|ملعقة|ملعقتين|كوبين)")
+    pairs = plain = guides = 0
+    bad = []
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        html = page.read_text(encoding="utf-8")
+        m = re.search(r'<ul class="ings">(.*?)</ul>', html, re.S)
+        if not m:
+            # صفحة شرح مش وصفة (زي زيتون مخلل: إيه اللي بيحميه): مالهاش مقادير ولا خطوات
+            if not re.search(r'<ol class="steps">', html):
+                guides += 1
+                continue
+            bad.append("%s: no ingredient list" % page.parent.name)
+            continue
+        for row in re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), re.S):
+            q = re.search(r'class="ing-q"[^>]*>(.*?)</span>', row, re.S)
+            nm = re.search(r'class="ing-n"[^>]*>(.*?)</span>', row, re.S)
+            if q or nm:
+                pairs += 1
+                qv = re.sub(r"<[^>]+>", " ", q.group(1)) if q else ""
+                nv = re.sub(r"<[^>]+>", " ", nm.group(1)) if nm else ""
+                if not qv.strip() or not nv.strip():
+                    bad.append("%s: row without a quantity or a name: %s" % (
+                        page.parent.name, re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", row)).strip()[:50]))
+                continue
+            plain += 1
+            txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", row)).strip()
+            if not QTY.match(txt) or len(txt.split()) < 2:
+                bad.append("%s: plain row with no readable quantity and name: %s" % (page.parent.name, txt[:50]))
+    print("ingredient rows: %d pair-shape, %d plain-text, %d unusable; %d guide page(s) skipped"
+          % (pairs, plain, len(bad), guides))
+    for b in bad[:6]:
+        fails.append("ingredient row: " + b)
+
+
 def numericgapcheck():
     """الوصفات اللي خطوة طهي فيها بتذكر الفرن من غير حرارة مئوية: بتتطبع كقايمة معروفة، مش فشل.
 
@@ -1498,6 +1566,8 @@ if __name__ == "__main__":
         metacheck()
         ledgerrecordcheck()
         numericgapcheck()
+        assetstampcheck()
+        ingshaperowscheck()
         numericgapfilecheck()
         yieldcheck()
         hubcheck()

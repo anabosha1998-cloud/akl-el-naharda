@@ -461,8 +461,9 @@ def blocks(rec, ing_texts=None, step_texts=None):
                 "keep": list(RECIPE_KEEP[rec["id"]]), "cls": cls}
     # بطاقة التخزين بتتختار من محتوى الصفحة مش من قسمها: أي عجين/سناك/حلو ناشف فيه بروتين حيواني
     # (لحمة، فراخ، سمك، جبنة، كريمة) مش حاجة تتحفظ يومين في كيس بره التلاجة، ولو قسمه "عيش" أو "سناك".
+    reclass_from = None
     if cls in DRY_CLASSES and ANIMAL_ING.search(STOCK_CUBE.sub(" ", ings_s)):
-        cls = "pastry"
+        reclass_from, cls = cls, "pastry"
     # لو الصفحة بتخبز الطبق ومش بتقليه، كلام المقلي مش مكانه
     if cls == "fried" and _prot(rec, ings_s) in ("veg", "egg") \
             and not re.search(r"اقلي|نقلي|زيت غزير|قلي|تحمير في زيت", steps_s) \
@@ -475,7 +476,12 @@ def blocks(rec, ing_texts=None, step_texts=None):
         freezer, reheat = KEEP[cls]
         if cls == "stew" and not re.search(r"صلصة|بشاميل", ings_s):
             reheat = "التسخين: على نار هادية أو في الميكروويف، وقلّبي لحد ما يسخن لآخره."
-        if cls in ("pastry", "stuffed") and prot in ("meat", "sea", "offal", "egg"):
+        if reclass_from == "snack":
+            # سناك مقرمش فيه جبنة (فشار بالجبنة، قشر بطاطس): بطاقة تبريد، بس كلام التجميد والتسخين
+            # بتاع المعجنات مش مكانه
+            freezer = "في الفريزر: مش هيفضل مقرمش."
+            reheat = "لو رخي: 5 دقايق في فرن 150 درجة بيرجّعله قرمشته."
+        elif cls in ("pastry", "stuffed") and prot in ("meat", "sea", "offal", "egg"):
             # معجنات محشية ببروتين حيواني: بتتجمّد بعد الخبز مش قبله
             freezer = "في الفريزر: ينفع شهرين، وسيبه يبرد خالص ولفّيه كويس قبل ما تجمّده."
         if cls == "grill" and prot not in ("meat", "offal", "sea"):
