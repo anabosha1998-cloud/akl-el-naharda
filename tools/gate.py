@@ -889,6 +889,22 @@ def _excused(page, check, key):
     return None
 
 
+def _withdrawn_ids():
+    """الصفحات اللي اتشالت من الكتالوج بسبب مسجّل في audit/withdrawn.json (أو الليدجر القديم)."""
+    import json as _j
+    ids = set()
+    for name in ("withdrawn.json", "audit-verdicts.json"):
+        try:
+            d = _j.loads((ROOT / "audit" / name).read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if name == "withdrawn.json":
+            ids |= {e.get("page") for e in d.get("entries", [])}
+        else:
+            ids |= {k for k, v in d.items() if isinstance(v, str) and "taken down" in v}
+    return {i for i in ids if i}
+
+
 def ratiocheck():
     """A page scaled from a source must carry one scale factor across its rows."""
     import json as _json
@@ -896,7 +912,10 @@ def ratiocheck():
     if not spec:
         warns.append("srcqty: no source rows logged, the ratio check is not checking anything")
         return
+    gone = _withdrawn_ids()
     for slug, entry in spec.items():
+        if slug in gone:
+            continue
         page = ROOT / "r" / slug / "index.html"
         if not page.exists():
             fails.append(f"{slug}: srcqty entry but no page")
