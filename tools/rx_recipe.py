@@ -190,8 +190,8 @@ def main():
         prep = prep_html(b)
         keep = keep_html(b)
 
-        html = PREP_RE.sub("\n", html)
-        html = KEEP_RE.sub("\n", html)
+        html = PREP_RE.sub("", html)
+        html = KEEP_RE.sub("", html)
         if prep:
             m = re.search(r'(\n?[ \t]*<div class="actions">.*?</div>\n)', html, re.S)
             if not m:
