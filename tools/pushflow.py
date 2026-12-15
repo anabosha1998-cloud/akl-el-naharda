@@ -70,6 +70,14 @@ def push_checked(root, checks_ok, target="refs/heads/main", branch_prefix="publi
     if not checks_ok:
         print("pushflow: the gate run did not pass, nothing was pushed")
         return 1
+    # the card check runs here, on the push path itself: a commit whose recipe cards do not match
+    # their own dish never reaches a branch, whatever script called us
+    cc = subprocess.run([sys.executable, str(pathlib.Path(root) / "tools" / "cardcheck.py")],
+                        cwd=root, capture_output=True, text=True)
+    print((cc.stdout or cc.stderr).strip()[-600:])
+    if cc.returncode != 0:
+        print("pushflow: card check FAILED, nothing was pushed")
+        return 1
     tok = tok or token()
     rc, out = git(["rev-parse", "HEAD"], root, tok)
     if rc:

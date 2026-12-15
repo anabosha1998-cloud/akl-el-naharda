@@ -68,7 +68,8 @@ def main():
         # الأداة لازم تكون مستخدمة في خطوة
         steps = " ".join(rec["steps"])
         for tool in b["tools"]:
-            pat = {"خلاط أو كبة": r"خلاط|محضر طعام|مفرمة|(?:في|بال|ب)الكبة",
+            pat = {"خلاط أو كبة": r"خلاط|محضر(?:ة)?\s*(?:ال)?طعام|مفرمة|فرامة|كبة كهربائية|"
+                                  r"(?:في|بال|ب|وعاء)\s*الكبة",
                    "شواية": guide.SHAWAYA.pattern,
                    "طاجن فخار": r"طاجن فخار|طاجن الفخار|طاجن من الفخار",
                    "ترمومتر مطبخ": r"ترمومتر",
@@ -84,10 +85,25 @@ def main():
         pbody = " ".join(prep)
         if "جهّزي بدري" in pbody and re.search(r"مش محتاج", pbody):
             fails.append((rid, "negation under prep-ahead"))
+        if cls == "lupini" and re.search(r"مقرمش|رخي|فرن 150", body):
+            fails.append((rid, "snack wording on a lupini dish"))
+        if cls == "pantry" and "مش محتاج" in body:
+            fails.append((rid, "blanket 'no fridge needed' claim"))
         if "مش محتاج نقع" in pbody and re.search(r"نقع|منقوع", steps):
             fails.append((rid, "lentil note contradicts a soaking step"))
         if "يخمر" in pbody and re.search(r"تخمر|تختمر|يرتاح|ترتاح|مكان دافي", steps):
             fails.append((rid, "proofing advice repeats the recipe's own rest step"))
+    # انحدار: بطاقة الفشار (سناك) ممنوعة ترجع على الترمس، والحلو المطهو بالشربات مش ناشف
+    for rid, want in (("terms-beldi", "lupini"), ("tirmis-mmallah", "lupini"),
+                      ("atayef-mokassarat", "sweet_moist"), ("konafa-mabrouma-fostok", "sweet_moist")):
+        rec = recs.get(rid)
+        if rec and guide.blocks(rec)["cls"] != want:
+            fails.append((rid, "regression: expected class %s" % want))
+    for rid in ("foul-medammes", "kofta-daoud", "korat-shokolata", "masoub", "pesto-pasta",
+                "shatta-masry", "thoumia", "zebdet-folsodani"):
+        rec = recs.get(rid)
+        if rec and "خلاط أو كبة" not in guide.blocks(rec)["tools"]:
+            fails.append((rid, "regression: food processor missing from the card"))
     for rid, why in fails[:40]:
         print("FAIL %-34s %s" % (rid, why))
     print("cardcheck: %d page(s) checked, %d failure(s)" % (n, len(fails)))
