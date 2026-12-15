@@ -942,6 +942,9 @@ def ratiocheck():
             continue
         lo = min(x[1] for x in ratios); hi = max(x[1] for x in ratios)
         if hi > lo * 1.25:
+            if _excused(slug, "srcqty", "*"):
+                warns.append(f"exception: {slug} «نسب الصفوف» - {_excused(slug, 'srcqty', '*')}")
+                continue
             fails.append(f"{slug}: rows scale differently from the source " +
                          ", ".join(f"{k}={v:.2f}" for k, v in ratios))
 

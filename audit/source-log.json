@@ -639,6 +639,51 @@
    "title": "OSU Extension SP 50-701 — Herbs and vegetables in oil",
    "read_at": "2026-12-15",
    "note": "طماطم مجففة في زيت بثوم/أعشاب: تلاجة + 4 أيام أو تجميد."
+  },
+  {
+   "page": "kheyar-mokhallal",
+   "field": "pickling_brine",
+   "value": "½ كوب ملح + ¼ كوب خل 5% على 8 أكواب ميّة؛ تخمير 3-4 أسابيع على 70-75°ف ثم تلاجة",
+   "url": "https://ohioline.osu.edu/factsheet/HYG-5342",
+   "title": "Ohioline HYG-5342 — Making Fermented Dill Pickles",
+   "read_at": "2026-12-15",
+   "note": "نسب المحلول ونطاق حرارة التخمير من المرجع؛ الوصفة على نص الكمية."
+  },
+  {
+   "page": "gazar-mokhallal",
+   "field": "pickling_brine",
+   "value": "خل 5% بمقدار الميّة + ملح 5% من وزن الميّة، تلاجة",
+   "url": "https://extension.oregonstate.edu/food/preservation/pickle-fact-sheet-sp-50-466",
+   "title": "OSU Extension SP 50-466 — Pickle Fact Sheet",
+   "read_at": "2026-12-15",
+   "note": "المخلل السريع لازم يكون فيه خل 5% بمقدار الميّة على الأقل؛ المقادير اتظبطت على لتر/لتر."
+  },
+  {
+   "page": "basal-mokhallal",
+   "field": "pickling_brine",
+   "value": "4 أكواب ميّة + 4 أكواب خل 5% + 3 ملاعق كبيرة ملح",
+   "url": "https://extension.oregonstate.edu/food/preservation/pickle-fact-sheet-sp-50-466",
+   "title": "OSU Extension SP 50-466 — Pickle Fact Sheet",
+   "read_at": "2026-12-15",
+   "note": "كمية الميّة اتحددت عشان النسبة تبقى قابلة للتحقق."
+  },
+  {
+   "page": "beid-mokhallal",
+   "field": "storage",
+   "value": "تلاجة على طول، تتبيل 1-3 أسابيع، استهلاك في 3-4 شهور",
+   "url": "https://food.unl.edu/pickling-eggs/",
+   "title": "UNL Food — Pickling Eggs",
+   "read_at": "2026-12-15",
+   "note": "البيض المخلل لازم يتحفظ في التلاجة دايماً، ويستهلك في 3-4 شهور."
+  },
+  {
+   "page": "batates-mokhallala",
+   "field": "storage",
+   "value": "تلاجة، 3-4 أيام",
+   "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "title": "FoodSafety.gov — Cold Food Storage Chart",
+   "read_at": "2026-12-15",
+   "note": "سلطات البطاطس في التلاجة 3-4 أيام."
   }
  ]
 }
