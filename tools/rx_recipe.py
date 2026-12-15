@@ -103,6 +103,24 @@ def jumps_html(has_prep):
             % "\n    ".join(links))
 
 
+def nav_style(html):
+    """The page's own inline style block carries the chip look; keep it in step with the sticky bar.
+
+    The chips scroll sideways on a phone instead of wrapping into two rows, and the two new sections
+    get the same scroll offset as the old ones so an anchor does not land under the bar.
+    """
+    html = html.replace(".recipe-jumps{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}",
+                        ".recipe-jumps{display:flex;flex-wrap:nowrap;gap:7px;margin:12px auto 14px;"
+                        "width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none}")
+    html = html.replace(".recipe-jumps a:nth-child(2)", ".recipe-jumps a.jump-main")
+    html = re.sub(r"\.recipe-jumps a\{([^}]*)\}",
+                  lambda m: ".recipe-jumps a{%s;flex:0 0 auto;white-space:nowrap}" % m.group(1).rstrip(";"),
+                  html, count=1)
+    html = html.replace("#ingredients,#steps,#recipe-tip{scroll-margin-block-start:75px}",
+                        "#ingredients,#steps,#recipe-tip,#prep,#keep{scroll-margin-block-start:80px}")
+    return html
+
+
 def schema(html, rec, published, modified):
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     if not m:
@@ -189,6 +207,7 @@ def main():
         if m:
             html = html[:m.end(1)] + rupd + html[m.end(1):]
 
+        html = nav_style(html)
         html, ok = schema(html, rec, published, modified)
         if not ok:
             print("schema not updated:", rid)
