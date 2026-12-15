@@ -61,7 +61,8 @@ def main():
                 sm.write_text("".join(lines), encoding="utf-8")
 
     # 4) بطاقات الأقسام والروابط الداخلية
-    for f in list(ROOT.glob("*/index.html")) + [ROOT / "index.html"] + list((ROOT / "docs").glob("*/index.html")):
+    for f in (list(ROOT.glob("*/index.html")) + [ROOT / "index.html"] + list((ROOT / "docs").glob("*/index.html"))
+              + list(ROOT.glob("r/*/index.html")) + list((ROOT / "docs" / "r").glob("*/index.html"))):
         if not f.exists():
             continue
         txt = f.read_text(encoding="utf-8")
