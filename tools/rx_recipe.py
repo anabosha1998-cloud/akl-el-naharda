@@ -117,8 +117,9 @@ def nav_style(html):
                              "background:#fff4e2;color:#762a20;font-size:.8rem;font-weight:800;"
                              "flex:0 0 auto;white-space:nowrap}",
                   html, count=1)
-    html = html.replace("#ingredients,#steps,#recipe-tip{scroll-margin-block-start:75px}",
-                        "#ingredients,#steps,#recipe-tip,#prep,#keep{scroll-margin-block-start:124px}")
+    html = re.sub(r"#ingredients,#steps,#recipe-tip(?:,#prep,#keep)?\{scroll-margin-block-start:\d+px\}",
+                  "#ingredients,#steps,#recipe-tip,#prep,#keep{scroll-margin-block-start:124px}",
+                  html, count=1)
     return html
 
 
