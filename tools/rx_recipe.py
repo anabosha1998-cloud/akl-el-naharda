@@ -93,8 +93,6 @@ def keep_html(b):
 
 def jumps_html(has_prep):
     links = []
-    if has_prep:
-        links.append('<a href="#prep">قبل ما تبدأي</a>')
     links.append('<a class="jump-main" href="#ingredients">المقادير</a>')
     links.append('<a href="#steps">الخطوات</a>')
     links.append('<a href="#recipe-tip">نصيحة المطبخ</a>')
@@ -120,7 +118,7 @@ def nav_style(html):
                              "flex:0 0 auto;white-space:nowrap}",
                   html, count=1)
     html = html.replace("#ingredients,#steps,#recipe-tip{scroll-margin-block-start:75px}",
-                        "#ingredients,#steps,#recipe-tip,#prep,#keep{scroll-margin-block-start:80px}")
+                        "#ingredients,#steps,#recipe-tip,#prep,#keep{scroll-margin-block-start:124px}")
     return html
 
 
