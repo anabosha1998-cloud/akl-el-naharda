@@ -90,7 +90,9 @@ def main():
             fails.append((rid, "meat wording on a veg dish"))
         # صوص في طبق مفيهوش صوص
         if cls == "stew" and "الصلصة نشفت" in body \
-                and not re.search(r"صلصة|بشاميل|مرقة|شوربة", " ".join(rec["ings"])):
+                and not re.search(r"صلصة|بشاميل|مرقة|شوربة",
+                             " ".join(" ".join(x) if isinstance(x, (list, tuple)) else str(x)
+                                      for x in rec["ings"])):
             fails.append((rid, "sauce wording without a sauce"))
         # الأدوات: المقارنة بين اللي خطوات الصفحة نفسها بتقوله واللي مكتوب في بطاقتها المطبوعة
         msteps = re.search(r'<ol class="steps">(.*?)</ol>', html, re.S)

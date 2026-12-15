@@ -328,6 +328,7 @@
   "serves": 6,
   "basis": "المصدر بيقول 6 أفراد"
  },
+ "khubz-arouk": 6,
  "kishk-mazia": {
   "serves": 4,
   "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من نص عدد صدور دجاج و2 كوب مرقة و2 كوب زبادي"
@@ -381,6 +382,7 @@
   "serves": 12,
   "basis": "المصدر: الكمية مرطبان عائلي 2 لتر؛ 12 حصة متحسبين من حجم المرطبان"
  },
+ "kubba-halab": 6,
  "kubba-mosul": 6,
  "kunafa-cupcake": 6,
  "kunafa-mango": 10,
@@ -457,6 +459,7 @@
   "serves": 4,
   "basis": "المصدر قال Servings 4"
  },
+ "makbous-omani": 6,
  "makhrota-saidi": 4,
  "makserat-siniya-moqarmesha": 6,
  "malban": {
@@ -468,6 +471,7 @@
   "basis": "المصدر محددش عدد أفراد؛ 5 أفراد متحسبين من 3 باذنجانات ونص كيلو لحمة"
  },
  "mandi": 4,
+ "mansaf": 8,
  "maqluba": {
   "serves": 5,
   "basis": "فرخة كاملة مقطعة 4 قطع ونصف كيلو أرز بسمتي في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
@@ -529,6 +533,7 @@
   "serves": 8,
   "basis": "المصدر بيقول 8 أفراد"
  },
+ "musakhan": 5,
  "mushroom-cream-soup": 6,
  "nagets-dajaj": {
   "serves": 4,
@@ -540,6 +545,7 @@
   "serves": 4,
   "basis": "5 بيضات في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
  },
+ "orouq-mosuliya": 4,
  "pancake": 2,
  "pasta-alfredo-firakh": {
   "serves": 4,
@@ -672,6 +678,7 @@
   "basis": "المصدر محددش عدد أفراد؛ 10 حصص متحسبين من 4 أكواب دقيق"
  },
  "shrimp-oven-grill": 6,
+ "shuwa-omani": 6,
  "siniya-samak-tahina": 6,
  "siniyet-filet-samak": 6,
  "siniyet-goulash-bil-gibn": 6,
@@ -774,6 +781,7 @@
  },
  "thareed-emarati": 4,
  "thoumia": 8,
+ "timman-ahmar": 6,
  "torly-tajine": 6,
  "torshi": {
   "serves": 6,

@@ -154,6 +154,7 @@
   "kharshof-bechamel": true,
   "kheyar-mokhallal": true,
   "khoshaf": true,
+  "khubz-arouk": true,
   "kishk-mazia": true,
   "kleija": true,
   "kobeba-bulgur": true,
@@ -178,6 +179,7 @@
   "kousa-mahshi": true,
   "kouskousi-bil-lahma": true,
   "kromb-mokhallal": true,
+  "kubba-halab": true,
   "kubba-mosul": true,
   "kunafa-cupcake": true,
   "kunafa-mango": true,
@@ -209,11 +211,13 @@
   "makarona-lahma": true,
   "makarona-salsa": true,
   "makarona-sharea": true,
+  "makbous-omani": true,
   "makhrota-saidi": true,
   "makserat-siniya-moqarmesha": true,
   "malban": true,
   "malfouf-batenjan": true,
   "mandi": true,
+  "mansaf": true,
   "maqluba": true,
   "marqooq": true,
   "masoub": true,
@@ -236,11 +240,13 @@
   "muraba-toffah": true,
   "murabba-lareng": true,
   "murabba-lemoon": true,
+  "musakhan": true,
   "mushroom-cream-soup": true,
   "nagets-dajaj": true,
   "negresco": true,
   "om-ali": true,
   "omelet-bil-baqdounes": true,
+  "orouq-mosuliya": true,
   "pancake": true,
   "pasta-alfredo-firakh": true,
   "pasta-tuna-saria": true,
@@ -302,6 +308,7 @@
   "shorbet-tamatim-creamy": true,
   "shorik-afran": true,
   "shrimp-oven-grill": true,
+  "shuwa-omani": true,
   "siniya-samak-tahina": true,
   "siniyet-filet-samak": true,
   "siniyet-goulash-bil-gibn": true,
@@ -344,6 +351,7 @@
   "terms-beldi": true,
   "thareed-emarati": true,
   "thoumia": true,
+  "timman-ahmar": true,
   "torly-tajine": true,
   "torshi": true,
   "wafer-bayti": true,
@@ -6835,6 +6843,38 @@
     }
    ]
   },
+  "khubz-arouk": {
+   "rows": [
+    {
+     "key": "لحم مفروم",
+     "src": "½ كيلو"
+    },
+    {
+     "key": "دقيق",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "خميرة",
+     "src": "½ ملعقة صغيرة"
+    },
+    {
+     "key": "بصل",
+     "src": "1 بصلة كبيرة"
+    },
+    {
+     "key": "بقدونس",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "ملح وتوابل",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "زيت",
+     "src": "¼ كوب"
+    }
+   ]
+  },
   "kishk-mazia": {
    "rows": [
     {
@@ -7976,6 +8016,50 @@
     {
      "key": "حبوب كزبرة يابسة أو فلفل أسود حب",
      "src": "1 ملعقة صغيرة"
+    }
+   ]
+  },
+  "kubba-halab": {
+   "rows": [
+    {
+     "key": "أرز قصير الحبة",
+     "src": "400 جم"
+    },
+    {
+     "key": "كركم",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "نشا الذرة",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "لحم بقر مفروم",
+     "src": "400 جم"
+    },
+    {
+     "key": "بصل",
+     "src": "2 بصلة"
+    },
+    {
+     "key": "لوز",
+     "src": "80 جم"
+    },
+    {
+     "key": "زبيب",
+     "src": "50 جم"
+    },
+    {
+     "key": "بهارات",
+     "src": "2 ملعقة صغيرة"
+    },
+    {
+     "key": "بقدونس",
+     "src": "30 جم"
+    },
+    {
+     "key": "زيت",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -9483,6 +9567,82 @@
     }
    ]
   },
+  "makbous-omani": {
+   "rows": [
+    {
+     "key": "لحم ضأن بالعظم",
+     "src": "1.2 كيلو"
+    },
+    {
+     "key": "بصل",
+     "src": "3 حبات"
+    },
+    {
+     "key": "ثوم",
+     "src": "5 فصوص"
+    },
+    {
+     "key": "زنجبيل",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "سمن",
+     "src": "¼ كوب"
+    },
+    {
+     "key": "كركم",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "كمون",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "كزبرة مطحونة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "قرفة",
+     "src": "1 عود"
+    },
+    {
+     "key": "قرنفل",
+     "src": "5 حبات"
+    },
+    {
+     "key": "هيل",
+     "src": "5 حبات"
+    },
+    {
+     "key": "فلفل أسود",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "لومي",
+     "src": "2 حبة"
+    },
+    {
+     "key": "طماطم",
+     "src": "3 حبات"
+    },
+    {
+     "key": "معجون طماطم",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "ماء مغلي",
+     "src": "1.8 لتر"
+    },
+    {
+     "key": "رز بسمتي",
+     "src": "3 أكواب"
+    },
+    {
+     "key": "ملح",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "makhrota-saidi": {
    "rows": [
     {
@@ -9724,6 +9884,42 @@
     {
      "key": "زيت وملح",
      "src": "زيت وملح"
+    }
+   ]
+  },
+  "mansaf": {
+   "rows": [
+    {
+     "key": "لحم غنم بالعظم",
+     "src": "1½ كيلو"
+    },
+    {
+     "key": "جميد",
+     "src": "500 غرام"
+    },
+    {
+     "key": "أرز",
+     "src": "600 غرام"
+    },
+    {
+     "key": "خبز شراك",
+     "src": "3 رغيف"
+    },
+    {
+     "key": "لوز وصنوبر",
+     "src": "80 غرام"
+    },
+    {
+     "key": "كركم",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "سمن بلدي",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "بقدونس",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -10639,6 +10835,42 @@
     }
    ]
   },
+  "musakhan": {
+   "rows": [
+    {
+     "key": "دجاج",
+     "src": "1.2 كيلو"
+    },
+    {
+     "key": "بصل",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "سماق",
+     "src": "4 ملاعق كبيرة"
+    },
+    {
+     "key": "زيت زيتون",
+     "src": "½ كوب"
+    },
+    {
+     "key": "بهارات مشكلة",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "خبز طابون",
+     "src": "4 رغيف"
+    },
+    {
+     "key": "صنوبر",
+     "src": "¼ كوب"
+    }
+   ]
+  },
   "mushroom-cream-soup": {
    "rows": [
     {
@@ -10836,6 +11068,54 @@
     {
      "key": "زيت للقلي",
      "src": "كوب"
+    }
+   ]
+  },
+  "orouq-mosuliya": {
+   "rows": [
+    {
+     "key": "لحم مفروم",
+     "src": "½ كيلو"
+    },
+    {
+     "key": "جريش ناعم",
+     "src": "1 كوب"
+    },
+    {
+     "key": "برغل ناعم",
+     "src": "1 كوب"
+    },
+    {
+     "key": "بصل",
+     "src": "1 حبة"
+    },
+    {
+     "key": "طماطم",
+     "src": "1 حبة"
+    },
+    {
+     "key": "فلفل أسود",
+     "src": "¼ ملعقة صغيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "بهار لحم",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "بيكنج باودر",
+     "src": "½ ملعقة صغيرة"
+    },
+    {
+     "key": "صلصة طماطم",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "بيض",
+     "src": "1 حبة"
     }
    ]
   },
@@ -13267,6 +13547,62 @@
     }
    ]
   },
+  "shuwa-omani": {
+   "rows": [
+    {
+     "key": "فخذ أو كتف غنم",
+     "src": "2.5 كيلو"
+    },
+    {
+     "key": "ثوم",
+     "src": "10 فصوص"
+    },
+    {
+     "key": "فلفل أحمر مجروش",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "كمون",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "كزبرة مطحونة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "فلفل أسود",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "كركم",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "قرنفل مطحون",
+     "src": "½ ملعقة صغيرة"
+    },
+    {
+     "key": "هيل مطحون",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "زيت",
+     "src": "4 ملاعق كبيرة"
+    },
+    {
+     "key": "خل",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "عصير ليمون",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "2 ملعقة كبيرة"
+    }
+   ]
+  },
   "siniya-samak-tahina": {
    "rows": [
     {
@@ -15147,6 +15483,42 @@
     }
    ]
   },
+  "timman-ahmar": {
+   "rows": [
+    {
+     "key": "موزات غنم",
+     "src": "4"
+    },
+    {
+     "key": "أرز بسمتي أو عنبر",
+     "src": "500 جم"
+    },
+    {
+     "key": "معجون طماطم",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "نومي بصرة",
+     "src": "2 حبة"
+    },
+    {
+     "key": "بهارات",
+     "src": "2 ملعقة صغيرة"
+    },
+    {
+     "key": "بصل",
+     "src": "2 بصلة"
+    },
+    {
+     "key": "ماء ساخن",
+     "src": "1.5 لتر"
+    },
+    {
+     "key": "ملح",
+     "src": "حسب الرغبة"
+    }
+   ]
+  },
   "torly-tajine": {
    "rows": [
     {
@@ -16018,6 +16390,7 @@
    "serves": 6,
    "basis": "المصدر بيقول 6 أفراد"
   },
+  "khubz-arouk": 6,
   "kishk-mazia": {
    "serves": 4,
    "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من نص عدد صدور دجاج و2 كوب مرقة و2 كوب زبادي"
@@ -16071,6 +16444,7 @@
    "serves": 12,
    "basis": "المصدر: الكمية مرطبان عائلي 2 لتر؛ 12 حصة متحسبين من حجم المرطبان"
   },
+  "kubba-halab": 6,
   "kubba-mosul": 6,
   "kunafa-cupcake": 6,
   "kunafa-mango": 10,
@@ -16147,6 +16521,7 @@
    "serves": 4,
    "basis": "المصدر قال Servings 4"
   },
+  "makbous-omani": 6,
   "makhrota-saidi": 4,
   "makserat-siniya-moqarmesha": 6,
   "malban": {
@@ -16158,6 +16533,7 @@
    "basis": "المصدر محددش عدد أفراد؛ 5 أفراد متحسبين من 3 باذنجانات ونص كيلو لحمة"
   },
   "mandi": 4,
+  "mansaf": 8,
   "maqluba": {
    "serves": 5,
    "basis": "فرخة كاملة مقطعة 4 قطع ونصف كيلو أرز بسمتي في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
@@ -16219,6 +16595,7 @@
    "serves": 8,
    "basis": "المصدر بيقول 8 أفراد"
   },
+  "musakhan": 5,
   "mushroom-cream-soup": 6,
   "nagets-dajaj": {
    "serves": 4,
@@ -16230,6 +16607,7 @@
    "serves": 4,
    "basis": "5 بيضات في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
   },
+  "orouq-mosuliya": 4,
   "pancake": 2,
   "pasta-alfredo-firakh": {
    "serves": 4,
@@ -16362,6 +16740,7 @@
    "basis": "المصدر محددش عدد أفراد؛ 10 حصص متحسبين من 4 أكواب دقيق"
   },
   "shrimp-oven-grill": 6,
+  "shuwa-omani": 6,
   "siniya-samak-tahina": 6,
   "siniyet-filet-samak": 6,
   "siniyet-goulash-bil-gibn": 6,
@@ -16464,6 +16843,7 @@
   },
   "thareed-emarati": 4,
   "thoumia": 8,
+  "timman-ahmar": 6,
   "torly-tajine": 6,
   "torshi": {
    "serves": 6,
@@ -16497,8 +16877,12 @@
   "zebdet-folsodani": "برطمان عائلي"
  },
  "withdrawn": [
-  "mekhalel-batenjan",
-  "zaytoun-mashwi-mokhallal"
+  "bastorma-masry",
+  "fatir-meshaltet",
+  "feseekh-masy",
+  "khamrid",
+  "reqaq-saidi",
+  "rosto-lahma"
  ],
  "derived": [
   {
@@ -16518,6 +16902,12 @@
    "field": "serves",
    "value": 4,
    "basis": "الوصفة نفسها بنصف كيلو كلاوي خروف و50 جم دهن خروف و12 مكون، ومفيش فيها عدد أفراد؛ العدد 4 محسوب على 125 جم كلاوي للحصة كطبق رئيسي، وده نفس المعدل اللي استعملناه في صفحات اللحوم التانية في الدفعة."
+  },
+  {
+   "page": "makbous-omani",
+   "field": "serves",
+   "value": 6,
+   "basis": "الصفحة مش بتذكر عدد أفراد؛ 1.2 كجم لحم ضأن بالعظم + 3 أكواب رز بسمتي = 6 حصص، بمعدل 200 جم لحم للحصة."
   },
   {
    "page": "marqooq",
@@ -16554,6 +16944,18 @@
    "field": "time",
    "value": 50,
    "basis": "الصفحة مش بتذكر وقت. محسوب من خطواتها: نص ساعة راحة للعجين + خبز الأقراص (حوالي 10 دقايق) + نص ساعة تبريد للصلصة."
+  },
+  {
+   "page": "shuwa-omani",
+   "field": "serves",
+   "value": 6,
+   "basis": "الصفحة مش بتذكر عدد أفراد؛ 2.5 كجم لحم غنم بالعظم = 6 حصص، بمعدل حوالي 400 جم بالعضم للحصة."
+  },
+  {
+   "page": "shuwa-omani",
+   "field": "time",
+   "value": 380,
+   "basis": "الصفحة بتقول خبز من 5 لـ6 ساعات + 20 دقيقة راحة بعد الخروج = 6 ساعات و20 دقيقة. وقت التتبيلة (12-24 ساعة في التلاجة) مش محسوب في زمن الطهي."
   }
  ],
  "hacks": [
