@@ -265,6 +265,7 @@
   "serves": 4,
   "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من نص كيلو جمبري ونص كيلو أرز"
  },
+ "kahi-qaimar": 4,
  "kahk-el-eid": {
   "serves": 60,
   "basis": "المصدر قال تكفي 60 أفراد"
@@ -380,6 +381,7 @@
   "serves": 12,
   "basis": "المصدر: الكمية مرطبان عائلي 2 لتر؛ 12 حصة متحسبين من حجم المرطبان"
  },
+ "kubba-mosul": 6,
  "kunafa-cupcake": 6,
  "kunafa-mango": 10,
  "labaniya-bikaraa": {
@@ -387,6 +389,7 @@
   "basis": "المصدر بيقول قدر عائلي يكفي 4 لـ 6 أفراد؛ 6 أفراد أعلى المدى"
  },
  "lafaif-batenjan-lahma": 4,
+ "lahm-baajin-iraqi": 6,
  "lahma-basal-saidi": 6,
  "lahmet-ras": {
   "serves": 6,
@@ -407,6 +410,7 @@
   "serves": 10,
   "basis": "المصدر: الكمية تكفي حوالي 40 قطعة؛ 10 حصص متحسبين من عدد القطع"
  },
+ "madrouba-samak": 4,
  "maftouqa": {
   "serves": 15,
   "basis": "المصدر بيقول الكمية برطمانان كبيران؛ 15 حصة متحسبين على ملعقتين للفرد"
@@ -470,6 +474,7 @@
  },
  "marqooq": 6,
  "masoub": 6,
+ "mataziz": 4,
  "medida-dukhn": 4,
  "mekhalel-batenjan": 10,
  "mekhalel-lemon": {
@@ -628,6 +633,7 @@
   "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من كيلو سبيط"
  },
  "sh3reyya-bel-laban": 4,
+ "shafoot-yemeni": 4,
  "shakshuka": 5,
  "shatta-masry": {
   "serves": 20,
@@ -761,10 +767,12 @@
   "serves": 5,
   "basis": "المصدر محددش عدد أفراد؛ 5 أفراد متحسبين من 1½ كيلو تقاطيع"
  },
+ "tepsi-baytinijan": 4,
  "terms-beldi": {
   "serves": 12,
   "basis": "المصدر: الكمية تنتج حوالي 1.2 كيلو ترمس جاهز؛ 12 حصة متحسبين من الكمية"
  },
+ "thareed-emarati": 4,
  "thoumia": 8,
  "torly-tajine": 6,
  "torshi": {
@@ -796,9 +804,5 @@
  },
  "zalabya": 8,
  "zarb-bedawi": 8,
- "zaytoun-mashwi-mokhallal": {
-  "serves": 10,
-  "basis": "المصدر بيقول تكفي برطمانين كبيرين؛ 10 حصص متحسبين على برطمان لكل 5 حصص"
- },
  "zebdet-folsodani": "برطمان عائلي"
 }

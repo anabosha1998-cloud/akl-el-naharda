@@ -122,6 +122,7 @@ NEW = {
     "mayonnaise": "مايونيز",
     "jam": "مربى",
     "turkey": "ديك رومي",
+    "riceflour": "طحين أرز",
 }
 
 
