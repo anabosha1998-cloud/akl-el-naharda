@@ -39,6 +39,14 @@ def records(text):
     return out
 
 
+AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
+def ar(n):
+    """A count the way the reader sees numbers on the page: Arabic-Indic digits."""
+    return str(n).translate(AR_DIGITS)
+
+
 def serve_text(s):
     if isinstance(s, int):
         return "الكمية: %d" % s
@@ -86,6 +94,21 @@ def main():
         return new
 
     home = re.sub(r'<a class="rcard" href="\./r/([a-z0-9\-]+)/".*?</a>', fix_featured, home, flags=re.S)
+
+    # the homepage total: computed from the catalogue every build, never written by hand
+    total = len(recs)
+    sections = len(re.findall(r'<a class="ccard" href="[a-z\-]+/"', home))
+    label = "%s وصفة في %s أقسام" % (ar(total), ar(sections))
+    if '<p class="htotal">' in home:
+        new_home = re.sub(r'(<p class="htotal">)[^<]*(</p>)', lambda mm: mm.group(1) + label + mm.group(2), home, count=1)
+        if new_home != home:
+            changed.append("total")
+        home = new_home
+    else:
+        anchor = '<p>أقسام كاملة، وكل قسم فيه وصفات بمقاديرها وخطواتها.</p>'
+        if anchor in home:
+            home = home.replace(anchor, anchor + '\n    <p class="htotal">' + label + '</p>', 1)
+            changed.append("total:inserted")
 
     if home != before:
         HOME.write_text(home, encoding="utf-8")
