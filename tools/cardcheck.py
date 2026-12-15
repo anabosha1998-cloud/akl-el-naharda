@@ -123,6 +123,16 @@ def main():
             if "التلاجة" not in body:
                 fails.append((rid, "card has no fridge line but the recipe stores it in the fridge"))
                 break
+        # البطاقة المطبوعة لازم تكون نفس اللي المولّد بيطلّعه دلوقتي: تعديل بالإيد في الصفحة
+        # من غير ما يتكتب في tools/guide.py بيتمسح أول مرة حد يشغّل rx_recipe، فده بيتحول لفشل هنا.
+        gen_keep = [re.sub(r"\s+", " ", x).strip() for x in b["keep"]]
+        if keep != gen_keep:
+            first = next((i for i, (a, e) in enumerate(zip(keep, gen_keep)) if a != e),
+                         min(len(keep), len(gen_keep)))
+            got = keep[first] if first < len(keep) else "(no line)"
+            want = gen_keep[first] if first < len(gen_keep) else "(no line)"
+            fails.append((rid, "keep card is not what the generator produces, line %d: page says \"%s\" and guide.py says \"%s\""
+                          % (first + 1, got[:60], want[:60])))
         if cls == "lupini" and re.search(r"مقرمش|رخي|فرن 150", body):
             fails.append((rid, "snack wording on a lupini dish"))
         if cls == "pantry" and "مش محتاج" in body:
