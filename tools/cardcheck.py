@@ -110,6 +110,13 @@ def main():
             fails.append((rid, "the page's steps use %s but the tools card does not say it" % missing))
         for extra in sorted(said - expected):
             fails.append((rid, "the tools card says %s but the page's steps never use it" % extra))
+        # بطاقة تخزين جاف على صفحة فيها بروتين حيواني: ده بالظبط غلط خبز العروك (لحمة مفرومة
+        # في عجين وبطاقة "كيس مقفول في مكان جاف: يومين"). الفحص بيقرا المقادير والبطاقة،
+        # مش قسم الصفحة، عشان ما يتكررش ولو حد رجّع القاعدة القديمة.
+        ing_all = guide.STOCK_CUBE.sub(" ", " ".join(
+            " ".join(x) if isinstance(x, (list, tuple)) else str(x) for x in rec["ings"]))
+        if guide.ANIMAL_ING.search(ing_all) and re.search(r"كيس مقفول|علبة مقفولة في مكان جاف|مكان جاف: يومين", body):
+            fails.append((rid, "dry-storage card on a page with meat, poultry, fish or cheese in its ingredients"))
         # «جهّزي بدري» ما تكررش خطوة موجودة، وما تناقضش الوصفة
         pbody = " ".join(prep)
         if "جهّزي بدري" in pbody and re.search(r"مش محتاج", pbody):

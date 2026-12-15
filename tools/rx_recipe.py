@@ -174,6 +174,9 @@ def schema(html, rec, published, modified):
 
 def main():
     dry = "--dry-run" in sys.argv
+    only = None
+    if "--only" in sys.argv:
+        only = {x.strip() for x in sys.argv[sys.argv.index("--only") + 1].split(",") if x.strip()}
     recs = {r["id"]: r for r in guide.recipes()}
     first, _last = git_dates()
     today = datetime.date.today()
@@ -182,7 +185,7 @@ def main():
     for page in sorted((ROOT / "r").glob("*/index.html")):
         rid = page.parent.name
         rec = recs.get(rid)
-        if not rec:
+        if not rec or (only is not None and rid not in only):
             skipped += 1
             continue
         html = old = page.read_text(encoding="utf-8")

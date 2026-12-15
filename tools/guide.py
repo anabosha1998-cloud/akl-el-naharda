@@ -228,6 +228,19 @@ P_MEAT = re.compile(r"فراخ|فرخة|فرخ|دجاج|ديك|حمام|بط(?![
                     r"شاورما|لحوم")
 
 
+# بروتين حيواني في المقادير: لحمة/فراخ/سمك/مصنعات/جبنة/كريمة. الزبدة واللبن مش هنا،
+# لأن البسكوتة والكيك الناشف بيتحفظوا بره التلاجة عادي.
+ANIMAL_ING = re.compile(r"(?<![\u0621-\u064a])(?:ال)?(?:لحم|لحمة|فراخ|فرخة|دجاج|دجاجة|سمك|سماك|"
+                        r"جمبري|جمبرى|كبد|قوانص|سجق|بسطرمة|لانشون|برجر|تونة|كفتة|شاورما|جبنة|جبن|"
+                        r"قشطة|كريمة)(?![\u0621-\u064a])")
+# مكعب مرقة أو بودرة شوربة مش بروتين في الطبق
+STOCK_CUBE = re.compile(r"(?:مرقة|مكعب|بودرة|شوربة)\s*(?:دجاج|فراخ|لحم|سمك)")
+# الأقسام اللي بطاقتها الافتراضية تخزين جاف بره التلاجة
+DRY_CLASSES = {"bread", "sweet_dry", "snack", "pantry"}
+# الرمي لو فاتت الساعتين: للمعجنات المحشية ببروتين حيواني
+DISCARD = "لو قعد أكتر من ساعتين بره التلاجة، ارميه وما تدوقيهوش."
+
+
 def _prot(rec, ings_text=""):
     t = rec["t"]
     both = t + " " + ings_text
@@ -446,8 +459,9 @@ def blocks(rec, ing_texts=None, step_texts=None):
     if rec["id"] in RECIPE_KEEP:
         return {"tools": tools, "prep": prep, "notes": notes,
                 "keep": list(RECIPE_KEEP[rec["id"]]), "cls": cls}
-    # عيش محشو جبنة أو لحمة مش رغيف يتحفظ في كيس، ده معجنات مكانها التلاجة
-    if cls == "bread" and re.search(r"جبنة|جبن|لحمة|سجق|شوكولاتة|كريمة", ings_s):
+    # بطاقة التخزين بتتختار من محتوى الصفحة مش من قسمها: أي عجين/سناك/حلو ناشف فيه بروتين حيواني
+    # (لحمة، فراخ، سمك، جبنة، كريمة) مش حاجة تتحفظ يومين في كيس بره التلاجة، ولو قسمه "عيش" أو "سناك".
+    if cls in DRY_CLASSES and ANIMAL_ING.search(STOCK_CUBE.sub(" ", ings_s)):
         cls = "pastry"
     # لو الصفحة بتخبز الطبق ومش بتقليه، كلام المقلي مش مكانه
     if cls == "fried" and _prot(rec, ings_s) in ("veg", "egg") \
@@ -461,12 +475,17 @@ def blocks(rec, ing_texts=None, step_texts=None):
         freezer, reheat = KEEP[cls]
         if cls == "stew" and not re.search(r"صلصة|بشاميل", ings_s):
             reheat = "التسخين: على نار هادية أو في الميكروويف، وقلّبي لحد ما يسخن لآخره."
+        if cls in ("pastry", "stuffed") and prot in ("meat", "sea", "offal", "egg"):
+            # معجنات محشية ببروتين حيواني: بتتجمّد بعد الخبز مش قبله
+            freezer = "في الفريزر: ينفع شهرين، وسيبه يبرد خالص ولفّيه كويس قبل ما تجمّده."
         if cls == "grill" and prot not in ("meat", "offal", "sea"):
             freezer = "في الفريزر: ينفع شهرين في علبة محكمة، وسيبه يبرد خالص الأول."
             reheat = "التسخين: في فرن دافي 10 دقايق، ولو نشف رشّي شوية زيت."
         keep = [FRIDGE[prot], freezer, reheat]
     if cls in COOL_CLASSES:
         keep = [COOL] + keep
+    if cls in ("pastry", "stuffed") and prot in ("meat", "sea", "offal", "egg"):
+        keep = keep + [DISCARD]
     return {"tools": tools, "prep": prep, "notes": notes, "keep": keep, "cls": cls}
 
 
