@@ -11,4 +11,5 @@ cd "$root"
 python3 tools/gate.py || { echo "pre-push: the gate FAILED, nothing was pushed"; exit 1; }
 python3 preflight.py || { echo "pre-push: preflight FAILED, nothing was pushed"; exit 1; }
 python3 tools/deploy_docs.py --check || { echo "pre-push: the docs mirror is stale, nothing was pushed"; exit 1; }
+python3 tools/cardcheck.py || { echo "pre-push: a recipe card does not match its page, nothing was pushed"; exit 1; }
 echo "pre-push: gate, preflight and docs mirror all pass"

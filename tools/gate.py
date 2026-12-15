@@ -8,7 +8,7 @@ non-200.
 
 Exit code 1 on any failure, so a batch is never called done on a broken link.
 """
-import json, pathlib, re, sys, urllib.request, urllib.error
+import json, pathlib, re, subprocess, sys, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -1352,6 +1352,13 @@ if __name__ == "__main__":
         print(f"local: {ids} recipes in data.js, {urls} sitemap urls, {_pages} recipe urls on disk")
         for _pid, _v in _al.items():
             warns.append("merged duplicate: r/%s is a live url whose canonical points at r/%s" % (_pid, _v["target"]))
+        # البطاقات جزء من البوابة: أي مسار بيمشي على gate بيقف لو بطاقة وصفة مش مطابقة لصفحتها
+        _cc = subprocess.run([sys.executable, str(ROOT / "tools" / "cardcheck.py")],
+                             capture_output=True, text=True)
+        _ccl = (_cc.stdout or "").strip().splitlines()
+        print(_ccl[-1] if _ccl else "")
+        if _cc.returncode != 0:
+            fails.extend(l[5:].strip() for l in _ccl if l.startswith("FAIL "))
         _info = info_pages()
         if _pages != ids + len(_al) + len(_info):
             fails.append("count: %d recipe urls on disk, expected %d data.js recipes + %d merged duplicates + %d informational pages"

@@ -8,6 +8,9 @@
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+for i, a in enumerate(sys.argv):
+    if a == "--root" and i + 1 < len(sys.argv):
+        ROOT = pathlib.Path(sys.argv[i + 1]).resolve()
 sys.path.insert(0, str(ROOT / "tools"))
 import guide  # noqa: E402
 
@@ -16,6 +19,21 @@ PERISHABLE = {"stew", "soup", "rice", "pasta", "baked", "stuffed", "fish", "gril
 DRY_ONLY = {"sweet_dry", "pantry", "snack", "jam", "pickle", "lupini", "sauce", "ice_cream",
             "drink_hot", "drink_cold", "bread"}
 MEATWORDS = re.compile(r"لحمة|فراخ|اللحمة|الفراخ|لحم")
+# ألفاظ الأجهزة زي ما بتظهر في خطوات الصفحة نفسها (مش من نية المولّد)
+DEVICE = {
+    "فرن": r"فرن|اخبزي|اخبز|أخبز",
+    "خلاط أو كبة": r"خلاط|محضر(?:ة)?\s*(?:ال)?طعام|مفرمة|فرامة|كبة كهربائية|"
+                   r"(?:في|بال|ب|وعاء)\s*الكبة",
+    "مضرب كهربائي أو عجانة": r"مضرب كهربائي|عجانة|عجّانة",
+    "حلة ضغط": r"حلة ضغط",
+    "ميكروويف": r"ميكروويف",
+    "كيس حلواني": r"كيس حلواني|كيس الحلواني",
+    "قلاية أو طاسة غويطة": r"زيت غزير|زيت غزي|قلاية|مقلاة عميقة|زيت يغطي",
+    "طاجن فخار": r"طاجن فخار|طاجن الفخار|طاجن من الفخار",
+    "قالب كيك": r"قالب كيك|قوالب كيك|قالب مدهون|قوالب كحك|قوالب معمول|قالب الإنجلش",
+    "ترمومتر مطبخ": r"ترمومتر",
+    "شواية": r"على الشواية|شواية فحم|شواية كهربا|شوّاية|على الفحم|على شواية",
+}
 
 
 def items(html, cls):
@@ -40,6 +58,7 @@ def main():
         b = guide.blocks(rec)
         cls, prot = b["cls"], guide._prot(rec, " ".join(str(x) for x in rec["ings"]))
         keep = items(html, "keep")
+        prep = items(html, "prep") or []
         if not keep:
             fails.append((rid, "no keep card"))
             continue
@@ -65,23 +84,23 @@ def main():
         if cls == "stew" and "الصلصة نشفت" in body \
                 and not re.search(r"صلصة|بشاميل|مرقة|شوربة", " ".join(rec["ings"])):
             fails.append((rid, "sauce wording without a sauce"))
-        # الأداة لازم تكون مستخدمة في خطوة
-        steps = " ".join(rec["steps"])
-        for tool in b["tools"]:
-            pat = {"خلاط أو كبة": r"خلاط|محضر(?:ة)?\s*(?:ال)?طعام|مفرمة|فرامة|كبة كهربائية|"
-                                  r"(?:في|بال|ب|وعاء)\s*الكبة",
-                   "شواية": guide.SHAWAYA.pattern,
-                   "طاجن فخار": r"طاجن فخار|طاجن الفخار|طاجن من الفخار",
-                   "ترمومتر مطبخ": r"ترمومتر",
-                   "كيس حلواني": r"كيس حلواني|كيس الحلواني",
-                   "مضرب كهربائي أو عجانة": r"مضرب كهربائي|عجانة|عجّانة",
-                   "حلة ضغط": r"حلة ضغط", "ميكروويف": r"ميكروويف",
-                   "قالب كيك": r"قالب|قوالب",
-                   "قلاية أو طاسة غويطة": r"زيت غزير|زيت غزي|قلاية|مقلاة عميقة|زيت يغطي"}.get(tool, r"فرن|اخبزي|اخبز|أخبز")
-            if not re.search(pat, steps):
-                fails.append((rid, "tool not in the steps: " + tool))
+        # الأدوات: المقارنة بين اللي خطوات الصفحة نفسها بتقوله واللي مكتوب في بطاقتها المطبوعة
+        msteps = re.search(r'<ol class="steps">(.*?)</ol>', html, re.S)
+        page_steps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x)).strip()
+                      for x in re.findall(r"<li>(.*?)</li>", msteps.group(1), re.S)] if msteps else []
+        cook = " ".join(x for x in re.split(r"(?<=[.!؟])\s+", " ".join(page_steps))
+                        if not guide.STORAGE_SENT.search(x))
+        expected = {name for name, pat in DEVICE.items() if re.search(pat, cook)}
+        said = set()
+        for it in prep or []:
+            m = re.search(r"هتحتاجي:\s*(.+?)\.?$", it)
+            if m:
+                said = {x.strip() for x in m.group(1).split("،") if x.strip()}
+        for missing in sorted(expected - said):
+            fails.append((rid, "the page's steps use %s but the tools card does not say it" % missing))
+        for extra in sorted(said - expected):
+            fails.append((rid, "the tools card says %s but the page's steps never use it" % extra))
         # «جهّزي بدري» ما تكررش خطوة موجودة، وما تناقضش الوصفة
-        prep = items(html, "prep") or []
         pbody = " ".join(prep)
         if "جهّزي بدري" in pbody and re.search(r"مش محتاج", pbody):
             fails.append((rid, "negation under prep-ahead"))
@@ -98,9 +117,9 @@ def main():
             fails.append((rid, "snack wording on a lupini dish"))
         if cls == "pantry" and "مش محتاج" in body:
             fails.append((rid, "blanket 'no fridge needed' claim"))
-        if "مش محتاج نقع" in pbody and re.search(r"نقع|منقوع", steps):
+        if "مش محتاج نقع" in pbody and re.search(r"نقع|منقوع", " ".join(page_steps)):
             fails.append((rid, "lentil note contradicts a soaking step"))
-        if "يخمر" in pbody and re.search(r"تخمر|تختمر|يرتاح|ترتاح|مكان دافي", steps):
+        if "يخمر" in pbody and re.search(r"تخمر|تختمر|يرتاح|ترتاح|مكان دافي", " ".join(page_steps)):
             fails.append((rid, "proofing advice repeats the recipe's own rest step"))
     # انحدار: بطاقة الفشار (سناك) ممنوعة ترجع على الترمس، والحلو المطهو بالشربات مش ناشف
     for rid, want in (("terms-beldi", "lupini"), ("tirmis-mmallah", "lupini"),
