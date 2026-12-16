@@ -470,45 +470,18 @@
           : 'اكتبي المكوّنات اللي عندك في البيت، زي مكرونة وبيض وطماطم.') + '</p>' +
         '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
     }
-    var otherKitchen = '';
-    if (st.cuisine && st.cuisine !== 'any') {
-      head = 'مفيش ' + cuisineOf(st.cuisine).label + ' ينفع بالحاجات دي';
-      var wide = rank(mix(st, { cuisine: 'any' }));
-      var alt = nearest(st, wide);
-      if (alt && !inCuisine(alt.r, st.cuisine)) { near = alt; otherKitchen = 'أقرب حاجة من مطبخ تاني:'; }
-    }
-    var noMatch = st.tags.length > 0 && !near;
-    if (noMatch) {
-      /* بنتكلم عن الاختيارات، مش عن الكتالوج: غياب الترشيح مش دليل إن المكوّن مش موجود */
-      head = 'مفيش ترشيح مناسب للاختيارات دي';
-      why = 'الاختيارات اللي مع بعضها هي اللي ضيّقت الدايرة: ' + st.tags.map(function (t) { return '«' + label(t) + '»'; }).join(' + ') +
-        '. مش معناه إن المكوّن مش موجود في الوصفات.';
-    } else {
-      /* بنقول الشروط اللي واقفة في الطريق، ونقترح نلغي واحد منها بالتحديد */
-      var trials = [];
-      if (st.cuisine && st.cuisine !== 'any') trials.push({ what: 'المطبخ', st: mix(st, { cuisine: 'any' }) });
-      if (st.mood !== 'any') trials.push({ what: 'المزاج', st: mix(st, { mood: 'any' }) });
-      if (st.time !== 'tany') trials.push({ what: 'الوقت', st: mix(st, { time: 'tany' }) });
-      if (st.budget !== 'mid') trials.push({ what: 'الميزانية', st: mix(st, { budget: 'mid' }) });
-      for (var t = 0; t < trials.length; t++) {
-        var r2 = rank(trials[t].st), c = 0;
-        for (var j = 0; j < r2.length; j++) if (viable(r2[j], trials[t].st, 2)) c++;
-        if (c) { bits.push('لو سيبتي ' + trials[t].what + ' مفتوح، يبقى عندك <b>' + c + '</b> طبق'); break; }
-      }
-      var u = unlocks(st);
-      u.ings.forEach(function (o) { bits.push('ولو زوّدتي <b>' + esc(label(o.tag)) + '</b> يبقى عندك <b>' + o.n + '</b> طبق'); });
-      if (u.timeGain) bits.push('ولو الوقت بقى <b>ساعة</b> يفتحلك <b>' + u.timeGain + '</b> طبق كمان');
-      if (!bits.length) bits.push('جرّبي تشيلي شرط من الشروط، أو تكتبي مكوّن تاني');
-    }
-    /* لو مفيش اقتراحات فعلية، منعرضش عنوان بيوعد بقايمة فاضية */
-    if (!bits.length) {
-      return '<div class="enk-empty"><h3>مفيش ترشيح مناسب للاختيارات دي</h3>' +
-        '<p>الاختيارات اللي مع بعضها مش لاقيين ليها طبق. جرّبي تشيلي واحدة منهم، أو اكتبي مكوّن تاني.</p>' +
-        '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
-    }
+    /* مفيش طبق مؤهل: بنقولها مرة واحدة، من غير عنوان بيوعد بقايمة أو بكارت مش موجود.
+       اقتراح واحد ملموس بس (زوّدي كذا يفتحلك كذا) لأنه رقم محسوب، مش وعد. */
+    var head = 'مفيش ترشيح مناسب للاختيارات دي';
+    if (st.cuisine && st.cuisine !== 'any') head = 'مفيش ' + cuisineOf(st.cuisine).label + ' ينفع بالحاجات دي';
+    var why = 'الاختيارات اللي مع بعضها هي اللي ضيّقت الدايرة: ' +
+      st.tags.map(function (t) { return '«' + label(t) + '»'; }).join(' + ') +
+      '. مش معناه إن المكوّن مش موجود في الوصفات.';
+    var tip = '', u = unlocks(st);
+    if (u.ings.length) tip = 'أقرب تعديل: لو زوّدتي «' + label(u.ings[0].tag) + '» يبقى عندك ' + u.ings[0].n + ' طبق.';
     return '<div class="enk-empty"><h3>' + esc(head) + '</h3>' +
-      (why ? '<p>' + esc(why) + '</p>' : '<p>بس قريبين. أقرب حاجة محتاجة تعديل صغير:</p>') +
-      '<ul>' + bits.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>' +
+      '<p>' + esc(why) + '</p>' +
+      (tip ? '<p class="enk-note">' + esc(tip) + '</p>' : '') +
       '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
   }
 
