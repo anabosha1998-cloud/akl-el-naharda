@@ -1245,6 +1245,25 @@ def _numeric_gap_hits(entries, pages_root):
     return lines, bad
 
 
+def sitemaplastmodcheck():
+    """A sitemap date must be the page's last real content change, not the generator's clock.
+
+    Read from git: the newest commit whose page text differs from its parent's, with cache keys
+    stripped so a token-only rewrite does not count. A shallow clone has no history, so it says so
+    instead of failing every url.
+    """
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import sitemaplastmod as sl
+    if not sl.history_available():
+        warns.append("sitemap lastmod: no git history in this checkout (shallow clone), the dates were not checked")
+        return
+    bad = sl.diffs()
+    for loc, want, got in bad:
+        fails.append("sitemap lastmod: %s - the page's history says %s, the sitemap says %s" % (loc, want, got))
+    if not bad:
+        print("sitemap lastmod: every url's date matches its page's own history")
+
+
 def numericgapfilecheck():
     """A number the source does not give is declared, not invented.
 
@@ -1613,6 +1632,7 @@ if __name__ == "__main__":
         assetstampcheck()
         ingshaperowscheck()
         numericgapfilecheck()
+        sitemaplastmodcheck()
         yieldcheck()
         hubcheck()
         datacheck()

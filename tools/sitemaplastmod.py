@@ -87,6 +87,38 @@ def url_path(loc):
     return "index.html" if not rel else rel + "/index.html"
 
 
+
+def expected(root=None):
+    """url -> the date history gives it, or None when the page has no usable history."""
+    per = history()
+    hashes = content_hash([b for v in per.values() for _, b in v])
+    return {BASE + ("" if p == "index.html" else p[:-len("/index.html")] + "/"):
+            last_change(v, hashes) for p, v in per.items()}
+
+
+def diffs(root=None):
+    """[(url, what history says, what the sitemap says)] for every url that disagrees."""
+    want = expected()
+    xml = SM.read_text(encoding="utf-8")
+    out = []
+    for loc, lastmod in re.findall(r"<url><loc>([^<]+)</loc>(?:<lastmod>([^<]*)</lastmod>)?</url>", xml):
+        w = want.get(loc)
+        if w is None and lastmod:
+            out.append((loc, "no lastmod (no page history)", lastmod))
+        elif w is not None and lastmod != w:
+            out.append((loc, w, lastmod or "no lastmod"))
+    return out
+
+
+def history_available():
+    """A shallow clone has no history to read, so the check says so instead of failing pages."""
+    r = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=str(ROOT),
+                       capture_output=True, text=True)
+    if r.returncode != 0 or r.stdout.strip() == "true":
+        return False
+    return bool(git("log", "-1", "--format=%h").strip())
+
+
 def main():
     per = history()
     xml = SM.read_text(encoding="utf-8")
@@ -130,4 +162,5 @@ def main():
     return 0
 
 
-sys.exit(main())
+if __name__ == "__main__":
+    sys.exit(main())
