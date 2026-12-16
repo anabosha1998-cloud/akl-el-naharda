@@ -298,7 +298,8 @@
     }
     if (EGY[r.cname]) s += 3;
     s += (hash(r.id + dayNo()) % 100) / 40;
-    return { r: r, s: s, ord: ordinariness(r, need), cent: cent, sweet: isSweetDish(r), have: have, haveMain: haveMain, main: main, need: need,
+    var first = (st.tags.length && have.indexOf(st.tags[0]) > -1) ? 1 : 0;   /* بيغطي أول مكوّن كتبته */
+    return { r: r, s: s, first: first, ord: ordinariness(r, need), cent: cent, sweet: isSweetDish(r), have: have, haveMain: haveMain, main: main, need: need,
              missingMain: missingMain, missingSup: missingSup, missing: missingMain.concat(missingSup), bad: bad };
   }
 
@@ -316,6 +317,7 @@
     out.sort(function (a, b) {
       return b.have.length - a.have.length                     /* يستخدم أكتر من اللي كتبته */
         || a.missingMain.length - b.missingMain.length
+        || b.first - a.first                                   /* تعادل: اللي بيغطي أول مكوّن كتبته يتقدّم */
         || (st.mood === 'sweet' ? 0 : a.sweet - b.sweet)      /* حلو مش بيجاوب على مكوّن مش حلو */
         || a.cent - b.cent                                     /* مكوّنها هو أساس الطبق، مش حاجة جانبية */
         || a.missing.length - b.missing.length
