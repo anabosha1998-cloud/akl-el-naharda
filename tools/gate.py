@@ -1114,32 +1114,47 @@ def guardcheck():
                      % (len(part), ", ".join(sorted(part)[:6]), " ..." if len(part) > 6 else ""))
 
 
-def assetstampcheck():
-    """كل صفحة منشورة لازم تشاور على نفس نسخة assets/data.js اللي هتتنشر.
+def assetstampcheck(root=None):
+    """كل أصل محلي بتشاور عليه أي صفحة لازم ياخد توكن = هاش محتواه، ومفيش أصل من غير توكن.
 
-    الكاش 600 ثانية: لو التوكن ما اتغيّرش مع محتوى الملف، الزاير بيفضل شايف كتالوج قديم
-    ومقادير قديمة في قايمة المشتريات. التوكن = أول 8 حروف من md5 محتوى data.js
-    (tools/stamp_assets.py)، والفحص ده بيمنع أي دفعة توكنها قديم.
+    الكاش 600 ثانية: توكن قديم أو غايب معناه إن الزاير بيفضل شايف نسخة قديمة من السكريبت أو
+    الكتالوج. الفحص بيقرا الملفات نفسها ويطبع كل أصل وعدد الصفحات اللي بتستخدمه.
     """
-    d = ROOT / "assets" / "data.js"
-    if not d.is_file():
-        fails.append("stamp: assets/data.js is missing")
+    root = pathlib.Path(root or ROOT)
+    adir = root / "assets"
+    keys = {}
+    if adir.is_dir():
+        for f in sorted(adir.iterdir()):
+            if f.is_file() and f.suffix in (".js", ".css"):
+                keys[f.name] = hashlib.md5(f.read_bytes()).hexdigest()[:8]
+    if not keys:
+        fails.append("stamp: no local assets found under assets/")
         return
-    key = hashlib.md5(d.read_bytes()).hexdigest()[:8]
-    bad, n = [], 0
-    for page in sorted(ROOT.rglob("*.html")):
-        if "docs" in page.relative_to(ROOT).parts:
+    REF = re.compile(r'(?:src|href)="([^"]*?assets/([A-Za-z0-9._-]+\.(?:js|css)))(\?v=([0-9a-z]*))?"')
+    use, bad, pages = {}, [], 0
+    for page in sorted(root.rglob("*.html")):
+        if "docs" in page.relative_to(root).parts:
             continue
         txt = page.read_text(encoding="utf-8")
-        if "assets/data.js" not in txt:
+        refs = REF.findall(txt)
+        if not refs:
             continue
-        n += 1
-        got = set(re.findall(r"assets/data\.js\?v=([0-9a-f]*)", txt))
-        if got != {key}:
-            bad.append("%s: %s" % (page.relative_to(ROOT), ",".join(sorted(got)) or "(no token)"))
-    print("stamp: data.js=%s on %d page(s); %d with a different token" % (key, n, len(bad)))
-    for b in bad[:6]:
-        fails.append("stamp: %s != %s" % (b, key))
+        pages += 1
+        for whole, name, _q, tok in refs:
+            use[name] = use.get(name, 0) + 1
+            want = keys.get(name)
+            if want is None:
+                bad.append("%s: %s is not a local asset file" % (page.relative_to(root), name))
+            elif not tok:
+                bad.append("%s: %s has no token" % (page.relative_to(root), name))
+            elif tok != want:
+                bad.append("%s: %s?v=%s != %s" % (page.relative_to(root), name, tok, want))
+    print("stamp: %d page(s), %d asset(s): %s" % (
+        pages, len(use), ", ".join("%s=%s on %d" % (n, keys.get(n, "?"), c) for n, c in sorted(use.items()))))
+    for b in bad[:8]:
+        fails.append("stamp: " + b)
+    if bad:
+        print("stamp: %d reference(s) with a stale or missing token" % len(bad))
 
 
 def ingshaperowscheck():
