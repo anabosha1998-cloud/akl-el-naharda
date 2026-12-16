@@ -21,7 +21,7 @@
 
   /* كلمات مش موجودة في قايمة المكوّنات زي ما هي */
   var ALIAS = {
-    'دجاج': 'chicken', 'فرخة': 'chicken', 'لحم': 'beef', 'مفروم': 'minced', 'مفرومة': 'minced',
+    'دجاج': 'chicken', 'فرخة': 'chicken', 'لحم': 'beef', 'مفروم': 'minced', 'مفرومة': 'minced', 'فلفل': 'pepper',
     'رز': 'rice', 'معكرونة': 'pasta', 'خبز': 'bread', 'حليب': 'milk', 'جبن': 'cheese', 'قشطة': 'cream',
     'بتنجان': 'eggplant', 'باذنجانه': 'eggplant', 'شطة': 'chili', 'شطه': 'chili', 'فلفل حامي': 'chili',
     'مياه': 'water', 'مية': 'water', 'ميه': 'water', 'مرقة': 'stock', 'شوربة': 'stock', 'مرقه': 'stock',
@@ -43,20 +43,6 @@
     return String(s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '')
       .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
       .replace(/[ؤئ]/g, 'ء').replace(/\s+/g, ' ').trim().toLowerCase();
-  }
-  function lev(a, b) {
-    if (a === b) return 0;
-    if (Math.abs(a.length - b.length) > 1) return 2;
-    var prev = [], i, j;
-    for (j = 0; j <= b.length; j++) prev[j] = j;
-    for (i = 1; i <= a.length; i++) {
-      var cur = [i];
-      for (j = 1; j <= b.length; j++) {
-        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      }
-      prev = cur;
-    }
-    return prev[b.length];
   }
 
   /* ---------- فهارس ---------- */
@@ -109,23 +95,23 @@
     if (w.length > 2 && w.charAt(0) === 'و') cands.push(w.slice(1));
     if (w.length > 3 && w.slice(0, 2) === 'ال') cands.push(w.slice(2));
     if (w.length > 4 && w.slice(0, 3) === 'وال') cands.push(w.slice(3));
-    var i, k, c, best, bestLen;
+    var i, c;
+    /* ١) الحرفي والمرادفات الصريحة بس — مفيش تخمين */
+    for (c = 0; c < cands.length; c++) if (tagOfKey[cands[c]]) return tagOfKey[cands[c]];
+    /* ٢) المكتوب بادئة لاسم أطول، وبس لو اللي زيادة كلمة لوحدها، والكلمة ٣ حروف أو أكتر،
+       وفيه مفتاح واحد بس بيطابق. لو فيه أكتر من احتمال، مفيش مطابقة — تروح «مش عارفين».
+       مفيش مسافة حرف ولا تبديل حروف: «كبسة» مش كبدة، «كشري» مش كاري، «اللي» مش ليمون. */
     for (c = 0; c < cands.length; c++) {
-      if (tagOfKey[cands[c]]) return tagOfKey[cands[c]];
-      best = null; bestLen = 0;
+      var cand = cands[c];
+      if (cand.length < 3) continue;
+      var tags = {}, n = 0, k;
       for (i = 0; i < keys.length; i++) {
         k = keys[i];
-        if (k.length >= 3 && (k.indexOf(cands[c]) === 0 || (cands[c].length >= 3 && cands[c].indexOf(k) === 0))) {
-          if (k.length > bestLen) { bestLen = k.length; best = k; }
+        if (k.length > cand.length && k.indexOf(cand) === 0 && k.charAt(cand.length) === ' ') {
+          if (!tags[tagOfKey[k]]) { tags[tagOfKey[k]] = 1; n++; }
         }
       }
-      if (best) return tagOfKey[best];
-    }
-    if (w.length >= 5) {
-      for (i = 0; i < keys.length; i++) {
-        k = keys[i];
-        if (k.length >= 5 && Math.abs(k.length - w.length) <= 1 && lev(w, k) <= 1) return tagOfKey[k];
-      }
+      if (n === 1) return Object.keys(tags)[0];
     }
     return null;
   }
@@ -476,8 +462,10 @@
     }
     var noMatch = st.tags.length > 0 && !near;
     if (noMatch) {
-      head = 'مفيش ولا وصفة في الموقع فيها ' + st.tags.map(function (t) { return '«' + label(t) + '»'; }).join(' أو ');
-      why = 'دي حاجة ناقصة في الوصفات نفسها، مش في اللي كتبتيه.';
+      /* بنتكلم عن الاختيارات، مش عن الكتالوج: غياب الترشيح مش دليل إن المكوّن مش موجود */
+      head = 'مفيش ترشيح مناسب للاختيارات دي';
+      why = 'الاختيارات اللي مع بعضها هي اللي ضيّقت الدايرة: ' + st.tags.map(function (t) { return '«' + label(t) + '»'; }).join(' + ') +
+        '. مش معناه إن المكوّن مش موجود في الوصفات.';
     } else {
       /* بنقول الشروط اللي واقفة في الطريق، ونقترح نلغي واحد منها بالتحديد */
       var trials = [];
@@ -504,6 +492,17 @@
   function render() {
     if (!out) return;
     var ranked = rank(state), ok = [], i, gap = 1, headNote = '', cuisineNote = '';
+    /* خانة فاضية: أول حاجة الزائر بيشوفها لازم تبقى طبق يومي من «أطباق بنحبها» اللي الموقع نفسه حاططها،
+       مش حلوى مناسبة. الحلو بيبان بس لو هي طلبته. */
+    if (!state.tags.length) {
+      var ORDER = ['koshari', 'molokhia', 'bolognese', 'shish-tawook', 'dolma', 'fatta-lahma'];
+      var feat = [], rest = [];
+      for (i = 0; i < ranked.length; i++) {
+        if (FEATURED[ranked[i].r.id] && !isSweetDish(ranked[i].r)) feat.push(ranked[i]); else rest.push(ranked[i]);
+      }
+      feat.sort(function (a, b) { return ORDER.indexOf(a.r.id) - ORDER.indexOf(b.r.id); });
+      ranked = feat.concat(rest);
+    }
     var maxGap = state.tags.length <= 2 ? 6 : 5;
     /* المطبخ اللي اختارته مش بنغيّره من ورا ضهرها: لو مفيش فيه حاجة، بنقولها في اللوحة */
     var cPasses = 1;
