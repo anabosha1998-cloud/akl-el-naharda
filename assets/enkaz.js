@@ -30,7 +30,12 @@
     'سمن': 'ghee', 'سمنة': 'ghee', 'زيت زيتون': 'olive-oil', 'زيتون': 'olives',
     'بصلتين': 'onion', 'طماطمات': 'tomato', 'بيضتين': 'eggs', 'بصلة': 'onion', 'طماطمية': 'tomato',
     'بطاطا': 'potato', 'بطاطة': 'potato', 'كريمه': 'cream', 'زبادي': 'yogurt', 'روب': 'yogurt',
-    'شكولاتة': 'chocolate', 'نوتيلا': 'chocolate', 'جوز الهند': 'coconut', 'عسل اسود': 'molasses'
+    'شكولاتة': 'chocolate', 'نوتيلا': 'chocolate', 'جوز الهند': 'coconut', 'عسل اسود': 'molasses',
+    'توابل': 'spice', 'بهار': 'spice', 'بهارات': 'spice', 'توابل مطحونة': 'spice', 'توابل مطحونه': 'spice',
+    'سبع بهارات': 'allspice', 'سمكة': 'fish', 'سمكه': 'fish', 'روبيان': 'shrimp', 'قريدس': 'shrimp',
+    'كبد': 'liver', 'كبده': 'liver', 'اسبانخ': 'spinach', 'سبانخ': 'spinach', 'فلفل حراق': 'chili',
+    'عيش فينو': 'bread', 'خبز فينو': 'bread', 'زيت ذرة': 'oil', 'سمنة بلدي': 'ghee',
+    'مرقة دجاج': 'stock', 'مرقة فراخ': 'stock', 'ماجي': 'stock', 'مكعب مرقة': 'stock'
   };
 
   /* ---------- نص ---------- */
@@ -116,10 +121,10 @@
       }
       if (best) return tagOfKey[best];
     }
-    if (w.length >= 4) {
+    if (w.length >= 5) {
       for (i = 0; i < keys.length; i++) {
         k = keys[i];
-        if (k.length >= 4 && Math.abs(k.length - w.length) <= 1 && lev(w, k) <= 1) return tagOfKey[k];
+        if (k.length >= 5 && Math.abs(k.length - w.length) <= 1 && lev(w, k) <= 1) return tagOfKey[k];
       }
     }
     return null;
@@ -136,6 +141,7 @@
     for (i = 0; i < words.length; i++) {
       w = words[i];
       if (/^[0-9٠-٩]+$/.test(w) || SKIP[w]) continue;
+      if (SENTENCE_WORDS[w] || SENTENCE_WORDS[w.replace(/^و/, '')]) continue;   /* كلام عن المزاج أو الوقت، مش مكوّن */
       if (NEG[w]) { neg = true; continue; }
       tag = null;
       if (i + 1 < words.length && !SKIP[words[i + 1]]) tag = matchWord(w + ' ' + words[i + 1]);
@@ -147,7 +153,8 @@
         if (!neg && out.without.indexOf(tag) > -1) out.without.splice(out.without.indexOf(tag), 1);
         neg = false;
       } else if (!neg) {
-        if (out.unknown.indexOf(w) < 0) out.unknown.push(w);
+        var shown = String(raw[i] || w).trim();
+        if (out.unknown.indexOf(shown) < 0) out.unknown.push(shown);
       }
     }
     return out;
@@ -209,6 +216,12 @@
     { k: ['على قد الايد', 'رخيص', 'مش معايا', 'ميزانيه', 'اقتصادي', 'قليل'], set: { budget: 'cheap' } },
     { k: ['فاخر', 'عزومه', 'مناسبه', 'ضيوف'], set: { budget: 'rich' } }
   ];
+  var SENTENCE_WORDS = {};
+  INFER.forEach(function (r) { r.k.forEach(function (w) { SENTENCE_WORDS[norm(w)] = 1; }); });
+  ['عايز', 'عايزه', 'عاوز', 'عاوزه', 'حابه', 'حابب', 'نفسي', 'محتاج', 'محتاجه', 'عندي', 'معايا', 'ايه', 'حاجه',
+   'حاجة', 'ياريت', 'ممكن', 'اعمل', 'اعملي', 'مش', 'ورايا', 'خلاص', 'كمان', 'بس', 'النهارده', 'النهاردة', 'دلوقتي',
+   'عايزة', 'حلوة', 'حلو', 'سريعة', 'سريعه', 'ساقع', 'ساقعة', 'ساقعه', 'دافية', 'دافيه'].forEach(function (w) { SENTENCE_WORDS[norm(w)] = 1; });
+
   function infer(text) {
     var n = norm(text), out = { time: 'tany', mood: 'any', budget: 'mid' }, i, j, k;
     for (i = 0; i < INFER.length; i++) {
@@ -387,7 +400,7 @@
 
   /* ---------- الرسم ---------- */
   var $ = function (id) { return document.getElementById(id); };
-  var out = null, live = null, input = null, chipsBox = null, sugBox = null, hintEl = null, countEl = null, tipEl = null;
+  var out = null, live = null, input = null, chipsBox = null, sugBox = null, hintEl = null, countEl = null, tipEl = null, unkBox = null;
   var lastShown = null;
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -447,7 +460,13 @@
     return null;
   }
   function emptyHtml(st, ranked) {
-    var near = nearest(st, ranked), bits = [], head = 'مفيش طبق جاهز بالحاجات دي', why = '';
+    var near = nearest(st, ranked), bits = [], head = 'مفيش طبق مطابق للحاجات دي', why = '';
+    /* كتبت كلام ومفيش ولا كلمة عرفناها: نقولها صريحة، ومنعرضش طبق مش من حاجاتها */
+    if (!st.tags.length) {
+      return '<div class="enk-empty"><h3>مش عارفين حاجة من اللي كتبتيه</h3>' +
+        '<p>الكلمات دي مش في القاموس اللي عندنا، فمش عارفين ندوّر بيها. جرّبي كلمة أبسط زي مكرونة، بيض، أو فراخ.</p>' +
+        '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
+    }
     var otherKitchen = '';
     if (st.cuisine && st.cuisine !== 'any') {
       head = 'مفيش ' + cuisineOf(st.cuisine).label + ' ينفع بالحاجات دي';
@@ -479,25 +498,11 @@
     return '<div class="enk-empty"><h3>' + esc(head) + '</h3>' +
       (why ? '<p>' + esc(why) + '</p>' : '<p>بس قريبين. أقرب حاجة محتاجة تعديل صغير:</p>') +
       '<ul>' + bits.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>' +
-      (near ? (otherKitchen ? '<p class="enk-hintline">' + esc(otherKitchen) + '</p>' : '') + '<div class="enk-near">' + altCard(near, st) + '</div>' : '') +
       '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
   }
 
   function render() {
     if (!out) return;
-    /* صندوق فاضي مالوش حكم: مفيش نتيجة، ولا عدّاد، ولا طبق مقترح — بس التوضيح والشرح.
-       كلمة مش معروفة تفضل ليها ملاحظة، لأن دي مش إجابة برضه لكنها مفيدة. */
-    if (!state.tags.length) {
-      out.innerHTML = '';
-      out.classList.remove('swapping');
-      if (countEl) countEl.textContent = '';
-      if (tipEl) {
-        tipEl.textContent = state.unknown.length
-          ? 'مش عارفين «' + state.unknown.slice(0, 2).join('»، «') + '». جرّبي كلمة تانية زي سمك، رنجة، أو تونة.'
-          : '';
-      }
-      return;
-    }
     var ranked = rank(state), ok = [], i, gap = 1, headNote = '', cuisineNote = '';
     var maxGap = state.tags.length <= 2 ? 6 : 5;
     /* المطبخ اللي اختارته مش بنغيّره من ورا ضهرها: لو مفيش فيه حاجة، بنقولها في اللوحة */
@@ -505,7 +510,7 @@
     find:
     for (var cp = 0; cp < cPasses; cp++) {
       var relaxC = cp === 1;
-      for (var hp = 0; hp < 2; hp++) {
+      for (var hp = 0; hp < 1; hp++) {
         var relax = hp === 1;
         for (gap = 1; gap <= maxGap; gap++) {
           ok = [];
@@ -528,6 +533,8 @@
         }
       }
     }
+    /* صندوق فاضي = أقرب حاجة عامة. لكن كلام من غير ولا مكوّن معروف = مفيش، بصراحة */
+    if (String(state.text || '').trim() && !state.tags.length) ok = [];
     var html;
     if (!ok.length) {
       html = emptyHtml(state, ranked);
@@ -550,7 +557,8 @@
       var readyTxt = ready === 1 ? 'طبق واحد جاهز' : ready + ' أطباق جاهزة';
       var nearTxt = (n - ready) === 1 ? 'طبق واحد ناقصه ' + one : (n - ready) === 2 ? 'طبقين ناقصهم ' + one : (n - ready) + ' أطباق ناقصة ' + one;
       var allTxt = n === 1 ? 'طبق واحد ناقصه ' + one : n === 2 ? 'طبقين ناقصهم ' + one : n + ' أطباق ناقصة ' + one;
-      if (countEl) countEl.textContent = ready ? readyTxt + (n - ready ? '، و' + nearTxt : '') : allTxt + ' بس';
+      /* صندوق فاضي: سطر العدّاد مالوش معنى، فبنخفيه */
+      if (countEl) countEl.textContent = String(state.text || '').trim() ? (ready ? readyTxt + (n - ready ? '، و' + nearTxt : '') : allTxt + ' بس') : '';
       html = heroCard(hero, state, true, [headNote, cuisineNote].filter(Boolean).join(' ')) +
         (alts.length ? '<h3 class="enk-alts-h">ولو مش عاجبك</h3><div class="enk-alts">' + alts.map(function (x) { return altCard(x, state); }).join('') + '</div>' : '');
     }
@@ -558,9 +566,7 @@
     out.classList.remove('swapping');
     if (tipEl) {
       tipEl.textContent = '';
-      if (!state.tags.length && state.unknown.length) {
-        tipEl.textContent = 'مش عارفين «' + state.unknown.slice(0, 2).join('»، «') + '». جرّبي كلمة تانية زي سمك، رنجة، أو تونة.';
-      }
+
       if (ok.length && state.time !== 'tany' && ok[0].missing.length > ok[0].have.length) {
         var wide = { tags: state.tags, without: state.without, time: 'tany', mood: state.mood, budget: state.budget, skip: state.skip };
         var better = 0;
@@ -600,11 +606,18 @@
     state.without.forEach(function (t) {
       h += '<button type="button" class="enk-chip no" data-drop="' + esc(label(t)) + '" aria-label="شيل شرط من غير ' + esc(label(t)) + '">من غير ' + esc(label(t)) + '<i aria-hidden="true">×</i></button>';
     });
-    state.unknown.forEach(function (w) {
-      h += '<span class="enk-chip unk" title="مش عارف المكوّن ده">' + esc(w) + '</span>';
-    });
     chipsBox.innerHTML = h;
     chipsBox.hidden = !h;
+    if (unkBox) {
+      if (state.unknown.length) {
+        unkBox.innerHTML = '<b>مش عارفين:</b> ' + state.unknown.map(function (w) { return '<span>' + esc(w.replace(/^و/, '')) + '</span>'; }).join(' ') +
+          '<em>لو دي حاجة عندك فعلاً، اكتبيها لوحدها أو بكلمة تانية قريبة منها.</em>';
+        unkBox.hidden = false;
+      } else {
+        unkBox.innerHTML = '';
+        unkBox.hidden = true;
+      }
+    }
     if (sugBox) {
       /* مفيش قايمة مكوّنات جاهزة: اللي في المطبخ بيتكتب بالإيد */
     }
@@ -674,7 +687,7 @@
 
   function init() {
     out = $('enkOut'); live = $('enkLive'); input = $('enkInput');
-    chipsBox = $('enkChips'); sugBox = $('enkSug'); hintEl = $('enkHint'); countEl = $('enkCount'); tipEl = $('enkTip');
+    chipsBox = $('enkChips'); sugBox = $('enkSug'); hintEl = $('enkHint'); countEl = $('enkCount'); tipEl = $('enkTip'); unkBox = $('enkUnknown');
     if (!out || !input) return;
     var skel = $('enkSkel'); if (skel) skel.parentNode.removeChild(skel);
 
