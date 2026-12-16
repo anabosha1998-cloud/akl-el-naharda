@@ -22,6 +22,7 @@
   /* كلمات مش موجودة في قايمة المكوّنات زي ما هي */
   var ALIAS = {
     'دجاج': 'chicken', 'فرخة': 'chicken', 'لحم': 'beef', 'مفروم': 'minced', 'مفرومة': 'minced', 'فلفل': 'pepper',
+    'توم': 'garlic', 'تومه': 'garlic', 'تومة': 'garlic', 'الثوم': 'garlic',
     'رز': 'rice', 'معكرونة': 'pasta', 'خبز': 'bread', 'حليب': 'milk', 'جبن': 'cheese', 'قشطة': 'cream',
     'بتنجان': 'eggplant', 'باذنجانه': 'eggplant', 'شطة': 'chili', 'شطه': 'chili', 'فلفل حامي': 'chili',
     'مياه': 'water', 'مية': 'water', 'ميه': 'water', 'مرقة': 'stock', 'شوربة': 'stock', 'مرقه': 'stock',
@@ -52,8 +53,8 @@
      3) طول قايمة المكوّنات: الأقصر أسهل وأشيع.
      والترتيب: الأقل ناقص الأول، وبعدها الأشيع، وبعدها النتيجة. */
   var FEATURED = { koshari: 1, molokhia: 1, bolognese: 1, 'shish-tawook': 1, dolma: 1, 'fatta-lahma': 1 };
-  var mainCount = {}, titleOf = {};
-  (window.RECIPES || []).forEach(function (r) { titleOf[r.id] = norm(r.t); });
+  var mainCount = {}, titleOf = {}, dishByTitle = {};
+  (window.RECIPES || []).forEach(function (r) { titleOf[r.id] = norm(r.t); dishByTitle[norm(r.t)] = r.id; });
   (window.RECIPES || []).forEach(function (r) { var k = r.ingTags[0]; if (k) mainCount[k] = (mainCount[k] || 0) + 1; });
   var EVERYDAY = { 'بيتي': 1, 'شعبي': 1, 'غدا': 1, 'فطار': 1, 'عشاء': 1, 'سريع': 1, 'رخيص': 1, 'بيت': 1 };
   var OCCASION = { 'تراثي': 1, 'عيد': 1, 'رمضان': 1, 'عزومة': 1, 'مونة': 1, 'فاخر': 1 };
@@ -117,21 +118,33 @@
   }
 
   var NEG = { 'من': 1, 'غير': 1, 'بدون': 1, 'بلا': 1, 'ماعدا': 1, 'مش': 1 };
+  /* ألفاظ عامة: مش مكوّن، ومش «مش عارفين» برضه */
+  var GENERIC = { 'صوص': 1, 'الصوص': 1, 'صوصات': 1, 'حاجه': 1, 'حاجة': 1, 'اي': 1, 'أي': 1, 'كده': 1 };
   var SKIP = { 'جم': 1, 'جرام': 1, 'كيلو': 1, 'كوب': 1, 'كوبايه': 1, 'ملعقة': 1, 'ملعقه': 1, 'معلقه': 1, 'نص': 1, 'ربع': 1, 'شوية': 1, 'شويه': 1, 'عندي': 1, 'عندى': 1, 'معايا': 1, 'فيه': 1, 'في': 1, 'و': 1, 'او': 1, 'أو': 1, 'حبه': 1, 'حبة': 1, 'كيس': 1, 'علبة': 1, 'علبه': 1, 'لتر': 1, };
+
+  function dishLookup(text) {
+    var t = norm(text).replace(/^(عندي|عندى|معايا|عايز|عايزه|عايزة|عاوز|عاوزه|انا|أنا)\s+/, '')
+      .replace(/[.،!?؟]+$/, '').trim();
+    return dishByTitle[t] || null;
+  }
 
   function parse(text) {
     var raw = String(text || '').split(/[\s،,+؛;\/\.\:\-]+/);
-    var out = { tags: [], without: [], unknown: [] }, neg = false, i, w, tag;
+    var out = { tags: [], without: [], unknown: [], dish: null }, neg = false, i, w, tag;
+    /* اللي كتبته اسم طبق عندنا؟ نروح للطبق نفسه، مش «مش عارفين» */
+    out.dish = dishLookup(text);
     var words = [];
     for (i = 0; i < raw.length; i++) { w = norm(raw[i]); if (w) words.push(w); }
     for (i = 0; i < words.length; i++) {
       w = words[i];
       if (/^[0-9٠-٩]+$/.test(w) || SKIP[w]) continue;
       if (SENTENCE_WORDS[w] || SENTENCE_WORDS[w.replace(/^و/, '')]) continue;   /* كلام عن المزاج أو الوقت، مش مكوّن */
+      if (GENERIC[w] || GENERIC[w.replace(/^و/, '')]) continue;   /* لفظ عام: مش مكوّن */
       if (NEG[w]) { neg = true; continue; }
       tag = null;
       if (i + 1 < words.length && !SKIP[words[i + 1]]) tag = matchWord(w + ' ' + words[i + 1]);
       if (!tag) tag = matchWord(w);
+      if (!tag && (dishByTitle[w] || dishByTitle[w.replace(/^و/, '')])) { out.dish = dishByTitle[w] || dishByTitle[w.replace(/^و/, '')]; continue; }
       if (tag) {
         var list = neg ? out.without : out.tags;
         if (list.indexOf(tag) < 0) list.push(tag);
@@ -449,8 +462,12 @@
     var near = nearest(st, ranked), bits = [], head = 'مفيش طبق مطابق للحاجات دي', why = '';
     /* كتبت كلام ومفيش ولا كلمة عرفناها: نقولها صريحة، ومنعرضش طبق مش من حاجاتها */
     if (!st.tags.length) {
-      return '<div class="enk-empty"><h3>مش عارفين حاجة من اللي كتبتيه</h3>' +
-        '<p>الكلمات دي مش في القاموس اللي عندنا، فمش عارفين ندوّر بيها. جرّبي كلمة أبسط زي مكرونة، بيض، أو فراخ.</p>' +
+      /* فرق بين «كلام مش معروف» و«كلام عام من غير مكوّن»: الاتنين مالهمش طبق، بس السبب مختلف */
+      var hasUnk = st.unknown && st.unknown.length;
+      return '<div class="enk-empty"><h3>' + (hasUnk ? 'مش عارفين حاجة من اللي كتبتيه' : 'مفيش مكوّن في اللي كتبتيه') + '</h3>' +
+        '<p>' + (hasUnk
+          ? 'الكلمات دي مش في القاموس اللي عندنا، فمش عارفين ندوّر بيها. جرّبي كلمة أبسط زي مكرونة، بيض، أو فراخ.'
+          : 'اكتبي المكوّنات اللي عندك في البيت، زي مكرونة وبيض وطماطم.') + '</p>' +
         '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
     }
     var otherKitchen = '';
@@ -482,6 +499,12 @@
       u.ings.forEach(function (o) { bits.push('ولو زوّدتي <b>' + esc(label(o.tag)) + '</b> يبقى عندك <b>' + o.n + '</b> طبق'); });
       if (u.timeGain) bits.push('ولو الوقت بقى <b>ساعة</b> يفتحلك <b>' + u.timeGain + '</b> طبق كمان');
       if (!bits.length) bits.push('جرّبي تشيلي شرط من الشروط، أو تكتبي مكوّن تاني');
+    }
+    /* لو مفيش اقتراحات فعلية، منعرضش عنوان بيوعد بقايمة فاضية */
+    if (!bits.length) {
+      return '<div class="enk-empty"><h3>مفيش ترشيح مناسب للاختيارات دي</h3>' +
+        '<p>الاختيارات اللي مع بعضها مش لاقيين ليها طبق. جرّبي تشيلي واحدة منهم، أو اكتبي مكوّن تاني.</p>' +
+        '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
     }
     return '<div class="enk-empty"><h3>' + esc(head) + '</h3>' +
       (why ? '<p>' + esc(why) + '</p>' : '<p>بس قريبين. أقرب حاجة محتاجة تعديل صغير:</p>') +
@@ -534,8 +557,14 @@
     }
     /* صندوق فاضي = أقرب حاجة عامة. لكن كلام من غير ولا مكوّن معروف = مفيش، بصراحة */
     if (String(state.text || '').trim() && !state.tags.length) ok = [];
+    var dishHit = null;
+    if (state.dish) { for (i = 0; i < ranked.length; i++) if (ranked[i].r.id === state.dish) { dishHit = ranked[i]; break; } }
     var html;
-    if (!ok.length) {
+    if (dishHit) {
+      html = heroCard(dishHit, state, true, 'كتبتي اسم طبق عندنا، فده هو.');
+      if (countEl) countEl.textContent = '';
+      if (tipEl) tipEl.textContent = '';
+    } else if (!ok.length) {
       html = emptyHtml(state, ranked);
       if (countEl) countEl.textContent = '';
     } else {
@@ -625,7 +654,7 @@
   function commit(text, rerender) {
     state.text = text;
     var p = parse(text), inf = infer(text);
-    state.tags = p.tags; state.without = p.without; state.unknown = p.unknown;
+    state.tags = p.tags; state.without = p.without; state.unknown = p.unknown; state.dish = p.dish;
     state.time = inf.time; state.mood = inf.mood; state.budget = inf.budget;
     state.skip = [];
     drawChips();
