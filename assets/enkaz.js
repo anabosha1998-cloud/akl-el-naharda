@@ -334,21 +334,17 @@
   function viable(x, st, gap, allowSide, relaxHead, relaxCuisine) {
     var T = byId(TIMES, st.time);
     gap = gap || 1;
-    /* الطبق لازم يكون اسمه فيه حاجة من اللي عندها (أو، لمكوّن واحد، يبدأ بيه) */
-    if (st.tags.length && !relaxHead) {
-      var named = false, q;
-      for (q = 0; q < st.tags.length; q++) {
-        if (titleOf[x.r.id].indexOf(norm(label(st.tags[q]))) > -1) { named = true; break; }
-      }
-      if (!named && st.tags.length === 1 && x.r.ingTags[0] === st.tags[0]) named = true;
-      if (!named) return false;
-    }
-    if (!allowSide && st.mood !== 'light' && (isSide(x.r) || x.r.cname === SNACK)) return false;
+    /* المطابقة على مكوّنات الوصفة نفسها (ingTags) مش على الاسم: الطبق اللي مكوّناته فيها
+       اللي كتبته ده مطابق حقيقي، مش تخمين. والمكوّن بيتعرض زي ما هو، مفيش تبديل. */
     if (st.tags.length) {
-      if (x.haveMain === 0) return false;                        /* لازم يستخدم هوية الطبق */
+      var uses = false, q;
+      for (q = 0; q < st.tags.length; q++) if (x.r.ingTags.indexOf(st.tags[q]) > -1) { uses = true; break; }
+      if (!uses) return false;
+      if (x.have.length === 0) return false;                      /* لازم يعدّي في «عندك X من Y» */
       if (st.tags.length >= 2 && x.have.length < 2) return false; /* وعندها اتنين، يستخدم اتنين */
       if (x.missingMain.length > gap) return false;
     }
+    if (!allowSide && st.mood !== 'light' && (isSide(x.r) || x.r.cname === SNACK)) return false;
     if (!relaxCuisine && st.cuisine && st.cuisine !== 'any' && !inCuisine(x.r, st.cuisine)) return false;
     if (x.bad.length) return false;
     if (T.max < 9999 && x.r.time > T.max) return false;
@@ -559,7 +555,8 @@
       var nearTxt = (n - ready) === 1 ? 'طبق واحد ناقصه ' + one : (n - ready) === 2 ? 'طبقين ناقصهم ' + one : (n - ready) + ' أطباق ناقصة ' + one;
       var allTxt = n === 1 ? 'طبق واحد ناقصه ' + one : n === 2 ? 'طبقين ناقصهم ' + one : n + ' أطباق ناقصة ' + one;
       /* صندوق فاضي: سطر العدّاد مالوش معنى، فبنخفيه */
-      if (countEl) countEl.textContent = String(state.text || '').trim() ? (ready ? readyTxt + (n - ready ? '، و' + nearTxt : '') : allTxt + ' بس') : '';
+      /* لو الطبق جه من مرور «الأطباق الجانبية» فالعدّاد الصارم بيبقى صفر، ومنكتبش «٠ أطباق» وطبق قدامها */
+      if (countEl) countEl.textContent = (!String(state.text || '').trim() || !n) ? '' : (ready ? readyTxt + (n - ready ? '، و' + nearTxt : '') : allTxt + ' بس');
       html = heroCard(hero, state, true, [headNote, cuisineNote].filter(Boolean).join(' ')) +
         (alts.length ? '<h3 class="enk-alts-h">ولو مش عاجبك</h3><div class="enk-alts">' + alts.map(function (x) { return altCard(x, state); }).join('') + '</div>' : '');
     }
