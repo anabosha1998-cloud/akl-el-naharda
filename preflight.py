@@ -108,6 +108,25 @@ if search.is_file():
         only_data = [i for i in want if i not in ids][:3]
         fails.append("search/index.html has %d recipe cards but data.js has %d (stale: %s / missing: %s) - run node prerender_search.js"
                      % (len(ids), len(want), only_page, only_data))
+# مطبخ الإنقاذ: حالة «مفيش» لازم تبقى رسالة واحدة صريحة. العنوان اللي بيوعد بقايمة
+# («أقرب حاجة محتاجة تعديل صغير») كان بيطلع من غير كارت ولا لينك، فممنوع يرجع.
+enkaz = (ROOT / "assets" / "enkaz.js").read_text(encoding="utf-8")
+PROMISE = "أقرب حاجة محتاجة تعديل صغير"
+if PROMISE in enkaz:
+    fails.append("assets/enkaz.js: بانل «مفيش» بيرجع عنوان بيوعد بقايمة («%s») - الحالة لازم تبقى رسالة واحدة صريحة" % PROMISE)
+if "مفيش ترشيح مناسب للاختيارات دي" not in enkaz:
+    fails.append("assets/enkaz.js: رسالة «مفيش ترشيح مناسب للاختيارات دي» مش موجودة")
+_m = re.search(r"function emptyHtml\(st, ranked\) \{.*?\n  \}\n", enkaz, re.S)
+if not _m:
+    fails.append("assets/enkaz.js: مش لاقي دالة emptyHtml")
+else:
+    _body = _m.group(0)
+    if "<ul>" in _body:
+        fails.append("assets/enkaz.js: emptyHtml بيرجّع <ul> - بانل «مفيش» مش مكان قايمة")
+    for _ret in re.findall(r"return '[^']*enk-empty[^']*'", _body):
+        if "<h3>" not in _ret:
+            fails.append("assets/enkaz.js: بانل enk-empty من غير عنوان <h3>")
+
 print("checked %d page(s), %d menu section(s)" % (len(pages), len(slugs)))
 for f in fails[:40]:
     print("FAIL:", f)
