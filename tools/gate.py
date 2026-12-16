@@ -1276,6 +1276,34 @@ def prove_numeric_gaps():
     return ok
 
 
+def privacycheck():
+    """سياسة الخصوصية لازم تقول اللي الكود بيعمله فعلًا: تخزين محلي في المتصفح، والكلام في اللينك.
+
+    مطبخ الإنقاذ (assets/enkaz.js) بيحفظ النص في localStorage وبيحطه في الـURL كـp=، والزائر
+    لما يدوس «شاركي» بيشارك اللينك اللي فيه كلامه. صفحة سياسة الخصوصية لازم تذكر الاتنين،
+    وإلا تبقى ناقصة على موقع عليه إعلانات. الفحص بيقرا الكود والصفحة، مش نية حد.
+    """
+    js = ROOT / "assets" / "enkaz.js"
+    page = ROOT / "privacy" / "index.html"
+    if not js.is_file() or not page.is_file():
+        fails.append("privacy: assets/enkaz.js or privacy/index.html is missing")
+        return
+    code = js.read_text(encoding="utf-8")
+    vis = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ",
+                  re.sub(r"<(script|style).*?</\1>", "", page.read_text(encoding="utf-8"), flags=re.S)))
+    needs = []
+    if "localStorage" in code:
+        needs.append(("localStorage" in vis,
+                      "the rescue-kitchen text is stored in the visitor's browser (localStorage)"))
+    if re.search(r"q\.push\('p='", code) or "history.replaceState" in code:
+        needs.append(("لينك" in vis and re.search(r"اسمه\s*p\b|\bp=", vis) is not None,
+                      "the text goes into the page URL as p= and into the link the reader shares"))
+    missing = [why for ok, why in needs if not ok]
+    print("privacy: %d disclosure(s) required by the code, %d missing" % (len(needs), len(missing)))
+    for why in missing:
+        fails.append("privacy: the page does not say that " + why)
+
+
 def ledgerrecordcheck():
     """الليدجر المتعقَّب (audit/withdrawn.json) لازم يطابق قايمة الـwithdrawn في gate-record.json.
 
@@ -1566,6 +1594,7 @@ if __name__ == "__main__":
         metacheck()
         ledgerrecordcheck()
         numericgapcheck()
+        privacycheck()
         assetstampcheck()
         ingshaperowscheck()
         numericgapfilecheck()
