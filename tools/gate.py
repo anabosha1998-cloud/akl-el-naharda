@@ -1264,6 +1264,24 @@ def sitemaplastmodcheck():
         print("sitemap lastmod: every url's date matches its page's own history")
 
 
+def sourceseepcheck():
+    """A reader never sees our sourcing: no note about the source in the published text.
+
+    The recipe pages carry the reader's recipe, not the audit trail. A phrase like «زي نسبة المرجع»
+    or «(ده وقت المرجع)» is an internal note that leaked into the page, and it is exactly the class
+    of leak that reached reader text before. The check reads the visible html only, so a comment in
+    the markup or the JSON-LD is not what it is looking for.
+    """
+    PAT = re.compile(r"(المرجع|المصدر|بحسب المرجع|بحسب المصدر|حسب المرجع|حسب المصدر|نسبة المرجع|"
+                     r"وقت المرجع|مقادير المرجع|المصدر بيقول|المرجع بيقول)")
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        vis = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.S)
+        vis = re.sub(r"<[^>]+>", " ", vis)
+        for m in PAT.finditer(vis):
+            fails.append("%s: a note about the source is in the reader's text: «%s»"
+                         % (page.parent.name, m.group(0)))
+
+
 def numericgapfilecheck():
     """A number the source does not give is declared, not invented.
 
@@ -1632,6 +1650,7 @@ if __name__ == "__main__":
         assetstampcheck()
         ingshaperowscheck()
         numericgapfilecheck()
+        sourceseepcheck()
         sitemaplastmodcheck()
         yieldcheck()
         hubcheck()
