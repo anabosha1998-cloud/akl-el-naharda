@@ -50,6 +50,7 @@
 
   /* ---------- المفضلة ---------- */
   var FAV_KEY = 'nakel_favs';
+  var favRefresh = null;   /* صفحة المفضلة بتسجّل نفسها هنا، فالكارت بيتشال أول ما القلب يتشال */
   function favs() { return LS.get(FAV_KEY, []); }
   function isFav(id) { return favs().indexOf(id) > -1; }
   function toggleFav(id) {
@@ -57,6 +58,7 @@
     if (i > -1) f.splice(i, 1); else f.push(id);
     LS.set(FAV_KEY, f);
     paintFavs();
+    if (favRefresh) favRefresh();
     toast(i > -1 ? 'اتشالت من المفضلة' : 'اتحفظت في المفضلة');
   }
   function paintFavs() {
@@ -65,6 +67,7 @@
       b.classList.toggle('on', on);
       if (b.tagName === 'BUTTON' && !b.hasAttribute('data-shoplist')) {
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (b.classList.contains('fav-btn')) b.setAttribute('aria-label', on ? 'شيلها من المفضلة' : 'أضيفي للمفضلة');
         if (b.classList.contains('btn')) b.textContent = on ? '❤️ في المفضلة' : '♡ المفضلة';
       }
     });
@@ -458,6 +461,13 @@
   function initFavs() {
     var list = document.getElementById('favList');
     if (!list) return;
+    favRefresh = renderFavList;   /* أي قلب بيتشال بيحدّث الصفحة على طول */
+    renderFavList();
+  }
+
+  function renderFavList() {
+    var list = document.getElementById('favList');
+    if (!list) return;
     var ids = favs();
     var empty = document.getElementById('favEmpty');
     list.innerHTML = '';
@@ -481,13 +491,19 @@
     });
     empty.hidden = ids.length > 0;
     paintFavs();
-    // إعادة الرسم بعد الحذف
-    document.addEventListener('click', function (e) {
-      if (e.target.closest('[data-fav]')) setTimeout(initFavs, 60);
-    });
   }
 
   /* ---------- جدول الأسبوع ---------- */
+  /* دور الطبق في الوجبة: الغدا والعشا محتاجين طبق أساسي، مش مقبلات ولا سناكس ولا مشروب ولا شوربة ولا حلو.
+     الوصفات مفيهاش حقل للدور، فبنقراه من الوسوم اللي الكتالوج نفسه بيستخدمها. */
+  var SIDE_TAGS = { 'مقبلات': 1, 'سناكس': 1, 'شوربة': 1, 'مشروبات': 1, 'مشروب': 1, 'عصير': 1,
+                    'حلويات': 1, 'حلو': 1, 'كيك': 1, 'بسكويت': 1, 'تارت': 1, 'كاسات': 1 };
+  function isMainCourse(r) {
+    var t = (r && r.tags) || [];
+    for (var i = 0; i < t.length; i++) if (SIDE_TAGS[t[i]]) return false;
+    return true;
+  }
+
   function initPlanner() {
     var table = document.querySelector('.plan-table');
     if (!table) return;
@@ -521,8 +537,11 @@
         return;
       }
       var all = window.RECIPES || [];
-      function pool(tag) {
-        return all.filter(function (r) { return (r.tags || []).indexOf(tag) > -1; }).map(function (r) { return r.t; });
+      /* الغدا والعشا: طبق أساسي بس. الفطار بيسيب الحلو (بان كيك، وافل) لأنه فطار عادي. */
+      function pool(tag, mainOnly) {
+        return all.filter(function (r) {
+          return (!mainOnly || isMainCourse(r)) && (r.tags || []).indexOf(tag) > -1;
+        }).map(function (r) { return r.t; });
       }
       function shuffled(list) {
         var a = list.slice();
@@ -532,7 +551,7 @@
         return a;
       }
       // order only decides which dish wins a tie: the assignment is still a maximum matching
-      var pools = { 'فطار': shuffled(pool('فطار')), 'غدا': shuffled(pool('غدا')), 'عشا': shuffled(pool('عشاء').concat(pool('عشا'))) };
+      var pools = { 'فطار': shuffled(pool('فطار')), 'غدا': shuffled(pool('غدا', true)), 'عشا': shuffled(pool('عشاء', true).concat(pool('عشا', true))) };
       var used = {};
       inputs.forEach(function (inp) { if (inp.value.trim()) used[inp.value.trim()] = 1; });
       var slots = empty.map(function (inp) { return { meal: inp.getAttribute('data-meal') }; });
