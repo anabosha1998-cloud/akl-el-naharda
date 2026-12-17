@@ -900,6 +900,60 @@
    "title": "سوبر ماما - صينية سمك بالطحينة",
    "read_at": "2026-12-17",
    "note": "المرجع بيقول 80 دقيقة في الهيدر، بس خطواته نفسها ساعة راحة + 25 دقيقة فرن = 85؛ الصفحة بتكتب مجموع الخطوات مش رقم الهيدر اللي مايتطابقش معاهم."
+  },
+  {
+   "page": "om-el-kholoul",
+   "field": "internal_temp",
+   "value": "63 درجة مئوية (145 فهرنهايت) بترمومتر مطبخ",
+   "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+   "title": "FDA — Selecting and Serving Fresh and Frozen Seafood Safely",
+   "read_at": "2026-12-18",
+   "note": "FDA: معظم المأكولات البحرية تتطبخ لحرارة داخلية 145°ف = 63°م. القواقع اللي ما اتفتحتش في الطهي تتشال وتترمي."
+  },
+  {
+   "page": "zabadi-baladi",
+   "field": "incubation_temp",
+   "value": "43 درجة مئوية (110 فهرنهايت) ± 3، والمية تفضل على الحرارة دي",
+   "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/295482.pdf",
+   "title": "NCHFP — Fermenting Yogurt at Home (Brian A. Nummer, 2002)",
+   "read_at": "2026-12-18",
+   "note": "NCHFP: الخليط يتساب على 110°ف ± 5 لحد ما يتماسك."
+  },
+  {
+   "page": "zabadi-baladi",
+   "field": "fridge_life",
+   "value": "10 لـ21 يوم على 4 درجات أو أقل",
+   "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/295482.pdf",
+   "title": "NCHFP — Fermenting Yogurt at Home",
+   "read_at": "2026-12-18",
+   "note": "NCHFP: الزبادي بيفضل حوالي 10-21 يوم في التلاجة على 40°ف أو أقل."
+  },
+  {
+   "page": "zabadi-baladi",
+   "field": "milk",
+   "value": "لبن مبستر",
+   "url": "https://web.archive.org/web/20050402155003/http://www.uga.edu/nchfp/publications/nchfp/factsheets/yogurt.html",
+   "title": "NCHFP — Fermenting Yogurt at Home (نسخة مؤرشفة)",
+   "read_at": "2026-12-18",
+   "note": "NCHFP: أي لبن مش تجاري لازم يتعرض للبسترة (165°ف) قبل التحضير."
+  },
+  {
+   "page": "eshta-baladi",
+   "field": "milk",
+   "value": "حليب مبستر بس، واللبن النيء مش أمان في التحضير البيتي",
+   "url": "https://web.archive.org/web/20050402155003/http://www.uga.edu/nchfp/publications/nchfp/factsheets/yogurt.html",
+   "title": "NCHFP — Fermenting Yogurt at Home (نسخة مؤرشفة)",
+   "read_at": "2026-12-18",
+   "note": "NCHFP: البسترة مطلوبة لأي لبن غير تجاري قبل التحضير البيتي."
+  },
+  {
+   "page": "eshta-baladi",
+   "field": "storage",
+   "value": "التلاجة على 4 درجات أو أقل، ومتتسيبش بره أكتر من ساعتين (من غير رقم لأيام)",
+   "url": "https://www.fda.gov/consumers/consumer-updates/refrigerator-thermometers-cold-facts-about-food-safety",
+   "title": "FDA — Refrigerator Thermometers: Cold Facts about Food Safety",
+   "read_at": "2026-12-18",
+   "note": "قاعدة الساعتين و4 درجات أو أقل من FDA؛ الرقم القديم (10 أيام) اتشال لأنه كان من غير مصدر."
   }
  ]
 }
