@@ -9,6 +9,57 @@
     vinegar: 1, sugar: 1, cumin: 1, chili: 1, spice: 1, flour: 1, cornstarch: 1, bakingpowder: 1,
     bakingsoda: 1, garlic: 1, stock: 1, allspice: 1, bayleaf: 1, corianderpowder: 1, paprika: 1,
     turmeric: 1, cinnamon: 1, cardamom: 1, nutmeg: 1, sesame: 1, coriander: 1, parsley: 1 };
+  /* توابل ومنكهات: عمرها ما تختار الطبق لوحدها، ولا تختار طبق حلو من غير طلب حلو صريح */
+  var SEASONING = { salt: 1, sugar: 1, vinegar: 1, cumin: 1, chili: 1, spice: 1, blackpepper: 1,
+    whitepepper: 1, paprika: 1, turmeric: 1, cinnamon: 1, cardamom: 1, nutmeg: 1, bayleaf: 1,
+    corianderpowder: 1, allspice: 1 };
+  /* محتاجة مكوّن أساسي معاها: «مفرومة» لوحدها مش أكلة */
+  var NEEDS_MAIN = { minced: 1, paste: 1 };
+  /* مكوّنات مالحة أساسية: مايخسروش قدام طبق حلو لمجرد إن اسم الحلو فيه الكلمة.
+     الحلو يكسب بس لو الكلمة نفسها حلوة، أو مفيش طبق مالح مطابق. */
+  var SAVOURY = { bread: 1, rice: 1, pasta: 1, beef: 1, lamb: 1, chicken: 1, fish: 1, shrimp: 1,
+    liver: 1, lentils: 1, fava: 1, eggplant: 1, zucchini: 1, potato: 1, okra: 1, spinach: 1,
+    cabbage: 1, cauliflower: 1, onion: 1, tomato: 1, carrot: 1, pepper: 1, leek: 1, mushroom: 1,
+    tuna: 1, minced: 1, turnip: 1, radish: 1, dill: 1, parsley: 1 };
+  var SWEETISH = { cream: 1, sugar: 1, honey: 1, kunafa: 1, qatayef: 1, ghee: 1, nuts: 1,
+    chocolate: 1, jam: 1, semolina: 1, coconut: 1, dates: 1, milk: 1 };
+  /* «الطبق المصري المقصود»: اللي بيكتب مكوّن أساسي لوحده بيقصد الطبق اليومي اللي اسمه عليه،
+     مش الطبق اللي اسمه أنضف مطابقة. الخريطة بتتطبق قبل الترتيب العام، والترتيب العام بيفضل شغال
+     على أي مكوّن مش هنا. كل مدخل ليه سبب مكتوب، ومفيش مدخل بيتزوّد عشان حالة واحدة ساعات.
+     - lentils ← مجدرة: العدس لوحده = مجدرة في البيت المصري، مش عدس بالجزر على طريقة فرنسية.
+     - molokhia ← ملوخية خضراء بالتقلية: الملوخية اليومية، مش الملوخية بالأرانب ولا شلولو.
+     - okra ← بامية بالصلصة واللحمة: البامية المصرية المعتادة، مش ويكة.
+     - fava ← الفول المدمس على طريقة العربيات: الفول لوحده = فول مدمس (الصفحة foul-medammes).
+     - bread ← فتة الباذنجان: العيش لوحده = فتة في البيت المصري، مش سلطة عيش ولا عيش حلو.
+     - yogurt ← الزبادي البلدي: الزبادي لوحده = الزبادي البلدي، مش حلو اسمه فيه زبادي.
+     - turnip ← اللفت المخلل: اللفت لوحده = مخلل لفت (الصفحة left-mekhalel).
+     - liver ← الكبدة المقلية: الكبدة لوحدها = مقلية على الطريقة البيتي.
+     - onion ← لحمة بالبصل صعيدية: البصل لوحده مش شوربة؛ دي أشهر أكلة مصرية اسمها على البصل.
+     - tomato ← طماطم محشي: الطماطم لوحدها = محشي طماطم.
+     - chicken ← صدور مشوية في الطاسة، beef ← لحمة بالبصل: اللحمة والفراخ لوحدهم = طبق بيتي بسيط.
+     - zucchini ← صينية كوسة بالدجاج، pasta ← مكرونة كاتشو، rice ← أرز بالكبدة والقوانص،
+       potato ← بطاطس بالزعتر: النشويات والخضار اليومية.
+     - fish ← سمك موسى مقلي: السمك لوحده = مقلي بالبقسماط.
+     - shrimp ← جمبري بانيه، tuna ← مكرونة التونة، spinach ← سبانخ باللحمة المفرومة، garlic ← الثومية،
+       radish ← فتوش، leek ← مطبق، paste ← مسكوف، coriander ← بطاطا حرة، dill ← تمن باگلة،
+       stock ← شوربة كوسة بالكريمة، flour ← العيش البلدي، mushroom ← ريزوتو،
+       lemon ← عصير الليمون بالنعناع: الليمون لوحده = عصير ليمون بالنعناع، مش فيليه بلطي. pepper ← محشي فلفل، cauliflower ← القرنبيط المقلي،
+       eggs ← بيض بالبسطرمة، cheese ← سمبوسك بالجبنة، eggplant ← سلطة الراهب.
+     دي اللي الترتيب العام كان بيوصلها، ومثبتينها عشان متتحركش من غير قرار. */
+  var PICK = {
+    lentils: 'mujaddara', molokhia: 'molokhia', okra: 'bamia', fava: 'foul-medammes', turnip: 'left-mekhalel',
+    liver: 'kebda-maqlia', onion: 'lahma-basal-saidi', tomato: 'tamatem-mahshi',
+    chicken: 'sodoor-tasa', beef: 'lahma-basal-saidi', zucchini: 'siniyet-kousa-bil-ferakh',
+    pasta: 'cacio-e-pepe', rice: 'roz-bil-kebda', potato: 'batates-zaatar',
+    fish: 'samak-mousa-maqli', shrimp: 'gambari-banieh', tuna: 'pasta-tuna-saria',
+    spinach: 'spanakh-lahma', garlic: 'thoumia', radish: 'fattoush', leek: 'mutabbaq',
+    paste: 'masgouf', coriander: 'batata-harra', dill: 'timman-bagilla',
+    stock: 'shorba-kousa-bil-crema', flour: 'baladi-bread', mushroom: 'risotto',
+    lemon: 'asiir-laymoun-na3na3',
+    pepper: 'mahshi-felfel', cauliflower: 'arnabit-maqli', eggs: 'beid-basturma',
+    cheese: 'sambousek-cheese', eggplant: 'raheb-salad', bread: 'fattet-batenjan', yogurt: 'zabadi-baladi'
+  };
+
   var HEAVY = { beef: 1, lamb: 1, shrimp: 1, duck: 1, pigeon: 1, trotters: 1, crab: 1, quail: 1, goose: 1, rabbit: 1, steak: 1, calamari: 1, herring: 1, heart: 1, kidney: 1, spleen: 1 };
   var EGY = { 'مصري': 1, 'حلو مصري': 1, 'أكلات تراثية': 1 };
   var SWEET = 'حلو مصري', SNACK = 'سناكس';
@@ -23,6 +74,9 @@
   var ALIAS = {
     'دجاج': 'chicken', 'فرخة': 'chicken', 'لحم': 'beef', 'مفروم': 'minced', 'مفرومة': 'minced', 'فلفل': 'pepper',
     'توم': 'garlic', 'تومه': 'garlic', 'تومة': 'garlic', 'الثوم': 'garlic',
+    'بيضه': 'eggs', 'فراخه': 'chicken', 'ملوخيا': 'molokhia', 'كسكسي': 'couscous', 'كسكسى': 'couscous',
+    'كزبره': 'coriander', 'كزبرة': 'coriander', 'طماطماية': 'tomato', 'طماطمايه': 'tomato',
+    'لفت': 'turnip', 'لفته': 'turnip',
     'رز': 'rice', 'معكرونة': 'pasta', 'خبز': 'bread', 'حليب': 'milk', 'جبن': 'cheese', 'قشطة': 'cream',
     'بتنجان': 'eggplant', 'باذنجانه': 'eggplant', 'شطة': 'chili', 'شطه': 'chili', 'فلفل حامي': 'chili',
     'مياه': 'water', 'مية': 'water', 'ميه': 'water', 'مرقة': 'stock', 'شوربة': 'stock', 'مرقه': 'stock',
@@ -53,7 +107,22 @@
      3) طول قايمة المكوّنات: الأقصر أسهل وأشيع.
      والترتيب: الأقل ناقص الأول، وبعدها الأشيع، وبعدها النتيجة. */
   var FEATURED = { koshari: 1, molokhia: 1, bolognese: 1, 'shish-tawook': 1, dolma: 1, 'fatta-lahma': 1 };
-  var mainCount = {}, titleOf = {}, dishByTitle = {};
+  var mainCount = {}, titleOf = {}, dishByTitle = {}, titleWords = {};
+  (window.RECIPES || []).forEach(function (r) {
+    var ws = norm(r.t).split(' '), seen = {};
+    for (var wi = 0; wi < ws.length; wi++) {
+      var w = ws[wi];
+      if (w.length < 3) continue;
+      /* الكلمة بالـ«ال» ومن غيرها: «قريش» لازم تلاقي «الجبنة القريش» */
+      var forms = [w, w.replace(/^ال/, '')];
+      for (var fi = 0; fi < forms.length; fi++) {
+        var fw = forms[fi];
+        if (fw.length < 3 || seen[fw]) continue;
+        seen[fw] = 1;
+        (titleWords[fw] = titleWords[fw] || []).push(r.id);
+      }
+    }
+  });
   (window.RECIPES || []).forEach(function (r) { titleOf[r.id] = norm(r.t); dishByTitle[norm(r.t)] = r.id; });
   (window.RECIPES || []).forEach(function (r) { var k = r.ingTags[0]; if (k) mainCount[k] = (mainCount[k] || 0) + 1; });
   var EVERYDAY = { 'بيتي': 1, 'شعبي': 1, 'غدا': 1, 'فطار': 1, 'عشاء': 1, 'سريع': 1, 'رخيص': 1, 'بيت': 1 };
@@ -88,6 +157,39 @@
   P.forEach(function (p) { p.tags.forEach(function (t) { if (!tagOfKey[norm(p.t)]) tagOfKey[norm(p.t)] = t; if (!tagOfKey[norm(t)]) tagOfKey[norm(t)] = t; }); });
   Object.keys(ALIAS).forEach(function (k) { tagOfKey[norm(k)] = ALIAS[k]; });
   function label(tag) { return labelOf[tag] || tag; }
+
+  /* مسافة تعديل للاقتراح بس: بتعرض احتمالات والزائر بيدوس. مفيش تبديل تلقائي. */
+  function dist(a, b) {
+    var m = a.length, n = b.length, prev = [], cur = [], i, j;
+    if (Math.abs(m - n) > 3) return 99;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (j = 1; j <= n; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      }
+      prev = cur.slice();
+    }
+    return prev[n];
+  }
+
+  function suggestionsFor(w) {
+    var out = [], i, k, d, t;
+    var base = norm(w).replace(/^و/, '');
+    if (base.length < 4) return out;
+    for (i = 0; i < keys.length && out.length < 3; i++) {
+      k = keys[i];
+      if (k.length < 4 || Math.abs(k.length - base.length) > 2) continue;
+      d = dist(base, norm(k));
+      if (d <= 2 && tagOfKey[k]) out.push({ kind: 'tag', tag: tagOfKey[k], text: k });
+    }
+    for (i = 0; i < R.length && out.length < 3; i++) {
+      t = norm(R[i].t);
+      if (Math.abs(t.length - base.length) > 3) continue;
+      if (dist(base, t) <= 2) out.push({ kind: 'dish', id: R[i].id, text: R[i].t });
+    }
+    return out;
+  }
 
   function matchWord(w) {
     if (!w || w.length < 2) return null;
@@ -130,13 +232,14 @@
 
   function parse(text) {
     var raw = String(text || '').split(/[\s،,+؛;\/\.\:\-]+/);
-    var out = { tags: [], without: [], unknown: [], dish: null }, neg = false, i, w, tag;
+    var out = { tags: [], without: [], unknown: [], dish: null, words: [] }, neg = false, i, w, tag;
     /* اللي كتبته اسم طبق عندنا؟ نروح للطبق نفسه، مش «مش عارفين» */
     out.dish = dishLookup(text);
     var words = [];
     for (i = 0; i < raw.length; i++) { w = norm(raw[i]); if (w) words.push(w); }
     for (i = 0; i < words.length; i++) {
       w = words[i];
+      if (w.length >= 3) out.words.push(w);
       if (/^[0-9٠-٩]+$/.test(w) || SKIP[w]) continue;
       if (SENTENCE_WORDS[w] || SENTENCE_WORDS[w.replace(/^و/, '')]) continue;   /* كلام عن المزاج أو الوقت، مش مكوّن */
       if (GENERIC[w] || GENERIC[w.replace(/^و/, '')]) continue;   /* لفظ عام: مش مكوّن */
@@ -145,6 +248,12 @@
       if (i + 1 < words.length && !SKIP[words[i + 1]]) tag = matchWord(w + ' ' + words[i + 1]);
       if (!tag) tag = matchWord(w);
       if (!tag && (dishByTitle[w] || dishByTitle[w.replace(/^و/, '')])) { out.dish = dishByTitle[w] || dishByTitle[w.replace(/^و/, '')]; continue; }
+      /* كلمة من اسم طبق موجود: الاسم أقوى إشارة عندنا */
+      if (!tag) {
+        var bare = w.replace(/^(و|ال)/, '');
+        var hits = titleWords[w] || titleWords[bare] || null;
+        if (hits && hits.length === 1) { out.dish = hits[0]; continue; }
+      }
       if (tag) {
         var list = neg ? out.without : out.tags;
         if (list.indexOf(tag) < 0) list.push(tag);
@@ -298,7 +407,36 @@
     }
     if (EGY[r.cname]) s += 3;
     s += (hash(r.id + dayNo()) % 100) / 40;
-    return { r: r, s: s, ord: ordinariness(r, need), cent: cent, sweet: isSweetDish(r), have: have, haveMain: haveMain, main: main, need: need,
+    var first = (st.tags.length && have.indexOf(st.tags[0]) > -1) ? 1 : 0;   /* بيغطي أول مكوّن كتبته */
+    /* الخريطة بتحكم المكوّن الواحد بس؛ مع أكتر من مكوّن، التغطية هي اللي بتحكم */
+    var pin = (st.tags.length === 1 && PICK[st.tags[0]] === r.id) ? 1 : 0;
+    var egy = (r.cname === 'مصري' || EGY[r.cname]) ? 1 : 0;
+    /* طبق حلو مش بياخد مكان طبق مالح لما اللي مكتوب مكوّن مالح */
+    var sv = 0, sw = 0, sq;
+    for (sq = 0; sq < st.tags.length; sq++) {
+      if (SAVOURY[st.tags[sq]]) sv = 1;
+      if (SWEETISH[st.tags[sq]]) sw = 1;
+    }
+    var sweetBlock = (sv && !sw && isSweetDish(r)) ? 1 : 0;
+    /* اسم الطبق فيه المكوّن؟ «ملوخية خضراء بالتقلية» قبل «شلولو»، و«فول بالزيت الحار» قبل «طعمية» */
+    var named = 0, namedStart = 0, nw = (st.words && st.words.length) ? st.words : null, nk;
+    var ttl = titleOf[r.id], ttlBare = ttl.replace(/^ال/, '');
+    if (nw) {
+      for (nk = 0; nk < nw.length; nk++) {
+        if (ttl.indexOf(nw[nk]) > -1) named = 1;
+        if (ttl.indexOf(nw[nk]) === 0 || ttlBare.indexOf(nw[nk]) === 0) { namedStart = 1; named = 1; }
+        if (namedStart) break;
+      }
+    } else {
+      for (i = 0; i < have.length; i++) {
+        if (titleOf[r.id].indexOf(norm(label(have[i]))) > -1) { named = 1; break; }
+      }
+    }
+    /* القاعدة العامة: لو فيه صفحة اسمها هو المكوّن نفسه («الزبادي البلدي»، «الجبنة القريش»،
+       «القشطة البلدية»)، الصفحة دي بتغلب أي طبق تاني — مهما كان التاني مغطّي أكتر.
+       بتتطبق على المكوّن الواحد بس: مع أكتر من مكوّن، التغطية هي اللي بتحكم. */
+    var selfNamed = (namedStart && st.tags.length === 1 && mainSet[st.tags[0]]) ? 1 : 0;
+    return { r: r, s: s, first: first, named: named, namedStart: namedStart, selfNamed: selfNamed, pin: pin, egy: egy, sweetBlock: sweetBlock, ord: ordinariness(r, need), cent: cent, sweet: isSweetDish(r), have: have, haveMain: haveMain, main: main, need: need,
              missingMain: missingMain, missingSup: missingSup, missing: missingMain.concat(missingSup), bad: bad };
   }
 
@@ -314,8 +452,16 @@
       out.push(evaluate(R[i], st));
     }
     out.sort(function (a, b) {
-      return b.have.length - a.have.length                     /* يستخدم أكتر من اللي كتبته */
+      return a.sweetBlock - b.sweetBlock                       /* حلو مايغلبش مكوّن مالح */
+        || b.pin - a.pin                                     /* الطبق المصري المقصود للمكوّن ده */
+        || b.selfNamed - a.selfNamed                         /* صفحة اسمها هو المكوّن نفسه بتغلب أي طبق */
+        || b.have.length - a.have.length                       /* يستخدم أكتر من اللي كتبته */
+        || b.namedStart - a.namedStart                         /* واسمه بيبدأ بالمكوّن، فهو هو */
+        || b.named - a.named                                   /* واسمه على المكوّن، مش بس مستخدمه */
+        || b.haveMain - a.haveMain                             /* والمكوّن أساسي في الطبق مش حشو */
         || a.missingMain.length - b.missingMain.length
+        || b.egy - a.egy                                       /* وبعد كده المصري قبل أي مطبخ تاني */
+        || b.first - a.first                                   /* تعادل: اللي بيغطي أول مكوّن كتبته يتقدّم */
         || (st.mood === 'sweet' ? 0 : a.sweet - b.sweet)      /* حلو مش بيجاوب على مكوّن مش حلو */
         || a.cent - b.cent                                     /* مكوّنها هو أساس الطبق، مش حاجة جانبية */
         || a.missing.length - b.missing.length
@@ -326,6 +472,13 @@
     return out;
   }
 
+  /* الشوربة مش إجابة على «عندي بصلة»، لكن لو هي طلبت شوربة أو مرقة تبقى هي الإجابة */
+  function isSoupDish(r) {
+    if (!r) return false;
+    for (var j = 0; j < (r.tags || []).length; j++) if (r.tags[j] === 'شوربة') return true;
+    return norm(r.t).indexOf('شوربه') === 0;
+  }
+
   function isSide(r) {
     if (SIDE_IDS[r.id]) return true;
     for (var j = 0; j < r.tags.length; j++) if (SIDE_TAGS[r.tags[j]]) return true;
@@ -334,21 +487,26 @@
   function viable(x, st, gap, allowSide, relaxHead, relaxCuisine) {
     var T = byId(TIMES, st.time);
     gap = gap || 1;
-    /* الطبق لازم يكون اسمه فيه حاجة من اللي عندها (أو، لمكوّن واحد، يبدأ بيه) */
-    if (st.tags.length && !relaxHead) {
-      var named = false, q;
-      for (q = 0; q < st.tags.length; q++) {
-        if (titleOf[x.r.id].indexOf(norm(label(st.tags[q]))) > -1) { named = true; break; }
-      }
-      if (!named && st.tags.length === 1 && x.r.ingTags[0] === st.tags[0]) named = true;
-      if (!named) return false;
-    }
-    if (!allowSide && st.mood !== 'light' && (isSide(x.r) || x.r.cname === SNACK)) return false;
+    /* المطابقة على مكوّنات الوصفة نفسها (ingTags) مش على الاسم: الطبق اللي مكوّناته فيها
+       اللي كتبته ده مطابق حقيقي، مش تخمين. والمكوّن بيتعرض زي ما هو، مفيش تبديل. */
     if (st.tags.length) {
-      if (x.haveMain === 0) return false;                        /* لازم يستخدم هوية الطبق */
+      var uses = false, q;
+      for (q = 0; q < st.tags.length; q++) if (x.r.ingTags.indexOf(st.tags[q]) > -1) { uses = true; break; }
+      if (!uses) return false;
+      if (x.have.length === 0) {
+        /* مكوّن واحد والكلمة في اسم الطبق: الطبق ده إجابة، حتى لو المكوّن مسجّل بشكل تاني في الوصفة */
+        var nm = false, nq;
+        if (st.tags.length === 1) {
+          var wl = (st.words && st.words.length) ? st.words : [];
+          for (nq = 0; nq < wl.length; nq++) if (titleOf[x.r.id].indexOf(wl[nq]) > -1) nm = true;
+        }
+        if (!nm) return false;
+      }
       if (st.tags.length >= 2 && x.have.length < 2) return false; /* وعندها اتنين، يستخدم اتنين */
       if (x.missingMain.length > gap) return false;
     }
+    if (!allowSide && st.mood !== 'light' && (isSide(x.r) || x.r.cname === SNACK)) return false;
+    if (!allowSide && !st.wantsSoup && isSoupDish(x.r)) return false;
     if (!relaxCuisine && st.cuisine && st.cuisine !== 'any' && !inCuisine(x.r, st.cuisine)) return false;
     if (x.bad.length) return false;
     if (T.max < 9999 && x.r.time > T.max) return false;
@@ -487,6 +645,26 @@
 
   function render() {
     if (!out) return;
+    /* توابل ومنكهات لوحدها مش أكلة: «سكر» مش قرع العسل، و«ملح» مش ترمس مملح */
+    if (state.tags.length && state.mood !== 'sweet') {
+      var q, onlySeas = true, needsMain = true;
+      for (q = 0; q < state.tags.length; q++) {
+        if (!SEASONING[state.tags[q]]) onlySeas = false;
+        if (!(SEASONING[state.tags[q]] || NEEDS_MAIN[state.tags[q]])) needsMain = false;
+      }
+      if (onlySeas || needsMain) {
+        var words = state.tags.map(function (t) { return '«' + label(t) + '»'; }).join(' + ');
+        out.innerHTML = '<div class="enk-empty"><h3>' + (onlySeas ? 'دي توابل مش مكوّن أساسي' : 'محتاجين المكوّن الأساسي') + '</h3>' +
+          '<p>' + esc(words) + (onlySeas
+            ? ' بتتعرّف، بس التوابل لوحدها مش بتحدد الأكلة. اكتبي المكوّن الأساسي اللي عندك: فراخ، مكرونة، بطاطس، أو سمك.'
+            : ' مش كفاية لوحدها. اكتبي «لحمة مفرومة» أو «فراخ مفرومة» ونقولك تعملي إيه.') + '</p>' +
+          '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
+        out.classList.remove('swapping');
+        if (countEl) countEl.textContent = '';
+        if (tipEl) tipEl.textContent = '';
+        return;
+      }
+    }
     var ranked = rank(state), ok = [], i, gap = 1, headNote = '', cuisineNote = '';
     /* خانة فاضية: أول حاجة الزائر بيشوفها لازم تبقى طبق يومي من «أطباق بنحبها» اللي الموقع نفسه حاططها،
        مش حلوى مناسبة. الحلو بيبان بس لو هي طلبته. */
@@ -500,10 +678,43 @@
       ranked = feat.concat(rest);
     }
     var maxGap = state.tags.length <= 2 ? 6 : 5;
+    /* الخريطة بتتطبق على المكوّن الواحد بس: لو كتبت أكتر من مكوّن، التغطية هي اللي بتحكم */
+    var pinned = false;
+    if (state.tags.length === 1 && PICK[state.tags[0]]) {
+      var pinId = PICK[state.tags[0]], pg;
+      for (i = 0; i < ranked.length; i++) {
+        if (ranked[i].r.id !== pinId) continue;
+        for (pg = 1; pg <= maxGap; pg++) {
+          /* الخريطة بتحسم حتى لو الطبق جانبي بطبيعته (فتوش، لفت مخلل) */
+          if (viable(ranked[i], state, pg) || viable(ranked[i], state, pg, true)) {
+            ok = [ranked[i]]; gap = pg; pinned = true; break;
+          }
+        }
+        break;
+      }
+    }
+    /* مكوّن واحد: لو فيه طبق اسمه على المكوّن أو المكوّن أساسي فيه، هو الأول — حتى لو محتاج
+       مكوّن زيادة، لأن ده الطبق اللي حد يقصده مش طبق بيستخدمه كحشو. */
+    if (state.tags.length === 1 && !ok.length) {
+      var bestNamed = null, bnGap = 0, pg2, pass;
+      /* الأول: طبق اسمه على المكوّن. بعده: طبق المكوّن أساسي فيه. */
+      for (pass = 0; pass < 4 && !bestNamed; pass++) {
+        for (i = 0; i < ranked.length; i++) {
+          if (ranked[i].sweetBlock) continue;   /* حلو ماياخدش أولوية على مكوّن مالح */
+          if (pass === 0 ? !ranked[i].selfNamed : pass === 1 ? !ranked[i].namedStart : pass === 2 ? !ranked[i].named : !ranked[i].haveMain) continue;
+          /* الأطباق الجانبية مش بتاخد الأولوية هنا: الخريطة هي اللي بتحسمها */
+          for (pg2 = 1; pg2 <= maxGap; pg2++) {
+            if (viable(ranked[i], state, pg2)) { bestNamed = ranked[i]; bnGap = pg2; break; }
+          }
+          if (bestNamed) break;
+        }
+      }
+      if (bestNamed) { ok = [bestNamed]; gap = bnGap; pinned = true; }
+    }
     /* المطبخ اللي اختارته مش بنغيّره من ورا ضهرها: لو مفيش فيه حاجة، بنقولها في اللوحة */
     var cPasses = 1;
     find:
-    for (var cp = 0; cp < cPasses; cp++) {
+    for (var cp = 0; cp < cPasses && !ok.length; cp++) {
       var relaxC = cp === 1;
       for (var hp = 0; hp < 1; hp++) {
         var relax = hp === 1;
@@ -532,9 +743,22 @@
     if (String(state.text || '').trim() && !state.tags.length) ok = [];
     var dishHit = null;
     if (state.dish) { for (i = 0; i < ranked.length; i++) if (ranked[i].r.id === state.dish) { dishHit = ranked[i]; break; } }
+    /* مكوّن مش أساسي في الطبق ومش في اسمه: ميحسمش لوحده، بنعرض اختيارات بتأكيد بضغطة */
+    var choose = null;
+    if (state.tags.length === 1 && ok.length && !pinned && !ok[0].named && !ok[0].haveMain) choose = ok.slice(0, 3);
     var html;
     if (dishHit) {
       html = heroCard(dishHit, state, true, 'كتبتي اسم طبق عندنا، فده هو.');
+      if (countEl) countEl.textContent = '';
+      if (tipEl) tipEl.textContent = '';
+    } else if (choose) {
+      html = '<div class="enk-empty"><h3>«' + esc(label(state.tags[0])) + '» لوحده مش بيحدد طبق</h3>' +
+        '<p>المكوّن ده موجود في أكتر من طبق بس مش أساسي فيهم. اختاري واحد:</p>' +
+        '<u class="enk-sugrow">' + choose.map(function (x) {
+          return '<button type="button" class="enk-chip sug" data-pickdish="' + esc(x.r.t) + '">' + esc(x.r.t) +
+            ' <i>(' + (x.missing.length ? 'ناقصك ' + x.missing.length : 'كله عندك') + ')</i></button>';
+        }).join('') + '</u>' +
+        '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
       if (countEl) countEl.textContent = '';
       if (tipEl) tipEl.textContent = '';
     } else if (!ok.length) {
@@ -559,7 +783,8 @@
       var nearTxt = (n - ready) === 1 ? 'طبق واحد ناقصه ' + one : (n - ready) === 2 ? 'طبقين ناقصهم ' + one : (n - ready) + ' أطباق ناقصة ' + one;
       var allTxt = n === 1 ? 'طبق واحد ناقصه ' + one : n === 2 ? 'طبقين ناقصهم ' + one : n + ' أطباق ناقصة ' + one;
       /* صندوق فاضي: سطر العدّاد مالوش معنى، فبنخفيه */
-      if (countEl) countEl.textContent = String(state.text || '').trim() ? (ready ? readyTxt + (n - ready ? '، و' + nearTxt : '') : allTxt + ' بس') : '';
+      /* لو الطبق جه من مرور «الأطباق الجانبية» فالعدّاد الصارم بيبقى صفر، ومنكتبش «٠ أطباق» وطبق قدامها */
+      if (countEl) countEl.textContent = (!String(state.text || '').trim() || !n) ? '' : (ready ? readyTxt + (n - ready ? '، و' + nearTxt : '') : allTxt + ' بس');
       html = heroCard(hero, state, true, [headNote, cuisineNote].filter(Boolean).join(' ')) +
         (alts.length ? '<h3 class="enk-alts-h">ولو مش عاجبك</h3><div class="enk-alts">' + alts.map(function (x) { return altCard(x, state); }).join('') + '</div>' : '');
     }
@@ -611,8 +836,19 @@
     chipsBox.hidden = !h;
     if (unkBox) {
       if (state.unknown.length) {
+        var sugHtml = '';
+        state.unknown.forEach(function (w) {
+          var raw = w.replace(/^و/, '');
+          var sug = suggestionsFor(raw);
+          if (!sug.length) return;
+          sugHtml += '<u class="enk-sugrow" data-word="' + esc(raw) + '"><i>يمكن تقصدي:</i>' +
+            sug.map(function (x) {
+              return '<button type="button" class="enk-chip sug" data-sug="' + esc(x.kind + ':' + (x.tag || x.id)) +
+                '" data-word="' + esc(raw) + '">' + esc(x.text) + '</button>';
+            }).join('') + '</u>';
+        });
         unkBox.innerHTML = '<b>مش عارفين:</b> ' + state.unknown.map(function (w) { return '<span>' + esc(w.replace(/^و/, '')) + '</span>'; }).join(' ') +
-          '<em>لو دي حاجة عندك فعلاً، اكتبيها لوحدها أو بكلمة تانية قريبة منها.</em>';
+          (sugHtml || '<em>لو دي حاجة عندك فعلاً، اكتبيها لوحدها أو بكلمة تانية قريبة منها.</em>');
         unkBox.hidden = false;
       } else {
         unkBox.innerHTML = '';
@@ -627,7 +863,8 @@
   function commit(text, rerender) {
     state.text = text;
     var p = parse(text), inf = infer(text);
-    state.tags = p.tags; state.without = p.without; state.unknown = p.unknown; state.dish = p.dish;
+    state.tags = p.tags; state.without = p.without; state.unknown = p.unknown; state.dish = p.dish; state.words = p.words || [];
+    state.wantsSoup = /شورب|شوربه|مرق/.test(String(text || ''));
     state.time = inf.time; state.mood = inf.mood; state.budget = inf.budget;
     state.skip = [];
     drawChips();
@@ -725,6 +962,27 @@
         var re = new RegExp('(^|[\\s،,])' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[\\s،,])', 'g');
         var next = input.value.replace(re, ' ').replace(/\s+/g, ' ').trim();
         input.value = next; commit(next);
+        return;
+      }
+      var pd = e.target.closest('[data-pickdish]');
+      if (pd) {
+        /* التأكيد بضغطة: الطبق اللي اتداس عليه بس */
+        input.value = pd.getAttribute('data-pickdish');
+        commit(input.value);
+        return;
+      }
+      var sg = e.target.closest('[data-sug]');
+      if (sg) {
+        /* التأكيد بضغطة: الرد بيتبني على اللي اتداس عليه بس */
+        var val = sg.getAttribute('data-sug'), raw = sg.getAttribute('data-word') || '';
+        var now = input.value, next2;
+        if (val.indexOf('tag:') === 0) {
+          next2 = now.replace('و' + raw, label(val.slice(4))).replace(raw, label(val.slice(4)));
+        } else {
+          next2 = sg.textContent;
+        }
+        input.value = next2.replace(/\s+/g, ' ').trim();
+        commit(input.value);
         return;
       }
       var add = e.target.closest('[data-add]');
