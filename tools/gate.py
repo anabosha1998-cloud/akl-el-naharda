@@ -1260,8 +1260,13 @@ def sitemaplastmodcheck():
     bad = sl.diffs()
     for loc, want, got in bad:
         fails.append("sitemap lastmod: %s - the page's history says %s, the sitemap says %s" % (loc, want, got))
-    if not bad:
-        print("sitemap lastmod: every url's date matches its page's own history")
+    badp = sl.page_diffs()
+    for path, want, schema, reader in badp:
+        fails.append("page date: %s - its history says %s, the schema says %s, the reader sees %s"
+                     % (path, want, schema, reader))
+    if not bad and not badp:
+        print("sitemap lastmod: every url's date matches its page's own history, and every page's "
+              "dateModified and reader date match it too")
 
 
 def sourceseepcheck():
@@ -1280,6 +1285,28 @@ def sourceseepcheck():
         for m in PAT.finditer(vis):
             fails.append("%s: a note about the source is in the reader's text: «%s»"
                          % (page.parent.name, m.group(0)))
+
+
+def fixerscleancheck():
+    """The tree must already carry what the fixer chain would write, or the next publish drifts.
+
+    tools/publish.py runs the fixers (meal_tags, hubsync, fix_plurals, fix_numerals, ...) before the
+    gate, so a commit made without them leaves the repository different from its own generator, and
+    every later publish re-discovers the same corrections. This runs fix_plurals in its dry-run mode
+    and refuses a push that still has pending rewrites. It reads only; nothing is written.
+    """
+    import subprocess as _sp
+    r = _sp.run([sys.executable, str(ROOT / "tools" / "fix_plurals.py"), "--dry-run"],
+                cwd=str(ROOT), capture_output=True, text=True)
+    out = (r.stdout or "") + (r.stderr or "")
+    m = re.search(r"plurals: (\d+) rewrite", out)
+    n = int(m.group(1)) if m else 0
+    if n:
+        sample = [ln.strip() for ln in out.splitlines() if "->" in ln][:3]
+        fails.append("fixers: %d pending plural rewrite(s) - run python3 tools/fix_plurals.py and commit"
+                     " it (%s)" % (n, " | ".join(sample)))
+    else:
+        print("fixers: no pending plural rewrites")
 
 
 def numericgapfilecheck():
@@ -1650,6 +1677,7 @@ if __name__ == "__main__":
         assetstampcheck()
         ingshaperowscheck()
         numericgapfilecheck()
+        fixerscleancheck()
         sourceseepcheck()
         sitemaplastmodcheck()
         yieldcheck()
