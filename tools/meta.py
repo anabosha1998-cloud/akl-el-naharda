@@ -6,7 +6,7 @@ def fields(vis):
     s=re.search(r'<bdi>([٠-٩0-9]+)</bdi></b><span>أفراد</span>',vis)
     c=re.search(r'<bdi>([٠-٩0-9]+) ج</bdi>',vis)
     u=re.search(r'<ul class="ings">(.*?)</ul>',vis,re.S)
-    n=len(re.findall(r'<li>',u.group(1))) if u else 0
+    n=len(re.findall(r'<li[^>]*>',u.group(1))) if u else 0
     if not(t and s and c and n): return None
     return num(t.group(1)),num(s.group(1)),num(c.group(1)),n
 def fix(p,write=False):

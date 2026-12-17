@@ -47,7 +47,7 @@ def rows(vis):
     u=re.search(r'<ul class="ings">(.*?)</ul>',vis,re.S)
     out=[]
     if not u: return out
-    for li in re.findall(r'<li>.*?</li>',u.group(1),re.S):
+    for li in re.findall(r'<li[^>]*>.*?</li>',u.group(1),re.S):
         q=re.search(r'<bdi>([^<]*)</bdi>',li); n=re.search(r'ing-n">([^<]*)<',li)
         if not n: continue
         qq=q.group(1).strip() if q else ''
@@ -65,7 +65,7 @@ def hits(vis):
     o=re.search(r'<ol class="steps">(.*?)</ol>',vis,re.S)
     if not o: return []
     bad=[]
-    for i,li in enumerate(re.findall(r'<li>.*?</li>',o.group(1),re.S),1):
+    for i,li in enumerate(re.findall(r'<li[^>]*>.*?</li>',o.group(1),re.S),1):
         t=re.sub(r'<[^>]+>',' ',li)
         for m in re.finditer(r'(?:^|\s)[وبلف]?(نص|نصف|ربع|ثلث|[\d٠-٩]+)?\s*(كوبين|كوبان|كوب|أكواب|ملعقة صغيرة|ملاعق صغيرة|ملعقة كبيرة|ملاعق كبيرة|كيلوجرام|كيلو|جرام|جم)(?:\s+من)?\s+(ال)?([\w\u0600-\u06FF]+(?:\s+[\w\u0600-\u06FF]+)?)',t):
             pre,unit,after=m.group(1),m.group(2),m.group(4)

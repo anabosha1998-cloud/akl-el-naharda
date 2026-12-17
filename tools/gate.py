@@ -134,7 +134,7 @@ def preserve_hits(text):
     room temperature long enough for it to be a preservation step rather than a cooking wait.
     """
     out = []
-    for piece in re.split(r"(?<=[.!؟])\s+|\n|<li>|</li>", text):
+    for piece in re.split(r"(?<=[.!؟])\s+|\n|<li[^>]*>|</li>", text):
         t = re.sub(r"<[^>]+>", " ", piece).strip()
         if len(t) < 12:
             continue
@@ -525,7 +525,7 @@ def local():
         u = re.search(r'<ul class="ings">(.*?)</ul>', vis, re.S)
         if not u:
             continue
-        chunks = [c for c in u.group(1).split("<li>") if c.strip()]
+        chunks = [c for c in re.split(r"<li[^>]*>", u.group(1)) if c.strip()]
         # RULE (settled 11 Dec, parent): the stated ingredient count is every row the reader can
         # see, a «حسب الرغبة» row included. Chip, lead, meta, og and JSON-LD all equal this number.
         rows = len(chunks)
@@ -551,7 +551,7 @@ def local():
         u = re.search(r'<ul class="ings">(.*?)</ul>', vis, re.S)
         if not u:
             continue
-        chunks = [c for c in u.group(1).split("<li>") if c.strip()]
+        chunks = [c for c in re.split(r"<li[^>]*>", u.group(1)) if c.strip()]
         rows = len(chunks)
         if len(r.get("ings") or []) != rows:
             fails.append(f"{r.get('id')}: data.js lists {len(r.get('ings') or [])} ingredients, page has {rows} rows")

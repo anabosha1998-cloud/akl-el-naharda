@@ -32,19 +32,31 @@ def load(path):
     return arr, txt[start + end:]
 
 
+def ings_from_html(h):
+    """صفوف المقادير من HTML الصفحة. <li> ممكن يكون عليه attributes، فممنوع "<li>" حرفي."""
+    ings = []
+    for m in re.finditer(r'<li[^>]*><span class="ing-q"><bdi>(.*?)</bdi></span> <span class="ing-n">(.*?)</span>'
+                         r'(?:<em class="ing-sub">(.*?)</em>)?</li>', h, re.S):
+        q, n, sub = m.group(1).strip(), m.group(2).strip(), (m.group(3) or "").strip()
+        ings.append(("%s %s%s" % (q, n, (" " + sub) if sub else "")).strip())
+    return ings
+
+
+def steps_from_html(h):
+    mo = re.search(r'<ol class="steps">(.*?)</ol>', h, re.S)
+    if not mo:
+        return []
+    return [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x)).strip()
+            for x in re.findall(r"<li[^>]*>(.*?)</li>", mo.group(1), re.S)]
+
+
 def page_text(rid):
     p = ROOT / "r" / rid / "index.html"
     if not p.exists():
         return None
     h = p.read_text(encoding="utf-8")
-    ings = []
-    for m in re.finditer(r'<li><span class="ing-q"><bdi>(.*?)</bdi></span> <span class="ing-n">(.*?)</span>'
-                         r'(?:<em class="ing-sub">(.*?)</em>)?</li>', h, re.S):
-        q, n, sub = m.group(1).strip(), m.group(2).strip(), (m.group(3) or "").strip()
-        ings.append(("%s %s%s" % (q, n, (" " + sub) if sub else "")).strip())
-    mo = re.search(r'<ol class="steps">(.*?)</ol>', h, re.S)
-    steps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x)).strip()
-             for x in re.findall(r"<li[^>]*>(.*?)</li>", mo.group(1), re.S)] if mo else []
+    ings = ings_from_html(h)
+    steps = steps_from_html(h)
     mins = re.search(r'<b><bdi>(\d+)</bdi></b><span>دقيقة</span>', h)
     tp = re.search(r'<section class="tip"[^>]*>(.*?)</section>', h, re.S)
     tip = ""

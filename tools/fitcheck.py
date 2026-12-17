@@ -34,7 +34,7 @@ def grams(q,name):
 def rows(vis):
     u=re.search(r'<ul class="ings">(.*?)</ul>',vis,re.S)
     out=[]
-    for li in re.findall(r'<li>.*?</li>',u.group(1),re.S):
+    for li in re.findall(r'<li[^>]*>.*?</li>',u.group(1),re.S):
         q=re.search(r'<bdi>([^<]*)</bdi>',li); n=re.search(r'ing-n">([^<]*)<',li)
         if n: out.append(((q.group(1) if q else '').strip(), n.group(1).strip()))
     return out
