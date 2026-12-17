@@ -18,6 +18,9 @@ CHECK = "--check" in sys.argv
 SM = ROOT / "sitemap.xml"
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
 TOKEN = re.compile(r"\?v=[0-9a-f]{8}")
+# the date fields are written from the history, so they must not count as a content change
+DATE_FIELDS = [(re.compile(r'"dateModified":"\d{4}-\d{2}-\d{2}"'), '"dateModified":""'),
+               (re.compile(r'<p class="rupd">آخر تحديث [^<]*</p>'), '<p class="rupd"></p>')]
 
 
 def git(*a):
@@ -66,7 +69,10 @@ def content_hash(blobs):
             size = int(header[2])
             body = p.stdout.read(size)
             p.stdout.read(1)
-            hashes[blob] = hashlib.sha256(TOKEN.sub("", body.decode("utf-8", "ignore")).encode("utf-8")).hexdigest()
+            txt = TOKEN.sub("", body.decode("utf-8", "ignore"))
+            for rx, rep in DATE_FIELDS:
+                txt = rx.sub(rep, txt)
+            hashes[blob] = hashlib.sha256(txt.encode("utf-8")).hexdigest()
     finally:
         p.stdin.close()
         p.wait()
@@ -119,6 +125,63 @@ def history_available():
     return bool(git("log", "-1", "--format=%h").strip())
 
 
+
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+             "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def ar_date(iso):
+    y, m, d = iso.split("-")
+    return "%d %s %s" % (int(d), AR_MONTHS[int(m) - 1], y)
+
+
+def page_dates():
+    """page path -> the date its own history gives it, for every page in the sitemap."""
+    want = expected()
+    out = {}
+    for loc, date in want.items():
+        if date is None:
+            continue
+        rel = loc[len(BASE):].strip("/")
+        out["index.html" if not rel else rel + "/index.html"] = date
+    return out
+
+
+def write_pages():
+    """One date, three places: the sitemap row, the schema, and the line the reader sees."""
+    n = 0
+    for path, date in page_dates().items():
+        p = ROOT / path
+        if not p.exists():
+            continue
+        t = p.read_text(encoding="utf-8")
+        new = re.sub(r'"dateModified":"\d{4}-\d{2}-\d{2}"', '"dateModified":"%s"' % date, t)
+        new = re.sub(r'(<p class="rupd">آخر تحديث )([^<]*)(</p>)', r'\g<1>%s\g<3>' % ar_date(date), new)
+        if new != t:
+            p.write_text(new, encoding="utf-8")
+            n += 1
+    print("sitemaplastmod: wrote dateModified and the reader's date on %d page(s)" % n)
+    return n
+
+
+def page_diffs():
+    """[(page, date, schema date, reader date)] for every page where the three disagree."""
+    out = []
+    for path, date in page_dates().items():
+        p = ROOT / path
+        if not p.exists():
+            continue
+        t = p.read_text(encoding="utf-8")
+        m = re.search(r'"dateModified":"(\d{4}-\d{2}-\d{2})"', t)
+        r = re.search(r'<p class="rupd">آخر تحديث ([^<]*)</p>', t)
+        if not m or not r:
+            out.append((path, date, m.group(1) if m else "none", r.group(1) if r else "none"))
+            continue
+        if m.group(1) != date or r.group(1) != ar_date(date):
+            out.append((path, date, m.group(1), r.group(1)))
+    return out
+
+
 def main():
     per = history()
     xml = SM.read_text(encoding="utf-8")
@@ -143,12 +206,18 @@ def main():
     new = re.sub(r"<url><loc>([^<]+)</loc>(<lastmod>[^<]*</lastmod>)?</url>", fix, xml)
     print("sitemaplastmod: %d url(s) with a new date, %d dropped for having no history" % (changed, dropped))
     if CHECK:
-        if new != xml:
+        bad_pages = page_diffs()
+        for path, want, got_schema, got_read in bad_pages[:20]:
+            print("  page date: %s - history says %s, schema says %s, reader sees %s" % (path, want, got_schema, got_read))
+        if bad_pages:
+            print("sitemaplastmod: %d page(s) show a different date than their history" % len(bad_pages))
+        if new != xml or bad_pages:
             print("sitemaplastmod: sitemap.xml is not what the page history says - run --write")
             return 1
         print("sitemaplastmod: every lastmod matches the page's own history")
         return 0
     if WRITE:
+        write_pages()
         if new != xml:
             SM.write_text(new, encoding="utf-8")
             print("sitemaplastmod: sitemap.xml written")
