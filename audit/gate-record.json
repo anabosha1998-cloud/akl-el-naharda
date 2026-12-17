@@ -12,6 +12,7 @@
   "arnabit-bil-tahina": true,
   "arnabit-maqli": true,
   "asaleya": true,
+  "aseer-qasab": true,
   "ashura": true,
   "asiir-kharroub": true,
   "asiir-laymoun-na3na3": true,
@@ -88,6 +89,7 @@
   "eish-shaddi": true,
   "eish-shamsi": true,
   "erqsoos": true,
+  "eshta-baladi": true,
   "farkha-mashwiya": true,
   "fasolia-bayda": true,
   "fasolia-beida-lahma": true,
@@ -110,6 +112,7 @@
   "gambari-thoum": true,
   "gambari-toum-zebda": true,
   "gazar-mokhallal": true,
+  "gebna-areesh": true,
   "gebna-kasat-karima": true,
   "gebna-turki-romy": true,
   "golash-krema-tamr": true,
@@ -120,6 +123,7 @@
   "harees": true,
   "hawawshi": true,
   "hegazeya": true,
+  "helba-bil-laban": true,
   "higazia-iskandarani": true,
   "hommos-sham": true,
   "hommos-tahina": true,
@@ -245,6 +249,7 @@
   "nagets-dajaj": true,
   "negresco": true,
   "om-ali": true,
+  "om-el-kholoul": true,
   "omelet-bil-baqdounes": true,
   "orouq-mosuliya": true,
   "pancake": true,
@@ -292,6 +297,7 @@
   "sh3reyya-bel-laban": true,
   "shafoot-yemeni": true,
   "shakshuka": true,
+  "sharkaseya-bil-dagag": true,
   "shatta-masry": true,
   "shawarma-firakh": true,
   "shawarma-lahma-masry": true,
@@ -360,6 +366,7 @@
   "warak-enab": true,
   "warak-enab-kawareh": true,
   "wizza-mashwiya": true,
+  "zabadi-baladi": true,
   "zabadi-farawla": true,
   "zabib-bayti": true,
   "zalabya": true,
@@ -820,6 +827,26 @@
     {
      "key": "زيت نباتي",
      "src": "2 ملعقة كبيرة"
+    }
+   ]
+  },
+  "aseer-qasab": {
+   "rows": [
+    {
+     "key": "قصب سكر",
+     "src": "3 أكواب"
+    },
+    {
+     "key": "ماء",
+     "src": "كوب"
+    },
+    {
+     "key": "سكر",
+     "src": "ملعقتان كبيرتان"
+    },
+    {
+     "key": "ليمون",
+     "src": "نصف حبة"
     }
    ]
   },
@@ -3887,6 +3914,38 @@
     }
    ]
   },
+  "eshta-baladi": {
+   "rows": [
+    {
+     "key": "حليب للتجبين",
+     "src": "3 لتر"
+    },
+    {
+     "key": "خل أبيض",
+     "src": "9 ملاعق كبيرة"
+    },
+    {
+     "key": "حليب للتكثيف",
+     "src": "لتر آخر"
+    },
+    {
+     "key": "نشا",
+     "src": "1 كوب"
+    },
+    {
+     "key": "سكر",
+     "src": "1/2 كوب"
+    },
+    {
+     "key": "ماء ورد",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ماء زهر",
+     "src": "1 ملعقة صغيرة"
+    }
+   ]
+  },
   "farkha-mashwiya": {
    "rows": [
     {
@@ -4951,6 +5010,22 @@
     }
    ]
   },
+  "gebna-areesh": {
+   "rows": [
+    {
+     "key": "لبن",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "خل",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "1 ملعقة صغيرة"
+    }
+   ]
+  },
   "gebna-kasat-karima": {
    "rows": [
     {
@@ -5400,6 +5475,38 @@
     {
      "key": "ليمونة",
      "src": "عصير 1"
+    }
+   ]
+  },
+  "helba-bil-laban": {
+   "rows": [
+    {
+     "key": "حلبة",
+     "src": "1 كوب"
+    },
+    {
+     "key": "لبن",
+     "src": "2 كوب"
+    },
+    {
+     "key": "سمسم",
+     "src": "½ كوب"
+    },
+    {
+     "key": "نشا",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "سمنة",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "مكسرات",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -11023,6 +11130,42 @@
     }
    ]
   },
+  "om-el-kholoul": {
+   "rows": [
+    {
+     "key": "أم الخلول",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "زيت",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "كمون",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "كزبرة جافة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "شطة",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ثوم",
+     "src": "3 فصوص"
+    },
+    {
+     "key": "خل",
+     "src": "2 ملعقة كبيرة"
+    }
+   ]
+  },
   "omelet-bil-baqdounes": {
    "rows": [
     {
@@ -12872,6 +13015,70 @@
     {
      "key": "بقدونس",
      "src": "للتزيين"
+    }
+   ]
+  },
+  "sharkaseya-bil-dagag": {
+   "rows": [
+    {
+     "key": "دجاج",
+     "src": "3 صدور"
+    },
+    {
+     "key": "بصل",
+     "src": "1 حبة"
+    },
+    {
+     "key": "فينو",
+     "src": "2 لبابة"
+    },
+    {
+     "key": "جوز",
+     "src": "¾ كوب"
+    },
+    {
+     "key": "كزبرة حب",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "قرنفل",
+     "src": "6 حبات"
+    },
+    {
+     "key": "قرفة",
+     "src": "2 عود"
+    },
+    {
+     "key": "حبهان",
+     "src": "8 حبات"
+    },
+    {
+     "key": "لاورا",
+     "src": "2 ورقة"
+    },
+    {
+     "key": "كزبرة مطحونة",
+     "src": "1 ملعقة كبيرة"
+    },
+    {
+     "key": "جزر",
+     "src": "1 حبة"
+    },
+    {
+     "key": "ثوم",
+     "src": "8 فصوص"
+    },
+    {
+     "key": "ماء",
+     "src": "1½ لتر"
+    },
+    {
+     "key": "ملح وفلفل",
+     "src": "حسب الرغبة"
+    },
+    {
+     "key": "أرز أبيض",
+     "src": "حسب الرغبة"
     }
    ]
   },
@@ -15899,6 +16106,18 @@
     }
    ]
   },
+  "zabadi-baladi": {
+   "rows": [
+    {
+     "key": "لبن",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "زبادي",
+     "src": "1 علبة صغيرة"
+    }
+   ]
+  },
   "zabadi-farawla": {
    "rows": [
     {
@@ -16084,6 +16303,7 @@
    "serves": 10,
    "basis": "المصدر بيقول الكمية تنتج حوالي 30 إلى 35 أصبع؛ 10 أفراد متحسبين على 3 أصابع للفرد"
   },
+  "aseer-qasab": 3,
   "ashura": {
    "serves": 8,
    "basis": "كوبين قمح (حوالي 400 جم) و2 لتر ميّة في مصدر كايرو 24 (الشيف نجلاء الشرشابي)، والمصدر ما بيقولش عدد الأفراد؛ 8 حصص بمعدل 50 جم قمح للحصة"
@@ -16231,6 +16451,7 @@
    "serves": 6,
    "basis": "المصدر بيقول 6 أفراد"
   },
+  "eshta-baladi": 6,
   "farkha-mashwiya": 4,
   "fasolia-bayda": 4,
   "fasolia-beida-lahma": 5,
@@ -16271,6 +16492,7 @@
    "serves": 12,
    "basis": "المصدر بيقول 2 كجم جزر من غير عدد أفراد؛ 12 حصة متحسبين على برطمان عائلي"
   },
+  "gebna-areesh": 4,
   "gebna-kasat-karima": "2 برطمان (500 جم)",
   "gebna-turki-romy": "قالب جبنة",
   "golash-krema-tamr": {
@@ -16299,6 +16521,7 @@
    "serves": 8,
    "basis": "المصدر محددش عدد أفراد؛ 8 أفراد متحسبين من مقادير الصينية المتوسطة"
   },
+  "helba-bil-laban": 4,
   "higazia-iskandarani": {
    "serves": 8,
    "basis": "المصدر: الكمية تكفي 8 لـ 10 أفراد"
@@ -16603,6 +16826,7 @@
   },
   "negresco": 6,
   "om-ali": 6,
+  "om-el-kholoul": 4,
   "omelet-bil-baqdounes": {
    "serves": 4,
    "basis": "5 بيضات في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
@@ -16703,6 +16927,7 @@
   "sh3reyya-bel-laban": 4,
   "shafoot-yemeni": 4,
   "shakshuka": 5,
+  "sharkaseya-bil-dagag": 4,
   "shatta-masry": {
    "serves": 20,
    "basis": "المصدر محددش عدد أفراد؛ 20 حصة متحسبين من كيلو فلفل وكوب زيت"
@@ -16867,6 +17092,7 @@
    "basis": "المصدر قال Servings 4"
   },
   "wizza-mashwiya": 10,
+  "zabadi-baladi": 4,
   "zabadi-farawla": "7 أكواب",
   "zabib-bayti": {
    "serves": 40,
@@ -16896,6 +17122,42 @@
    "field": "time",
    "value": 50,
    "basis": "المصدر ما ذكرش وقت إجمالي. الوقت محسوب من خطواته: 30–45 دقيقة راحة الخليط + دقايق قليلة لكل رغيف على الطاسة."
+  },
+  {
+   "page": "eshta-baladi",
+   "field": "serves",
+   "value": 6,
+   "basis": "المصدر ما ذكرش عدد الأفراد. العدد محسوب من الكمية: ٤ لتر لبن إجمالًا بتطلع حوالي ٦ أكواب قشطة."
+  },
+  {
+   "page": "eshta-baladi",
+   "field": "time",
+   "value": 60,
+   "basis": "المصدر ما ذكرش وقت إجمالي. الوقت بيحسب الجزء النشط: تجبين اللبن وطبخ خليط النشا؛ التبريد ٥ ساعات في التلاجة مذكور في الخطوات ومش محسوب."
+  },
+  {
+   "page": "gebna-areesh",
+   "field": "serves",
+   "value": 4,
+   "basis": "المصدر ما ذكرش عدد الأفراد. العدد محسوب من الكمية: كيلو لبن بيطلع حوالي ٢٥٠–٣٠٠ جم جبنة، تكفي فطار أربعة."
+  },
+  {
+   "page": "gebna-areesh",
+   "field": "time",
+   "value": 45,
+   "basis": "المصدر ما ذكرش وقت إجمالي قابل للتنفيذ في يوم واحد. الرقم بيحسب الجزء النشط: غليان اللبن والتجبين والتصفية الأولى؛ مرحلة التخمير (١٢ ساعة) والتصفية الطويلة (٦ ساعات) مذكورة في الخطوات ومش محسوبة في الوقت."
+  },
+  {
+   "page": "helba-bil-laban",
+   "field": "serves",
+   "value": 4,
+   "basis": "المصدر ما ذكرش عدد الأفراد. العدد محسوب من مقاديره: كوب حلبة + كوبين لبن + نص كوب سمسم = ٤ أكواب تقديم."
+  },
+  {
+   "page": "helba-bil-laban",
+   "field": "time",
+   "value": 25,
+   "basis": "المصدر ما ذكرش وقت إجمالي. الوقت محسوب من خطواته: تحميص الحلبة والسمسم + دقيقتين على النار + تسوية اللبن بالنشا."
   },
   {
    "page": "kalawi-masri",
@@ -16934,6 +17196,18 @@
    "basis": "المصدر (أوكلات) ما ذكرش عدد الأفراد. العدد 4 محسوب من مقاديره: ½ كوب دقيق دخن + 170 جم زبادي + 3 أكواب ماء، وبتتقدم في أكواب صغيرة."
   },
   {
+   "page": "om-el-kholoul",
+   "field": "serves",
+   "value": 4,
+   "basis": "المصدر ما ذكرش عدد الأفراد. العدد محسوب من الكمية: كيلو أم خلول بيتقدّم كطبق مقبلات أو مع سلطة طحينة وبطاطس لأربعة."
+  },
+  {
+   "page": "om-el-kholoul",
+   "field": "time",
+   "value": 20,
+   "basis": "المصدر ما ذكرش وقت إجمالي. الوقت محسوب من خطواته: ١٠ دقايق نقع + تحضير وتقلية دقيقة واحدة على النار."
+  },
+  {
    "page": "shafoot-yemeni",
    "field": "serves",
    "value": 4,
@@ -16946,6 +17220,18 @@
    "basis": "الصفحة مش بتذكر وقت. محسوب من خطواتها: نص ساعة راحة للعجين + خبز الأقراص (حوالي 10 دقايق) + نص ساعة تبريد للصلصة."
   },
   {
+   "page": "sharkaseya-bil-dagag",
+   "field": "serves",
+   "value": 4,
+   "basis": "المصدر ما ذكرش عدد الأفراد. العدد محسوب من مقاديره: ٣ صدور دجاج كبيرة + رز أبيض للتقديم."
+  },
+  {
+   "page": "sharkaseya-bil-dagag",
+   "field": "time",
+   "value": 70,
+   "basis": "المصدر ما ذكرش وقت إجمالي. الوقت محسوب من خطواته: ٤٠ دقيقة سلق الدجاج + تحميص الحبوب وتجهيز الصوص وتقليته."
+  },
+  {
    "page": "shuwa-omani",
    "field": "serves",
    "value": 6,
@@ -16956,6 +17242,18 @@
    "field": "time",
    "value": 380,
    "basis": "الصفحة بتقول خبز من 5 لـ6 ساعات + 20 دقيقة راحة بعد الخروج = 6 ساعات و20 دقيقة. وقت التتبيلة (12-24 ساعة في التلاجة) مش محسوب في زمن الطهي."
+  },
+  {
+   "page": "zabadi-baladi",
+   "field": "serves",
+   "value": 4,
+   "basis": "المصدر ما ذكرش عدد الأفراد. العدد محسوب من الكمية: كيلو لبن بيطلع ٤ أكواب زبادي."
+  },
+  {
+   "page": "zabadi-baladi",
+   "field": "time",
+   "value": 250,
+   "basis": "المصدر ما ذكرش وقت إجمالي. الوقت محسوب من خطواته: ١٠ دقايق غليان وتبريد + ٢٤٠ دقيقة (٤ ساعات) تخمير في مكان دافي."
   }
  ],
  "hacks": [

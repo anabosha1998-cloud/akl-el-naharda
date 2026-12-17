@@ -22,6 +22,7 @@
   "serves": 10,
   "basis": "المصدر بيقول الكمية تنتج حوالي 30 إلى 35 أصبع؛ 10 أفراد متحسبين على 3 أصابع للفرد"
  },
+ "aseer-qasab": 3,
  "ashura": {
   "serves": 8,
   "basis": "كوبين قمح (حوالي 400 جم) و2 لتر ميّة في مصدر كايرو 24 (الشيف نجلاء الشرشابي)، والمصدر ما بيقولش عدد الأفراد؛ 8 حصص بمعدل 50 جم قمح للحصة"
@@ -169,6 +170,7 @@
   "serves": 6,
   "basis": "المصدر بيقول 6 أفراد"
  },
+ "eshta-baladi": 6,
  "farkha-mashwiya": 4,
  "fasolia-bayda": 4,
  "fasolia-beida-lahma": 5,
@@ -209,6 +211,7 @@
   "serves": 12,
   "basis": "المصدر بيقول 2 كجم جزر من غير عدد أفراد؛ 12 حصة متحسبين على برطمان عائلي"
  },
+ "gebna-areesh": 4,
  "gebna-kasat-karima": "2 برطمان (500 جم)",
  "gebna-turki-romy": "قالب جبنة",
  "golash-krema-tamr": {
@@ -237,6 +240,7 @@
   "serves": 8,
   "basis": "المصدر محددش عدد أفراد؛ 8 أفراد متحسبين من مقادير الصينية المتوسطة"
  },
+ "helba-bil-laban": 4,
  "higazia-iskandarani": {
   "serves": 8,
   "basis": "المصدر: الكمية تكفي 8 لـ 10 أفراد"
@@ -541,6 +545,7 @@
  },
  "negresco": 6,
  "om-ali": 6,
+ "om-el-kholoul": 4,
  "omelet-bil-baqdounes": {
   "serves": 4,
   "basis": "5 بيضات في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
@@ -641,6 +646,7 @@
  "sh3reyya-bel-laban": 4,
  "shafoot-yemeni": 4,
  "shakshuka": 5,
+ "sharkaseya-bil-dagag": 4,
  "shatta-masry": {
   "serves": 20,
   "basis": "المصدر محددش عدد أفراد؛ 20 حصة متحسبين من كيلو فلفل وكوب زيت"
@@ -805,6 +811,7 @@
   "basis": "المصدر قال Servings 4"
  },
  "wizza-mashwiya": 10,
+ "zabadi-baladi": 4,
  "zabadi-farawla": "7 أكواب",
  "zabib-bayti": {
   "serves": 40,
