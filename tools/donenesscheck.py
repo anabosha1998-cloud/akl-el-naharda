@@ -44,7 +44,7 @@ def main():
         if not mo:
             continue
         steps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x)).strip()
-                 for x in re.findall(r"<li>(.*?)</li>", mo.group(1), re.S)]
+                 for x in re.findall(r"<li[^>]*>(.*?)</li>", mo.group(1), re.S)]
         ings = " ".join(re.findall(r'<span class="ing-n">(.*?)</span>', h, re.S))
         if not MEAT.search(ings):
             continue

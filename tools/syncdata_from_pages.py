@@ -44,7 +44,7 @@ def page_text(rid):
         ings.append(("%s %s%s" % (q, n, (" " + sub) if sub else "")).strip())
     mo = re.search(r'<ol class="steps">(.*?)</ol>', h, re.S)
     steps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x)).strip()
-             for x in re.findall(r"<li>(.*?)</li>", mo.group(1), re.S)] if mo else []
+             for x in re.findall(r"<li[^>]*>(.*?)</li>", mo.group(1), re.S)] if mo else []
     mins = re.search(r'<b><bdi>(\d+)</bdi></b><span>دقيقة</span>', h)
     tp = re.search(r'<section class="tip"[^>]*>(.*?)</section>', h, re.S)
     tip = ""

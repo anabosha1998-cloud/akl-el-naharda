@@ -18,7 +18,7 @@ def rows(page_html):
     if not ul:
         return None
     out = []
-    for li in re.findall(r"<li>(.*?)</li>", ul.group(1), re.S):
+    for li in re.findall(r"<li[^>]*>(.*?)</li>", ul.group(1), re.S):
         m = ROW.search(li)
         if not m:
             continue
@@ -35,7 +35,7 @@ def steps_of(page_html):
     if not ol:
         return None
     return [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", x))).strip()
-            for x in re.findall(r"<li>(.*?)</li>", ol.group(1), re.S)]
+            for x in re.findall(r"<li[^>]*>(.*?)</li>", ol.group(1), re.S)]
 
 
 def ld_span(page_html):
@@ -85,8 +85,12 @@ def main():
             if got_steps != want_steps:
                 bad.append((page.parent.name, "JSON-LD steps differ from the page (%d vs %d)" % (len(got_steps), len(want_steps))))
                 if WRITE:
-                    nodes[0]["recipeInstructions"] = [{"@type": "HowToStep", "position": i + 1, "text": x}
-                                                      for i, x in enumerate(want_steps)]
+                    canon = re.search(r'<link rel="canonical" href="([^"]+)"', h)
+                    base = canon.group(1).rstrip("/") + "/" if canon else ""
+                    nodes[0]["recipeInstructions"] = [
+                        {"@type": "HowToStep", "position": i + 1, "text": x,
+                         **({"url": base + "#step-%d" % (i + 1)} if base else {})}
+                        for i, x in enumerate(want_steps)]
                     page.write_text(h[:s] + json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + h[e:], encoding="utf-8")
                     fixed += 1
                 continue

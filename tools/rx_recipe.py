@@ -40,14 +40,14 @@ def page_ings(html):
     m = re.search(r'<ul class="ings">(.*?)</ul>', html, re.S)
     if not m:
         return []
-    return [strip_tags(x) for x in re.findall(r"<li>(.*?)</li>", m.group(1), re.S)]
+    return [strip_tags(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), re.S)]
 
 
 def page_steps(html):
     m = re.search(r'<ol class="steps">(.*?)</ol>', html, re.S)
     if not m:
         return []
-    return [strip_tags(x) for x in re.findall(r"<li>(.*?)</li>", m.group(1), re.S)]
+    return [strip_tags(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), re.S)]
 
 
 def git_dates():

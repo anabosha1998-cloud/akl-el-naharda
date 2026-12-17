@@ -33,7 +33,7 @@ def serve_chip(serves):
 
 
 def steps_html(steps):
-    return "\n".join("      <li>%s</li>" % s for s in steps)
+    return "\n".join('      <li id="step-%d">%s</li>' % (i + 1, s) for i, s in enumerate(steps))
 
 
 def rcard(rid, title, time, serves, cname, color="#D7442B"):

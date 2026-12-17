@@ -309,7 +309,7 @@ def hackcheck():
         m = re.search(r"<ul>(.*?)</ul>", seg, re.S)
         if m:
             safety_items = [re.sub(r"<[^>]+>", "", t).strip()
-                            for t in re.findall(r"<li>(.*?)</li>", m.group(1), re.S)]
+                            for t in re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), re.S)]
             titles += safety_items
     by_title = {v["title"].strip(): v for v in entries}
     by_text = {(v.get("text") or "").strip(): v for v in entries}
@@ -440,7 +440,7 @@ def local():
             fails.append(f"{p.relative_to(ROOT)}: no ingredient list")
             continue
         pairs = []
-        for li in re.findall(r"<li>(.*?)</li>", ul.group(1), re.S):
+        for li in re.findall(r"<li[^>]*>(.*?)</li>", ul.group(1), re.S):
             q = re.search(r"<bdi>(.*?)</bdi>", li)
             n = re.search(r'class="ing-n">(.*?)</span>', li)
             qv = q.group(1).strip() if q else ""
@@ -493,7 +493,7 @@ def local():
             continue
         body_ings = []
         pairs = []
-        for li in re.findall(r"<li>(.*?)</li>", ul.group(1), re.S):
+        for li in re.findall(r"<li[^>]*>(.*?)</li>", ul.group(1), re.S):
             q = re.search(r"<bdi>(.*?)</bdi>", li)
             n = re.search(r'class="ing-n">(.*?)</span>', li)
             sub = re.search(r'class="ing-sub">(.*?)</em>', li)
@@ -501,7 +501,7 @@ def local():
                 body_ings.append("%s %s%s" % (q.group(1).strip(), n.group(1).strip(),
                                               " (%s)" % sub.group(1).strip() if sub and sub.group(1).strip() else ""))
         body_steps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x)).strip()
-                      for x in re.findall(r"<li>(.*?)</li>", ol.group(1), re.S)]
+                      for x in re.findall(r"<li[^>]*>(.*?)</li>", ol.group(1), re.S)]
         for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s2, re.S):
             try:
                 d = json.loads(m.group(1))
@@ -566,8 +566,8 @@ def local():
         ol3 = re.search(r'<ol[^>]*steps[^>]*>(.*?)</ol>', v3, re.S)
         if not ul3 or not ol3:
             continue
-        names = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<li>(.*?)</li>", ul3.group(1), re.S)]
-        steps3 = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<li>(.*?)</li>", ol3.group(1), re.S)]
+        names = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<li[^>]*>(.*?)</li>", ul3.group(1), re.S)]
+        steps3 = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<li[^>]*>(.*?)</li>", ol3.group(1), re.S)]
         if not any(_poultry.search(x) for x in names) or not any(_poultry.search(x) for x in steps3):
             continue
         if not re.search(r"74\s*(?:°|درجة)", v3):
@@ -1208,7 +1208,7 @@ def numericgapcheck():
     for page in sorted((ROOT / "r").glob("*/index.html")):
         s = page.read_text(encoding="utf-8")
         vis = re.sub(r"<script.*?</script>", "", s, flags=re.S)
-        steps = [re.sub(r"<[^>]+>", "", x) for x in re.findall(r"<li>(.*?)</li>", vis, re.S)]
+        steps = [re.sub(r"<[^>]+>", "", x) for x in re.findall(r"<li[^>]*>(.*?)</li>", vis, re.S)]
         cook = [x for x in steps if not re.search(r"التسخين|تسخين|تاني يوم|إعادة|الباقي|قبل التقديم|فرن دافي|فرن دافئ|هتحتاجي", x) and not re.match(r"^\s*[\d\u0660-\u0669]+\s*دقيق", x)]
         oven = [x for x in cook if re.search(r"(?:^|\s)(?:ال)?فرن(?![\u0621-\u064a])", x)]
         if not oven:
@@ -1307,6 +1307,59 @@ def fixerscleancheck():
                      " it (%s)" % (n, " | ".join(sample)))
     else:
         print("fixers: no pending plural rewrites")
+
+
+def stepidscheck():
+    """Every step has an anchor, and its HowToStep points at that anchor.
+
+    A step the reader can link to is a step a search engine can match to the page: <li id="step-N">
+    on the page and "url": "<page>#step-N" on the HowToStep with the same N. The ids and the urls are
+    written by tools/stepids.py from the page itself, so this check only has to confirm they agree -
+    and that no page lost a step id when someone edited it by hand.
+    """
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import stepids as si
+    bad = 0
+    for page in sorted((ROOT / "r").glob("*/index.html")):
+        txt = page.read_text(encoding="utf-8")
+        sb = si.steps_block(txt)
+        canon = si.canonical(txt)
+        if not sb:
+            continue
+        ids = re.findall(r'<li[^>]*id="(step-\d+)"', sb.group(1))
+        count = len(re.findall(r"<li[^>]*>", sb.group(1)))
+        if len(ids) != count:
+            fails.append("%s: %d step(s) and %d id(s) - a step has no anchor" % (page.parent.name, count, len(ids)))
+            bad += 1
+            continue
+        if '"@type":"Recipe"' not in txt or not canon:
+            continue
+        for i in range(1, count + 1):
+            if ('%s#step-%d"' % (canon, i)) not in txt:
+                fails.append("%s: step %d has no url pointing at #step-%d in its HowToStep" % (page.parent.name, i, i))
+                bad += 1
+                break
+    if not bad:
+        print("step ids: every step has an anchor and its HowToStep points at it")
+
+
+def docsmirrorcheck():
+    """The folder GitHub Pages serves must be the tree, byte for byte.
+
+    docs/ is what the site actually publishes, and the root pages are only its source. A change that
+    lands in r/ but never reaches docs/r/ ships nothing at all - the reader gets the old page while
+    every other check passes. That is what happened once with the step ids, so the gate now refuses
+    a tree whose mirror is behind.
+    """
+    import subprocess as _sp
+    r = _sp.run([sys.executable, str(ROOT / "tools" / "deploy_docs.py"), "--check"],
+                cwd=str(ROOT), capture_output=True, text=True)
+    out = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()
+    if r.returncode != 0:
+        fails.append("docs mirror: docs/ is not the tree - run python3 tools/deploy_docs.py --write"
+                     + ((" (" + " | ".join(out[-3:]) + ")") if out else ""))
+    else:
+        print(out[-1] if out else "docs mirror: identical to the tree")
 
 
 def numericgapfilecheck():
@@ -1567,7 +1620,7 @@ def stepcountcheck():
         ol = _re.search(r'<ol[^>]*steps[^>]*>(.*?)</ol>', vis, _re.S)
         if not ol or pid not in byid:
             continue
-        page_steps = [x for x in _re.findall(r"<li>(.*?)</li>", ol.group(1), _re.S)]
+        page_steps = [x for x in _re.findall(r"<li[^>]*>(.*?)</li>", ol.group(1), _re.S)]
         data_steps = byid[pid].get("steps") or []
         if len(page_steps) != len(data_steps):
             fails.append("stepcount: %s page shows %d steps, data.js has %d" % (pid, len(page_steps), len(data_steps)))
@@ -1677,6 +1730,8 @@ if __name__ == "__main__":
         assetstampcheck()
         ingshaperowscheck()
         numericgapfilecheck()
+        docsmirrorcheck()
+        stepidscheck()
         fixerscleancheck()
         sourceseepcheck()
         sitemaplastmodcheck()

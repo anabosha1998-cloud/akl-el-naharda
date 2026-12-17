@@ -47,7 +47,7 @@ def parts(html):
             for n in re.findall(r'<span class="ing-n">(.*?)</span>', html, re.S)]
     m = re.search(r'<ol class="steps">(.*?)</ol>', html, re.S)
     steps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x)).strip()
-             for x in re.findall(r"<li>(.*?)</li>", m.group(1), re.S)] if m else []
+             for x in re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), re.S)] if m else []
     return ings, steps
 
 def check(root=None):

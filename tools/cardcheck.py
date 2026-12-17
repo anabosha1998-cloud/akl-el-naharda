@@ -44,7 +44,7 @@ def items(html, cls):
     if not m:
         return None
     return [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x)).strip()
-            for x in re.findall(r"<li>(.*?)</li>", m.group(1), re.S)]
+            for x in re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), re.S)]
 
 
 def main():
@@ -97,7 +97,7 @@ def main():
         # الأدوات: المقارنة بين اللي خطوات الصفحة نفسها بتقوله واللي مكتوب في بطاقتها المطبوعة
         msteps = re.search(r'<ol class="steps">(.*?)</ol>', html, re.S)
         page_steps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x)).strip()
-                      for x in re.findall(r"<li>(.*?)</li>", msteps.group(1), re.S)] if msteps else []
+                      for x in re.findall(r"<li[^>]*>(.*?)</li>", msteps.group(1), re.S)] if msteps else []
         cook = " ".join(x for x in re.split(r"(?<=[.!؟])\s+", " ".join(page_steps))
                         if not guide.STORAGE_SENT.search(x))
         expected = {name for name, pat in DEVICE.items() if re.search(pat, cook)}

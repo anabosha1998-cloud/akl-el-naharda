@@ -92,7 +92,7 @@ def check(root=None):
         m = re.search(r'<ol class="steps">(.*?)</ol>', html, re.S)
         if m:
             steps = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x)).strip()
-                     for x in re.findall(r"<li>(.*?)</li>", m.group(1), re.S)]
+                     for x in re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), re.S)]
             sentencecheck(steps, rid, fails)
         t = re.search(r'<section class="tip"[^>]*>(.*?)</section>', html, re.S)
         if t:
