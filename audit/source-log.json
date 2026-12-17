@@ -954,6 +954,33 @@
    "title": "FDA — Refrigerator Thermometers: Cold Facts about Food Safety",
    "read_at": "2026-12-18",
    "note": "قاعدة الساعتين و4 درجات أو أقل من FDA؛ الرقم القديم (10 أيام) اتشال لأنه كان من غير مصدر."
+  },
+  {
+   "page": "zabadi-baladi",
+   "field": "fridge_life_upper",
+   "value": "لحد أسبوعين (14 يوم) على 4 درجات أو أقل",
+   "url": "https://americandairy.com/health-wellness/dairy-product-storage/",
+   "title": "American Dairy Association North East — Dairy Product Storage",
+   "read_at": "2026-12-18",
+   "note": "الزبادي في التلاجة على 40°ف أو أقل: 1-2 أسبوع. ده أضيق من NCHFP (10-21 يوم)، فالحد الأعلى نزل لـ14 يوم."
+  },
+  {
+   "page": "gebna-kasat-karima",
+   "field": "fridge_life",
+   "value": "لحد أسبوعين في التلاجة",
+   "url": "https://americandairy.com/health-wellness/dairy-product-storage/",
+   "title": "American Dairy Association North East — Dairy Product Storage",
+   "read_at": "2026-12-18",
+   "note": "جبنة الكريمة في التلاجة على 40°ف أو أقل: أسبوعين. الرقم القديم (10-12 يوم) كان من غير مصدر."
+  },
+  {
+   "page": "eshta-baladi",
+   "field": "ingredient_rows",
+   "value": "صفوف المقادير: حليب للتجبين (مبستر)، حليب للتكثيف (مبستر)",
+   "url": "https://web.archive.org/web/20050402155003/http://www.uga.edu/nchfp/publications/nchfp/factsheets/yogurt.html",
+   "title": "NCHFP — Fermenting Yogurt at Home (نسخة مؤرشفة)",
+   "read_at": "2026-12-18",
+   "note": "توحيد الصفوف مع الخطوة: البسترة مطلوبة، فالصفوف بقت «مبستر» بدل «طازج»."
   }
  ]
 }
