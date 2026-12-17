@@ -174,6 +174,8 @@ def page_diffs():
         t = p.read_text(encoding="utf-8")
         m = re.search(r'"dateModified":"(\d{4}-\d{2}-\d{2})"', t)
         r = re.search(r'<p class="rupd">آخر تحديث ([^<]*)</p>', t)
+        if m is None and r is None:
+            continue            # a hub or info page has neither field, so there is nothing to agree
         if not m or not r:
             out.append((path, date, m.group(1) if m else "none", r.group(1) if r else "none"))
             continue
