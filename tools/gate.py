@@ -1802,6 +1802,13 @@ if __name__ == "__main__":
         print(_jcl[-1] if _jcl else "")
         if _jc.returncode != 0:
             fails.extend(l[5:].strip() for l in _jcl if l.startswith("FAIL "))
+        # الكتالوج اللي الصفحات بتحمّله لازم يبقى مبني من data.js نفسه، مش نسخة قديمة
+        _cat = subprocess.run([sys.executable, str(ROOT / "tools" / "slimcatalog.py"), "--check"],
+                              capture_output=True, text=True)
+        _catl = (_cat.stdout or "").strip().splitlines()
+        print(_catl[-1] if _catl else "")
+        if _cat.returncode != 0:
+            fails.append("catalog: assets/catalog.js is not what data.js builds (run tools/slimcatalog.py)")
         _info = info_pages()
         if _pages != ids + len(_al) + len(_info):
             fails.append("count: %d recipe urls on disk, expected %d data.js recipes + %d merged duplicates + %d informational pages"

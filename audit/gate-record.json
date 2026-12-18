@@ -110,7 +110,6 @@
   "gambari-thoum": true,
   "gambari-toum-zebda": true,
   "gazar-mokhallal": true,
-  "gebna-areesh": true,
   "gebna-kasat-karima": true,
   "gebna-turki-romy": true,
   "golash-krema-tamr": true,
@@ -224,7 +223,6 @@
   "masoub": true,
   "mataziz": true,
   "medida-dukhn": true,
-  "mekhalel-batenjan": true,
   "mekhalel-lemon": true,
   "membar": true,
   "mesaa-bechamel": true,
@@ -247,7 +245,6 @@
   "popcorn-chicken": true,
   "pudding-chocolate": true,
   "qara3-bil-bechamel": true,
-  "qarasya-bayti": true,
   "qolqas-belsalaq": true,
   "rawani-cake": true,
   "reqaq-bechamel": true,
@@ -359,7 +356,6 @@
   "warak-enab-kawareh": true,
   "wizza-mashwiya": true,
   "zabadi-baladi": true,
-  "zabib-bayti": true,
   "zalabya": true,
   "zarb-bedawi": true,
   "zebdet-folsodani": true
@@ -17145,18 +17141,6 @@
    "field": "time",
    "value": 60,
    "basis": "المصدر ما ذكرش وقت إجمالي. الوقت بيحسب الجزء النشط: تجبين اللبن وطبخ خليط النشا؛ التبريد ٥ ساعات في التلاجة مذكور في الخطوات ومش محسوب."
-  },
-  {
-   "page": "gebna-areesh",
-   "field": "serves",
-   "value": 4,
-   "basis": "المصدر ما ذكرش عدد الأفراد. العدد محسوب من الكمية: كيلو لبن بيطلع حوالي ٢٥٠–٣٠٠ جم جبنة، تكفي فطار أربعة."
-  },
-  {
-   "page": "gebna-areesh",
-   "field": "time",
-   "value": 45,
-   "basis": "المصدر ما ذكرش وقت إجمالي قابل للتنفيذ في يوم واحد. الرقم بيحسب الجزء النشط: غليان اللبن والتجبين والتصفية الأولى؛ مرحلة التخمير (١٢ ساعة) والتصفية الطويلة (٦ ساعات) مذكورة في الخطوات ومش محسوبة في الوقت."
   },
   {
    "page": "helba-bil-laban",
