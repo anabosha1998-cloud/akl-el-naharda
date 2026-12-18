@@ -775,6 +775,17 @@
       }
     }
     /* صندوق فاضي = أقرب حاجة عامة. لكن كلام من غير ولا مكوّن معروف = مفيش، بصراحة */
+    /* مفيش حاجة في الوقت المطلوب: بنعرض أقرب حاجة بالوقت ونقول وقتها الحقيقي،
+       من غير ما نخرج بره المطبخ المختار — ولو مفيش حاجة قريبة أصلًا تفضل «مفيش ترشيح». */
+    var timeNote = '';
+    if (!ok.length && state.time !== 'tany' && state.tags.length) {
+      var wideT = { tags: state.tags, without: state.without, time: 'tany', mood: state.mood, budget: state.budget, cuisine: state.cuisine, skip: state.skip };
+      for (var tg = 1; tg <= maxGap && !ok.length; tg++) {
+        for (i = 0; i < ranked.length && ok.length < 6; i++) if (viable(ranked[i], wideT, tg)) ok.push(ranked[i]);
+        if (ok.length) gap = tg;
+      }
+      if (ok.length) timeNote = 'أقرب حاجة عندنا ' + ok[0].r.time + ' دقيقة، مش على السريع.';
+    }
     if (String(state.text || '').trim() && !state.tags.length) ok = [];
     var dishHit = null, rejectedDish = null;
     if (state.dish) {
@@ -835,7 +846,9 @@
       /* لو الطبق جه من مرور «الأطباق الجانبية» فالعدّاد الصارم بيبقى صفر، ومنكتبش «٠ أطباق» وطبق قدامها */
       /* مفيش بدائل = مفيش سطر عدّاد خالص، بدل رقم بيعد حاجة مش معروضة */
       if (countEl) countEl.textContent = (!String(state.text || '').trim() || !alts.length) ? '' : (ready ? readyTxt + (n - ready ? '، و' + nearTxt : '') : allTxt + ' بس');
-      html = heroCard(hero, state, true, [headNote, cuisineNote].filter(Boolean).join(' ')) +
+      /* لو السطر بيقول إن الوقت أطول، مش بنكرر نفس الرقم في سطر «بس واخد…» جوه الكارت */
+      var heroSt = timeNote ? mix(state, { time: 'tany' }) : state;
+      html = heroCard(hero, heroSt, true, [headNote, cuisineNote, timeNote].filter(Boolean).join(' ')) +
         (alts.length ? '<h3 class="enk-alts-h">ولو مش عاجبك</h3><div class="enk-alts">' + alts.map(function (x) { return altCard(x, state); }).join('') + '</div>' : '');
     }
     out.innerHTML = html;
@@ -843,7 +856,7 @@
     if (tipEl) {
       tipEl.textContent = '';
 
-      if (ok.length && state.time !== 'tany' && ok[0].missing.length > ok[0].have.length) {
+      if (ok.length && !timeNote && state.time !== 'tany' && ok[0].missing.length > ok[0].have.length) {
         var wide = { tags: state.tags, without: state.without, time: 'tany', mood: state.mood, budget: state.budget, cuisine: state.cuisine, skip: state.skip };
         var okWide = [], wg;
         for (wg = 1; wg <= maxGap && !okWide.length; wg++) {
