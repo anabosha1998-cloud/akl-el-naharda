@@ -247,12 +247,16 @@
       tag = null;
       if (i + 1 < words.length && !SKIP[words[i + 1]]) tag = matchWord(w + ' ' + words[i + 1]);
       if (!tag) tag = matchWord(w);
-      if (!tag && (dishByTitle[w] || dishByTitle[w.replace(/^و/, '')])) { out.dish = dishByTitle[w] || dishByTitle[w.replace(/^و/, '')]; continue; }
+      if (!tag && (dishByTitle[w] || dishByTitle[w.replace(/^و/, '')])) {
+        out.dish = dishByTitle[w] || dishByTitle[w.replace(/^و/, '')];
+        tag = matchWord(w);            /* الكلمة دي مكوّن كمان: بنحتفظ بيه لو المطبخ المختار مش مطابق */
+        if (!tag) continue;
+      }
       /* كلمة من اسم طبق موجود: الاسم أقوى إشارة عندنا */
       if (!tag) {
         var bare = w.replace(/^(و|ال)/, '');
         var hits = titleWords[w] || titleWords[bare] || null;
-        if (hits && hits.length === 1) { out.dish = hits[0]; continue; }
+        if (hits && hits.length === 1) { out.dish = hits[0]; tag = matchWord(w); if (!tag) continue; }
       }
       if (tag) {
         var list = neg ? out.without : out.tags;
@@ -662,7 +666,12 @@
       st.tags.map(function (t) { return '«' + label(t) + '»'; }).join(' + ') +
       '. مش معناه إن المكوّن مش موجود في الوصفات.';
     var tip = '', u = unlocks(st);
-    if (u.ings.length) tip = 'أقرب تعديل: لو زوّدتي «' + label(u.ings[0].tag) + '» يبقى عندك ' + u.ings[0].n + ' طبق.';
+    /* الرقم هنا لازم يعد اللي هيترسم فعلًا: الصفحة مابتوريش أكتر من ٣ كروت، فمش بنقول «عندك ٧ أطباق» */
+    if (u.ings.length) {
+      var dn = Math.min(u.ings[0].n, 3);
+      tip = 'أقرب تعديل: لو زوّدتي «' + label(u.ings[0].tag) + '» يبقى عندك ' +
+        (dn === 1 ? 'طبق واحد' : dn === 2 ? 'طبقين' : 'تلات أطباق') + '.';
+    }
     return '<div class="enk-empty"><h3>' + esc(head) + '</h3>' +
       '<p>' + esc(why) + '</p>' +
       (tip ? '<p class="enk-note">' + esc(tip) + '</p>' : '') +
@@ -767,14 +776,31 @@
     }
     /* صندوق فاضي = أقرب حاجة عامة. لكن كلام من غير ولا مكوّن معروف = مفيش، بصراحة */
     if (String(state.text || '').trim() && !state.tags.length) ok = [];
-    var dishHit = null;
-    if (state.dish) { for (i = 0; i < ranked.length; i++) if (ranked[i].r.id === state.dish) { dishHit = ranked[i]; break; } }
+    var dishHit = null, rejectedDish = null;
+    if (state.dish) {
+      for (i = 0; i < ranked.length; i++) if (ranked[i].r.id === state.dish) { dishHit = ranked[i]; break; }
+      if (dishHit && state.tags.length) {
+        /* اسم الطبق مش بيغلب المكوّنات: لازم الطبق ده يستخدم حاجة من اللي كتبته.
+           «فراخ بطاطس على السريع» مكانش المفروض تروح لكوكيز لأن في طبق اسمه فيه «سريع». */
+        var usesTyped = false, ui;
+        for (ui = 0; ui < state.tags.length; ui++) if (dishHit.r.ingTags.indexOf(state.tags[ui]) > -1) { usesTyped = true; break; }
+        if (!usesTyped) dishHit = null;
+      }
+      /* المطبخ المختار بيحكم على كل حاجة معروضة، حتى لو الكلمة طلعت اسم طبق */
+      if (dishHit && !inCuisine(dishHit.r, state.cuisine)) { rejectedDish = dishHit; dishHit = null; }
+    }
     /* مكوّن مش أساسي في الطبق ومش في اسمه: ميحسمش لوحده، بنعرض اختيارات بتأكيد بضغطة */
     var choose = null;
     if (state.tags.length === 1 && ok.length && !pinned && !ok[0].named && !ok[0].haveMain) choose = ok.slice(0, 3);
     var html;
     if (dishHit) {
       html = heroCard(dishHit, state, true, 'كتبتي اسم طبق عندنا، فده هو.');
+      if (countEl) countEl.textContent = '';
+      if (tipEl) tipEl.textContent = '';
+    } else if (rejectedDish) {
+      html = '<div class="enk-empty"><h3>مفيش ' + esc(cuisineOf(state.cuisine).label) + ' فيه «' + esc(String(state.text || '').trim()) + '»</h3>' +
+        '<p>«' + esc(rejectedDish.r.t) + '» مش من ' + esc(cuisineOf(state.cuisine).label) + '، فمش بنعرضه وانت مختار المطبخ ده. حوّلي على «أي حاجة» لو عايزة تشوفيه، أو اكتبي مكوّن تاني.</p>' +
+        '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
       if (countEl) countEl.textContent = '';
       if (tipEl) tipEl.textContent = '';
     } else if (choose) {
@@ -818,10 +844,15 @@
       tipEl.textContent = '';
 
       if (ok.length && state.time !== 'tany' && ok[0].missing.length > ok[0].have.length) {
-        var wide = { tags: state.tags, without: state.without, time: 'tany', mood: state.mood, budget: state.budget, skip: state.skip };
-        var better = 0;
-        for (i = 0; i < ranked.length; i++) if (ranked[i].have.length > ok[0].have.length && viable(ranked[i], wide, 2)) better++;
-        if (better) tipEl.textContent = 'مع الوقت ده أقرب حاجة ناقصها كتير. لو مدّيتي الوقت، فيه ' + better + ' طبق أقرب للي عندك.';
+        var wide = { tags: state.tags, without: state.without, time: 'tany', mood: state.mood, budget: state.budget, cuisine: state.cuisine, skip: state.skip };
+        var okWide = [], wg;
+        for (wg = 1; wg <= maxGap && !okWide.length; wg++) {
+          for (i = 0; i < ranked.length && okWide.length < 6; i++) if (viable(ranked[i], wide, wg)) okWide.push(ranked[i]);
+        }
+        /* من غير رقم: الرقم كان بيعد أطباق مش معروضة ومش قابلة للوصول بضغطة */
+        if (okWide.length && okWide[0].have.length > ok[0].have.length) {
+          tipEl.textContent = 'مع الوقت ده أقرب حاجة ناقصها كتير. لو مدّيتي الوقت، هتلاقي حاجة أقرب للي عندك.';
+        }
       }
     }
     lastShown = ok.length ? ok[0].r.t : '';
