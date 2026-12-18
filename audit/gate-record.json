@@ -87,7 +87,6 @@
   "eggplant-khal-w-toum": true,
   "eish-shaddi": true,
   "eish-shamsi": true,
-  "erqsoos": true,
   "eshta-baladi": true,
   "farkha-mashwiya": true,
   "fasolia-bayda": true,
@@ -349,7 +348,6 @@
   "tasa-sogok-gebna": true,
   "tasa-taati-madbah": true,
   "tepsi-baytinijan": true,
-  "terms-beldi": true,
   "thareed-emarati": true,
   "thoumia": true,
   "timman-ahmar": true,
@@ -17099,6 +17097,7 @@
  "withdrawn": [
   "bastorma-masry",
   "bodret-toum-basal",
+  "erqsoos",
   "fatir-meshaltet",
   "feseekh-masy",
   "gebna-areesh",
@@ -17116,6 +17115,8 @@
   "reqaq-saidi",
   "rosto-lahma",
   "tamatim-mogaffafa",
+  "terms-beldi",
+  "tirmis-mmallah",
   "zabadi-farawla",
   "zabib-bayti",
   "zaytoun-mashwi-mokhallal"
