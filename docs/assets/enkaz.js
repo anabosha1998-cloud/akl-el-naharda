@@ -301,16 +301,41 @@
   var BUDGETS = [{ id: 'cheap', label: 'على قد الإيد' }, { id: 'mid', label: 'عادي' }, { id: 'rich', label: 'فاخر' }];
   /* المطابخ: الشامي عندنا هو القسم اللبناني، والمصري بيضم التراثي والحلو المصري */
   var CUISINES = [
-    { id: 'egy', label: 'مصري', names: ['مصري', 'أكلات تراثية', 'حلو مصري'] },
-    { id: 'saudi', label: 'سعودي', names: ['سعودي'] },
-    { id: 'iraqi', label: 'عراقي', names: ['عراقي'] },
-    { id: 'shami', label: 'شامي', names: ['لبناني'] },
-    { id: 'any', label: 'أي حاجة', names: null }
+    { id: 'egy', label: 'مصري' },
+    { id: 'saudi', label: 'سعودي' },
+    { id: 'iraqi', label: 'عراقي' },
+    { id: 'shami', label: 'شامي' },
+    { id: 'any', label: 'أي حاجة' }
   ];
   function cuisineOf(id) { return byId(CUISINES, id); }
+  /* بلد الطبق بيتقرا من بياناته نفسها: اسم التصنيف الأول، وبعده التاجات، وبعده كلمة بلد في اسم الطبق.
+     «أكلات تراثية» و«سناكس» و«فرنسي/إيطالي» مش بلد، فمابتحددش فلتر لوحدها — والتراثي بيتحسب مصري
+     إلا لو فيه إشارة بلد تانية في اسمه أو تاجاته (مسخن فلسطيني ← شامي، مقلوبة تاجها شام ← شامي). */
+  var CUISINE_WORD = {
+    'مصري': 'egy', 'حلو مصري': 'egy',
+    'سعودي': 'saudi', 'حلو سعودي': 'saudi',
+    'عراقي': 'iraqi',
+    'لبناني': 'shami', 'شامي': 'shami', 'شام': 'shami', 'سوري': 'shami', 'فلسطيني': 'shami', 'أردني': 'shami',
+    'خليجي': 'gulf', 'يمني': 'gulf', 'عماني': 'gulf', 'إماراتي': 'gulf', 'قطري': 'gulf', 'كويتي': 'gulf', 'بحريني': 'gulf',
+    'مغربي': 'other', 'تونسي': 'other', 'تركي': 'other', 'فرنسي': 'other', 'إيطالي': 'other', 'هندي': 'other',
+    'صيني': 'other', 'ياباني': 'other', 'كوري': 'other', 'مكسيكي': 'other', 'يوناني': 'other', 'أمريكي': 'other',
+    'إسباني': 'other', 'روسي': 'other', 'ألماني': 'other', 'إنجليزي': 'other', 'تايلاندي': 'other', 'فيتنامي': 'other'
+  };
+  var CUIS_CACHE = {};
+  function dishCuisines(r) {
+    if (CUIS_CACHE[r.id]) return CUIS_CACHE[r.id];
+    var out = {}, i, w, toks;
+    if (CUISINE_WORD[r.cname]) out[CUISINE_WORD[r.cname]] = 1;
+    for (i = 0; i < r.tags.length; i++) if (CUISINE_WORD[r.tags[i]]) out[CUISINE_WORD[r.tags[i]]] = 1;
+    toks = titleOf[r.id].split(/[^\u0621-\u064A]+/);
+    for (i = 0; i < toks.length; i++) { w = CUISINE_WORD[toks[i].replace(/^ال/, '')]; if (w) out[w] = 1; }
+    if (!Object.keys(out).length && r.cname === 'أكلات تراثية') out.egy = 1;
+    CUIS_CACHE[r.id] = out;
+    return out;
+  }
   function inCuisine(r, id) {
-    var c = cuisineOf(id);
-    return !c.names || c.names.indexOf(r.cname) > -1;
+    if (!id || id === 'any') return true;
+    return !!dishCuisines(r)[id];
   }
 
   /* مفيش اختيارات: الوقت والمزاج والميزانية بيتقروا من الكلام نفسه */
@@ -519,6 +544,7 @@
     for (i = 0; i < R.length; i++) {
       x = evaluate(R[i], st);
       if (x.bad.length || !x.haveMain) continue;
+      if (!inCuisine(R[i], st.cuisine)) continue;   /* الوعد بيحترم المطبخ اللي اختارته */
       if (x.missingMain.length === 1) {
         t = x.missingMain[0];
         tally[t] = (tally[t] || 0) + 1;
@@ -772,19 +798,17 @@
         alts.push(ok[i]);
         if (alts.length === 2) break;
       }
-      var n = 0, ready = 0;
-      for (i = 0; i < ranked.length; i++) {
-        if (!viable(ranked[i], state, gap)) continue;
-        n++;
-        if (!ranked[i].missing.length) ready++;
-      }
+      /* العدّاد بيعد الكروت اللي بتترسم تحتيه بالظبط — مش كل اللي الترتيب شايفه */
+      var shownCards = [hero].concat(alts), n = shownCards.length, ready = 0;
+      for (i = 0; i < shownCards.length; i++) if (!shownCards[i].missing.length) ready++;
       var one = gap > 1 ? 'حاجتين' : 'مكوّن واحد';
       var readyTxt = ready === 1 ? 'طبق واحد جاهز' : ready + ' أطباق جاهزة';
       var nearTxt = (n - ready) === 1 ? 'طبق واحد ناقصه ' + one : (n - ready) === 2 ? 'طبقين ناقصهم ' + one : (n - ready) + ' أطباق ناقصة ' + one;
       var allTxt = n === 1 ? 'طبق واحد ناقصه ' + one : n === 2 ? 'طبقين ناقصهم ' + one : n + ' أطباق ناقصة ' + one;
       /* صندوق فاضي: سطر العدّاد مالوش معنى، فبنخفيه */
       /* لو الطبق جه من مرور «الأطباق الجانبية» فالعدّاد الصارم بيبقى صفر، ومنكتبش «٠ أطباق» وطبق قدامها */
-      if (countEl) countEl.textContent = (!String(state.text || '').trim() || !n) ? '' : (ready ? readyTxt + (n - ready ? '، و' + nearTxt : '') : allTxt + ' بس');
+      /* مفيش بدائل = مفيش سطر عدّاد خالص، بدل رقم بيعد حاجة مش معروضة */
+      if (countEl) countEl.textContent = (!String(state.text || '').trim() || !alts.length) ? '' : (ready ? readyTxt + (n - ready ? '، و' + nearTxt : '') : allTxt + ' بس');
       html = heroCard(hero, state, true, [headNote, cuisineNote].filter(Boolean).join(' ')) +
         (alts.length ? '<h3 class="enk-alts-h">ولو مش عاجبك</h3><div class="enk-alts">' + alts.map(function (x) { return altCard(x, state); }).join('') + '</div>' : '');
     }
