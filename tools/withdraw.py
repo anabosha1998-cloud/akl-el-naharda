@@ -6,6 +6,7 @@ audit-verdicts.json) ويفشل لو حاجة من الوصفة فضلت في ا
 
     python3 tools/withdraw.py --id zaytoun-mashwi-mokhallal --reason "..." [--dry-run]
 """
+import datetime
 import json
 import pathlib
 import re
@@ -81,7 +82,8 @@ def main():
             "_note": "وصفات اتشالت من الكتالوج: الصفحة، السبب، التاريخ، والكوميت. الـgate بيفشل لو أي أثر منها فضل في البناء.",
             "entries": []}
         if not any(e["page"] == pid for e in data["entries"]):
-            data["entries"].append({"page": pid, "reason": reason, "date": "2026-12-15"})
+            data["entries"].append({"page": pid, "reason": reason,
+                                        "date": datetime.date.today().isoformat()})
         LEDGER.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         # سجل البوابة بياخد قايمة الشيل من نفس الملف
         rec = ROOT / "audit" / "gate-record.json"
