@@ -223,6 +223,13 @@
   /* ألفاظ عامة: مش مكوّن، ومش «مش عارفين» برضه */
   var GENERIC = { 'صوص': 1, 'الصوص': 1, 'صوصات': 1, 'حاجه': 1, 'حاجة': 1, 'اي': 1, 'أي': 1, 'كده': 1 };
   var SKIP = { 'جم': 1, 'جرام': 1, 'كيلو': 1, 'كوب': 1, 'كوبايه': 1, 'ملعقة': 1, 'ملعقه': 1, 'معلقه': 1, 'نص': 1, 'ربع': 1, 'شوية': 1, 'شويه': 1, 'عندي': 1, 'عندى': 1, 'معايا': 1, 'فيه': 1, 'في': 1, 'و': 1, 'او': 1, 'أو': 1, 'حبه': 1, 'حبة': 1, 'كيس': 1, 'علبة': 1, 'علبه': 1, 'لتر': 1, };
+  /* كلمات وظيفية: مش مكوّنات ولا أطباق، ومش المفروض تظهر في «مش عارفين» أبدًا */
+  var STOPWORDS = { 'على': 1, 'علي': 1, 'في': 1, 'من': 1, 'مع': 1, 'عن': 1, 'الى': 1, 'إلى': 1, 'و': 1, 'او': 1, 'أو': 1,
+    'ثم': 1, 'ب': 1, 'ل': 1, 'كمان': 1, 'كده': 1, 'كدا': 1, 'شوية': 1, 'شويه': 1, 'يا': 1, 'اللي': 1, 'اللى': 1, 'هو': 1, 'هي': 1,
+    'حاجة': 1, 'حاجه': 1, 'ده': 1, 'دي': 1, 'دا': 1, 'لو': 1, 'ولا': 1, 'برضو': 1, 'بردو': 1, 'بس': 1 };
+  /* تعبيرات وقت: بتتحسب وقت قصير ومش مكوّن ومش «مش عارفين» */
+  var TIMEWORDS = { 'سريع': 1, 'السريع': 1, 'سريعة': 1, 'السريعة': 1, 'سريعه': 1, 'السريعه': 1, 'بسرعة': 1, 'بسرعه': 1,
+    'مستعجل': 1, 'مستعجلة': 1, 'مستعجله': 1, 'مستعجلين': 1 };
 
   function dishLookup(text) {
     var t = norm(text).replace(/^(عندي|عندى|معايا|عايز|عايزه|عايزة|عاوز|عاوزه|انا|أنا)\s+/, '')
@@ -242,17 +249,22 @@
       if (w.length >= 3) out.words.push(w);
       if (/^[0-9٠-٩]+$/.test(w) || SKIP[w]) continue;
       if (SENTENCE_WORDS[w] || SENTENCE_WORDS[w.replace(/^و/, '')]) continue;   /* كلام عن المزاج أو الوقت، مش مكوّن */
+      if (TIMEWORDS[w] || TIMEWORDS[w.replace(/^ال/, '')] || STOPWORDS[w] || STOPWORDS[w.replace(/^و/, '')]) continue;
       if (GENERIC[w] || GENERIC[w.replace(/^و/, '')]) continue;   /* لفظ عام: مش مكوّن */
       if (NEG[w]) { neg = true; continue; }
       tag = null;
       if (i + 1 < words.length && !SKIP[words[i + 1]]) tag = matchWord(w + ' ' + words[i + 1]);
       if (!tag) tag = matchWord(w);
-      if (!tag && (dishByTitle[w] || dishByTitle[w.replace(/^و/, '')])) { out.dish = dishByTitle[w] || dishByTitle[w.replace(/^و/, '')]; continue; }
+      if (!tag && (dishByTitle[w] || dishByTitle[w.replace(/^و/, '')])) {
+        out.dish = dishByTitle[w] || dishByTitle[w.replace(/^و/, '')];
+        tag = matchWord(w);            /* الكلمة دي مكوّن كمان: بنحتفظ بيه لو المطبخ المختار مش مطابق */
+        if (!tag) continue;
+      }
       /* كلمة من اسم طبق موجود: الاسم أقوى إشارة عندنا */
       if (!tag) {
         var bare = w.replace(/^(و|ال)/, '');
         var hits = titleWords[w] || titleWords[bare] || null;
-        if (hits && hits.length === 1) { out.dish = hits[0]; continue; }
+        if (hits && hits.length === 1) { out.dish = hits[0]; tag = matchWord(w); if (!tag) continue; }
       }
       if (tag) {
         var list = neg ? out.without : out.tags;
@@ -301,16 +313,41 @@
   var BUDGETS = [{ id: 'cheap', label: 'على قد الإيد' }, { id: 'mid', label: 'عادي' }, { id: 'rich', label: 'فاخر' }];
   /* المطابخ: الشامي عندنا هو القسم اللبناني، والمصري بيضم التراثي والحلو المصري */
   var CUISINES = [
-    { id: 'egy', label: 'مصري', names: ['مصري', 'أكلات تراثية', 'حلو مصري'] },
-    { id: 'saudi', label: 'سعودي', names: ['سعودي'] },
-    { id: 'iraqi', label: 'عراقي', names: ['عراقي'] },
-    { id: 'shami', label: 'شامي', names: ['لبناني'] },
-    { id: 'any', label: 'أي حاجة', names: null }
+    { id: 'egy', label: 'مصري' },
+    { id: 'saudi', label: 'سعودي' },
+    { id: 'iraqi', label: 'عراقي' },
+    { id: 'shami', label: 'شامي' },
+    { id: 'any', label: 'أي حاجة' }
   ];
   function cuisineOf(id) { return byId(CUISINES, id); }
+  /* بلد الطبق بيتقرا من بياناته نفسها: اسم التصنيف الأول، وبعده التاجات، وبعده كلمة بلد في اسم الطبق.
+     «أكلات تراثية» و«سناكس» و«فرنسي/إيطالي» مش بلد، فمابتحددش فلتر لوحدها — والتراثي بيتحسب مصري
+     إلا لو فيه إشارة بلد تانية في اسمه أو تاجاته (مسخن فلسطيني ← شامي، مقلوبة تاجها شام ← شامي). */
+  var CUISINE_WORD = {
+    'مصري': 'egy', 'حلو مصري': 'egy',
+    'سعودي': 'saudi', 'حلو سعودي': 'saudi',
+    'عراقي': 'iraqi',
+    'لبناني': 'shami', 'شامي': 'shami', 'شام': 'shami', 'سوري': 'shami', 'فلسطيني': 'shami', 'أردني': 'shami',
+    'خليجي': 'gulf', 'يمني': 'gulf', 'عماني': 'gulf', 'إماراتي': 'gulf', 'قطري': 'gulf', 'كويتي': 'gulf', 'بحريني': 'gulf',
+    'مغربي': 'other', 'تونسي': 'other', 'تركي': 'other', 'فرنسي': 'other', 'إيطالي': 'other', 'هندي': 'other',
+    'صيني': 'other', 'ياباني': 'other', 'كوري': 'other', 'مكسيكي': 'other', 'يوناني': 'other', 'أمريكي': 'other',
+    'إسباني': 'other', 'روسي': 'other', 'ألماني': 'other', 'إنجليزي': 'other', 'تايلاندي': 'other', 'فيتنامي': 'other'
+  };
+  var CUIS_CACHE = {};
+  function dishCuisines(r) {
+    if (CUIS_CACHE[r.id]) return CUIS_CACHE[r.id];
+    var out = {}, i, w, toks;
+    if (CUISINE_WORD[r.cname]) out[CUISINE_WORD[r.cname]] = 1;
+    for (i = 0; i < r.tags.length; i++) if (CUISINE_WORD[r.tags[i]]) out[CUISINE_WORD[r.tags[i]]] = 1;
+    toks = titleOf[r.id].split(/[^\u0621-\u064A]+/);
+    for (i = 0; i < toks.length; i++) { w = CUISINE_WORD[toks[i].replace(/^ال/, '')]; if (w) out[w] = 1; }
+    if (!Object.keys(out).length && r.cname === 'أكلات تراثية') out.egy = 1;
+    CUIS_CACHE[r.id] = out;
+    return out;
+  }
   function inCuisine(r, id) {
-    var c = cuisineOf(id);
-    return !c.names || c.names.indexOf(r.cname) > -1;
+    if (!id || id === 'any') return true;
+    return !!dishCuisines(r)[id];
   }
 
   /* مفيش اختيارات: الوقت والمزاج والميزانية بيتقروا من الكلام نفسه */
@@ -349,6 +386,8 @@
 
   /* ---------- الحساب ---------- */
   var state = { text: '', tags: [], without: [], unknown: [], time: 'tany', mood: 'any', budget: 'mid', cuisine: 'any', skip: [] };
+  /* اتحدد بضغطة على اقتراح؟ عشان الكارت يقول «اخترتيها» مش «كتبتي اسمها» */
+  var pickedByTap = false;
 
   function evaluate(r, st) {
     var main = [], mainSet = {}, need = [], have = [], missingMain = [], missingSup = [], bad = [], i, t;
@@ -494,13 +533,13 @@
       for (q = 0; q < st.tags.length; q++) if (x.r.ingTags.indexOf(st.tags[q]) > -1) { uses = true; break; }
       if (!uses) return false;
       if (x.have.length === 0) {
-        /* مكوّن واحد والكلمة في اسم الطبق: الطبق ده إجابة، حتى لو المكوّن مسجّل بشكل تاني في الوصفة */
-        var nm = false, nq;
-        if (st.tags.length === 1) {
-          var wl = (st.words && st.words.length) ? st.words : [];
-          for (nq = 0; nq < wl.length; nq++) if (titleOf[x.r.id].indexOf(wl[nq]) > -1) nm = true;
+        /* الاسم لوحده مش مطابقة مكوّن: لازم المكوّن يكون مسجّل في الوصفة نفسها.
+           الاستثناء الوحيد: مكوّن أساسي في المطبخ (ملح، سكر، زيت…) اللي بنشيله من الحساب عمدًا. */
+        var stapleOnly = true, sq2;
+        for (sq2 = 0; sq2 < st.tags.length; sq2++) {
+          if (x.r.ingTags.indexOf(st.tags[sq2]) > -1 && !STAPLES[st.tags[sq2]]) stapleOnly = false;
         }
-        if (!nm) return false;
+        if (!stapleOnly) return false;
       }
       if (st.tags.length >= 2 && x.have.length < 2) return false; /* وعندها اتنين، يستخدم اتنين */
       if (x.missingMain.length > gap) return false;
@@ -519,6 +558,7 @@
     for (i = 0; i < R.length; i++) {
       x = evaluate(R[i], st);
       if (x.bad.length || !x.haveMain) continue;
+      if (!inCuisine(R[i], st.cuisine)) continue;   /* الوعد بيحترم المطبخ اللي اختارته */
       if (x.missingMain.length === 1) {
         t = x.missingMain[0];
         tally[t] = (tally[t] || 0) + 1;
@@ -544,7 +584,7 @@
     if (st.tags.length) {
       if (x.missing.length === 0) parts.push('كل حاجة فيه عندك');
       else if (x.missing.length === 1) parts.push('ناقصك مكوّن واحد بس');
-    } else parts.push('مش محتاج غير اللي في أي مطبخ');
+    } else parts.push('مش قايسين اللي عندك على الطبق ده — دي مكوّناته');
     if (T.max < 9999) parts.push(x.r.time <= T.max ? 'وخلاص على ' + x.r.time + ' دقيقة' : 'بس واخد ' + x.r.time + ' دقيقة');
     if (M.tags.length && M.id !== 'any') {
       var hit = false, i;
@@ -572,12 +612,13 @@
       '</div>';
   }
 
-  function missHtml(x) {
+  function missHtml(x, scored) {
     if (!x.missing.length && !x.bad.length) return '<p class="enk-ok">✓ كل المكوّنات عندك</p>';
     var h = '';
     if (x.missing.length) {
       var first = x.missing[0], sub = subFor(first);
-      h += '<p class="enk-miss"><span>ناقصك:</span> ' + x.missing.slice(0, 3).map(function (t) { return esc(label(t)); }).join('، ') + (x.missing.length > 3 ? ' وغيرها' : '') + '</p>';
+      /* لو مفيش مكوّنات اتكتبت، مفيش «ناقصك» — دي مكوّنات الطبق نفسه */
+      h += '<p class="enk-miss"><span>' + (scored === false ? 'مكوّناته:' : 'ناقصك:') + '</span> ' + x.missing.slice(0, 3).map(function (t) { return esc(label(t)); }).join('، ') + (x.missing.length > 3 ? ' وغيرها' : '') + '</p>';
       if (sub) h += '<p class="enk-altsub"><span>بديل ' + esc(label(first)) + ':</span> ' + esc(firstSentence(sub, 96)) + ' <a href="../badayel/">كل البدائل</a></p>';
       else h += '<p class="enk-altsub">لو ' + esc(label(first)) + ' مش موجود، <a href="../badayel/">شوفي بدايله</a>.</p>';
     }
@@ -585,18 +626,26 @@
     return h;
   }
 
+  /* عدد الأفراد بالعربي: 1 فرد واحد، 2 فردين، 3–10 أفراد، 11+ فرد */
+  function servesTxt(n) {
+    n = Number(n) || 0;
+    if (n === 1) return 'فرد واحد';
+    if (n === 2) return 'فردين';
+    if (n >= 3 && n <= 10) return n + ' أفراد';
+    return n + ' فرد';
+  }
   function heroCard(x, st, best, note) {
     var r = x.r;
     return '<article class="enk-card' + (best ? ' best' : '') + '" data-id="' + esc(r.id) + '">' +
       (best ? '<span class="enk-badge">ده اللي تعمليه دلوقتي</span>' : '') +
       '<div class="enk-top">' + (st.tags.length ? ring(x.have.length, x.need.length) : '<span class="enk-emoji" aria-hidden="true"><b>' + r.time + '</b><i>دقيقة</i></span>') +
       '<div class="enk-head"><h3><a href="' + href(r) + '">' + esc(r.t) + '</a></h3>' +
-      '<p class="enk-meta">' + esc(r.cname) + ' · ⏱ ' + r.time + ' دقيقة · ' + esc(String(r.serves)) + ' أفراد · ' + esc(r.diff) + '</p>' +
+      '<p class="enk-meta">' + esc(r.cname) + ' · ⏱ ' + r.time + ' دقيقة · ' + servesTxt(r.serves) + ' · ' + esc(r.diff) + '</p>' +
       (st.tags.length ? '<p class="enk-match">عندك ' + x.have.length + ' من ' + x.need.length + ' مكوّنات</p>' : '') + '</div></div>' +
       '<p class="enk-why">' + esc(whyLine(x, st)) + '</p>' +
       (note ? '<p class="enk-note">' + esc(note) + '</p>' : '') +
       (x.have.length ? '<p class="enk-have"><span>عندك:</span> ' + x.have.slice(0, 4).map(function (t) { return esc(label(t)); }).join('، ') + (x.have.length > 4 ? ' وغيرها' : '') + '</p>' : '') +
-      missHtml(x) +
+      missHtml(x, !!st.tags.length) +
       '<div class="enk-acts"><a class="btn btn-primary" href="' + href(r) + '">افتحي الوصفة</a>' +
       '<button class="btn btn-ghost" type="button" data-act="shuffle">مش عاجبني</button>' +
       '<button class="btn btn-ghost" type="button" data-act="share">شاركي</button></div>' +
@@ -607,7 +656,9 @@
     var r = x.r;
     return '<a class="enk-alt" href="' + href(r) + '"><b>' + esc(r.t) + '</b>' +
       '<span>' + r.time + ' دقيقة · ' + esc(r.cname) + '</span>' +
-      '<i>' + (x.missing.length === 0 ? 'كله عندك' : 'ناقصك ' + x.missing.length + ': ' + x.missing.slice(0, 2).map(function (t) { return esc(label(t)); }).join('، ')) + '</i></a>';
+      '<i>' + (x.missing.length === 0 ? 'كله عندك'
+        : 'ناقصك ' + x.missing.length + ': ' + x.missing.slice(0, 2).map(function (t) { return esc(label(t)); }).join('، ') +
+          (x.missing.length > 2 ? ' وغيرها' : '')) + '</i></a>';
   }
 
   function nearest(st, ranked) {
@@ -636,7 +687,12 @@
       st.tags.map(function (t) { return '«' + label(t) + '»'; }).join(' + ') +
       '. مش معناه إن المكوّن مش موجود في الوصفات.';
     var tip = '', u = unlocks(st);
-    if (u.ings.length) tip = 'أقرب تعديل: لو زوّدتي «' + label(u.ings[0].tag) + '» يبقى عندك ' + u.ings[0].n + ' طبق.';
+    /* الرقم هنا لازم يعد اللي هيترسم فعلًا: الصفحة مابتوريش أكتر من ٣ كروت، فمش بنقول «عندك ٧ أطباق» */
+    if (u.ings.length) {
+      var dn = Math.min(u.ings[0].n, 3);
+      tip = 'أقرب تعديل: لو زوّدتي «' + label(u.ings[0].tag) + '» يبقى عندك ' +
+        (dn === 1 ? 'طبق واحد' : dn === 2 ? 'طبقين' : 'تلات أطباق') + '.';
+    }
     return '<div class="enk-empty"><h3>' + esc(head) + '</h3>' +
       '<p>' + esc(why) + '</p>' +
       (tip ? '<p class="enk-note">' + esc(tip) + '</p>' : '') +
@@ -740,15 +796,44 @@
       }
     }
     /* صندوق فاضي = أقرب حاجة عامة. لكن كلام من غير ولا مكوّن معروف = مفيش، بصراحة */
+    /* مفيش حاجة في الوقت المطلوب: بنعرض أقرب حاجة بالوقت ونقول وقتها الحقيقي،
+       من غير ما نخرج بره المطبخ المختار — ولو مفيش حاجة قريبة أصلًا تفضل «مفيش ترشيح». */
+    var timeNote = '';
+    if (!ok.length && state.time !== 'tany' && state.tags.length) {
+      var wideT = { tags: state.tags, without: state.without, time: 'tany', mood: state.mood, budget: state.budget, cuisine: state.cuisine, skip: state.skip };
+      for (var tg = 1; tg <= maxGap && !ok.length; tg++) {
+        for (i = 0; i < ranked.length && ok.length < 6; i++) if (viable(ranked[i], wideT, tg)) ok.push(ranked[i]);
+        if (ok.length) gap = tg;
+      }
+      if (ok.length) timeNote = 'أقرب حاجة عندنا ' + ok[0].r.time + ' دقيقة، مش على السريع.';
+    }
     if (String(state.text || '').trim() && !state.tags.length) ok = [];
-    var dishHit = null;
-    if (state.dish) { for (i = 0; i < ranked.length; i++) if (ranked[i].r.id === state.dish) { dishHit = ranked[i]; break; } }
+    var dishHit = null, rejectedDish = null;
+    if (state.dish) {
+      for (i = 0; i < ranked.length; i++) if (ranked[i].r.id === state.dish) { dishHit = ranked[i]; break; }
+      if (dishHit && state.tags.length) {
+        /* اسم الطبق مش بيغلب المكوّنات: لازم الطبق ده يستخدم حاجة من اللي كتبته.
+           «فراخ بطاطس على السريع» مكانش المفروض تروح لكوكيز لأن في طبق اسمه فيه «سريع». */
+        var usesTyped = false, ui;
+        for (ui = 0; ui < state.tags.length; ui++) if (dishHit.r.ingTags.indexOf(state.tags[ui]) > -1) { usesTyped = true; break; }
+        if (!usesTyped) dishHit = null;
+      }
+      /* المطبخ المختار بيحكم على كل حاجة معروضة، حتى لو الكلمة طلعت اسم طبق */
+      if (dishHit && !inCuisine(dishHit.r, state.cuisine)) { rejectedDish = dishHit; dishHit = null; }
+    }
     /* مكوّن مش أساسي في الطبق ومش في اسمه: ميحسمش لوحده، بنعرض اختيارات بتأكيد بضغطة */
     var choose = null;
     if (state.tags.length === 1 && ok.length && !pinned && !ok[0].named && !ok[0].haveMain) choose = ok.slice(0, 3);
     var html;
     if (dishHit) {
-      html = heroCard(dishHit, state, true, 'كتبتي اسم طبق عندنا، فده هو.');
+      html = heroCard(dishHit, state, true, pickedByTap ? 'اخترتي «' + dishHit.r.t + '» بنفسك، فدي هي.' : 'كتبتي اسم طبق عندنا، فده هو.');
+      pickedByTap = false;
+      if (countEl) countEl.textContent = '';
+      if (tipEl) tipEl.textContent = '';
+    } else if (rejectedDish) {
+      html = '<div class="enk-empty"><h3>مفيش ' + esc(cuisineOf(state.cuisine).label) + ' فيه «' + esc(String(state.text || '').trim()) + '»</h3>' +
+        '<p>«' + esc(rejectedDish.r.t) + '» مش من ' + esc(cuisineOf(state.cuisine).label) + '، فمش بنعرضه وانت مختار المطبخ ده. حوّلي على «أي حاجة» لو عايزة تشوفيه، أو اكتبي مكوّن تاني.</p>' +
+        '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
       if (countEl) countEl.textContent = '';
       if (tipEl) tipEl.textContent = '';
     } else if (choose) {
@@ -772,20 +857,34 @@
         alts.push(ok[i]);
         if (alts.length === 2) break;
       }
-      var n = 0, ready = 0;
-      for (i = 0; i < ranked.length; i++) {
-        if (!viable(ranked[i], state, gap)) continue;
-        n++;
-        if (!ranked[i].missing.length) ready++;
+      /* العدّاد بيعد الكروت اللي بتترسم تحتيه بالظبط — مش كل اللي الترتيب شايفه.
+         ولو الكروت مش متساوية في النقص، بنقول العدد بس: ممنوع السطر يدّعي حاجة مش صحيحة عن كل الكروت. */
+      var shownCards = [hero].concat(alts), n = shownCards.length, ready = 0, minMiss = 99, maxMiss = -1, miss;
+      for (i = 0; i < shownCards.length; i++) {
+        miss = shownCards[i].missing.length;
+        if (!miss) ready++;
+        if (miss < minMiss) minMiss = miss;
+        if (miss > maxMiss) maxMiss = miss;
       }
-      var one = gap > 1 ? 'حاجتين' : 'مكوّن واحد';
-      var readyTxt = ready === 1 ? 'طبق واحد جاهز' : ready + ' أطباق جاهزة';
-      var nearTxt = (n - ready) === 1 ? 'طبق واحد ناقصه ' + one : (n - ready) === 2 ? 'طبقين ناقصهم ' + one : (n - ready) + ' أطباق ناقصة ' + one;
-      var allTxt = n === 1 ? 'طبق واحد ناقصه ' + one : n === 2 ? 'طبقين ناقصهم ' + one : n + ' أطباق ناقصة ' + one;
-      /* صندوق فاضي: سطر العدّاد مالوش معنى، فبنخفيه */
-      /* لو الطبق جه من مرور «الأطباق الجانبية» فالعدّاد الصارم بيبقى صفر، ومنكتبش «٠ أطباق» وطبق قدامها */
-      if (countEl) countEl.textContent = (!String(state.text || '').trim() || !n) ? '' : (ready ? readyTxt + (n - ready ? '، و' + nearTxt : '') : allTxt + ' بس');
-      html = heroCard(hero, state, true, [headNote, cuisineNote].filter(Boolean).join(' ')) +
+      function missingWords(m) { return m === 1 ? 'مكوّن واحد' : m === 2 ? 'حاجتين' : m === 3 ? 'تلاتة' : m + ' مكوّنات'; }
+      function cardsWord(k) { return k === 1 ? 'طبق واحد' : k === 2 ? 'طبقين' : k === 3 ? 'تلات أطباق' : k + ' أطباق'; }
+      var countTxt = '';
+      if (alts.length) {
+        if (ready === n) {
+          countTxt = n === 1 ? 'طبق واحد جاهز' : cardsWord(n) + ' جاهزين';
+        } else if (minMiss === maxMiss) {
+          var what = missingWords(minMiss), near = n - ready;
+          countTxt = (ready ? (ready === 1 ? 'طبق واحد جاهز' : cardsWord(ready) + ' جاهزة') + '، و' : '') +
+            (near === 1 ? 'طبق واحد ناقصه ' + what : near === 2 ? 'طبقين ناقصهم ' + what : cardsWord(near) + ' ناقصة ' + what) +
+            (ready ? '' : ' بس');
+        } else {
+          countTxt = cardsWord(n);   /* الأعداد مختلفة: عدد الكروت بس، من غير أي وعد عن النقص */
+        }
+      }
+      if (countEl) countEl.textContent = (!String(state.text || '').trim() || !alts.length) ? '' : countTxt;
+      /* لو السطر بيقول إن الوقت أطول، مش بنكرر نفس الرقم في سطر «بس واخد…» جوه الكارت */
+      var heroSt = timeNote ? mix(state, { time: 'tany' }) : state;
+      html = heroCard(hero, heroSt, true, [headNote, cuisineNote, timeNote].filter(Boolean).join(' ')) +
         (alts.length ? '<h3 class="enk-alts-h">ولو مش عاجبك</h3><div class="enk-alts">' + alts.map(function (x) { return altCard(x, state); }).join('') + '</div>' : '');
     }
     out.innerHTML = html;
@@ -793,11 +892,16 @@
     if (tipEl) {
       tipEl.textContent = '';
 
-      if (ok.length && state.time !== 'tany' && ok[0].missing.length > ok[0].have.length) {
-        var wide = { tags: state.tags, without: state.without, time: 'tany', mood: state.mood, budget: state.budget, skip: state.skip };
-        var better = 0;
-        for (i = 0; i < ranked.length; i++) if (ranked[i].have.length > ok[0].have.length && viable(ranked[i], wide, 2)) better++;
-        if (better) tipEl.textContent = 'مع الوقت ده أقرب حاجة ناقصها كتير. لو مدّيتي الوقت، فيه ' + better + ' طبق أقرب للي عندك.';
+      if (ok.length && !timeNote && state.time !== 'tany' && ok[0].missing.length > ok[0].have.length) {
+        var wide = { tags: state.tags, without: state.without, time: 'tany', mood: state.mood, budget: state.budget, cuisine: state.cuisine, skip: state.skip };
+        var okWide = [], wg;
+        for (wg = 1; wg <= maxGap && !okWide.length; wg++) {
+          for (i = 0; i < ranked.length && okWide.length < 6; i++) if (viable(ranked[i], wide, wg)) okWide.push(ranked[i]);
+        }
+        /* من غير رقم: الرقم كان بيعد أطباق مش معروضة ومش قابلة للوصول بضغطة */
+        if (okWide.length && okWide[0].have.length > ok[0].have.length) {
+          tipEl.textContent = 'مع الوقت ده أقرب حاجة ناقصها كتير. لو مدّيتي الوقت، هتلاقي حاجة أقرب للي عندك.';
+        }
       }
     }
     lastShown = ok.length ? ok[0].r.t : '';
@@ -968,6 +1072,7 @@
       if (pd) {
         /* التأكيد بضغطة: الطبق اللي اتداس عليه بس */
         input.value = pd.getAttribute('data-pickdish');
+        pickedByTap = true;
         commit(input.value);
         return;
       }
