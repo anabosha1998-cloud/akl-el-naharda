@@ -56,7 +56,6 @@
   "biscuit-batata": true,
   "biscuit-chocolate": true,
   "biscuit-oats": true,
-  "bodret-toum-basal": true,
   "bolti-maqli": true,
   "bolti-mashwi-bil-rada": true,
   "broasted-fil-forn": true,
@@ -258,6 +257,7 @@
   "reshta": true,
   "ringa-mashwiya": true,
   "roll-lahma-marouma": true,
+  "roz-bel-ads-begba": true,
   "roz-bel-khalta": true,
   "roz-belsheareya": true,
   "roz-bil-kebda": true,
@@ -273,6 +273,7 @@
   "salat-makarona-mayonnaise": true,
   "salat-zabadi-khiar": true,
   "salata-baladi": true,
+  "salata-batates-mayonnaise": true,
   "salatet-ads": true,
   "salona-dajaj": true,
   "salsa-bayti": true,
@@ -286,6 +287,8 @@
   "sayniya-kofta-batates": true,
   "sayyadiya": true,
   "sebiit-maqli": true,
+  "selq-akhdar": true,
+  "seneyet-koronb-lahma": true,
   "sh3reyya-bel-laban": true,
   "shafoot-yemeni": true,
   "shakshuka": true,
@@ -300,6 +303,7 @@
   "shorbet-cream-frakh": true,
   "shorbet-frakh-sheeriya": true,
   "shorbet-freeka-lahma": true,
+  "shorbet-karaa-asali": true,
   "shorbet-kawareh": true,
   "shorbet-khodar-frakh": true,
   "shorbet-lisan": true,
@@ -17094,6 +17098,7 @@
  },
  "withdrawn": [
   "bastorma-masry",
+  "bodret-toum-basal",
   "fatir-meshaltet",
   "feseekh-masy",
   "gebna-areesh",
@@ -17213,6 +17218,42 @@
    "basis": "المصدر ما ذكرش وقت إجمالي. الوقت محسوب من خطواته: ١٠ دقايق نقع + تحضير وتقلية دقيقة واحدة على النار."
   },
   {
+   "page": "roz-bel-ads-begba",
+   "field": "serves",
+   "value": 6,
+   "basis": "المصدر ما ذكرش عدد الأفراد. العدد محسوب من مقاديره: ٣ أكواب أرز + كوبين عدس + كوبين بسلة = وجبة رئيسية لستة."
+  },
+  {
+   "page": "roz-bel-ads-begba",
+   "field": "time",
+   "value": 50,
+   "basis": "المصدر ما ذكرش وقت إجمالي. الوقت محسوب من خطواته: تشويح البصل والثوم والخضار + سوي الأرز مع العدس على نار هادية."
+  },
+  {
+   "page": "salata-batates-mayonnaise",
+   "field": "time",
+   "value": 40,
+   "basis": "المصدر ذكر ٤٠ دقيقة، فالرقم منقول من المصدر ومش مشتق."
+  },
+  {
+   "page": "selq-akhdar",
+   "field": "time",
+   "value": 40,
+   "basis": "المصدر ذكر ٤٠ دقيقة إجمالًا (وقت التحضير والطهي)، فالرقم منقول من المصدر ومش مشتق."
+  },
+  {
+   "page": "seneyet-koronb-lahma",
+   "field": "serves",
+   "value": 6,
+   "basis": "المصدر ما ذكرش عدد الأفراد. العدد محسوب من مقاديره: رأس كرنب كامل + نص كيلو لحمة مفرومة في صينية."
+  },
+  {
+   "page": "seneyet-koronb-lahma",
+   "field": "time",
+   "value": 75,
+   "basis": "المصدر ما ذكرش وقت إجمالي. الوقت محسوب من خطواته: سلق الكرنب + عصج اللحمة + ٣٥–٤٠ دقيقة في فرن ١٨٠."
+  },
+  {
    "page": "shafoot-yemeni",
    "field": "serves",
    "value": 4,
@@ -17235,6 +17276,18 @@
    "field": "time",
    "value": 70,
    "basis": "المصدر ما ذكرش وقت إجمالي. الوقت محسوب من خطواته: ٤٠ دقيقة سلق الدجاج + تحميص الحبوب وتجهيز الصوص وتقليته."
+  },
+  {
+   "page": "shorbet-karaa-asali",
+   "field": "serves",
+   "value": 4,
+   "basis": "المصدر ما ذكرش عدد الأفراد. العدد محسوب من مقاديره: ٤٠٠–٥٠٠ جم قرع + ٣–٤ أكواب شوربة = ٤ أطباق."
+  },
+  {
+   "page": "shorbet-karaa-asali",
+   "field": "time",
+   "value": 30,
+   "basis": "المصدر ما ذكرش وقت إجمالي. الوقت محسوب من خطواته: تشويح البصل + ٢٠ دقيقة سوي الخضار + الضرب والتزيين."
   },
   {
    "page": "shuwa-omani",
