@@ -13,9 +13,22 @@ def wanted(n,word):
     if n==2: return DUAL.get(base,base)
     if 3<=n<=10: return PLURAL.get(base,base)
     return base
-def people(sv):
-    """عدد الأفراد في الوصف: اتنين بتبقى «فردين» من غير رقم، لأن المثنى نفسه بيقول اتنين."""
-    return 'فردين' if sv == 2 else f'{sv} {wanted(sv, "فرد")}'
+def phrase(n, base):
+    """عدد في الوصف: اتنين بتتكتب بالمثنى من غير رقم، لأن المثنى نفسه بيقول اتنين.
+
+    ده بيغطي كل الأعداد اللي القالب بيحطها: الوقت (دقيقة/دقيقتين)، الأفراد (فرد/فردين)،
+    والمكوّنات (مكوّن/مكوّنين). أي عدد تاني بيفضل رقم + الصيغة.
+    """
+    if n == 2:
+        return DUAL.get(base, base)
+    return f'{n} {wanted(n, base)}'
+
+
+def count_phrase(n):
+    """عدد المكوّنات وصفته: «8 مكوّنات أساسية»، «مكوّنين أساسيين»."""
+    cnt = wanted(n, 'مكوّن')
+    adj = {'مكوّنات': 'أساسية', 'مكوّنين': 'أساسيين'}.get(cnt, 'أساسي')
+    return ('مكوّنين' if n == 2 else f'{n} {cnt}'), adj
 
 def fields(vis):
     t=re.search(r'<bdi>([٠-٩0-9]+)</bdi></b><span>دقيقة</span>',vis)
@@ -67,21 +80,20 @@ def values(pid, vis):
 
 def tail(tm,sv,n):
     """ذيل الوصف وog من الخانات اللي الصفحة بتعرضها فعلًا. الشكل بيتغيّر مع اللي موجود."""
-    cnt=wanted(n,'مكوّن')
-    adj={'مكوّنات':'أساسية','مكوّنين':'أساسيين'}.get(cnt,'أساسي')
+    cnt,adj=count_phrase(n)
     if tm and sv:
-        mins=wanted(tm,'دقيقة'); ppl=people(sv)
-        return (f'{tm} {mins}، {ppl}. {n} {cnt} {adj}.',
-                f'{tm} {mins} · {ppl}. المقادير والخطوات كاملة.')
+        mins=phrase(tm,'دقيقة'); ppl=phrase(sv,'فرد')
+        return (f'{mins}، {ppl}. {cnt} {adj}.',
+                f'{mins} · {ppl}. المقادير والخطوات كاملة.')
     if sv:
-        ppl=people(sv)
-        return (f'{n} {cnt} {adj}، والكمية تكفي {ppl}.',
-                f'{n} {cnt} {adj} · الكمية تكفي {ppl}. المقادير والخطوات كاملة.')
+        ppl=phrase(sv,'فرد')
+        return (f'{cnt} {adj}، والكمية تكفي {ppl}.',
+                f'{cnt} {adj} · الكمية تكفي {ppl}. المقادير والخطوات كاملة.')
     if tm:
-        mins=wanted(tm,'دقيقة')
-        return (f'{tm} {mins}، و{n} {cnt} {adj}.',
-                f'{tm} {mins} · {n} {cnt} {adj}. المقادير والخطوات كاملة.')
-    return (f'{n} {cnt} {adj}.', f'{n} {cnt} {adj}. المقادير والخطوات كاملة.')
+        mins=phrase(tm,'دقيقة')
+        return (f'{mins}، و{cnt} {adj}.',
+                f'{mins} · {cnt} {adj}. المقادير والخطوات كاملة.')
+    return (f'{cnt} {adj}.', f'{cnt} {adj}. المقادير والخطوات كاملة.')
 
 def fix(p,write=False):
     s=p.read_text(encoding='utf-8')

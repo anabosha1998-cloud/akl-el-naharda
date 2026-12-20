@@ -1,6 +1,7 @@
 import json, re, pathlib, html, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import rest as _restmod
+import meta as _metamod
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TPL = (ROOT / "r/duqqa/index.html").read_text()
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
@@ -59,8 +60,9 @@ def page(rec, related):
     rid = rec["id"]
     rec["ings"] = [t if len(t) == 3 else (t[0], t[1], None) for t in rec["ings"]]
     n_ing = len(rec["ings"])
-    desc = "%s بالمقادير والخطوات: %d دقيقة، %s. %d مكوّن أساسي." % (
-        rec["t"], rec["time"], serve_phrase(rec["serves"]), n_ing)
+    _cnt, _adj = _metamod.count_phrase(n_ing)
+    desc = "%s بالمقادير والخطوات: %s، %s. %s %s." % (
+        rec["t"], _metamod.phrase(rec["time"], 'دقيقة'), serve_phrase(rec["serves"]), _cnt, _adj)
     url = BASE + "r/%s/" % rid
     img = BASE + "assets/og/%s.jpg" % rid
 

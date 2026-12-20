@@ -59,7 +59,12 @@ def main():
         def sub(m):
             n = int(m.group(1))
             word = m.group(3)
-            # «2 فردين»: المثنى بيقول اتنين، فالرقم قبله زيادة. النص بيبقى «فردين» لوحده.
+            # «2 فردين» / «2 مكوّنين»: المثنى بيقول اتنين، فالرقم قبله زيادة.
+            # النص بيبقى المثنى لوحده. الرقم بيتشال بس قدام مثنى، مش قدام أي كلمة تانية.
+            if n == 2 and word in DUAL.values():
+                changes.append((str(page.relative_to(ROOT)), m.group(0), word))
+                return word
+            # «2 أفراد» / «2 فرد» في النص بتبقى «فردين»
             if n == 2 and SINGULAR.get(word, word) == "فرد":
                 changes.append((str(page.relative_to(ROOT)), m.group(0), "فردين"))
                 return "فردين"
