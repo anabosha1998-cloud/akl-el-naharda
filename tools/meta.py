@@ -13,12 +13,27 @@ def wanted(n,word):
     if n==2: return DUAL.get(base,base)
     if 3<=n<=10: return PLURAL.get(base,base)
     return base
+def facts_chips(vis):
+    """شيب الحقائق بالترتيب: الوقت، الكمية، عدد المكوّنات — اللي موجود منها.
+
+    الشيب بيتقرا من `<ul class="facts">` نفسه مش من نص الصفحة، عشان الكمية اللي رقمها
+    مش رقم عادي («12-14»، «برطمان») تتفقرا هي كمان.
+    """
+    ul = re.search(r'<ul class="facts">(.*?)</ul>', vis, re.S)
+    if not ul:
+        return []
+    return [(m.group(1).strip(), m.group(2).strip())
+            for m in re.finditer(r'<bdi>([^<]*)</bdi></b><span>([^<]*)</span>', ul.group(1))]
+
+
 def phrase(n, base):
     """عدد في الوصف: اتنين بتتكتب بالمثنى من غير رقم، لأن المثنى نفسه بيقول اتنين.
 
     ده بيغطي كل الأعداد اللي القالب بيحطها: الوقت (دقيقة/دقيقتين)، الأفراد (فرد/فردين)،
     والمكوّنات (مكوّن/مكوّنين). أي عدد تاني بيفضل رقم + الصيغة.
     """
+    if isinstance(n, str):
+        return n
     if n == 2:
         return DUAL.get(base, base)
     return f'{n} {wanted(n, base)}'
@@ -62,20 +77,29 @@ def values(pid, vis):
     if not f:
         return None
     tm, sv, n = f
-    # الشيب ممكن يكون بوحدة مش «أفراد» (أرغفة، برطمان، قالب). الوصف الحي بيقولها صح،
-    # فلو الشيب مش مقروء بالقاعدة القديمة نسيب الصفحة زي ما هي بدل ما نشيل الكمية.
-    if sv is None:
-        units = [c.strip() for c in re.findall(r'<bdi>[٠-٩0-9]+</bdi></b><span>([^<]+)</span>', vis)]
-        # بعد شيب الوقت، أول شيب تاني هو الكمية نفسها، مش عدد المكوّنات
-        if len(units) > 1 and units[0] == 'دقيقة' and units[1] not in ('أفراد', 'فرد', 'فردين'):
-            return None
     rec = recipes().get(pid) or {}
+    tags = rec.get("tags") or []
+    # الكمية هي الشيب اللي في النص، بأي وحدة: أفراد، جرام، أرغفة، برطمان، قطعة، قالب.
+    # الوحدة اللي مش أفراد بتتكتب زي ما الشيب بيعرضها بالحرف — مش بتتحول لأفراد،
+    # ومش بتسيب الصفحة من غير وصف متولّد ومتفحص.
+    if sv is None:
+        chips = facts_chips(vis)
+        mid = chips[1] if len(chips) >= 3 else None
+        if mid and mid[1] not in ('مكوّن', 'مكوّنات', 'مكوّنين'):
+            if mid[1] in ('أفراد', 'فرد', 'فردين'):
+                # صفحة مونة شيبها بيقول أفراد وهو عدد برطمانات: الوصف مابيدّعيش كمية أفراد
+                if "مونة" not in tags:
+                    sv = num(mid[0])
+            else:
+                sv = ('%s %s' % mid).strip()
     if tm is None and isinstance(rec.get("time"), int):
         tm = rec["time"]
     if sv is None:
         rs = rec.get("serves")
-        if isinstance(rs, int) and "مونة" not in (rec.get("tags") or []):
+        if isinstance(rs, int) and "مونة" not in tags:
             sv = rs
+        elif isinstance(rs, str) and rs.strip():
+            sv = rs.strip()
     return tm, sv, n
 
 def tail(tm,sv,n):
@@ -95,6 +119,14 @@ def tail(tm,sv,n):
                 f'{mins} · {cnt} {adj}. المقادير والخطوات كاملة.')
     return (f'{cnt} {adj}.', f'{cnt} {adj}. المقادير والخطوات كاملة.')
 
+# صفحات وصفها فيه معلومة زيادة مش في الشيب ولا في data.js، فالمولّد لو كتبها هيشيلها.
+# كل واحدة ليها سبب مكتوب، والـmain بيطبعها في كل تشغيل عشان تفضل ظاهرة.
+EXCEPTIONS = {
+    'gebna-turki-romy': 'الوصف بيقول «45 دقيقة + 48 لـ 72 ساعة تحت الثقل»؛ وقت الثقل مش في '
+                        'الشيب ولا في data.js، فإعادة التوليد هتشيله',
+}
+
+
 def fix(p,write=False):
     s=p.read_text(encoding='utf-8')
     vis=re.sub(r'<script.*?</script>','',s,flags=re.S)
@@ -104,6 +136,8 @@ def fix(p,write=False):
     cur_desc=re.search(r'<meta name="description" content="([^"]*)"',s)
     if cur_desc and SEP in cur_desc.group(1):
         title=cur_desc.group(1).split(SEP)[0]
+    if p.parent.name in EXCEPTIONS:
+        return 'skip'
     f=values(p.parent.name, vis)
     if not f: return 'skip'
     tm,sv,n=f
@@ -150,3 +184,5 @@ if __name__=='__main__':
         r=fix(p,write); c[r]+=1
         if r=='changed' and args: print('changed',p.parent.name)
     print(dict(c))
+    for pid, why in sorted(EXCEPTIONS.items()):
+        print('exception: %s — %s' % (pid, why))
