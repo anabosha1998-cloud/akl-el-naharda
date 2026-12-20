@@ -733,38 +733,38 @@
   {
    "page": "kebda-iskandarani",
    "field": "doneness_temp",
-   "value": "74 درجة مئوية داخلية",
-   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
-   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
-   "read_at": "2026-12-15",
-   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+   "value": "71 درجة مئوية (160 فهرنهايت)",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat/beef-farm-table",
+   "title": "USDA FSIS — Beef from Farm to Table (organ and variety meats)",
+   "read_at": "2026-12-20",
+   "note": "لحوم الأعضاء (كبدة، كلاوي، قلب، لسان) معيارها 160 فهرنهايت = 71 مئوية حسب FSIS: «Cook all organ and variety meats (such as heart, kidney, liver and tongue) to 160 degrees F». الـ74 بتاعة الدواجن وقوانصها (165 فهرنهايت) ومالهاش محل هنا؛ الرقم القديم 74 كان مكتوب على كبدة بقرية بالغلط."
   },
   {
    "page": "kebda-maqlia",
    "field": "doneness_temp",
-   "value": "74 درجة مئوية داخلية",
-   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
-   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
-   "read_at": "2026-12-15",
-   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+   "value": "71 درجة مئوية (160 فهرنهايت)",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat/beef-farm-table",
+   "title": "USDA FSIS — Beef from Farm to Table (organ and variety meats)",
+   "read_at": "2026-12-20",
+   "note": "لحوم الأعضاء (كبدة، كلاوي، قلب، لسان) معيارها 160 فهرنهايت = 71 مئوية حسب FSIS: «Cook all organ and variety meats (such as heart, kidney, liver and tongue) to 160 degrees F». الـ74 بتاعة الدواجن وقوانصها (165 فهرنهايت) ومالهاش محل هنا؛ الرقم القديم 74 كان مكتوب على كبدة بقرية بالغلط."
   },
   {
    "page": "kebda-mashwia",
    "field": "doneness_temp",
-   "value": "74 درجة مئوية داخلية",
-   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
-   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
-   "read_at": "2026-12-15",
-   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+   "value": "71 درجة مئوية (160 فهرنهايت)",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat/beef-farm-table",
+   "title": "USDA FSIS — Beef from Farm to Table (organ and variety meats)",
+   "read_at": "2026-12-20",
+   "note": "لحوم الأعضاء (كبدة، كلاوي، قلب، لسان) معيارها 160 فهرنهايت = 71 مئوية حسب FSIS: «Cook all organ and variety meats (such as heart, kidney, liver and tongue) to 160 degrees F». الـ74 بتاعة الدواجن وقوانصها (165 فهرنهايت) ومالهاش محل هنا؛ الرقم القديم 74 كان مكتوب على كبدة بقرية بالغلط."
   },
   {
    "page": "kebda-reda",
    "field": "doneness_temp",
-   "value": "74 درجة مئوية داخلية",
-   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
-   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
-   "read_at": "2026-12-15",
-   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+   "value": "71 درجة مئوية (160 فهرنهايت)",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat/beef-farm-table",
+   "title": "USDA FSIS — Beef from Farm to Table (organ and variety meats)",
+   "read_at": "2026-12-20",
+   "note": "لحوم الأعضاء (كبدة، كلاوي، قلب، لسان) معيارها 160 فهرنهايت = 71 مئوية حسب FSIS: «Cook all organ and variety meats (such as heart, kidney, liver and tongue) to 160 degrees F». الـ74 بتاعة الدواجن وقوانصها (165 فهرنهايت) ومالهاش محل هنا؛ الرقم القديم 74 كان مكتوب على كبدة بقرية بالغلط."
   },
   {
    "page": "kishk-mazia",
@@ -832,20 +832,20 @@
   {
    "page": "tagen-kebda-lesan-asfour",
    "field": "doneness_temp",
-   "value": "74 درجة مئوية داخلية",
-   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
-   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
-   "read_at": "2026-12-15",
-   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+   "value": "71 درجة مئوية (160 فهرنهايت)",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat/beef-farm-table",
+   "title": "USDA FSIS — Beef from Farm to Table (organ and variety meats)",
+   "read_at": "2026-12-20",
+   "note": "لحوم الأعضاء (كبدة، كلاوي، قلب، لسان) معيارها 160 فهرنهايت = 71 مئوية حسب FSIS: «Cook all organ and variety meats (such as heart, kidney, liver and tongue) to 160 degrees F». الـ74 بتاعة الدواجن وقوانصها (165 فهرنهايت) ومالهاش محل هنا؛ الرقم القديم 74 كان مكتوب على كبدة بقرية بالغلط."
   },
   {
    "page": "tagine-kebda-tamatim",
    "field": "doneness_temp",
-   "value": "74 درجة مئوية داخلية",
-   "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
-   "title": "FoodSafety.gov — Safe Minimum Internal Temperatures",
-   "read_at": "2026-12-15",
-   "note": "معيار استواء داخلي للدواجن/الكبدة اتكتب جوه خطوة الطهي نفسها بترمومتر مطبخ."
+   "value": "71 درجة مئوية (160 فهرنهايت)",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat/beef-farm-table",
+   "title": "USDA FSIS — Beef from Farm to Table (organ and variety meats)",
+   "read_at": "2026-12-20",
+   "note": "لحوم الأعضاء (كبدة، كلاوي، قلب، لسان) معيارها 160 فهرنهايت = 71 مئوية حسب FSIS: «Cook all organ and variety meats (such as heart, kidney, liver and tongue) to 160 degrees F». الـ74 بتاعة الدواجن وقوانصها (165 فهرنهايت) ومالهاش محل هنا؛ الرقم القديم 74 كان مكتوب على كبدة بقرية بالغلط."
   },
   {
    "page": "tagine-lisan-asfour",
@@ -999,6 +999,24 @@
    "title": "Colorado State University Extension — Preserve Smart: Drying Plums/Prunes",
    "read_at": "2026-12-18",
    "note": "إرشاد التجفيف بيغطي شرائح (6-10 ساعات) ونص حبة (24-36 ساعة في مجفف، وممكن الضعف في فرن عادي) على 60°م، مع تقليب كل 3-4 ساعات وتهيئة 4-10 أيام. الوصفة بتجفف حبات كاملة 8-12 ساعة على «حرارة هادية جداً» من غير حرارة ولا تهيئة — مفيش تغطية للحبة الكاملة ولا للمدة، فمفيش بديل مسنود كامل، والقرار سحب."
+  },
+  {
+   "page": "kalawi-masri",
+   "field": "doneness_temp",
+   "value": "71 درجة مئوية (160 فهرنهايت)",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat/beef-farm-table",
+   "title": "USDA FSIS — Beef from Farm to Table (organ and variety meats)",
+   "read_at": "2026-12-20",
+   "note": "لحوم الأعضاء (كبدة، كلاوي، قلب، لسان) معيارها 160 فهرنهايت = 71 مئوية حسب FSIS: «Cook all organ and variety meats (such as heart, kidney, liver and tongue) to 160 degrees F». الـ74 بتاعة الدواجن وقوانصها (165 فهرنهايت) ومالهاش محل هنا؛ الرقم القديم 74 كان مكتوب على كبدة بقرية بالغلط."
+  },
+  {
+   "page": "tasa-taati-madbah",
+   "field": "doneness_temp",
+   "value": "71 درجة مئوية (160 فهرنهايت)",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat/beef-farm-table",
+   "title": "USDA FSIS — Beef from Farm to Table (organ and variety meats)",
+   "read_at": "2026-12-20",
+   "note": "لحوم الأعضاء (كبدة، كلاوي، قلب، لسان) معيارها 160 فهرنهايت = 71 مئوية حسب FSIS: «Cook all organ and variety meats (such as heart, kidney, liver and tongue) to 160 degrees F». الـ74 بتاعة الدواجن وقوانصها (165 فهرنهايت) ومالهاش محل هنا؛ الرقم القديم 74 كان مكتوب على كبدة بقرية بالغلط."
   }
  ]
 }

@@ -558,9 +558,9 @@ def local():
         if len(r.get("ings") or []) != rows:
             fails.append(f"{r.get('id')}: data.js lists {len(r.get('ings') or [])} ingredients, page has {rows} rows")
 
-    # أي صفحة بتطبخ دواجن أو كبدة/قوانص لازم تقول درجة الحرارة الداخلية 74 مئوية في نصها الظاهر.
-    # الغياب فشل، مش بس الرقم الغلط.
-    _poultry = re.compile(r"دجاج|فراخ|ديك رومي|كبدة|قوانص|كبد ")
+    # أي صفحة بتطبخ دواجن — بما فيها كبد وقوانص الفراخ والحمام — لازم تقول درجة الحرارة الداخلية
+    # 74 مئوية (165 فهرنهايت) في نصها الظاهر. الغياب فشل، مش بس الرقم الغلط.
+    _poultry = re.compile(r"دجاج|فراخ|ديك رومي|قوانص|كبد فراخ|كبدة فراخ")
     for p3 in sorted(ROOT.glob("r/*/index.html")):
         t3 = p3.read_text(encoding="utf-8")
         v3 = re.sub(r"<script.*?</script>", "", t3, flags=re.S)
@@ -573,10 +573,35 @@ def local():
         if not any(_poultry.search(x) for x in names) or not any(_poultry.search(x) for x in steps3):
             continue
         if not re.search(r"74\s*(?:°|درجة)", v3):
-            fails.append(f"{p3.parent.name}: cooks poultry/offal but never states the 74C internal temperature")
+            fails.append(f"{p3.parent.name}: cooks poultry but never states the 74C internal temperature")
+
+    # كبدة البقر والجاموس (وكبد وقوانص الفراخ) مش معيار واحد: لحوم الأعضاء البقرية 160 فهرنهايت =
+    # 71 مئوية، والدواجن 165 فهرنهايت = 74. الصفحة اللي بتطبخ كبدة بقرية لازم تقول 71، وممنوع
+    # تقول 74 معاها — رقمين في صفحة واحدة تناقض، مش احتياط. المصدر: USDA FSIS «Beef from Farm to
+    # Table» — «Cook all organ and variety meats (such as heart, kidney, liver and tongue) to 160 F».
+    _liver = re.compile(r"كبدة|كبد|كلاوي")
+    for p4 in sorted(ROOT.glob("r/*/index.html")):
+        t4 = p4.read_text(encoding="utf-8")
+        t4 = re.sub(r'<h2>جرّبي كمان</h2>.*?</section>', '', t4, flags=re.S)  # neighbours are other pages
+        v4 = re.sub(r"<script.*?</script>", "", t4, flags=re.S)
+        ul4 = re.search(r'<ul class="ings">(.*?)</ul>', v4, re.S)
+        ol4 = re.search(r'<ol[^>]*steps[^>]*>(.*?)</ol>', v4, re.S)
+        if not ul4 or not ol4:
+            continue
+        # مرق الدجاج أو اللحم مكوّن سايل، مش بروتين الصفحة: صفوف المرق بتتشال قبل ما نقرر
+        # الصفحة دي كبدة بقرية ولا دواجن.
+        rows4 = [x for x in re.findall(r"<li[^>]*>(.*?)</li>", ul4.group(1), re.S)
+                 if "مرق" not in re.sub(r"<[^>]+>", " ", x)]
+        names4 = " ".join(re.sub(r"<[^>]+>", " ", x) for x in rows4)
+        if not _liver.search(names4) or _poultry.search(names4):
+            continue
+        if not re.search(r"71\s*(?:°|درجة)", v4):
+            fails.append(f"{p4.parent.name}: cooks bovine liver/offal but never states the 71C (160F) organ-meat criterion")
+        if re.search(r"74\s*(?:°|درجة)", v4):
+            fails.append(f"{p4.parent.name}: bovine liver/offal page states 74C, the poultry figure; organ meat is 71C (160F)")
 
     # poultry offal must carry 74C, never 71C
-    offal = re.compile(r"قوانص|كبدة فراخ|كلاوي|قلب فراخ")
+    offal = re.compile(r"قوانص|كبدة فراخ|كبد فراخ|قلب فراخ")
     for p2 in sorted(ROOT.glob("r/*/index.html")):
         t = p2.read_text(encoding="utf-8")
         t = re.sub(r'<h2>جرّبي كمان</h2>.*?</section>', '', t, flags=re.S)  # neighbours are other pages' content
