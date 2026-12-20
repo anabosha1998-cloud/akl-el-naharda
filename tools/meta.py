@@ -13,6 +13,10 @@ def wanted(n,word):
     if n==2: return DUAL.get(base,base)
     if 3<=n<=10: return PLURAL.get(base,base)
     return base
+def people(sv):
+    """عدد الأفراد في الوصف: اتنين بتبقى «فردين» من غير رقم، لأن المثنى نفسه بيقول اتنين."""
+    return 'فردين' if sv == 2 else f'{sv} {wanted(sv, "فرد")}'
+
 def fields(vis):
     t=re.search(r'<bdi>([٠-٩0-9]+)</bdi></b><span>دقيقة</span>',vis)
     s=re.search(r'<bdi>([٠-٩0-9]+)</bdi></b><span>أفراد</span>',vis)
@@ -50,7 +54,7 @@ def values(pid, vis):
     if sv is None:
         units = [c.strip() for c in re.findall(r'<bdi>[٠-٩0-9]+</bdi></b><span>([^<]+)</span>', vis)]
         # بعد شيب الوقت، أول شيب تاني هو الكمية نفسها، مش عدد المكوّنات
-        if len(units) > 1 and units[0] == 'دقيقة' and units[1] not in ('أفراد', 'فرد'):
+        if len(units) > 1 and units[0] == 'دقيقة' and units[1] not in ('أفراد', 'فرد', 'فردين'):
             return None
     rec = recipes().get(pid) or {}
     if tm is None and isinstance(rec.get("time"), int):
@@ -66,13 +70,13 @@ def tail(tm,sv,n):
     cnt=wanted(n,'مكوّن')
     adj={'مكوّنات':'أساسية','مكوّنين':'أساسيين'}.get(cnt,'أساسي')
     if tm and sv:
-        mins=wanted(tm,'دقيقة'); ppl=wanted(sv,'فرد')
-        return (f'{tm} {mins}، {sv} {ppl}. {n} {cnt} {adj}.',
-                f'{tm} {mins} · {sv} {ppl}. المقادير والخطوات كاملة.')
+        mins=wanted(tm,'دقيقة'); ppl=people(sv)
+        return (f'{tm} {mins}، {ppl}. {n} {cnt} {adj}.',
+                f'{tm} {mins} · {ppl}. المقادير والخطوات كاملة.')
     if sv:
-        ppl=wanted(sv,'فرد')
-        return (f'{n} {cnt} {adj}، والكمية تكفي {sv} {ppl}.',
-                f'{n} {cnt} {adj} · الكمية تكفي {sv} {ppl}. المقادير والخطوات كاملة.')
+        ppl=people(sv)
+        return (f'{n} {cnt} {adj}، والكمية تكفي {ppl}.',
+                f'{n} {cnt} {adj} · الكمية تكفي {ppl}. المقادير والخطوات كاملة.')
     if tm:
         mins=wanted(tm,'دقيقة')
         return (f'{tm} {mins}، و{n} {cnt} {adj}.',

@@ -11,6 +11,11 @@ descriptions and the body text.
 Numbers 1 and 2 are left alone on purpose: they need a dual or "فرد واحد" phrasing that a
 mechanical rewrite cannot choose safely, so they are reported instead of rewritten.
 
+The one exception is the serving count: for exactly two the dual «فردين» already says two, so the
+numeral in front of it is wrong. Prose and descriptions read «فردين» with no numeral. The serves
+chip keeps its «2 فردين» counter (CHIP below); every other surface, the ingredients heading included,
+reads «فردين».
+
     python3 tools/fix_plurals.py [--dry-run]
 """
 import pathlib, re, sys
@@ -54,6 +59,10 @@ def main():
         def sub(m):
             n = int(m.group(1))
             word = m.group(3)
+            # «2 فردين»: المثنى بيقول اتنين، فالرقم قبله زيادة. النص بيبقى «فردين» لوحده.
+            if n == 2 and SINGULAR.get(word, word) == "فرد":
+                changes.append((str(page.relative_to(ROOT)), m.group(0), "فردين"))
+                return "فردين"
             want = wanted(n, word)
             if want is None:
                 skipped.append((str(page.relative_to(ROOT)), n, word))

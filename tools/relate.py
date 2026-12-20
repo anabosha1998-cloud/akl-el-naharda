@@ -28,7 +28,10 @@ def sweet(rec):
 
 
 def serve_txt(serves):
-    return "%d أفراد" % serves if isinstance(serves, int) else str(serves)
+    # «2 أفراد» غلط: اتنين بتتكتب «فردين» من غير رقم
+    if isinstance(serves, int):
+        return "فردين" if serves == 2 else "%d أفراد" % serves
+    return str(serves)
 
 
 def rcard(rid, title, time, serves, cname, color="#D7442B"):

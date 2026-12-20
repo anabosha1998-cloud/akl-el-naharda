@@ -712,7 +712,9 @@ def yieldcheck():
         want = num if unit in PEOPLE else "%s %s" % (num, unit)
         if y.group(1).strip() != want:
             fails.append(f"{page.parent.name}: recipeYield {y.group(1)} but the serves chip says {want}")
-        want_head = num + " " + unit
+        # المثنى «فردين» بيقول اتنين، فالعنوان بيبقى «(فردين)» من غير رقم.
+        # الاستثناء ضيق عن قصد: الوحدة مثنى والرقم ٢ بس — أي عدد تاني بيفضل رقم + الوحدة.
+        want_head = unit if (unit == "فردين" and num == "2") else num + " " + unit
         head = re.search(r"<h2>المقادير <small>\(([^)]+)\)</small></h2>", vis)
         if head:
             got = "".join(str(AR.index(c)) if c in AR else c for c in head.group(1)).strip()

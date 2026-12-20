@@ -26,6 +26,11 @@ def serve_txt(serves):
     return "%d أفراد" % serves if isinstance(serves, int) else str(serves)
 
 
+def serve_phrase(serves):
+    """العدد في الوصف: اتنين بتبقى «فردين» من غير رقم، والباقي رقم + الكلمة."""
+    return "فردين" if serves == 2 else serve_txt(serves)
+
+
 def serve_chip(serves):
     """Number and unit as the page's fact chip shows them."""
     if isinstance(serves, int):
@@ -55,7 +60,7 @@ def page(rec, related):
     rec["ings"] = [t if len(t) == 3 else (t[0], t[1], None) for t in rec["ings"]]
     n_ing = len(rec["ings"])
     desc = "%s بالمقادير والخطوات: %d دقيقة، %s. %d مكوّن أساسي." % (
-        rec["t"], rec["time"], serve_txt(rec["serves"]), n_ing)
+        rec["t"], rec["time"], serve_phrase(rec["serves"]), n_ing)
     url = BASE + "r/%s/" % rid
     img = BASE + "assets/og/%s.jpg" % rid
 
@@ -160,7 +165,7 @@ def page(rec, related):
 </article>
 </main>''' % (rec["color"], rec["cpage"], rec["cname"], rec["t"], rec["t"], rec["region"], rec["diff"], n_ing, about,
                rec["time"], serve_chip(rec["serves"])[0], serve_chip(rec["serves"])[1], n_ing,
-               rid, rid, rid, serve_txt(rec["serves"]), ings_html(rec["ings"]), steps_html(rec["steps"]),
+               rid, rid, rid, serve_phrase(rec["serves"]), ings_html(rec["ings"]), steps_html(rec["steps"]),
                rec["tip"], rid, rid, "\n".join(related))
 
     d = re.sub(r'<main id="main".*?</main>', lambda m: main, d, count=1, flags=re.S)
