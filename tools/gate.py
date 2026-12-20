@@ -658,21 +658,9 @@ def metacheck():
     import meta as _m
     for page in sorted((ROOT / "r").glob("*/index.html")):
         vis = re.sub(r"<script.*?</script>", "", page.read_text(encoding="utf-8"), flags=re.S)
-        f = _m.fields(vis)
-        if not f:
-            continue
-        tm, sv, co, n = f
-        for label, pat in (("meta description", r'<meta name="description" content="[^"]*?(\d+) دقيقة، (\d+) أفراد[^"]*?(\d+) مكوّن'),
-                           ("og:description", r'<meta property="og:description" content="(\d+) دقيقة · (\d+) أفراد')):
-            mm = re.search(pat, vis)
-            if not mm:
-                fails.append(f"{page.parent.name}: {label} missing")
-                continue
-            got = [int(x) for x in mm.groups()]
-            want = [tm, sv] + ([n] if len(got) > 2 else [])
-            if got != want:
-                fails.append(f"{page.parent.name}: {label} says {got}, page shows {want}")
-
+        # القاعدة نفسها اللي meta.py بيولد بيها، فالفحص بيقارن الصفحة بالمطلوب مش بأرقام في نص
+        if _m.fix(page) == 'changed':
+            fails.append(f"{page.parent.name}: description tags out of date (meta/og/twitter/ld)")
 
 
 def yieldcheck():
