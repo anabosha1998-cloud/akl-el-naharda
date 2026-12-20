@@ -1,4 +1,6 @@
 import json, re, pathlib, html, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import rest as _restmod
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TPL = (ROOT / "r/duqqa/index.html").read_text()
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
@@ -87,7 +89,9 @@ def page(rec, related):
              "recipeIngredient": ["%s %s%s" % (q, n, (" (%s)" % sub) if sub else "") for q, n, sub in rec["ings"]],
              "recipeInstructions": [{"@type": "HowToStep", "position": i + 1, "text": s}
                                    for i, s in enumerate(rec["steps"])],
-             "totalTime": "PT%dM" % rec["time"],
+             # الوقت الكلي = وقت الشغل + فترة الانتظار (الحد الأدنى لو الخطوة بتقول مدى)،
+             # عشان الصفحة اللي عليها سطر راحة يبقى ليها totalTime مسنود مش ناقص
+             "totalTime": "PT%dM" % _restmod.total_minutes(rec["id"], rec["time"]),
              "subjectOf": {"@type": "CreativeWork", "name": "نصيحة المطبخ", "text": rec["tip"]}},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": BASE},

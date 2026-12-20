@@ -53,7 +53,7 @@ def hours_text(mins):
     """نص المدة بالعامية المصرية، من غير تحويل لأرقام مش موجودة."""
     h = mins / 60
     if mins == 30:
-        return "نصف ساعة"
+        return "نص ساعة"
     if mins == 90:
         return "ساعة ونص"
     if h == 2:
@@ -73,6 +73,17 @@ RANGE_TEXT = {
     "asiir-kharroub": "8 لـ 12 ساعة",
     "gebna-turki-romy": "48 لـ 72 ساعة",
 }
+
+
+def total_minutes(rid, active_min):
+    """الوقت الكلي المسنود: زمن الشغل الظاهر على الصفحة + فترة الانتظار (الحد الأدنى لو مدى).
+
+    ده أقل وقت ممكن تعدي من أول الوصفة لحد الأكل، مش تقدير: الاتنين مكتوبين في الصفحة.
+    """
+    v = REST.get(rid)
+    if not v or not isinstance(active_min, int):
+        return active_min
+    return active_min + v[0]
 
 
 def chip_text(rid):

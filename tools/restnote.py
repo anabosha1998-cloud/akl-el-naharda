@@ -1,62 +1,95 @@
 #!/usr/bin/env python3
-"""شيب فترة الانتظار في صفحة الوصفة + شيل totalTime من الـJSON-LD + حقول data.js.
+"""سطر الراحة في صفحة الوصفة + الوقت الكلي المسنود في الـJSON-LD + حقول data.js.
+
+الوقت الكلي = الوقت الظاهر على الصفحة (وقت الشغل) + فترة الانتظار، والحد الأدنى لو الخطوة
+بتقول مدى. الرقمين الاتنين مكتوبين في الصفحة، فالناتج أقل وقت ممكن تعدي من أول الوصفة
+لحد الأكل — مش تقدير. قبل كده كان totalTime بيتشال لما يتضاف سطر راحة، فالصفحة كانت
+بتقول وقت في الشيب ووقت في الوصف من غير وقت كلي في البيانات المهيكلة.
 
     python3 tools/restnote.py            # يعرض اللي هيتغير
     python3 tools/restnote.py --write    # يكتب
 """
-import io, json, pathlib, re, sys
+import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import rest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WRITE = "--write" in sys.argv
-LINE = '<p class="rest-line">+ %s %s</p>'
+LINE = '<p class="rest-line">%s</p>'
+FACTS_MIN = re.compile(r'<ul class="facts">\s*<li><b><bdi>(\d+)</bdi></b><span>دقيقة</span>')
 
 
-def chip_parts(rid):
-    v = rest.REST.get(rid)
-    if not v:
-        return None
-    mins, kind = v
-    word = {"تلاجة": "في التلاجة", "تتبيلة": "في التتبيلة", "نقع": "نقع", "ثقل": "تحت الثقل"}[kind]
-    span = rest.RANGE_TEXT.get(rid) or rest.hours_text(mins)
-    return span, word
+def visible_minutes(s):
+    """الوقت الظاهر في أول شيب في صفحة الوصفة (وقت الشغل، من غير الراحة)."""
+    m = FACTS_MIN.search(s)
+    return int(m.group(1)) if m else None
+
+
+def set_total_time(s, rid):
+    """يحط totalTime = وقت الشغل + الراحة. بيرجع النص الجديد (أو نفسه لو مفيش تغيير)."""
+    active = visible_minutes(s)
+    if active is None:
+        return s
+    total = rest.total_minutes(rid, active)
+    if total is None:
+        return s
+    want = '"totalTime":"PT%dM"' % total
+    cur = re.search(r'"totalTime":"PT\d+M"', s)
+    if cur:
+        if cur.group(0) == want:
+            return s
+        return s[:cur.start()] + want + s[cur.end():]
+    # مفيش totalTime: بيتحط بعد مصفوفة الخطوات جوه كائن الوصفة، فيبقى ترتيب المفاتيح زي المولّد
+    key = '"recipeInstructions":'
+    i = s.find(key)
+    if i < 0:
+        return s
+    k = i + len(key)
+    while k < len(s) and s[k] not in "[{":
+        k += 1
+    if k >= len(s) or s[k] != "[":
+        return s
+    depth = 0
+    while k < len(s):
+        c = s[k]
+        if c == '"':
+            k += 1
+            while k < len(s) and s[k] != '"':
+                k += 2 if s[k] == "\\" else 1
+        elif c == "[":
+            depth += 1
+        elif c == "]":
+            depth -= 1
+            if depth == 0:
+                break
+        k += 1
+    return s[:k + 1] + "," + want + s[k + 1:]
 
 
 def apply_page(rid):
     p = ROOT / "r" / rid / "index.html"
     if not p.exists():
-        # صفحات لسه ما اتبنتش (الدفعة السعودية): القيمة محفوظة في الخريطة، والشيب بيتحط لما الصفحة تيجي
+        # صفحات لسه ما اتبنتش: القيمة محفوظة في الخريطة، والشيب بيتحط لما الصفحة تيجي
         return "no-page"
     s = p.read_text(encoding="utf-8")
-    parts = chip_parts(rid)
-    if not parts:
+    text = rest.chip_text(rid)
+    if not text:
         return "no-value"
-    h, word = parts
-    line = LINE % (h, word)
+    line = LINE % text
     found = re.findall(r'<p class="rest-line">.*?</p>', s, re.S)
     if len(found) > 1:
         # سطرين = خطأ. بنرفض نكتب بدل ما نصلّحه بصمت أو نضيف تالت.
         return "duplicate"
-    if len(found) == 1 and found[0] == line:
-        # السطر موجود صح: بس لو totalTime رجع تاني بيتشال، وده التغيير الوحيد المسموح
-        if '"totalTime"' in s:
-            s2 = re.sub(r',"totalTime":"PT[0-9]+M"', "", s)
-            if s2 != s:
-                if WRITE:
-                    p.write_text(s2, encoding="utf-8")
-                return "changed"
-        return "ok"
     if len(found) == 1:
         # السطر موجود بنص مختلف: بنستبدله في مكانه
-        s = s[:s.index(found[0])] + line + s[s.index(found[0]) + len(found[0]):]
+        if found[0] != line:
+            s = s[:s.index(found[0])] + line + s[s.index(found[0]) + len(found[0]):]
     else:
         m = re.search(r'<ul class="facts">.*?</ul>', s, re.S)
         if not m:
             return "no-facts"
         s = s[:m.end()] + "\n  " + line + s[m.end():]
-    # totalTime بيتشال لما فيه فترة انتظار
-    s2 = re.sub(r',"totalTime":"PT[0-9]+M"', "", s)
+    s2 = set_total_time(s, rid)
     if s2 != s:
         if WRITE:
             p.write_text(s2, encoding="utf-8")

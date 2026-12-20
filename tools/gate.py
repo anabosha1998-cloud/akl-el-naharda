@@ -12,6 +12,8 @@ import hashlib, json, pathlib, re, subprocess, sys, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import rest  # noqa: E402  خريطة فترات الانتظار: الوقت الكلي = وقت الشغل + الراحة
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda"
 fails, warns = [], []
 
@@ -1502,8 +1504,11 @@ def countcheck():
         if m and int(m.group(1)) != real:
             fails.append("count: %s مكوّن chip %s != %d real ingredients" % (pid, m.group(1), real))
         if re.search(r'"totalTime":"PT\d+M"', s):
-            if '"totalTime":"PT%dM"' % r["time"] not in s:
-                fails.append("count: %s json-ld totalTime != data.js %d min" % (pid, r["time"]))
+            # الوقت الكلي = وقت الشغل (data.js) + فترة الانتظار لو الصفحة عليها سطر راحة
+            want = rest.total_minutes(pid, r["time"])
+            if '"totalTime":"PT%dM"' % want not in s:
+                fails.append("count: %s json-ld totalTime != data.js %d min + rest (expected PT%dM)"
+                             % (pid, r["time"], want))
         if '"recipeYield":"%s"' % r["serves"] not in s:
             fails.append("count: %s json-ld recipeYield != data.js %s" % (pid, r["serves"]))
         chipm = re.search(r'<b><bdi>(\d+)</bdi></b><span>(?:دقيقة|دقائق)</span>', vis)
@@ -1764,6 +1769,13 @@ if __name__ == "__main__":
         print(_ccl[-1] if _ccl else "")
         if _cc.returncode != 0:
             fails.extend(l[5:].strip() for l in _ccl if l.startswith("FAIL "))
+        # أي صفحة عليها سطر راحة لازم يكون في بياناتها المهيكلة totalTime مسنود (شغل + راحة)
+        _rc = subprocess.run([sys.executable, str(ROOT / "tools" / "restcheck.py")],
+                             capture_output=True, text=True)
+        _rcl = (_rc.stdout or "").strip().splitlines()
+        print(_rcl[-1] if _rcl else "")
+        if _rc.returncode != 0:
+            fails.extend(l[5:].strip() for l in _rcl if l.startswith("FAIL "))
         # data.js لازم يطابق الصفحات: أي انحراف يوقف البوابة لحد ما المولّد يزامنه
         _ig = subprocess.run([sys.executable, str(ROOT / "tools" / "ingsync.py"), "--check"],
                              capture_output=True, text=True)
