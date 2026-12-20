@@ -107,10 +107,6 @@
  },
  "biscuit-chocolate": 8,
  "biscuit-oats": 4,
- "bodret-toum-basal": {
-  "serves": 30,
-  "basis": "المصدر: كل كيلو ثوم ينتج 200-250 جرام بودرة وكل 2 كيلو بصل ينتج 200 جرام؛ 30 حصة متحسبين من الكمية"
- },
  "bolti-maqli": {
   "serves": 4,
   "basis": "كيلو سمك بلطي كامل في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
@@ -166,10 +162,6 @@
  "eggplant-khal-w-toum": 4,
  "eish-shaddi": "8 أرغفة",
  "eish-shamsi": 6,
- "erqsoos": {
-  "serves": 6,
-  "basis": "المصدر بيقول 6 أفراد"
- },
  "eshta-baladi": 6,
  "farkha-mashwiya": 4,
  "fasolia-bayda": 4,
@@ -211,7 +203,6 @@
   "serves": 12,
   "basis": "المصدر بيقول 2 كجم جزر من غير عدد أفراد؛ 12 حصة متحسبين على برطمان عائلي"
  },
- "gebna-areesh": 4,
  "gebna-kasat-karima": "2 برطمان (500 جم)",
  "gebna-turki-romy": "قالب جبنة",
  "golash-krema-tamr": {
@@ -327,10 +318,6 @@
  "kheyar-mokhallal": {
   "serves": 10,
   "basis": "المصدر محددش عدد أفراد؛ 10 حصص متحسبين من كيلو خيار"
- },
- "khoshaf": {
-  "serves": 6,
-  "basis": "المصدر بيقول 6 أفراد"
  },
  "khubz-arouk": 6,
  "kishk-mazia": {
@@ -484,7 +471,6 @@
  "masoub": 6,
  "mataziz": 4,
  "medida-dukhn": 4,
- "mekhalel-batenjan": 10,
  "mekhalel-lemon": {
   "serves": 10,
   "basis": "المصدر: برطمان كوارت واحد (حوالي لتر)؛ 10 حصص محسوبة من عدد الليمونات"
@@ -505,38 +491,6 @@
   "basis": "كيلو باذنجان رومي في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
  },
  "mousse-chocolate": 8,
- "muraba-balh": {
-  "serves": 15,
-  "basis": "المصدر محددش عدد أفراد؛ 15 حصة متحسبين على الكمية (كيلو بلح + 2½ كوب سكر)"
- },
- "muraba-batenjan": {
-  "serves": 15,
-  "basis": "المصدر بيقول الكمية تنتج حوالي 1.5 كيلو مربى جاهز؛ 15 حصة متحسبين على ملعقتين للفرد"
- },
- "muraba-farawla": {
-  "serves": 15,
-  "basis": "المصدر بيقول الكمية برطمانين حوالي 500 جرام؛ 15 حصة متحسبين على ملعقتين للفرد"
- },
- "muraba-karaz": {
-  "serves": 15,
-  "basis": "المصدر محددش عدد أفراد؛ 15 حصة متحسبين على ملعقتين للفرد من كيلو كرز و2 كوب سكر"
- },
- "muraba-mishmish": {
-  "serves": 15,
-  "basis": "المصدر بيقول الكمية تكفي لعمل 800 جرام مربى؛ 15 حصة متحسبين على ملعقتين للفرد"
- },
- "muraba-toffah": {
-  "serves": 20,
-  "basis": "المصدر: الكمية برطمانان وسط؛ 20 حصة متحسبين من الكمية"
- },
- "murabba-lareng": {
-  "serves": 8,
-  "basis": "المصدر بيقول 8 أفراد"
- },
- "murabba-lemoon": {
-  "serves": 8,
-  "basis": "المصدر بيقول 8 أفراد"
- },
  "musakhan": 5,
  "mushroom-cream-soup": 6,
  "nagets-dajaj": {
@@ -563,10 +517,6 @@
  "popcorn-chicken": 6,
  "pudding-chocolate": 4,
  "qara3-bil-bechamel": 4,
- "qarasya-bayti": {
-  "serves": 30,
-  "basis": "المصدر: 2 كيلو برقوق ينتج 600 لـ 700 جرام قراصيا؛ 30 حصة متحسبين من الكمية"
- },
  "qolqas-belsalaq": {
   "serves": 5,
   "basis": "نصف كيلو قلقاس في مصدر كايرو 24 (الشيف نجلاء الشرشابي)، والمصدر ما بيقولش عدد الأفراد"
@@ -758,10 +708,6 @@
   "basis": "المصدر بيقول 8 أفراد"
  },
  "tamatem-mahshi": 6,
- "tamatim-mogaffafa": {
-  "serves": 8,
-  "basis": "المصدر بيقول الكمية بتطلع برطمان 250-300 جم؛ 8 حصص متحسبين على حوالي 30 جم للحصة"
- },
  "tamees": 4,
  "tamreya": {
   "serves": 12,
@@ -781,10 +727,6 @@
   "basis": "المصدر محددش عدد أفراد؛ 5 أفراد متحسبين من 1½ كيلو تقاطيع"
  },
  "tepsi-baytinijan": 4,
- "terms-beldi": {
-  "serves": 12,
-  "basis": "المصدر: الكمية تنتج حوالي 1.2 كيلو ترمس جاهز؛ 12 حصة متحسبين من الكمية"
- },
  "thareed-emarati": 4,
  "thoumia": 8,
  "timman-ahmar": 6,
@@ -812,11 +754,6 @@
  },
  "wizza-mashwiya": 10,
  "zabadi-baladi": 4,
- "zabadi-farawla": "7 أكواب",
- "zabib-bayti": {
-  "serves": 40,
-  "basis": "المصدر: 3 كيلو عنب ينتج حوالي 1 كيلو زبيب؛ 40 حصة متحسبين من الكمية"
- },
  "zalabya": 8,
  "zarb-bedawi": 8,
  "zebdet-folsodani": "برطمان عائلي"
