@@ -43,8 +43,8 @@ AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 
 def ar(n):
-    """A count the way the reader sees numbers on the page: Arabic-Indic digits."""
-    return str(n).translate(AR_DIGITS)
+    """Western digits: the site writes every reader-facing number the same way."""
+    return str(n)
 
 
 def serve_text(s):
@@ -98,7 +98,8 @@ def main():
     # the homepage total: computed from the catalogue every build, never written by hand
     total = len(recs)
     sections = len(re.findall(r'<a class="ccard" href="[a-z\-]+/"', home))
-    label = "%s وصفة في %s أقسام" % (ar(total), ar(sections))
+    # الأرقام في نص القارئ غربية في الموقع كله (زي الشيبات والكروت)، فالعدّاد كمان
+    label = "%s وصفة في %s أقسام" % (total, sections)
     if '<p class="htotal">' in home:
         new_home = re.sub(r'(<p class="htotal">)[^<]*(</p>)', lambda mm: mm.group(1) + label + mm.group(2), home, count=1)
         if new_home != home:
