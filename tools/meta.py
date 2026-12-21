@@ -13,6 +13,18 @@ def wanted(n,word):
     if n==2: return DUAL.get(base,base)
     if 3<=n<=10: return PLURAL.get(base,base)
     return base
+def rest_text(vis):
+    """سطر الراحة اللي الصفحة بتحمله («+ 4 ساعات في التتبيلة»)، من غير علامة +.
+
+    وقت الراحة جزء من الوقت الحقيقي للوصفة وموجود على الصفحة نفسها، فالوصف بيقراه
+    من الصفحة بدل ما يبقى عنده استثناء مكتوب بالإيد.
+    """
+    m = re.search(r'<p class="rest-line">([^<]*)</p>', vis)
+    if not m:
+        return None
+    return m.group(1).strip().lstrip('+').strip() or None
+
+
 def facts_chips(vis):
     """شيب الحقائق بالترتيب: الوقت، الكمية، عدد المكوّنات — اللي موجود منها.
 
@@ -102,12 +114,14 @@ def values(pid, vis):
             sv = rs.strip()
     return tm, sv, n
 
-def tail(tm,sv,n):
+def tail(tm,sv,n,rest=None):
     """ذيل الوصف وog من الخانات اللي الصفحة بتعرضها فعلًا. الشكل بيتغيّر مع اللي موجود."""
     cnt,adj=count_phrase(n)
+    # وقت الراحة بيتكتب في وصف الصفحة بس (og بيفضل قصير): «45 دقيقة + 48 لـ 72 ساعة تحت الثقل»
+    tm_meta = phrase(tm,'دقيقة') + (' + ' + rest if rest else '') if tm else None
     if tm and sv:
         mins=phrase(tm,'دقيقة'); ppl=phrase(sv,'فرد')
-        return (f'{mins}، {ppl}. {cnt} {adj}.',
+        return (f'{tm_meta}، {ppl}. {cnt} {adj}.',
                 f'{mins} · {ppl}. المقادير والخطوات كاملة.')
     if sv:
         ppl=phrase(sv,'فرد')
@@ -115,17 +129,9 @@ def tail(tm,sv,n):
                 f'{cnt} {adj} · الكمية تكفي {ppl}. المقادير والخطوات كاملة.')
     if tm:
         mins=phrase(tm,'دقيقة')
-        return (f'{mins}، و{cnt} {adj}.',
+        return (f'{tm_meta}، و{cnt} {adj}.',
                 f'{mins} · {cnt} {adj}. المقادير والخطوات كاملة.')
     return (f'{cnt} {adj}.', f'{cnt} {adj}. المقادير والخطوات كاملة.')
-
-# صفحات وصفها فيه معلومة زيادة مش في الشيب ولا في data.js، فالمولّد لو كتبها هيشيلها.
-# كل واحدة ليها سبب مكتوب، والـmain بيطبعها في كل تشغيل عشان تفضل ظاهرة.
-EXCEPTIONS = {
-    'gebna-turki-romy': 'الوصف بيقول «45 دقيقة + 48 لـ 72 ساعة تحت الثقل»؛ وقت الثقل مش في '
-                        'الشيب ولا في data.js، فإعادة التوليد هتشيله',
-}
-
 
 def fix(p,write=False):
     s=p.read_text(encoding='utf-8')
@@ -136,14 +142,13 @@ def fix(p,write=False):
     cur_desc=re.search(r'<meta name="description" content="([^"]*)"',s)
     if cur_desc and SEP in cur_desc.group(1):
         title=cur_desc.group(1).split(SEP)[0]
-    if p.parent.name in EXCEPTIONS:
-        return 'skip'
     f=values(p.parent.name, vis)
     if not f: return 'skip'
     tm,sv,n=f
+    rest=rest_text(vis)
     head=f'{title} بالمقادير والخطوات: '
-    meta=head+tail(tm,sv,n)[0]
-    og=tail(tm,sv,n)[1]
+    meta=head+tail(tm,sv,n,rest)[0]
+    og=tail(tm,sv,n,rest)[1]
     # المقارنة على النص مش على الشكل: إعادة تسلسل JSON-LD بتغيّر التنسيق بس، ومينفعش
     # ده يتعدّى «تغيير» ويكتب 431 صفحة من غير أي فرق مقروء.
     cur_meta=re.search(r'<meta name="description" content="([^"]*)"',s)
@@ -184,5 +189,3 @@ if __name__=='__main__':
         r=fix(p,write); c[r]+=1
         if r=='changed' and args: print('changed',p.parent.name)
     print(dict(c))
-    for pid, why in sorted(EXCEPTIONS.items()):
-        print('exception: %s — %s' % (pid, why))
