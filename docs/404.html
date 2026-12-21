@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#D7442B">
 <link rel="icon" href="/akl-el-naharda/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/akl-el-naharda/assets/img/icon-192.png">
-<link rel="stylesheet" href="/akl-el-naharda/assets/style.css?v=643371b9">
+<link rel="stylesheet" href="/akl-el-naharda/assets/style.css?v=b9359d42">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ناكل إيه النهاردة">
 <meta property="og:title" content="الصفحة مش موجودة — ناكل إيه النهاردة">
@@ -22,14 +22,62 @@
 <meta name="twitter:description" content="الصفحة اللي بتدوري عليها مش موجودة.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://anabosha1998-cloud.github.io/akl-el-naharda/assets/img/og.jpg">
-
+<style>
+/* 404: الصفحة بتملا الشاشة بين الهيدر والفوتر بدل شريط قصير فوق مساحة فاضية */
+body.nf{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body.nf main.notfound{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(28px,7vh,84px) 18px}
+body.nf .notfound .nf-card{background:rgba(255,250,242,.97);border-radius:22px;padding:clamp(24px,4vw,38px);
+ box-shadow:0 20px 44px rgba(0,0,0,.4);max-width:560px;width:100%;text-align:center}
+body.nf .notfound .nf-card h1{font-size:clamp(1.45rem,4vw,2.05rem);margin:0 0 8px;color:#2B1A12}
+body.nf .notfound .nf-card p{max-width:44ch;margin:0 auto 18px;color:#4A3A2E}
+body.nf .notfound .nf-card .btn{width:min(320px,100%)}
+body.nf .site-foot{margin-top:0}
+</style>
 <script data-goatcounter="https://akl-el-naharda.goatcounter.com/count" async src="/akl-el-naharda/assets/count.js?v=2293a56d"></script>
 </head>
-<body data-depth="0">
-<main class="notfound">
-  <h1>الصفحة مش موجودة</h1>
-  <p>يمكن اللينك قديم أو مكتوب غلط.</p>
-  <a class="btn btn-primary" href="/akl-el-naharda/">ارجعي للرئيسية</a>
+<body class="nf" data-depth="0">
+<a class="skip" href="#main">تخطي للمحتوى</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="أقسام الموقع"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="/akl-el-naharda/" aria-label="ناكل إيه النهاردة">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="34" height="34" role="img" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#FFF3E2"/>
+        <path d="M13 24h22a11 11 0 0 1-22 0z" fill="#D7442B"/>
+        <path d="M11 22h26a2 2 0 0 1 0 3H11a2 2 0 0 1 0-3z" fill="#A9301C"/>
+        <path d="M24 9c3 3 3 6 0 9-3-3-3-6 0-9z" fill="#5B7A3A"/>
+        <path d="M17 12c2.5 2 2.8 4.6.8 7" stroke="#5B7A3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M31 12c-2.5 2-2.8 4.6-.8 7" stroke="#5B7A3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="brand-text"><b>ناكل إيه</b><i>النهاردة</i></span>
+  </a>
+  <a class="icon-btn search-btn" href="/akl-el-naharda/search/" aria-label="بحث في الوصفات"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
+</header>
+<div class="menu-panel" id="siteMenu" hidden data-base="/akl-el-naharda/">
+  <div class="menu-inner">
+    <div class="menu-secs" id="menuSecs"></div>
+    <p class="menu-h">أدوات</p>
+    <div class="menu-tools">
+      <a href="/akl-el-naharda/andiaeh/">مطبخ الإنقاذ</a>
+      <a href="/akl-el-naharda/nafsi/">نفسي في إيه؟</a>
+      <a href="/akl-el-naharda/planner/">جدول الأسبوع</a>
+      <a href="/akl-el-naharda/wheel/">عجلة الحظ</a>
+      <a href="/akl-el-naharda/mafdalat/">المفضلة</a>
+    </div>
+    <p class="menu-h">الموقع</p>
+    <div class="menu-tools menu-site">
+      <a href="/akl-el-naharda/about/">لمحة عنا</a>
+      <a href="/akl-el-naharda/contact/">تواصل معنا</a>
+    </div>
+  </div>
+</div>
+<main class="notfound" id="main">
+  <div class="nf-card">
+    <h1>الصفحة مش موجودة</h1>
+    <p>يمكن اللينك قديم أو مكتوب غلط. تقدري تدوري على الوصفة من البحث، أو ترجعي للرئيسية.</p>
+    <a class="btn btn-primary" href="/akl-el-naharda/">ارجعي للرئيسية</a>
+  </div>
 </main>
 <footer class="site-foot">
   <div class="foot-brand">
@@ -37,14 +85,29 @@
     <p>وصفات بيتي سهلة، ومقادير مظبوطة، وبدائل لكل حاجة ناقصة</p>
   </div>
   <nav class="foot-links" aria-label="روابط">
-    <a href="/akl-el-naharda/">الرئيسية</a>
-    <a href="/akl-el-naharda/masry/">مصري</a>
+    <a href="/akl-el-naharda/andiaeh/">مطبخ الإنقاذ</a>
+    <a href="/akl-el-naharda/badayel/">بدائل المكوّنات</a>
+    <a href="/akl-el-naharda/boaqy/">هعمل إيه بالبواقي</a>
+    <a href="/akl-el-naharda/hiyal/">حيل المطبخ</a>
+    <a href="/akl-el-naharda/planner/">جدول الأسبوع</a>
+    <a href="/akl-el-naharda/mafdalat/">المفضلة</a>
+    <a href="/akl-el-naharda/wheel/">عجلة الحظ</a>
     <a href="/akl-el-naharda/search/">بحث</a>
+    <a href="/akl-el-naharda/advertise/">أعلن عندنا</a>
     <a href="/akl-el-naharda/about/">لمحة عنا</a>
     <a href="/akl-el-naharda/privacy/">سياسة الخصوصية</a>
     <a href="/akl-el-naharda/contact/">تواصل معنا</a>
   </nav>
+  <p class="foot-note">الأسعار اللي في الموقع تقديرات تقريبية، وبتختلف حسب السوق والمحافظة والموسم. الموقع مجاني وبدون تسجيل، وكل حاجة بتتحفظ على تليفونك.</p>
   <p class="foot-copy">© 2026 ناكل إيه النهاردة</p>
 </footer>
-
+<nav class="tabbar" aria-label="التنقل الأساسي">
+  <a href="/akl-el-naharda/" class=""><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8v9H3zM9 20v-6h6v6"/></svg></span><span>الرئيسية</span></a>
+  <a href="/akl-el-naharda/andiaeh/" class=""><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0zM8 8q-1.4-1.8 0-3.6M12 8q-1.4-1.8 0-3.6M16 8q-1.4-1.8 0-3.6"/></svg></span><span>الإنقاذ</span></a>
+  <a href="/akl-el-naharda/wheel/" class=""><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="1"/><path d="M12 3v6m0 2v6M5 10h6m2 0h6m-8 3-4 8m6-8 4 8M5 21h14"/></svg></span><span>عجلة الحظ</span></a>
+  <a href="/akl-el-naharda/planner/" class=""><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2m-8 3h2"/></svg></span><span>جدول الأسبوع</span></a>
+  <a href="/akl-el-naharda/mafdalat/" class=""><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 4.7 13C-1 7.3 7 1.9 12 8c5-6.1 13-.7 7.3 5Z"/></svg></span><span>المفضلة</span></a>
+</nav>
+<script src="/akl-el-naharda/assets/catalog.js?v=e88635d2"></script>
+<script src="/akl-el-naharda/assets/menu.js?v=676053f9" defer></script>
 </body></html>

@@ -456,6 +456,12 @@ small{font-size:.78em;font-weight:600;color:var(--muted)}
 .tabbar{padding-bottom:calc(env(safe-area-inset-bottom) + 4px)}
 body{padding-bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom))}
 
+/* الديسكتوب: شريط التنقل السفلي للموبايل بس، وفوق 900 التنقل من الهيدر */
+@media(min-width:900px){
+  .tabbar{display:none}
+  body{padding-bottom:26px}
+}
+
 /* الديسكتوب: هيرو أكبر والنص على اليمين */
 @media(min-width:900px){
   .hero{min-height:420px;display:flex;align-items:center}
