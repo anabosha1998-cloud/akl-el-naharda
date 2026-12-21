@@ -1361,6 +1361,40 @@ def stepidscheck():
         print("step ids: every step has an anchor and its HowToStep points at it")
 
 
+def specscheck():
+    """A spec is build input and must never reach the published site, nor carry its source url.
+
+    Two rules, both about the same thing: the repo is public and the mirror is what a reader can
+    download. A spec under docs/ is a leaked build file, and a url inside a spec is the source
+    address published outside the ledger (audit/sources.json is the one place urls live).
+    """
+    import json as _j
+    specs = ROOT / "specs"
+    if not specs.is_dir():
+        fails.append("specs: no specs/ folder - the build input is missing")
+        return
+    if (ROOT / "docs" / "specs").exists():
+        fails.append("specs: docs/specs exists - the mirror published the build input")
+    for p in (ROOT / "docs").rglob("*.json"):
+        if "specs" in p.relative_to(ROOT / "docs").parts:
+            fails.append("specs: %s is published inside the mirror" % p.relative_to(ROOT).as_posix())
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
+    if "/specs/" in sm:
+        fails.append("specs: sitemap.xml lists a /specs/ url")
+    n = 0
+    for p in sorted(specs.rglob("*.json")):
+        n += 1
+        raw = p.read_text(encoding="utf-8")
+        rel = p.relative_to(ROOT).as_posix()
+        if '"src"' in raw or "https://" in raw or "http://" in raw:
+            fails.append("specs: %s carries a source url - urls live in audit/sources.json" % rel)
+        try:
+            _j.loads(raw)
+        except Exception as e:
+            fails.append("specs: %s does not parse (%s)" % (rel, e))
+    print("specs: %d file(s) in specs/, none published" % n)
+
+
 def docsmirrorcheck():
     """The folder GitHub Pages serves must be the tree, byte for byte.
 
@@ -1751,6 +1785,7 @@ if __name__ == "__main__":
         assetstampcheck()
         ingshaperowscheck()
         numericgapfilecheck()
+        specscheck()
         docsmirrorcheck()
         stepidscheck()
         fixerscleancheck()

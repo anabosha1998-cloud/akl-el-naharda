@@ -19,7 +19,9 @@ OUT = ROOT / "docs"
 # never published: the tools, the private audit ledger, the build scripts and the repo's own files
 # .github and .githooks are repo machinery: a workflow file and the pre-push hook must never be
 # served as site files
-EXCLUDE_TOP = {".git", ".github", ".githooks", "docs", "tools", "audit", "node_modules"}
+# "specs" is build input, not a site file: a spec carries the recipe's raw material and must
+# never be downloadable from the published site.
+EXCLUDE_TOP = {".git", ".github", ".githooks", "docs", "tools", "audit", "node_modules", "specs"}
 EXCLUDE_FILES = {"README.md", ".gitignore", ".nojekyll", "preflight.py", "prerender_search.js"}
 
 

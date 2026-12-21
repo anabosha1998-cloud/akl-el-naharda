@@ -127,6 +127,13 @@ else:
         if "<h3>" not in _ret:
             fails.append("assets/enkaz.js: بانل enk-empty من غير عنوان <h3>")
 
+# specs are build input: if one is reachable from the published mirror, that is a leak
+if (ROOT / "docs" / "specs").exists():
+    fails.append("docs/specs exists - the mirror published the spec folder")
+for _p in (ROOT / "docs").rglob("*.json"):
+    if _p.name.startswith(("spec_", "qty_")) or "specs" in _p.relative_to(ROOT / "docs").parts:
+        fails.append("%s is a spec inside the published mirror" % _p.relative_to(ROOT).as_posix())
+
 print("checked %d page(s), %d menu section(s)" % (len(pages), len(slugs)))
 for f in fails[:40]:
     print("FAIL:", f)
