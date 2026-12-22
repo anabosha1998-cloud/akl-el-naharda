@@ -34,16 +34,16 @@ def serve_txt(serves):
     return str(serves)
 
 
-def rcard(rid, title, time, serves, cname, color="#D7442B"):
+def rcard(rid, title, time, serves, cname, color="#D7442B", crest=None):
     return ('<a class="rcard" href="../../r/%s/" style="--c:%s">\n'
             '  <span class="rcard-emoji" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 18h28a14 14 0 0 1-28 0Zm8-5q-2-3 0-7m6 7q-2-3 0-8m6 8q-2-3 0-7m-14 25h16" stroke-linecap="round" stroke-linejoin="round"/></svg></span>\n'
             '  <span class="rcard-body">\n'
             '    <b class="rcard-title">%s</b>\n'
             '    <span class="rcard-meta">\n'
-            '      <span>%d دقيقة</span>\n      <span>الكمية: %s</span>\n'
+            '      <span>%s</span>\n      <span>الكمية: %s</span>%s\n'
             '    </span>\n    <span class="rcard-cuis">%s</span>\n  </span>\n'
             '  <button class="fav-btn" data-fav="%s" aria-label="أضيفي للمفضلة" type="button">♡</button>\n</a>' %
-            (rid, color, title, time, serve_txt(serves), cname, rid))
+            (rid, color, title, time, serve_txt(serves), ('\n      <span>%s</span>' % crest) if crest else '', cname, rid))
 
 
 def pick(rec, pool_by_id, all_recs):
@@ -91,7 +91,7 @@ def main():
         if not m:
             continue
         picks = pick(rec, by_id, recs)
-        cards = "\n".join(rcard(x["id"], x["t"], x["time"], x["serves"], x["cname"], x.get("color", "#D7442B")) for x in picks)
+        cards = "\n".join(rcard(x["id"], x["t"], x.get("ctime") or ("%d دقيقة" % x["time"]), x["serves"], x["cname"], x.get("color", "#D7442B"), x.get("crest")) for x in picks)
         head = re.search(r'<h2>.*?</h2>', m.group(0), re.S)
         block = ('<section class="rc-block related">\n    %s\n    <div class="rlist">\n%s\n    </div>\n  </section>'
                  % (head.group(0) if head else "<h2>جرّبي كمان</h2>", cards))

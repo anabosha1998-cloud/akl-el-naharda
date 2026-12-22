@@ -25,7 +25,7 @@ for (const r of R) {
     + '<a class="rcard" href="../r/' + r.id + '/" style="--c:' + r.color + '">'
     + '<span class="rcard-emoji" aria-hidden="true">' + dishMark + '</span>'
     + '<span class="rcard-body"><b class="rcard-title">' + esc(r.t) + '</b>'
-    + '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span></span>'
+    + '<span class="rcard-meta"><span>⏱ ' + (r.ctime || r.time + ' دقيقة') + '</span>' + (r.crest ? '<span>' + r.crest + '</span>' : '') + '</span>'
     + '<span class="rcard-cuis">' + esc(r.cname) + '</span></span></a>'
     + '<button class="fav-btn" type="button" data-fav="' + r.id + '" aria-label="أضيفي للمفضلة" aria-pressed="false">♡</button>'
     + '</div>';

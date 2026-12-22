@@ -68,6 +68,28 @@ def hours_text(mins):
     return "%s ساعة" % num(round(h, 1))
 
 
+def card_time_text(rid, active_min):
+    """نص الوقت على الكارت: وقت المطبخ، ومكتوب جنبه هو بيمثل إيه.
+
+    الكارت ممنوع يعرض رقم عريان يبان كأنه كل الوقت. الرقم = وقت الشغل اللي على
+    الصفحة، وجنبه في كارت تاني سطر الانتظار. ولما يكون الشغل كله فرن بنسميه فرن.
+    """
+    if not isinstance(active_min, int):
+        return None
+    label = CARD_LABEL.get(rid)
+    return ("%d دقيقة %s" % (active_min, label)) if label else ("%d دقيقة" % active_min)
+
+
+def card_rest_text(rid):
+    """سطر الانتظار على الكارت، أو None لو الصفحة مفيهاش سطر راحة."""
+    return chip_text(rid)
+
+
+# الصفحات اللي وقتها الظاهر كله فرن: الكارت بيقول «فرن» بدل ما يسيب الرقم عريان
+CARD_LABEL = {
+    "siniya-samak-tahina": "فرن",
+}
+
 # الصفحات اللي خطوتها بتقول مدى: القيمة المحسوبة هي الحد الأدنى، والنص بيحكي المدى زي ما الخطوة قالته
 RANGE_TEXT = {
     "shawarma-lahma-masry": "4 لـ 6 ساعات",

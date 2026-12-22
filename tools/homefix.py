@@ -86,7 +86,7 @@ def main():
         r = by_id.get(rid)
         if not r:
             return block
-        new = re.sub(r'(<span>)\d+( دقيقة</span>)', lambda mm: mm.group(1) + str(r["time"]) + mm.group(2), block, count=1)
+        new = re.sub(r'(<span>)[^<]*(</span>)', lambda mm: mm.group(1) + (r.get("ctime") or (str(r["time"]) + " دقيقة")) + mm.group(2), block, count=1)
         new = re.sub(r'(<span>)الكمية: [^<]*(</span>)', lambda mm: mm.group(1) + serve_text(r["serves"]) + mm.group(2), new, count=1)
         new = re.sub(r'(<span class="rcard-cuis">)[^<]*(</span>)', lambda mm: mm.group(1) + r["cname"] + mm.group(2), new, count=1)
         if new != block:

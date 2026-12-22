@@ -149,7 +149,7 @@
     return location.origin + new URL(prefix + 'r/' + r.id + '/', location.href).pathname;
   }
   function shareText(r) {
-    return r.t + ' — ' + r.time + ' دقيقة · ' + serveTxt(r.serves);
+    return r.t + ' — ' + (r.ctime || r.time + ' دقيقة') + ' · ' + serveTxt(r.serves);
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-share],[data-share-wa],[data-share-fb]');
@@ -228,7 +228,7 @@
       best=pickFrom(options.filter(function(x){return x.meal!==fast && x.meal!==cheap;}).sort(function(a,b){return a.meal.need.length-b.meal.need.length;}).slice(0,6),d+1);
       why=picks.length ? 'مفيش تطابق مع اللي علّمتي عليه. ده اقتراح عام.' : 'اختاري اللي عندك في «مطبخ الإنقاذ» عشان نطابق المكونات.';
     }
-    setCard('dcard-fast', fast, fast.time + ' دقيقة تقريبًا');
+    setCard('dcard-fast', fast, (fast.ctime || fast.time + ' دقيقة') + ' تقريبًا');
     setCard('dcard-cheap', cheap, 'من الأكل الاقتصادي');
     setCard('dcard-pantry', best.meal, why);
   }
@@ -433,7 +433,7 @@
         a.style.setProperty('--c', r.color);
         a.innerHTML = '<span class="rcard-emoji" aria-hidden="true">' + dishMark + '</span>' +
           '<span class="rcard-body"><b class="rcard-title">' + r.t + '</b>' +
-          '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span></span>' +
+          '<span class="rcard-meta"><span>⏱ ' + (r.ctime || r.time + ' دقيقة') + '</span>' + (r.crest ? '<span>' + r.crest + '</span>' : '') + '</span>' +
           '<span class="rcard-cuis">' + r.cname + '</span></span>';
         var wrap = el('div', 'rcard-wrap');
         wrap.setAttribute('data-id', r.id);
@@ -478,7 +478,7 @@
       a.style.setProperty('--c', r.color);
       a.innerHTML = '<span class="rcard-emoji" aria-hidden="true">' + dishMark + '</span>' +
         '<span class="rcard-body"><b class="rcard-title">' + r.t + '</b>' +
-        '<span class="rcard-meta"><span>⏱ ' + r.time + ' دقيقة</span></span>' +
+        '<span class="rcard-meta"><span>⏱ ' + (r.ctime || r.time + ' دقيقة') + '</span>' + (r.crest ? '<span>' + r.crest + '</span>' : '') + '</span>' +
         '<span class="rcard-cuis">' + r.cname + '</span></span>';
       var wrap = el('div', 'rcard-wrap');
       var fav = el('button', 'fav-btn', '♡');

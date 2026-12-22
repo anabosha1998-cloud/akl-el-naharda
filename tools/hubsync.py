@@ -5,17 +5,17 @@ SECS = ["masry","helw","snacks","italy","faransi","lubnani","iraqi","turath","sa
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
 
 def rcard(r):
-    rid=r['id']; title=r['t']; tm=r['time']; cn=r['cname']; color=r.get('color','#D7442B')
+    rid=r['id']; title=r['t']; tm=r.get('ctime') or ('%d دقيقة' % r['time']); cn=r['cname']; color=r.get('color','#D7442B')
     sv=r['serves'] if isinstance(r['serves'],str) else ('فردين' if r['serves']==2 else '%d أفراد' % r['serves'])
     return ('<a class="rcard" href="../r/%s/" style="--c:%s">\n'
             '  <span class="rcard-emoji" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 18h28a14 14 0 0 1-28 0Zm8-5q-2-3 0-7m6 7q-2-3 0-8m6 8q-2-3 0-7m-14 25h16" stroke-linecap="round" stroke-linejoin="round"/></svg></span>\n'
             '  <span class="rcard-body">\n'
             '    <b class="rcard-title">%s</b>\n'
             '    <span class="rcard-meta">\n'
-            '      <span>%d دقيقة</span>\n      <span>الكمية: %s</span>\n'
+            '      <span>%s</span>\n      <span>الكمية: %s</span>%s\n'
             '    </span>\n    <span class="rcard-cuis">%s</span>\n  </span>\n'
             '  <button class="fav-btn" data-fav="%s" aria-label="أضيفي للمفضلة" type="button">♡</button>\n</a>' %
-            (rid, color, title, tm, sv, cn, rid))
+            (rid, color, title, tm, sv, ('\n      <span>%s</span>' % r['crest']) if r.get('crest') else '', cn, rid))
 
 raw=(ROOT/'assets/data.js').read_text(encoding='utf-8')
 recs,_=json.JSONDecoder().raw_decode(raw[raw.index('['):])
