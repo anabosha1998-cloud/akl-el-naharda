@@ -782,5 +782,25 @@
  "kabsa-lahm": {
   "serves": 4,
   "basis": "المصدر (سوبر ماما) بيقول 4 أشخاص"
+ },
+ "bukhori-lahm": {
+  "serves": 8,
+  "basis": "المصدر (سوبر ماما) بيقول 8 أشخاص"
+ },
+ "mqalqal-lahm": {
+  "serves": 4,
+  "basis": "المصدر (مطبخ فريتيستي) بيقول 4 أشخاص"
+ },
+ "balalit": {
+  "serves": 4,
+  "basis": "المصدر (بيرفيتو) بيقول 4 أفراد"
+ },
+ "fasolia-bayda-lahm": {
+  "serves": 4,
+  "basis": "المصدر (نستله فاميلي) بيقول 4 servings"
+ },
+ "mathloutha": {
+  "serves": 6,
+  "basis": "المصدر (مطبخ فريتيستي) بيقول 6 أشخاص"
  }
 }
