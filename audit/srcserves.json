@@ -826,5 +826,25 @@
  "haneeth-lahm": {
   "serves": 6,
   "basis": "المصدر (إيناء) بيقول 6 حصص"
+ },
+ "mandi-lahm": {
+  "serves": 6,
+  "basis": "المصدر (إيناء) بيقول 6 حصص"
+ },
+ "kabsa-khodar": {
+  "serves": 4,
+  "basis": "المصدر (إيناء) بيقول 4 حصص"
+ },
+ "belila": {
+  "serves": 4,
+  "basis": "المصدر (إيناء) بيقول 4 حصص"
+ },
+ "salat-rob-khiar": {
+  "serves": 4,
+  "basis": "المصدر (إيناء) بيقول 4 حصص"
+ },
+ "tamr-mahshi-ain-gamal": {
+  "serves": 4,
+  "basis": "المصدر (إيناء) بيقول 4 حصص"
  }
 }
