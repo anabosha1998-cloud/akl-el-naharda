@@ -846,5 +846,21 @@
  "tamr-mahshi-ain-gamal": {
   "serves": 4,
   "basis": "المصدر (إيناء) بيقول 4 حصص"
+ },
+ "marq-bamia-lahm": {
+  "serves": 6,
+  "basis": "المصدر بيقول 6 حصص"
+ },
+ "shakshuka-saudi": {
+  "serves": 2,
+  "basis": "المصدر بيقول 2 حصص"
+ },
+ "shorbet-hub": {
+  "serves": 6,
+  "basis": "المصدر بيقول 6 حصص"
+ },
+ "daghabis": {
+  "serves": 5,
+  "basis": "المصدر بيقول 5 حصص"
  }
 }
