@@ -227,7 +227,9 @@ def recordcheck():
                                 for k, v in hacks.items()), key=lambda e: e["title"])
     ver, drv = load("audit-verdicts.json"), load("derived.json")
     if ver is not None:
-        want["withdrawn"] = sorted(k for k, v in ver.items() if isinstance(v, str) and "taken down" in v)
+        # union of the working verdicts and the public withdrawal log: the smaller list alone
+        # let 20 withdrawn recipes go unchecked, so the record must summarise both
+        want["withdrawn"] = sorted(_withdrawn_ids())
     if drv is not None:
         want["derived"] = sorted(({"page": p, "field": r["field"], "value": r["value"], "basis": r["basis"]}
                                   for p, rows in drv.items() for r in rows), key=lambda e: (e["page"], e["field"]))
@@ -1038,13 +1040,31 @@ def fitcheck():
 
 def withdrawncheck():
     """A page the ledger records as taken down must be gone everywhere: no folder,
-    no data.js entry, no sitemap url, no card, no internal link."""
+    no data.js entry, no sitemap url, no card, no internal link - and no spec carrying its method."""
     import json as _j
-    try:
-        led = _j.load(open(str(ROOT) + "/audit/audit-verdicts.json"))
-    except Exception:
-        led = {pid: "taken down" for pid in _record().get("withdrawn", [])}
-    gone = [k for k, v in led.items() if "taken down" in v]
+    gone = _withdrawn_ids()
+    # the build input is public too: a spec or quantity file for a withdrawn recipe may only be a
+    # withdrawal note. Steps, ingredients, quantities, a tip or a blurb mean the method is still there.
+    for pid in gone:
+        for name in ("spec_%s.json" % pid, "qty_%s.json" % pid):
+            f = ROOT / "specs" / name
+            if not f.exists():
+                continue
+            try:
+                d = _j.loads(f.read_text(encoding="utf-8"))
+            except Exception as e:
+                fails.append("withdrawn spec: specs/%s does not parse (%s)" % (name, e))
+                continue
+            rec = d[0] if isinstance(d, list) and d else d
+            if not isinstance(rec, dict):
+                fails.append("withdrawn spec: specs/%s is not a note" % name)
+                continue
+            carries = [k for k in ("steps", "ings", "tip", "about") if rec.get(k)]
+            if carries:
+                fails.append("withdrawn spec: specs/%s still carries %s for a withdrawn recipe"
+                             % (name, ", ".join(carries)))
+            elif any(k not in ("id", "t", "withdrawn", "note") for k in rec):
+                fails.append("withdrawn spec: specs/%s has fields beyond a withdrawal note" % name)
     dj = (ROOT / "assets/data.js").read_text(encoding="utf-8")
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
     hubs = {}

@@ -68,7 +68,10 @@ record = {
     "sources": {pid: True for pid in sorted(sources)},
     "qty": {pid: v for pid, v in sorted(qty.items())},
     "serves": {pid: v for pid, v in sorted(serves.items())},
-    "withdrawn": sorted(k for k, v in verdicts.items() if isinstance(v, str) and "taken down" in v),
+    # the union of the working verdicts and the public withdrawal log: a recipe taken down in
+    # either one is taken down, and the record must not summarise only the smaller list
+    "withdrawn": sorted(set(k for k, v in verdicts.items() if isinstance(v, str) and "taken down" in v)
+                        | set(e.get("page") for e in (json.loads((ROOT/"audit"/"withdrawn.json").read_text(encoding="utf-8")).get("entries") or []) if e.get("page"))),
     # figures on a page that are ours rather than the source's, each with the basis it was worked out from
     "derived": sorted(({"page": p, "field": r["field"], "value": r["value"], "basis": r["basis"]}
                        for p, rows in derived.items() for r in rows), key=lambda e: (e["page"], e["field"])),
