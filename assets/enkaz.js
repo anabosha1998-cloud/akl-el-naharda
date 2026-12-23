@@ -640,7 +640,7 @@
       (best ? '<span class="enk-badge">ده اللي تعمليه دلوقتي</span>' : '') +
       '<div class="enk-top">' + (st.tags.length ? ring(x.have.length, x.need.length) : '<span class="enk-emoji" aria-hidden="true"><b>' + r.time + '</b><i>دقيقة</i></span>') +
       '<div class="enk-head"><h3><a href="' + href(r) + '">' + esc(r.t) + '</a></h3>' +
-      '<p class="enk-meta">' + esc(r.cname) + ' · ⏱ ' + r.time + ' دقيقة · ' + servesTxt(r.serves) + ' · ' + esc(r.diff) + '</p>' +
+      '<p class="enk-meta">' + esc(r.cname) + ' · ⏱ ' + r.time + ' دقيقة' + (r.crest ? ' ' + esc(r.crest) : '') + ' · ' + servesTxt(r.serves) + ' · ' + esc(r.diff) + '</p>' +
       (st.tags.length ? '<p class="enk-match">عندك ' + x.have.length + ' من ' + x.need.length + ' مكوّنات</p>' : '') + '</div></div>' +
       '<p class="enk-why">' + esc(whyLine(x, st)) + '</p>' +
       (note ? '<p class="enk-note">' + esc(note) + '</p>' : '') +
@@ -655,7 +655,7 @@
   function altCard(x, st) {
     var r = x.r;
     return '<a class="enk-alt" href="' + href(r) + '"><b>' + esc(r.t) + '</b>' +
-      '<span>' + r.time + ' دقيقة · ' + esc(r.cname) + '</span>' +
+      '<span>' + r.time + ' دقيقة' + (r.crest ? ' ' + esc(r.crest) : '') + ' · ' + esc(r.cname) + '</span>' +
       '<i>' + (x.missing.length === 0 ? 'كله عندك'
         : 'ناقصك ' + x.missing.length + ': ' + x.missing.slice(0, 2).map(function (t) { return esc(label(t)); }).join('، ') +
           (x.missing.length > 2 ? ' وغيرها' : '')) + '</i></a>';
