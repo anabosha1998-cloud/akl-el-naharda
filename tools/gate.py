@@ -1859,6 +1859,13 @@ if __name__ == "__main__":
         print(_rcl[-1] if _rcl else "")
         if _rc.returncode != 0:
             fails.extend(l[5:].strip() for l in _rcl if l.startswith("FAIL "))
+        # كلمة البلد في keywords لازم تطابق قسم الصفحة (صفحة سعودية بكلمة «مصري» = تضليل)
+        _kw = subprocess.run([sys.executable, str(ROOT / "tools" / "keywordscheck.py")],
+                             capture_output=True, text=True)
+        _kwl = (_kw.stdout or "").strip().splitlines()
+        print(_kwl[0] if _kwl else "")
+        if _kw.returncode != 0:
+            fails.extend(l[5:].strip() for l in _kwl if l.startswith("FAIL "))
         # data.js لازم يطابق الصفحات: أي انحراف يوقف البوابة لحد ما المولّد يزامنه
         _ig = subprocess.run([sys.executable, str(ROOT / "tools" / "ingsync.py"), "--check"],
                              capture_output=True, text=True)
