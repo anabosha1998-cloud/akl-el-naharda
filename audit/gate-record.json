@@ -23,6 +23,7 @@
   "azizia-damietta": true,
   "baba-ghanoug": true,
   "baladi-bread": true,
+  "balalit": true,
   "balonat-batatis": true,
   "bamia": true,
   "bamia-bil-toum": true,
@@ -61,6 +62,7 @@
   "bolti-mashwi-bil-rada": true,
   "broasted-fil-forn": true,
   "brownies": true,
+  "bukhori-lahm": true,
   "burger-bayti": true,
   "cake-chocolate": true,
   "cake-cinnamon-layers": true,
@@ -91,6 +93,7 @@
   "eshta-baladi": true,
   "farkha-mashwiya": true,
   "fasolia-bayda": true,
+  "fasolia-bayda-lahm": true,
   "fasolia-beida-lahma": true,
   "fasolia-khadra": true,
   "fatair-bil-lahma": true,
@@ -228,6 +231,7 @@
   "marqooq": true,
   "masoub": true,
   "mataziz": true,
+  "mathloutha": true,
   "mazbi-dajaj": true,
   "medida-dukhn": true,
   "mekhalel-lemon": true,
@@ -238,6 +242,7 @@
   "molokhia-bil-arnab": true,
   "moussaka": true,
   "mousse-chocolate": true,
+  "mqalqal-lahm": true,
   "mufattah": true,
   "murtabak": true,
   "musakhan": true,
@@ -1135,6 +1140,46 @@
     {
      "key": "ردة (نخالة)",
      "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "balalit": {
+   "rows": [
+    {
+     "key": "شعيرية",
+     "src": "2 كوب"
+    },
+    {
+     "key": "زبدة",
+     "src": "6 ملاعق كبيرة"
+    },
+    {
+     "key": "سكر",
+     "src": "¾ كوب"
+    },
+    {
+     "key": "هيل",
+     "src": "½ ملعقة كبيرة"
+    },
+    {
+     "key": "زعفران",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ميّة ورد",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "بيض",
+     "src": "4"
+    },
+    {
+     "key": "زيت",
+     "src": "¼ كوب"
+    },
+    {
+     "key": "ميّة للسلق",
+     "src": "3 أكواب"
     }
    ]
   },
@@ -2515,6 +2560,86 @@
     {
      "key": "عسل للصوص",
      "src": "حسب الرغبة"
+    }
+   ]
+  },
+  "bukhori-lahm": {
+   "rows": [
+    {
+     "key": "أرز بسمتي",
+     "src": "3 أكواب"
+    },
+    {
+     "key": "لحم",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "زيت",
+     "src": "¾ كوب"
+    },
+    {
+     "key": "عصير طماطم",
+     "src": "½ كوب"
+    },
+    {
+     "key": "صلصة طماطم",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "ميّة ساخنة",
+     "src": "4½ كوب"
+    },
+    {
+     "key": "لوز",
+     "src": "½ كوب"
+    },
+    {
+     "key": "زبيب",
+     "src": "½ كوب"
+    },
+    {
+     "key": "جزر",
+     "src": "1 كوب"
+    },
+    {
+     "key": "بصل",
+     "src": "1 كوب"
+    },
+    {
+     "key": "فلفل أخضر حار",
+     "src": "1 قرن"
+    },
+    {
+     "key": "قرفة",
+     "src": "1 عود"
+    },
+    {
+     "key": "حبهان",
+     "src": "1 حبة"
+    },
+    {
+     "key": "قرنفل",
+     "src": "2 عود"
+    },
+    {
+     "key": "بابريكا",
+     "src": "½ ملعقة صغيرة"
+    },
+    {
+     "key": "ثوم بودر",
+     "src": "½ ملعقة صغيرة"
+    },
+    {
+     "key": "لورا",
+     "src": "2 ورقة"
+    },
+    {
+     "key": "كمون",
+     "src": "2 ملعقة صغيرة"
+    },
+    {
+     "key": "كزبرة مطحونة",
+     "src": "2 ملعقة صغيرة"
     }
    ]
   },
@@ -3983,6 +4108,66 @@
     {
      "key": "مرق",
      "src": "1 كوب"
+    }
+   ]
+  },
+  "fasolia-bayda-lahm": {
+   "rows": [
+    {
+     "key": "فاصوليا عريضة بيضاء",
+     "src": "1 كوب"
+    },
+    {
+     "key": "لحم غنم",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "ميّة",
+     "src": "4 أكواب"
+    },
+    {
+     "key": "بصلة",
+     "src": "1"
+    },
+    {
+     "key": "فلفل أسود",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "قرفة",
+     "src": "2 عود"
+    },
+    {
+     "key": "مرقة دجاج",
+     "src": "2 مكعب"
+    },
+    {
+     "key": "زيت",
+     "src": "3 ملاعق كبيرة"
+    },
+    {
+     "key": "ثوم",
+     "src": "7 فصوص"
+    },
+    {
+     "key": "طماطم",
+     "src": "3"
+    },
+    {
+     "key": "معجون طماطم",
+     "src": "1.5 ملعقة كبيرة"
+    },
+    {
+     "key": "فلفل حار مطحون",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "قرفة مطحونة",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "أرز",
+     "src": "2 كوب"
     }
    ]
   },
@@ -10398,6 +10583,46 @@
     }
    ]
   },
+  "mathloutha": {
+   "rows": [
+    {
+     "key": "جريش",
+     "src": "1 كوب"
+    },
+    {
+     "key": "ميّة",
+     "src": "2 كوب"
+    },
+    {
+     "key": "حليب",
+     "src": "1 كوب"
+    },
+    {
+     "key": "بصلة",
+     "src": "2"
+    },
+    {
+     "key": "قرصان",
+     "src": "3 أرغفة"
+    },
+    {
+     "key": "لحم غنم أو دجاج",
+     "src": "500 جم"
+    },
+    {
+     "key": "طماطم",
+     "src": "2"
+    },
+    {
+     "key": "مرق",
+     "src": "5 أكواب (2 للقرصان + 3 للأرز)"
+    },
+    {
+     "key": "أرز بسمتي",
+     "src": "2 كوب"
+    }
+   ]
+  },
   "mazbi-dajaj": {
    "rows": [
     {
@@ -10947,6 +11172,46 @@
     {
      "key": "سكر",
      "src": "1 ملعقة كبيرة"
+    }
+   ]
+  },
+  "mqalqal-lahm": {
+   "rows": [
+    {
+     "key": "لحم ضأن",
+     "src": "1 كيلو"
+    },
+    {
+     "key": "زيت زيتون",
+     "src": "2 ملعقة كبيرة"
+    },
+    {
+     "key": "مرق لحم",
+     "src": "1 مكعب"
+    },
+    {
+     "key": "كمون",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "فلفل أخضر حار",
+     "src": "1"
+    },
+    {
+     "key": "ثوم",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "فلفل أسود",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "ملح",
+     "src": "1 ملعقة صغيرة"
+    },
+    {
+     "key": "طماطم",
+     "src": "1 حبة كبيرة"
     }
    ]
   },
@@ -16316,6 +16581,10 @@
   "azizia-damietta": 8,
   "baba-ghanoug": 4,
   "baladi-bread": 8,
+  "balalit": {
+   "serves": 4,
+   "basis": "المصدر (بيرفيتو) بيقول 4 أفراد"
+  },
   "balonat-batatis": 5,
   "bamia": 5,
   "bamia-bil-toum": 4,
@@ -16383,6 +16652,10 @@
   "bolti-mashwi-bil-rada": 6,
   "broasted-fil-forn": 4,
   "brownies": 16,
+  "bukhori-lahm": {
+   "serves": 8,
+   "basis": "المصدر (سوبر ماما) بيقول 8 أشخاص"
+  },
   "burger-bayti": {
    "serves": 4,
    "basis": "المصدر قال تكفي 4 أفراد"
@@ -16434,6 +16707,10 @@
   "eshta-baladi": 6,
   "farkha-mashwiya": 4,
   "fasolia-bayda": 4,
+  "fasolia-bayda-lahm": {
+   "serves": 4,
+   "basis": "المصدر (نستله فاميلي) بيقول 4 servings"
+  },
   "fasolia-beida-lahma": 5,
   "fasolia-khadra": {
    "serves": 4,
@@ -16756,6 +17033,10 @@
   "marqooq": 6,
   "masoub": 6,
   "mataziz": 4,
+  "mathloutha": {
+   "serves": 6,
+   "basis": "المصدر (مطبخ فريتيستي) بيقول 6 أشخاص"
+  },
   "mazbi-dajaj": {
    "serves": 4,
    "basis": "المصدر (سوبر ماما) بيقول 4 أشخاص"
@@ -16781,6 +17062,10 @@
    "basis": "كيلو باذنجان رومي في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
   },
   "mousse-chocolate": 8,
+  "mqalqal-lahm": {
+   "serves": 4,
+   "basis": "المصدر (مطبخ فريتيستي) بيقول 4 أشخاص"
+  },
   "musakhan": 5,
   "mushroom-cream-soup": 6,
   "nagets-dajaj": {
@@ -17107,6 +17392,12 @@
    "basis": "المصدر ما ذكرش وقت إجمالي. الوقت بيحسب الجزء النشط: تجبين اللبن وطبخ خليط النشا؛ التبريد ٥ ساعات في التلاجة مذكور في الخطوات ومش محسوب."
   },
   {
+   "page": "fasolia-bayda-lahm",
+   "field": "time",
+   "value": 105,
+   "basis": "المصدر (نستله فاميلي) بيدّي 25 دقيقة طبخ + 90 دقيقة تحضير في ترويسة الوصفة = 105. خطواته فيها 40 + 25–30 + 15–20 دقيقة، فالمجموع تقديري من أرقام المصدر نفسها."
+  },
+  {
    "page": "hamam-mahshi",
    "field": "serves",
    "value": 2,
@@ -17183,6 +17474,12 @@
    "field": "serves",
    "value": 4,
    "basis": "الصفحة مش بتذكر عدد أفراد؛ 500 جم لحم غنم بالعظم + 2 كوب دقيق = 4 حصص، بمعدل 125 جم لحم للحصة."
+  },
+  {
+   "page": "mathloutha",
+   "field": "time",
+   "value": 150,
+   "basis": "المصدر (مطبخ فريتيستي) بيدّي تحضير 60 + طهي 90 = 150 دقيقة. نقع الجريش ساعتين مكتوب في الخطوة."
   },
   {
    "page": "mazbi-dajaj",
