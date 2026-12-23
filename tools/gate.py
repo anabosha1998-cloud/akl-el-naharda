@@ -1859,6 +1859,13 @@ if __name__ == "__main__":
         print(_rcl[-1] if _rcl else "")
         if _rc.returncode != 0:
             fails.extend(l[5:].strip() for l in _rcl if l.startswith("FAIL "))
+        # عدد المكوّنات: 3–10 جمع و11+ مفرد (9 مكوّنات، 17 مكوّن)
+        _cc = subprocess.run([sys.executable, str(ROOT / "tools" / "countcheck.py")],
+                             capture_output=True, text=True)
+        _ccl = (_cc.stdout or "").strip().splitlines()
+        print(_ccl[1] if len(_ccl) > 1 else (_ccl[0] if _ccl else ""))
+        if _cc.returncode != 0:
+            fails.extend(l[5:].strip() for l in _ccl if l.startswith("FAIL "))
         # كلمة البلد في keywords لازم تطابق قسم الصفحة (صفحة سعودية بكلمة «مصري» = تضليل)
         _kw = subprocess.run([sys.executable, str(ROOT / "tools" / "keywordscheck.py")],
                              capture_output=True, text=True)
