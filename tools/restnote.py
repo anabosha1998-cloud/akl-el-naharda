@@ -80,17 +80,25 @@ def apply_page(rid):
     if len(found) > 1:
         # سطرين = خطأ. بنرفض نكتب بدل ما نصلّحه بصمت أو نضيف تالت.
         return "duplicate"
+    # لازم نتتبّع تغيير السطر نفسه، مش نقارن s2 بـ s بعد ما السطر دخل في s:
+    # لو totalTime مضبوط أصلًا، set_total_time بترجّع النص زي ما هو، والمقارنة
+    # القديمة كانت بتقول «ok» وتسيب السطر مش مكتوب في الملف.
+    changed = False
     if len(found) == 1:
         # السطر موجود بنص مختلف: بنستبدله في مكانه
         if found[0] != line:
             s = s[:s.index(found[0])] + line + s[s.index(found[0]) + len(found[0]):]
+            changed = True
     else:
         m = re.search(r'<ul class="facts">.*?</ul>', s, re.S)
         if not m:
             return "no-facts"
         s = s[:m.end()] + "\n  " + line + s[m.end():]
+        changed = True
     s2 = set_total_time(s, rid)
     if s2 != s:
+        changed = True
+    if changed:
         if WRITE:
             p.write_text(s2, encoding="utf-8")
         return "changed"
