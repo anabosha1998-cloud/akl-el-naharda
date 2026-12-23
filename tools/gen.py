@@ -6,9 +6,22 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TPL = (ROOT / "r/duqqa/index.html").read_text()
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
 # البلد في كلمات الوصفة بيجي من قسم الوصفة نفسها، مش من قيمة ثابتة
-CUISINE_COUNTRY = {"مصري": "مصر", "حلو مصري": "مصر", "لبناني": "لبنان", "فرنسي": "فرنسا",
-                   "إيطالي": "إيطاليا", "عراقي": "العراق", "سعودي": "السعودية",
-                   "حلو سعودي": "السعودية", "أكلات تراثية": "", "سناكس": ""}
+# cuisine -> (الصفة اللي بتتكتب في keywords، البلد)
+CUISINE_COUNTRY = {"مصري": ("مصري", "مصر"), "حلو مصري": ("حلو مصري", "مصر"),
+                   "لبناني": ("لبناني", "لبنان"), "فرنسي": ("فرنسي", "فرنسا"),
+                   "إيطالي": ("إيطالي", "إيطاليا"), "عراقي": ("عراقي", "العراق"),
+                   "سعودي": ("سعودي", "السعودية"), "حلو سعودي": ("حلو سعودي", "السعودية"),
+                   "أكلات تراثية": ("", ""), "سناكس": ("", "")}
+
+
+def _keywords(rec):
+    """كلمات الوصفة: الاسم، صفة القسم، البلد، ثم المناطق والحشو — من غير تكرار.
+
+    البلد بيجي من قسم الوصفة نفسها، فصفحة سعودية مايطلعش منها «مصري» أبداً.
+    """
+    adj, country = CUISINE_COUNTRY.get(rec["cname"], (rec["cname"], ""))
+    words = [rec["t"], adj, country, "وصفات بيتي", "مقادير", "خطوات", rec.get("region") or ""]
+    return "، ".join(dict.fromkeys([w for w in words if w]))
 # refuse to build a dish the site already has, before anything is written
 import subprocess
 if subprocess.run([sys.executable, str(ROOT / "tools/collide.py")] + sys.argv[1:]).returncode != 0:
@@ -95,7 +108,7 @@ def page(rec, related):
                            "logo": {"@type": "ImageObject", "url": BASE + "assets/img/icon-192.png",
                                     "width": 192, "height": 192}},
              "recipeCuisine": rec["cname"],
-             "keywords": "، ".join(dict.fromkeys([rec["t"], CUISINE_COUNTRY.get(rec["cname"], rec["cname"]), rec["region"], "وصفات بيتي", "مقادير", "خطوات"])),
+             "keywords": _keywords(rec),
              "recipeYield": str(rec["serves"]),
              "recipeIngredient": ["%s %s%s" % (q, n, (" (%s)" % sub) if sub else "") for q, n, sub in rec["ings"]],
              "recipeInstructions": [{"@type": "HowToStep", "position": i + 1, "text": s}
