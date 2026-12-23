@@ -48,7 +48,8 @@ def recipe_fix(page):
     if not m:
         return []
     n = len(re.findall(r"<li[^>]*>", m.group(1)))
-    word = "مكوّن" if n == 1 else "مكوّنات"
+    # القاعدة العربية: 3–10 جمع (مكوّنات)، و11 وأكثر مفرد منصوب (مكوّن). 1 و2 مش بيتمسكوا هنا.
+    word = "مكوّنات" if 3 <= n <= 10 else "مكوّن"
     seen = []
 
     def sub(mm):

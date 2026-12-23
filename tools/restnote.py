@@ -16,7 +16,7 @@ import rest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WRITE = "--write" in sys.argv
 LINE = '<p class="rest-line">%s</p>'
-FACTS_MIN = re.compile(r'<ul class="facts">\s*<li><b><bdi>(\d+)</bdi></b><span>دقيقة</span>')
+FACTS_MIN = re.compile(r'<ul class="facts">\s*<li><b><bdi>(\d+)</bdi></b><span>(?:دقيقة|دقائق)</span>')
 
 
 def visible_minutes(s):

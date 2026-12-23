@@ -17,7 +17,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import rest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FACTS_MIN = re.compile(r'<ul class="facts">\s*<li><b><bdi>(\d+)</bdi></b><span>دقيقة</span>')
+FACTS_MIN = re.compile(r'<ul class="facts">\s*<li><b><bdi>(\d+)</bdi></b><span>(?:دقيقة|دقائق)</span>')
 TOTAL = re.compile(r'"totalTime":"PT(\d+)M"')
 
 
