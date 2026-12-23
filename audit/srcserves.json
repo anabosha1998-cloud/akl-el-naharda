@@ -762,5 +762,25 @@
  "zabadi-baladi": 4,
  "zalabya": 8,
  "zarb-bedawi": 8,
- "zebdet-folsodani": "برطمان عائلي"
+ "zebdet-folsodani": "برطمان عائلي",
+ "madghout-dajaj": {
+  "serves": 4,
+  "basis": "المصدر (سوبر ماما) بيقول 4 أشخاص"
+ },
+ "mazbi-dajaj": {
+  "serves": 4,
+  "basis": "المصدر (سوبر ماما) بيقول 4 أشخاص"
+ },
+ "harees-saudi": {
+  "serves": 6,
+  "basis": "المصدر (أطايب) بيقول 6–8 أشخاص؛ خدنا الحد الأدنى 6"
+ },
+ "thareed-saudi": {
+  "serves": 6,
+  "basis": "المصدر (صحتين) بيقول 6 أشخاص"
+ },
+ "kabsa-lahm": {
+  "serves": 4,
+  "basis": "المصدر (سوبر ماما) بيقول 4 أشخاص"
+ }
 }
