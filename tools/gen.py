@@ -5,6 +5,10 @@ import meta as _metamod
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TPL = (ROOT / "r/duqqa/index.html").read_text()
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
+# البلد في كلمات الوصفة بيجي من قسم الوصفة نفسها، مش من قيمة ثابتة
+CUISINE_COUNTRY = {"مصري": "مصر", "حلو مصري": "مصر", "لبناني": "لبنان", "فرنسي": "فرنسا",
+                   "إيطالي": "إيطاليا", "عراقي": "العراق", "سعودي": "السعودية",
+                   "حلو سعودي": "السعودية", "أكلات تراثية": "", "سناكس": ""}
 # refuse to build a dish the site already has, before anything is written
 import subprocess
 if subprocess.run([sys.executable, str(ROOT / "tools/collide.py")] + sys.argv[1:]).returncode != 0:
@@ -91,7 +95,7 @@ def page(rec, related):
                            "logo": {"@type": "ImageObject", "url": BASE + "assets/img/icon-192.png",
                                     "width": 192, "height": 192}},
              "recipeCuisine": rec["cname"],
-             "keywords": "، ".join(dict.fromkeys([rec["t"], "مصري", rec["region"], "وصفات بيتي", "مقادير", "خطوات"])),
+             "keywords": "، ".join(dict.fromkeys([rec["t"], CUISINE_COUNTRY.get(rec["cname"], rec["cname"]), rec["region"], "وصفات بيتي", "مقادير", "خطوات"])),
              "recipeYield": str(rec["serves"]),
              "recipeIngredient": ["%s %s%s" % (q, n, (" (%s)" % sub) if sub else "") for q, n, sub in rec["ings"]],
              "recipeInstructions": [{"@type": "HowToStep", "position": i + 1, "text": s}
