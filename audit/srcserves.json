@@ -47,6 +47,10 @@
  "azizia-damietta": 8,
  "baba-ghanoug": 4,
  "baladi-bread": 8,
+ "balalit": {
+  "serves": 4,
+  "basis": "المصدر (بيرفيتو) بيقول 4 أفراد"
+ },
  "balonat-batatis": 5,
  "bamia": 5,
  "bamia-bil-toum": 4,
@@ -114,6 +118,10 @@
  "bolti-mashwi-bil-rada": 6,
  "broasted-fil-forn": 4,
  "brownies": 16,
+ "bukhori-lahm": {
+  "serves": 8,
+  "basis": "المصدر (سوبر ماما) بيقول 8 أشخاص"
+ },
  "burger-bayti": {
   "serves": 4,
   "basis": "المصدر قال تكفي 4 أفراد"
@@ -149,6 +157,10 @@
   "serves": 6,
   "basis": "المصدر قال تكفي 6 أفراد"
  },
+ "daqoos-saudi": {
+  "serves": 8,
+  "basis": "المصدر (إيناء) بيقول 8 حصص"
+ },
  "daqqa-tahini": 6,
  "denis-bil-zeit": 2,
  "dibyaza": 8,
@@ -165,6 +177,10 @@
  "eshta-baladi": 6,
  "farkha-mashwiya": 4,
  "fasolia-bayda": 4,
+ "fasolia-bayda-lahm": {
+  "serves": 4,
+  "basis": "المصدر (نستله فاميلي) بيقول 4 servings"
+ },
  "fasolia-beida-lahma": 5,
  "fasolia-khadra": {
   "serves": 4,
@@ -222,7 +238,15 @@
   "serves": 2,
   "basis": "المصدر (فيتو، الشيف نيفين عباس) بيقول «جوز حمام» يعني حَمامتين، والفرد بياخد حمامة؛ المصدر مابيقولش عدد أفراد"
  },
+ "haneeth-lahm": {
+  "serves": 6,
+  "basis": "المصدر (إيناء) بيقول 6 حصص"
+ },
  "harees": 6,
+ "harees-saudi": {
+  "serves": 6,
+  "basis": "المصدر (أطايب) بيقول 6–8 أشخاص؛ خدنا الحد الأدنى 6"
+ },
  "hawawshi": {
   "serves": 4,
   "basis": "نصف كيلو لحم مفروم في مصدر فيتو، والمصدر ما بيقولش عدد الأفراد"
@@ -260,6 +284,10 @@
   "serves": 4,
   "basis": "المصدر محددش عدد أفراد؛ 4 أفراد متحسبين من نص كيلو جمبري ونص كيلو أرز"
  },
+ "kabsa-lahm": {
+  "serves": 4,
+  "basis": "المصدر (سوبر ماما) بيقول 4 أشخاص"
+ },
  "kahi-qaimar": 4,
  "kahk-el-eid": {
   "serves": 60,
@@ -286,6 +314,10 @@
   "basis": "نصف كيلو لحم مقطع مكعبات في مصدر المصري اليوم، والمصدر ما بيقولش عدد الأفراد"
  },
  "kebab-mashwi": 4,
+ "kebda-hashi": {
+  "serves": 4,
+  "basis": "المصدر (إيناء) بيقول 4 حصص"
+ },
  "kebda-iskandarani": 4,
  "kebda-maqlia": {
   "serves": 5,
@@ -403,6 +435,10 @@
   "serves": 10,
   "basis": "المصدر: الكمية تكفي حوالي 40 قطعة؛ 10 حصص متحسبين من عدد القطع"
  },
+ "madghout-dajaj": {
+  "serves": 4,
+  "basis": "المصدر (سوبر ماما) بيقول 4 أشخاص"
+ },
  "madrouba-samak": 4,
  "maftouqa": {
   "serves": 15,
@@ -475,6 +511,14 @@
  "marqooq": 6,
  "masoub": 6,
  "mataziz": 4,
+ "mathloutha": {
+  "serves": 6,
+  "basis": "المصدر (مطبخ فريتيستي) بيقول 6 أشخاص"
+ },
+ "mazbi-dajaj": {
+  "serves": 4,
+  "basis": "المصدر (سوبر ماما) بيقول 4 أشخاص"
+ },
  "medida-dukhn": 4,
  "mekhalel-lemon": {
   "serves": 10,
@@ -496,6 +540,10 @@
   "basis": "كيلو باذنجان رومي في مصدر كايرو 24، والمصدر ما بيقولش عدد الأفراد"
  },
  "mousse-chocolate": 8,
+ "mqalqal-lahm": {
+  "serves": 4,
+  "basis": "المصدر (مطبخ فريتيستي) بيقول 4 أشخاص"
+ },
  "musakhan": 5,
  "mushroom-cream-soup": 6,
  "nagets-dajaj": {
@@ -570,6 +618,10 @@
  "salat-bangar-tahina": 3,
  "salat-koromb": 4,
  "salat-makarona-mayonnaise": 6,
+ "salat-mufattah": {
+  "serves": 4,
+  "basis": "المصدر (إيناء) بيقول 4 حصص"
+ },
  "salat-zabadi-khiar": {
   "serves": 4,
   "basis": "كوب لبن زبادي و3 حبات خيار في المصدر، والمصدر ما بيقولش عدد الأفراد"
@@ -582,8 +634,16 @@
   "basis": "المصدر بيقول 5 كيلو طماطم للتخزين من غير عدد أفراد؛ 20 حصة متحسبين على 5 كجم طماطم بتطلع حوالي 3 لتر صلصة"
  },
  "samak-bouri": 4,
+ "samak-mashwi-kamil": {
+  "serves": 4,
+  "basis": "المصدر (إيناء) بيقول 4 حصص"
+ },
  "samak-singari": 4,
  "saman-mashwi": 3,
+ "sambousek-khodar": {
+  "serves": 8,
+  "basis": "المصدر (إيناء) بيقول 8 حصص"
+ },
  "sambousek-lahma": {
   "serves": 8,
   "basis": "المصدر قال تكفي 8 أفراد"
@@ -734,6 +794,10 @@
  },
  "tepsi-baytinijan": 4,
  "thareed-emarati": 4,
+ "thareed-saudi": {
+  "serves": 6,
+  "basis": "المصدر (صحتين) بيقول 6 أشخاص"
+ },
  "thoumia": 8,
  "timman-ahmar": 6,
  "torly-tajine": 6,
@@ -762,69 +826,5 @@
  "zabadi-baladi": 4,
  "zalabya": 8,
  "zarb-bedawi": 8,
- "zebdet-folsodani": "برطمان عائلي",
- "madghout-dajaj": {
-  "serves": 4,
-  "basis": "المصدر (سوبر ماما) بيقول 4 أشخاص"
- },
- "mazbi-dajaj": {
-  "serves": 4,
-  "basis": "المصدر (سوبر ماما) بيقول 4 أشخاص"
- },
- "harees-saudi": {
-  "serves": 6,
-  "basis": "المصدر (أطايب) بيقول 6–8 أشخاص؛ خدنا الحد الأدنى 6"
- },
- "thareed-saudi": {
-  "serves": 6,
-  "basis": "المصدر (صحتين) بيقول 6 أشخاص"
- },
- "kabsa-lahm": {
-  "serves": 4,
-  "basis": "المصدر (سوبر ماما) بيقول 4 أشخاص"
- },
- "bukhori-lahm": {
-  "serves": 8,
-  "basis": "المصدر (سوبر ماما) بيقول 8 أشخاص"
- },
- "mqalqal-lahm": {
-  "serves": 4,
-  "basis": "المصدر (مطبخ فريتيستي) بيقول 4 أشخاص"
- },
- "balalit": {
-  "serves": 4,
-  "basis": "المصدر (بيرفيتو) بيقول 4 أفراد"
- },
- "fasolia-bayda-lahm": {
-  "serves": 4,
-  "basis": "المصدر (نستله فاميلي) بيقول 4 servings"
- },
- "mathloutha": {
-  "serves": 6,
-  "basis": "المصدر (مطبخ فريتيستي) بيقول 6 أشخاص"
- },
- "samak-mashwi-kamil": {
-  "serves": 4,
-  "basis": "المصدر (إيناء) بيقول 4 حصص"
- },
- "kebda-hashi": {
-  "serves": 4,
-  "basis": "المصدر (إيناء) بيقول 4 حصص"
- },
- "salat-mufattah": {
-  "serves": 4,
-  "basis": "المصدر (إيناء) بيقول 4 حصص"
- },
- "daqoos-saudi": {
-  "serves": 8,
-  "basis": "المصدر (إيناء) بيقول 8 حصص"
- },
- "sambousek-khodar": {
-  "serves": 8,
-  "basis": "المصدر (إيناء) بيقول 8 حصص"
- },
- "haneeth-lahm": {
-  "serves": 6,
-  "basis": "المصدر (إيناء) بيقول 6 حصص"
- }
+ "zebdet-folsodani": "برطمان عائلي"
 }
