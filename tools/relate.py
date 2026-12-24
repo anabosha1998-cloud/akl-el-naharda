@@ -107,7 +107,8 @@ def pick(rec, pool_by_id, all_recs):
     if mine:
         section = [r for r in all_recs if r.get("slug") == rec.get("slug")]
         if any(sum(1 for r in section if k in kinds(r)) <= RARE_CAP for k in mine):
-            same = lambda r: bool(mine & kinds(r))
+            # النوع لوحده مش كفاية: الحلو مايقعدش جنب المالح، حتى لو الاتنين عجين.
+            same = lambda r: bool(mine & kinds(r)) and sweet(r) == sweet(rec)
             take([r for r in all_recs if r["id"] != rec["id"] and same(r) and r.get("c") == rec.get("c")], 2)
             if len(chosen) < 2:
                 take([r for r in all_recs if r["id"] != rec["id"] and same(r)], 2)
