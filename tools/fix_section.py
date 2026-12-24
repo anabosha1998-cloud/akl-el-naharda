@@ -44,6 +44,7 @@ CATEGORY_CUISINE = {
     "fatta-lahma": "مصري", "feteer-meshaltet": "مصري", "reqaq-lahma": "مصري",
     "maqluba": "شامي", "couscous": "مغربي", "harees": "خليجي",
     "makbous-omani": "عماني", "shuwa-omani": "عماني", "mansaf": "أردني", "musakhan": "فلسطيني",
+    "mataziz": "سعودي", "zurbian": "سعودي", "raqsh": "سعودي", "maghash": "سعودي",
     # سناكس
     "batates-tawabel": "مصري", "batates-maqlia-mtabla": "مصري", "fishar-karamel": "مصري",
     "fishar-shokolata": "مصري", "fishar-shokolata-bayda": "مصري", "makarona-maqlia": "مصري",
