@@ -27,10 +27,31 @@ def sweet(rec):
     return bool(SWEET & set(rec.get("tags") or []))
 
 
+MIN_RE = re.compile(r"^(\d+)\s*دقيقة$")
+
+
+def mins_txt(txt):
+    """«10 دقيقة» غلط: من 3 لـ10 «دقائق»، وفوق العشرة «دقيقة»."""
+    m = MIN_RE.match(str(txt).strip())
+    if not m:
+        return str(txt)
+    n = int(m.group(1))
+    if 3 <= n <= 10:
+        return "%d دقائق" % n
+    if n == 2:
+        return "دقيقتين"
+    return "%d دقيقة" % n
+
+
 def serve_txt(serves):
-    # «2 أفراد» غلط: اتنين بتتكتب «فردين» من غير رقم
+    # «2 أفراد» غلط: اتنين بتتكتب «فردين» من غير رقم.
+    # وفوق العشرة الجمع بيتكسر: «12 أفراد» غلط، الصح «12 فرد» (نفس قاعدة المكوّنات).
     if isinstance(serves, int):
-        return "فردين" if serves == 2 else "%d أفراد" % serves
+        if serves == 2:
+            return "فردين"
+        if 3 <= serves <= 10:
+            return "%d أفراد" % serves
+        return "%d فرد" % serves
     return str(serves)
 
 
@@ -91,7 +112,7 @@ def main():
         if not m:
             continue
         picks = pick(rec, by_id, recs)
-        cards = "\n".join(rcard(x["id"], x["t"], x.get("ctime") or ("%d دقيقة" % x["time"]), x["serves"], x["cname"], x.get("color", "#D7442B"), x.get("crest")) for x in picks)
+        cards = "\n".join(rcard(x["id"], x["t"], mins_txt(x.get("ctime") or ("%d دقيقة" % x["time"])), x["serves"], x["cname"], x.get("color", "#D7442B"), x.get("crest")) for x in picks)
         head = re.search(r'<h2>.*?</h2>', m.group(0), re.S)
         block = ('<section class="rc-block related">\n    %s\n    <div class="rlist">\n%s\n    </div>\n  </section>'
                  % (head.group(0) if head else "<h2>جرّبي كمان</h2>", cards))
