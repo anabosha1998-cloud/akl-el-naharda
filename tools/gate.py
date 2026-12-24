@@ -2005,6 +2005,14 @@ if __name__ == "__main__":
         print(_rcl[-1] if _rcl else "")
         if _rc.returncode != 0:
             fails.extend(l[5:].strip() for l in _rcl if l.startswith("FAIL "))
+        # والفحص نفسه لازم يبقى مسنود: راحة جوّه خطوة مش بتتضاف مرتين، وراحة بعد الخطوات بتتضاف
+        _rs = subprocess.run([sys.executable, str(ROOT / "tools" / "restcheck.py"), "--selftest"],
+                             capture_output=True, text=True)
+        _rsl = (_rs.stdout or "").strip().splitlines()
+        print(_rsl[-1] if _rsl else "")
+        if _rs.returncode != 0:
+            fails.append("restcheck: the check's own selftest did not pass, so a pass means nothing: "
+                         + ((_rs.stdout or "") + (_rs.stderr or "")).strip()[-300:])
         # كلمة البلد في keywords لازم تطابق قسم الصفحة (صفحة سعودية بكلمة «مصري» = تضليل)
         _kw = subprocess.run([sys.executable, str(ROOT / "tools" / "keywordscheck.py")],
                              capture_output=True, text=True)
