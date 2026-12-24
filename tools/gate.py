@@ -693,6 +693,38 @@ def metacheck():
             fails.append(f"{page.parent.name}: description tags out of date (meta/og/twitter/ld)")
 
 
+# امتدادات بتتقدّم للزائر فعلاً. py و md موجودين لأن الشجرة نفسها فيها أدوات البناء
+# والـspecs والـREADME، وهي مش أسرار، بس أي ملف شغل جديد (ملاحظة، إثبات، نسخة) لسه بيقع
+# على قاعدة النقطة في أول الاسم.
+SERVED_ALLOWED_EXT = {".html", ".css", ".js", ".json", ".jpg", ".jpeg", ".webp", ".png",
+                      ".svg", ".xml", ".txt", ".ico", ".woff", ".woff2", ".py", ".md"}
+SERVED_ALLOWED_DOT = {".nojekyll", ".gitignore"}
+SERVED_ALLOWED_PATH = {"README.md", ".githooks/pre-push"}
+
+
+def servedtreecheck():
+    """كل ملف متتبَّع في الشجرة بيتقدّم للزائر، فمفيش ملف شغل يفضل فيها.
+
+    .nojekyll معناه إن جيت‌هاب بيديز مابيفلترش حاجة، فأي ملف شغل (ملاحظة، إثبات، نسخة، لوج)
+    بيتقدّم على النت. الفحص بيمشي على الملفات المتتبَّعة (اللي فعلاً بتتنشر)، ويمنع أي ملف
+    بيبدأ بنقطة غير المسموح، وأي امتداد مش من نوع بيتعرض.
+    """
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files"],
+                             capture_output=True, text=True).stdout.split()
+    for rel in tracked:
+        if rel in SERVED_ALLOWED_PATH:
+            continue
+        name = rel.rsplit("/", 1)[-1]
+        if name in SERVED_ALLOWED_DOT:
+            continue
+        if name.startswith("."):
+            fails.append("served tree: %s is a dotfile and everything here is public" % rel)
+            continue
+        ext = ("." + name.rsplit(".", 1)[-1].lower()) if "." in name else ""
+        if ext not in SERVED_ALLOWED_EXT:
+            fails.append("served tree: %s has type %r, which is not a served file type" % (rel, ext))
+
+
 def cardtimecheck():
     """الكارت لازم يقول اللي الصفحة بتقوله: الوقت، ووقت الانتظار كمان.
 
@@ -1838,6 +1870,7 @@ if __name__ == "__main__":
         sitemaplastmodcheck()
         yieldcheck()
         cardtimecheck()
+        servedtreecheck()
         hubcheck()
         datacheck()
         tagmapcheck()
