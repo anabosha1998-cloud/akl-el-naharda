@@ -57,6 +57,48 @@ def page_facts(path):
     }
 
 
+RELATED = re.compile(r'<section class="rc-block related">.*?</section>', re.S)
+RCARD = re.compile(r'<a class="rcard" href="[^"]*?/r/([^/"]+)/".*?</a>', re.S)
+META_SPANS = re.compile(r'<span class="rcard-meta">(.*?)</span>\s*<span class="rcard-cuis">', re.S)
+
+
+def related_failures(root=ROOT):
+    """كروت «جرّبي كمان» جوه صفحات الوصفات: الوقت وسطر الانتظار بيتقارنوا بالصفحة اللي بيتوجهوا ليها.
+
+    المقارنة بتيجي من صفحة الوصفة نفسها (شيب الوقت وسطر الراحة) مش من رقم ثابت، عشان لو
+    وقت وصفة اتصلح الكارت يمشي وراها بدل ما يفضل على القديم.
+    """
+    root = pathlib.Path(root)
+    pages = {}
+    for f in root.glob("r/*/index.html"):
+        pages[f.parent.name] = f
+    bad = []
+    for rid, f in sorted(pages.items()):
+        h = f.read_text(encoding="utf-8")
+        for sec in RELATED.finditer(h):
+          for card in RCARD.finditer(sec.group(0)):
+              tid = card.group(1)
+              target = pages.get(tid)
+              if target is None:
+                continue
+              want = page_facts(target)
+              block = card.group(0)
+              spans = META_SPANS.search(block)
+              meta = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", spans.group(1))).strip() if spans else ""
+              if want["active"] is not None:
+                num = re.search(r"(?<!\d)%d(?!\d)" % want["active"], meta)
+                if not num:
+                    bad.append("%s: the related card for %s shows %r but that page says %d minutes"
+                               % (rid, tid, meta[:60], want["active"]))
+              if want["rest"] and want["rest"] not in meta:
+                bad.append("%s: the related card for %s is missing the waiting line %r (card says %r)"
+                           % (rid, tid, want["rest"], meta[:60]))
+              if not want["rest"] and "+" in meta:
+                bad.append("%s: the related card for %s carries a waiting line %r but that page has none"
+                           % (rid, tid, meta[:60]))
+    return bad
+
+
 def check(root=ROOT):
     """بيرجع ليستة مشاكل: كل واحدة بتقول مين والمين بيتعارضوا."""
     root = pathlib.Path(root)
@@ -131,6 +173,7 @@ def check(root=ROOT):
             if rec.get("crest") and rec["crest"] not in txt:
                 bad.append("%s: the %s card does not carry the waiting line %r (card says %r)"
                            % (rid, where, rec["crest"], txt[:80]))
+    bad += related_failures(root)
     return bad
 
 
@@ -170,7 +213,9 @@ def selftest():
     ok = True
     for name, plant in (("displayed time differs from data.js", "time"),
                         ("waiting line on the page, missing crest in the card", "crest"),
-                        ("hub card whose time differs from data.js", "hub")):
+                        ("hub card whose time differs from data.js", "hub"),
+                        ("related card carrying a stale time", "reltime"),
+                        ("related card missing its waiting line", "relcrest")):
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="cardtime-selftest-"))
         try:
             (tmp / "assets").mkdir(parents=True)
@@ -183,6 +228,16 @@ def selftest():
             by_id = {r["id"]: r for r in data}
             if plant == "time":
                 by_id["kebda-hashi"]["time"] = (by_id["kebda-hashi"].get("time") or 0) + 5
+            elif plant in ("reltime", "relcrest"):
+                card = ('<section class="rc-block related"><div class="rlist">'
+                        '<a class="rcard" href="../../r/mathloutha/" style="--c:#8B5A2B">'
+                        '<span class="rcard-body"><b class="rcard-title">مثلوثة</b>'
+                        '<span class="rcard-meta">%s<span>الكمية: 6 أفراد</span>%s</span>'
+                        '<span class="rcard-cuis">سعودي</span></span></a></div></section>'
+                        % (("999 دقيقة" if plant == "reltime" else "150 دقيقة"),
+                           "" if plant == "reltime" else ""))
+                host = tmp / "r" / "kebda-hashi" / "index.html"
+                host.write_text(host.read_text(encoding="utf-8") + card, encoding="utf-8")
             elif plant == "hub":
                 (tmp / "hub").mkdir()
                 (tmp / "hub" / "index.html").write_text(
@@ -199,7 +254,8 @@ def selftest():
                 cby["mathloutha"].pop("crest", None)
             dump(tmp / "assets" / "catalog.js", cat, ctail)
             bad = check(tmp)
-            want = {"time": "kebda-hashi", "crest": "mathloutha", "hub": "mathloutha"}[plant]
+            want = {"time": "kebda-hashi", "crest": "mathloutha", "hub": "mathloutha",
+                    "reltime": "kebda-hashi", "relcrest": "kebda-hashi"}[plant]
             hit = [b for b in bad if b.startswith(want)]
             if hit:
                 print("selftest PASS (the check caught it): %s" % name)
