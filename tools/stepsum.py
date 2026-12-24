@@ -37,8 +37,41 @@ def words_minutes(text):
     return total
 
 
+CONTINGENT = ("لو ", "زوّدي", "زودي", "ممكن", "اختياري", "أو ", "الا ", "إلا ", "بدل")
+
+
+PARALLEL = ("في نفس الوقت", "بالتوازي", "بتغطي", "وانت مستني", "وأنت مستني",
+            "وانت مستنية", "وأنت مستنية", "مش وقت زيادة", "جوّه وقت")
+
+
+def paren_minutes(text):
+    """وقت الخطوة هو أكبر وقت بين قوسين فيها.
+
+    ولو القوس بيقول «في نفس الوقت»، الخطوة دي بتجري مع خطوة تانية فمابتتجمّعش عليها —
+    ده حالة قرصان: ساعة المرق بتحتوي نص ساعة العجين.
+    """
+    best, par = None, False
+    for m in re.finditer(r'\(([^)]*)\)', text):
+        inner = m.group(1)
+        if not re.search(r'(دقيقة|دقايق|دقائق|ساعة|ساعات)', inner):
+            continue
+        v = step_minutes(inner)
+        if best is None or v > best:
+            best = v
+        if any(k in text for k in PARALLEL):
+            par = True
+    if best is None:
+        return None
+    return ("parallel", best) if par else best
+
+
 def step_minutes(text):
     """دقايق خطوة واحدة: المدى بحدوده الدنيا، والانتظار الطويل بيتشال."""
+    p = paren_minutes(text)
+    if p is not None:
+        return p
+    # الجمل الاحتياطية («لو لسه طري زوّدي 5 دقايق») مش جزء من وقت الخطوة
+    text = " ".join(seg for seg in re.split(r'[،.]', text) if not any(c in seg for c in CONTINGENT))
     total = 0
     # الصيغ الكلامية بتتشال الأول (نص ساعة، ربع ساعة) عشان «ساعة» جواها ماتتحسبش تاني
     for pat, mins in WORDS:
@@ -70,7 +103,14 @@ def page(path):
     total = re.search(r'class="facts">\s*<li><b><bdi>([^<]*)</bdi>', h)
     total = ar(total.group(1)) if total else None
     steps = [re.sub(r'<[^>]+>', '', x) for x in re.findall(r'<li id="step-\d+">([\s\S]*?)</li>', h)]
-    return total, sum(step_minutes(s) for s in steps), len(steps)
+    s = 0
+    for step in steps:
+        v = step_minutes(step)
+        if isinstance(v, tuple):        # خطوة متوازية: بتاخد الأطول، مش بتتجمّع
+            s = max(s, v[1])
+        else:
+            s += v
+    return total, s, len(steps)
 
 
 def main():
