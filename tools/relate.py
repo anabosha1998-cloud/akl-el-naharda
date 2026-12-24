@@ -20,6 +20,12 @@ NEIGHBOURS = {
 }
 FALLBACK = ["koshari", "bamia", "molokhia"]
 WANT = 3
+
+# نوع الطبق: بعض الأطباق نوعها قليل في قسمها، فترتيب القسم لوحده بيديها جارة غريبة.
+# الجنوبي (نجران/جازان/عسير) والطبق اللي العجين هو أساسه (خبز/معجنات/فطير) بيدوّروا على نوعهم الأول.
+SOUTHERN = {"نجران", "نجراني", "جازان", "جازاني", "عسير", "عسيري", "جنوبي", "تهامة", "باحة", "باحي"}
+DOUGHY = {"خبز", "معجنات", "عجين", "فطير", "مخبوزات", "معجن"}
+RARE_CAP = 10          # النوع يعتبر قليل لو عدد أفراده في القسم 10 أو أقل
 SWEET = {"حلو", "حلويات", "تحلية", "حلى"}
 
 
@@ -67,12 +73,23 @@ def rcard(rid, title, time, serves, cname, color="#D7442B", crest=None):
             (rid, color, title, time, serve_txt(serves), ('\n      <span>%s</span>' % crest) if crest else '', cname, rid))
 
 
+def kinds(rec):
+    """أنواع الطبق اللي بتحدد جيرانه: southern / pastry."""
+    tags = set(rec.get("tags") or [])
+    k = set()
+    if tags & SOUTHERN:
+        k.add("southern")
+    if tags & DOUGHY:
+        k.add("pastry")
+    return k
+
+
 def pick(rec, pool_by_id, all_recs):
     """Same section, then neighbour sections, then the Egyptian trio, then anything."""
     tags = set(rec.get("ingTags") or [])
     chosen, seen = [], {rec["id"]}
 
-    def take(rids):
+    def take(rids, limit=WANT):
         scored = []
         for r in rids:
             if r["id"] in seen:
@@ -82,9 +99,18 @@ def pick(rec, pool_by_id, all_recs):
             scored.append((pen - len(tags & set(r.get("ingTags") or [])), r["id"], r))
         scored.sort(key=lambda t: (t[0], t[1]))
         for _, _, r in scored:
-            if len(chosen) < WANT and r["id"] not in seen:
+            if len(chosen) < limit and r["id"] not in seen:
                 chosen.append(r)
                 seen.add(r["id"])
+
+    mine = kinds(rec)
+    if mine:
+        section = [r for r in all_recs if r.get("slug") == rec.get("slug")]
+        if any(sum(1 for r in section if k in kinds(r)) <= RARE_CAP for k in mine):
+            same = lambda r: bool(mine & kinds(r))
+            take([r for r in all_recs if r["id"] != rec["id"] and same(r) and r.get("c") == rec.get("c")], 2)
+            if len(chosen) < 2:
+                take([r for r in all_recs if r["id"] != rec["id"] and same(r)], 2)
 
     take([r for r in all_recs if r.get("slug") == rec.get("slug")])
     for slug in NEIGHBOURS.get(rec.get("slug"), ["masry"]):
@@ -125,5 +151,30 @@ def main():
     print("relate: %d page(s) rewritten, %d already right" % (changed, same))
 
 
+def selftest():
+    """قواعد نص الكارت بتتحقق هنا، مش بعد ما الصفحة تتكتب."""
+    bad = []
+    for n, want in [(2, "فردين"), (3, "3 أفراد"), (10, "10 أفراد"), (11, "11 فرد"), (12, "12 فرد")]:
+        got = serve_txt(n)
+        if got != want:
+            bad.append("serve_txt(%d) = %r, wanted %r" % (n, got, want))
+    for txt, want in [("2 دقيقة", "دقيقتين"), ("3 دقيقة", "3 دقائق"), ("10 دقيقة", "10 دقائق"),
+                      ("11 دقيقة", "11 دقيقة"), ("100 دقيقة", "100 دقيقة")]:
+        got = mins_txt(txt)
+        if got != want:
+            bad.append("mins_txt(%r) = %r, wanted %r" % (txt, got, want))
+    card = rcard("x", "طبق", mins_txt("10 دقيقة"), 12, "سعودي")
+    for needle in ("10 دقائق", "12 فرد"):
+        if needle not in card:
+            bad.append("card text is missing %r" % needle)
+    for b in bad:
+        print("FAIL relate selftest: %s" % b)
+    if not bad:
+        print("relate selftest: card counts and minutes follow the Arabic plural rule")
+    return not bad
+
+
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        sys.exit(0 if selftest() else 1)
     main()
