@@ -25,7 +25,10 @@ WANT = 3
 # الجنوبي (نجران/جازان/عسير) والطبق اللي العجين هو أساسه (خبز/معجنات/فطير) بيدوّروا على نوعهم الأول.
 SOUTHERN = {"نجران", "نجراني", "جازان", "جازاني", "عسير", "عسيري", "جنوبي", "تهامة", "باحة", "باحي"}
 DOUGHY = {"خبز", "معجنات", "عجين", "فطير", "مخبوزات", "معجن"}
-RARE_CAP = 10          # النوع يعتبر قليل لو عدد أفراده في القسم 10 أو أقل
+RARE_CAP = 10
+# النوع ده بيصلّح عيب في الأقسام العربية بس (جنوبي بيشاور أرز، عجين بيشاور أي حاجة).
+# الأقسام الأجنبية (إيطالي/فرنسي) سايبينها على ترتيب القسم، لأن النوع ما بيحسّنهاش.
+ARABIC_SLUGS = {"masry", "helw", "saudi", "saudi-helw", "lubnani", "iraqi", "turath"}          # النوع يعتبر قليل لو عدد أفراده في القسم 10 أو أقل
 SWEET = {"حلو", "حلويات", "تحلية", "حلى"}
 
 
@@ -103,11 +106,12 @@ def pick(rec, pool_by_id, all_recs):
                 chosen.append(r)
                 seen.add(r["id"])
 
-    mine = kinds(rec)
+    mine = kinds(rec) if rec.get("slug") in ARABIC_SLUGS else set()
     if mine:
         section = [r for r in all_recs if r.get("slug") == rec.get("slug")]
         if any(sum(1 for r in section if k in kinds(r)) <= RARE_CAP for k in mine):
-            same = lambda r: bool(mine & kinds(r))
+            # النوع لوحده مش كفاية: الحلو مايقعدش جنب المالح، حتى لو الاتنين عجين.
+            same = lambda r: bool(mine & kinds(r)) and sweet(r) == sweet(rec)
             take([r for r in all_recs if r["id"] != rec["id"] and same(r) and r.get("c") == rec.get("c")], 2)
             if len(chosen) < 2:
                 take([r for r in all_recs if r["id"] != rec["id"] and same(r)], 2)
