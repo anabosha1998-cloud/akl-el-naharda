@@ -761,6 +761,30 @@ def cardtimecheck():
                          + out.strip()[-300:])
 
 
+def planlistcheck():
+    """اللستة اللي الوصفات بتتختار منها في /planner/ لازم تطابق data.js.
+
+    planlist.py بيبني الـdatalist من data.js، بس مفيش حاجة كانت بتعدّ الخيارات مقابل الوصفات،
+    فكل دفعة بتسيبه ورا الكتالوج: 485 خيار مقابل 501 وصفة، والوصفة اللي مش في اللستة محدش يقدر
+    يختارها في الخطة. الفحص ده بيمنع الدفعة من إنها تعدّي وهي سايبة اللستة قديمة.
+    """
+    for args, label in ((["--check"], "parity"), (["--selftest"], "selftest")):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "planlist.py")] + args,
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            continue
+        out = (r.stdout or "") + (r.stderr or "")
+        if label == "parity":
+            for line in out.splitlines():
+                if line.startswith("FAIL: "):
+                    fails.append("planlist: " + line[6:])
+            if not any(line.startswith("FAIL: ") for line in out.splitlines()):
+                fails.append("planlist: the check itself failed: " + out.strip()[-300:])
+        else:
+            fails.append("planlist: the check's own selftest did not pass, so a pass means nothing: "
+                         + out.strip()[-300:])
+
+
 def yieldcheck():
     """recipeYield is what the page renders as the ingredients heading: it must equal the serves chip."""
     AR = "٠١٢٣٤٥٦٧٨٩"
@@ -1908,6 +1932,7 @@ if __name__ == "__main__":
         yieldcheck()
         sectioncheck()
         cardtimecheck()
+        planlistcheck()
         servedtreecheck()
         hubcheck()
         datacheck()
