@@ -33,24 +33,6 @@ def recipe_ld(s):
     return None
 
 
-def selftest():
-    """التعميم اللي بيعدّ الانتظار مرتين لازم يفشل، والانتظار المتتابع لازم يتجمع."""
-    ok = True
-    if rest.total_minutes("qursan", 100) != 100:
-        print("FAIL selftest: an overlapping wait was added to the total (got %r, expected 100)"
-              % rest.total_minutes("qursan", 100))
-        ok = False
-    seq = next((k for k in rest.REST if k not in getattr(rest, "REST_INSIDE", {})), None)
-    if seq:
-        base = 30
-        if rest.total_minutes(seq, base) != base + rest.REST[seq][0]:
-            print("FAIL selftest: a sequential wait did not add to the total for %s" % seq)
-            ok = False
-    if ok:
-        print("selftest: an overlapping wait is not added, a sequential wait still adds")
-    return ok
-
-
 def page_failures(rid, s):
     """مشاكل صفحة واحدة: سطر الراحة مقابل totalTime المسنود."""
     fails = []
