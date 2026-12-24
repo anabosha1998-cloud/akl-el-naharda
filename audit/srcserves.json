@@ -802,5 +802,29 @@
  "mathloutha": {
   "serves": 6,
   "basis": "المصدر (مطبخ فريتيستي) بيقول 6 أشخاص"
+ },
+ "samak-mashwi-kamil": {
+  "serves": 4,
+  "basis": "المصدر (إيناء) بيقول 4 حصص"
+ },
+ "kebda-hashi": {
+  "serves": 4,
+  "basis": "المصدر (إيناء) بيقول 4 حصص"
+ },
+ "salat-mufattah": {
+  "serves": 4,
+  "basis": "المصدر (إيناء) بيقول 4 حصص"
+ },
+ "daqoos-saudi": {
+  "serves": 8,
+  "basis": "المصدر (إيناء) بيقول 8 حصص"
+ },
+ "sambousek-khodar": {
+  "serves": 8,
+  "basis": "المصدر (إيناء) بيقول 8 حصص"
+ },
+ "haneeth-lahm": {
+  "serves": 6,
+  "basis": "المصدر (إيناء) بيقول 6 حصص"
  }
 }
