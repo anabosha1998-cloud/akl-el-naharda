@@ -693,6 +693,31 @@ def metacheck():
             fails.append(f"{page.parent.name}: description tags out of date (meta/og/twitter/ld)")
 
 
+def cardtimecheck():
+    """الكارت لازم يقول اللي الصفحة بتقوله: الوقت، ووقت الانتظار كمان.
+
+    الصفحة هي الحقيقة: شيب الوقت وسطر الانتظار. data.js وcatalog.js لازم يطابقوهم،
+    وإلا الكارت بيوعد القارئ بحاجة والصفحة بتقول حاجة تانية. الفحص بيشغّل
+    tools/cardtime.py --check، وبعده الـselftest اللي بيزرع عيبين ويتأكد إن الفحص بيمسكهم،
+    عشان الفحص نفسه ما يبقاش بيعدّي على الفاضي.
+    """
+    for args, label in ((["--check"], "parity"), (["--selftest"], "selftest")):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "cardtime.py")] + args,
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            continue
+        out = (r.stdout or "") + (r.stderr or "")
+        if label == "parity":
+            for line in out.splitlines():
+                if line.startswith("FAIL: "):
+                    fails.append("cardtime: " + line[6:])
+            if not any(line.startswith("FAIL: ") for line in out.splitlines()):
+                fails.append("cardtime: the parity check itself failed: " + out.strip()[-300:])
+        else:
+            fails.append("cardtime: the check's own selftest did not pass, so a pass means nothing: "
+                         + out.strip()[-300:])
+
+
 def yieldcheck():
     """recipeYield is what the page renders as the ingredients heading: it must equal the serves chip."""
     AR = "٠١٢٣٤٥٦٧٨٩"
@@ -1812,6 +1837,7 @@ if __name__ == "__main__":
         sourceseepcheck()
         sitemaplastmodcheck()
         yieldcheck()
+        cardtimecheck()
         hubcheck()
         datacheck()
         tagmapcheck()
