@@ -7,6 +7,62 @@ if not os.path.exists(TOKEN_FILE):
 # What the fixers below would change, printed and recorded before they run. A tree that needs a
 # fixer run is telling us something - a commit bypassed the pipeline or a tool never ran - so the
 # report never fails the publish. It is the record; the gate after the fixers is the decision.
+# The fixer chain is a dependency order, not a preference, so it is a list the code checks before it
+# runs anything (order_problems below). Two steps take --write explicitly: the rest print what they
+# would change and write nothing without it, and a silent no-op here is a publish that looks clean.
+FIXERS = [
+    ("restnote.py", ["--write"]),
+    ("meal_tags.py", []),
+    ("hubsync.py", []),
+    ("fix_numerals.py", []),
+    ("fix_alias_recipe.py", []),
+    ("fix_section.py", []),
+    ("fix_breadcrumb.py", []),
+    ("fix_keywords_section.py", []),
+    ("fix_keywords.py", []),
+    ("fix_twitter.py", []),
+    ("planlist.py", []),
+    ("fix_ingsub.py", []),
+    ("homefix.py", []),
+    ("analytics.py", []),
+    ("sitemaplastmod.py", ["--write"]),
+    ("fix_plurals.py", []),
+    ("deploy_docs.py", []),
+]
+
+# every step that writes a page, for the date-stamp edge below
+PAGE_WRITERS = [n for n, _ in FIXERS
+                if n not in ("restnote.py", "sitemaplastmod.py", "fix_plurals.py", "deploy_docs.py")]
+
+
+def order_problems(order):
+    """The edges nothing else enforces. A reorder that breaks one stops the publish before it runs.
+
+    restnote writes the rest line the cards read: hubsync rebuilds the hub and search cards from it,
+    cardtime measures the card's time against it, relate copies it into the related cards. Run it
+    after any of them and the cards are built without the rest crest.
+    sitemaplastmod stamps each page's date from what the page writers changed, so it runs after them.
+    fix_plurals is the last writer: any page writer after it can put «12 أفراد» back into the pages,
+    and the mirror then carries it.
+    """
+    pos = {name: i for i, name in enumerate(order)}
+    out = []
+
+    def before(a, b, why):
+        if a in pos and b in pos and pos[a] >= pos[b]:
+            out.append("%s must run before %s (%s)" % (a, b, why))
+
+    before("restnote.py", "hubsync.py", "the hub and search cards are built from the rest line it writes")
+    for reader in ("cardtime.py", "searchcards.py", "relate.py"):
+        before("restnote.py", reader, "the cards read the rest line it writes")
+    for writer in PAGE_WRITERS:
+        before(writer, "sitemaplastmod.py", "sitemaplastmod stamps the dates from what the writers changed")
+    if order[-2:] != ["fix_plurals.py", "deploy_docs.py"]:
+        out.append("fix_plurals.py must be the last writer before deploy_docs.py "
+                   "(a writer after it puts «12 أفراد» back and the mirror carries it)")
+    return out
+
+
 DRIFT_CHECKS = [
     ("cardtime.py", "--check"),
     ("planlist.py", "--check"),
@@ -41,6 +97,9 @@ def drift_report():
     except OSError as e:
         print("drift report: could not be recorded (%s)" % e)
 
+_problems = order_problems([name for name, _ in FIXERS])
+if _problems:
+    sys.exit("publish: the fixer order breaks a dependency, nothing pushed:\n  " + "\n  ".join(_problems))
 
 drift_report()
 # one cache key per asset across every page, computed from the asset's own bytes
@@ -60,8 +119,7 @@ tt = subprocess.run(["node", str(ROOT / "tools/test_plan_allocate.js")], capture
 print(tt.stdout.strip().splitlines()[-1] if tt.stdout.strip() else tt.stderr[-200:])
 if tt.returncode != 0:
     sys.exit("plan-allocate tests FAILED, nothing pushed")
-for step in ("meal_tags.py", "hubsync.py", "fix_numerals.py", "fix_alias_recipe.py", "fix_section.py", "fix_breadcrumb.py", "fix_keywords_section.py", "fix_keywords.py", "fix_twitter.py", "planlist.py", "fix_ingsub.py", "homefix.py", "analytics.py", "sitemaplastmod.py", "fix_plurals.py", "deploy_docs.py"):
-    extra = ["--write"] if step == "sitemaplastmod.py" else []   # the other steps write by default
+for step, extra in FIXERS:
     r2 = subprocess.run([sys.executable, str(ROOT / "tools" / step)] + extra, capture_output=True, text=True, cwd=str(ROOT))
     print(r2.stdout.strip() or r2.stderr.strip()[-200:])
     if r2.returncode != 0:
