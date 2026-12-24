@@ -103,6 +103,29 @@ def check(root=ROOT):
                 if c.get(key) != rec.get(key):
                     bad.append("%s: catalog.js %s is %r, data.js says %r"
                                % (rid, key, c.get(key), rec.get(key)))
+    # كروت الأقسام HTML ثابت بيكتبه hubsync، مش بيتولد من data.js وقت العرض.
+    # فلو اتغيّر وقت الوصفة أو سطر انتظارها والكارت ما اتعادش، الصفحة والكارت بيتخالفوا
+    # والزائر بيشوف الرقم القديم. الفحص بيقرا الكارت نفسه.
+    for hub in sorted(list((root / "r").glob("*"))[:0]) + sorted(root.glob("*/index.html")) + [root / "index.html"]:
+        if not hub.exists():
+            continue
+        h = hub.read_text(encoding="utf-8")
+        if 'class="rcard"' not in h:
+            continue
+        for m in re.finditer(r'<a class="rcard" href="[^"]*?/r/([^/"]+)/".*?</a>', h, re.S):
+            rid = m.group(1)
+            rec = by_id.get(rid)
+            if not rec:
+                continue
+            txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(0))).strip()
+            where = hub.relative_to(root).as_posix()
+            num = re.search(r"\d+", str(rec.get("ctime") or ""))
+            if num and not re.search(r"(?<!\d)%s(?!\d)" % num.group(0), txt):
+                bad.append("%s: the %s card does not carry the %s minutes the page shows (card says %r)"
+                           % (rid, where, num.group(0), txt[:80]))
+            if rec.get("crest") and rec["crest"] not in txt:
+                bad.append("%s: the %s card does not carry the waiting line %r (card says %r)"
+                           % (rid, where, rec["crest"], txt[:80]))
     return bad
 
 
@@ -141,7 +164,8 @@ def selftest():
         return 2
     ok = True
     for name, plant in (("displayed time differs from data.js", "time"),
-                        ("waiting line on the page, missing crest in the card", "crest")):
+                        ("waiting line on the page, missing crest in the card", "crest"),
+                        ("hub card whose time differs from data.js", "hub")):
         tmp = pathlib.Path(tempfile.mkdtemp(prefix="cardtime-selftest-"))
         try:
             (tmp / "assets").mkdir(parents=True)
@@ -154,6 +178,11 @@ def selftest():
             by_id = {r["id"]: r for r in data}
             if plant == "time":
                 by_id["kebda-hashi"]["time"] = (by_id["kebda-hashi"].get("time") or 0) + 5
+            elif plant == "hub":
+                (tmp / "hub").mkdir()
+                (tmp / "hub" / "index.html").write_text(
+                    '<a class="rcard" href="../r/mathloutha/">مثلوثة سعودية 999 دقيقة</a>',
+                    encoding="utf-8")
             else:
                 by_id["mathloutha"].pop("crest", None)
             dump(tmp / "assets" / "data.js", data, tail)
@@ -161,11 +190,12 @@ def selftest():
             cby = {r["id"]: r for r in cat}
             if plant == "time":
                 cby["kebda-hashi"]["time"] = by_id["kebda-hashi"]["time"]
-            else:
+            elif plant != "hub":
                 cby["mathloutha"].pop("crest", None)
             dump(tmp / "assets" / "catalog.js", cat, ctail)
             bad = check(tmp)
-            hit = [b for b in bad if b.startswith("mathloutha" if plant == "crest" else "kebda-hashi")]
+            want = {"time": "kebda-hashi", "crest": "mathloutha", "hub": "mathloutha"}[plant]
+            hit = [b for b in bad if b.startswith(want)]
             if hit:
                 print("selftest PASS (the check caught it): %s" % name)
                 for b in hit[:2]:
