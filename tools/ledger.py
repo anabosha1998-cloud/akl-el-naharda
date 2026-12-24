@@ -47,28 +47,67 @@ def status():
 
 
 def split_from_tree(ref, write):
+    """Moves every row whose page is not in <ref> into the queue file.
+
+    The queue is built first and written once at the end: an earlier version rebuilt it and then
+    wrote the untouched copy, which lost rows silently. selftest() now proves the row survives.
+    """
     pub = tree_pages(ref)
-    q = load(QUEUED, {}) or {}
+    q = dict(load(QUEUED, {}) or {})
     moved = 0
+    new_published = {}
     for name in FILES:
         cur = load(A / name, {}) or {}
-        keep, queue = {}, dict(q.get(name) or {})
+        queue = dict(q.get(name) or {})
+        keep = {}
         for k, v in cur.items():
             if k in pub:
                 keep[k] = v
             else:
                 queue[k] = v
                 moved += 1
-        if write:
-            dump(A / name, keep)
+        new_published[name] = keep
+        q[name] = queue
     if write:
-        q2 = dict(q)
-        for name in FILES:
-            cur = load(A / name, {}) or {}
-            # rebuild queue from the pre-split state is already done above
+        for name, keep in new_published.items():
+            dump(A / name, keep)
         dump(QUEUED, q)
     print("ledger: %d row(s) belong to pages not in %s%s" % (moved, ref, "" if write else " (dry run)"))
     return 0
+
+
+def selftest():
+    """Split a fixture with one published page and one queued page; the queued row must survive."""
+    import tempfile, shutil
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    try:
+        (tmp / "audit").mkdir()
+        (tmp / "r" / "live-page").mkdir(parents=True)
+        (tmp / "r" / "live-page" / "index.html").write_text("<h1>x</h1>", encoding="utf-8")
+        (tmp / "audit" / "srcqty.json").write_text(json.dumps({
+            "live-page": {"rows": [{"key": "ملح", "src": "1"}]},
+            "queued-page": {"rows": [{"key": "سكر", "src": "2"}]}}), encoding="utf-8")
+        (tmp / "audit" / "srcserves.json").write_text("{}", encoding="utf-8")
+        (tmp / "audit" / "sources.json").write_text(json.dumps({
+            "live-page": "https://x/1", "queued-page": "https://x/2"}), encoding="utf-8")
+        subprocess.run(["git", "init", "-q"], cwd=tmp, check=False)
+        subprocess.run(["git", "add", "-A"], cwd=tmp, check=False)
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"], cwd=tmp, check=False)
+        global ROOT, A, QUEUED
+        ROOT, A, QUEUED = tmp, tmp / "audit", tmp / "audit" / "queued.json"
+        split_from_tree("HEAD", True)
+        q = json.loads(QUEUED.read_text(encoding="utf-8"))
+        pub = json.loads((A / "srcqty.json").read_text(encoding="utf-8"))
+        ok = ("queued-page" in (q.get("srcqty.json") or {}) and "queued-page" not in pub
+              and "live-page" in pub)
+        if not ok:
+            print("FAIL selftest: the split lost the queued row (queue=%r, published=%r)"
+                  % (q.get("srcqty.json"), list(pub)))
+        else:
+            print("selftest: the split keeps the queued row in the queue and the published row in place")
+        return ok
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def publish(rid):
@@ -92,6 +131,8 @@ def publish(rid):
 
 def main():
     args = sys.argv[1:]
+    if "--selftest" in args:
+        return 0 if selftest() else 1
     if "--status" in args:
         return status()
     if "--split-from-tree" in args:
