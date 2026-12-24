@@ -8,11 +8,13 @@
 # انتظار بيحصل جوّه خطوة تانية مش بعدها: مابيتزودش على الوقت الكلي ومابيتحطلوش شيب.
 # الحالة: قرصان — نص ساعة راحة العجين بتحصل وانت مستنية المرق ساعة، فإضافتها = عدّ مزدوج.
 REST_INSIDE = {
+    "masoub": "التقديم",       # 25 دقيقة تلاجة بتحصل جوّه خطوة التقديم — الوقت الظاهر 105 بيشملها
     "qursan": "المرق",
 }
 
 
 REST = {
+    "masoub": (25, "تلاجة"),
     "mandi-lahm": (60, "تتبيل"),   # «سيبيها ساعة في التلاجة» — والأرز بينقع في نفس الساعة
     # تبريد وتتماسك بعد الشغل
     "eshta-baladi": (300, "تلاجة"),        # «حطيه في التلاجة 5 ساعات أو طول الليل»
@@ -128,13 +130,16 @@ def total_minutes(rid, active_min):
     return active_min + v[0]
 
 
+MIN_TEXT = {25: "25 دقيقة"}
+
+
 def chip_text(rid):
     """نص الشيب الزيادة، أو None لو مفيش قيمة مسنودة."""
     v = REST.get(rid)
     if not v:
         return None
     mins, kind = v
-    span = RANGE_TEXT.get(rid) or hours_text(mins)
+    span = RANGE_TEXT.get(rid) or MIN_TEXT.get(mins) or hours_text(mins)
     word = {
         "تلاجة": "في التلاجة",
         "تتبيلة": "في التتبيلة",

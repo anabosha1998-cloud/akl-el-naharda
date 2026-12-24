@@ -75,6 +75,7 @@ def apply_page(rid):
     text = rest.chip_text(rid)
     if not text:
         return "no-value"
+    inside = rid in getattr(rest, "REST_INSIDE", {})
     line = LINE % text
     found = re.findall(r'<p class="rest-line">.*?</p>', s, re.S)
     if len(found) > 1:
@@ -84,6 +85,19 @@ def apply_page(rid):
     # لو totalTime مضبوط أصلًا، set_total_time بترجّع النص زي ما هو، والمقارنة
     # القديمة كانت بتقول «ok» وتسيب السطر مش مكتوب في الملف.
     changed = False
+    if inside:
+        # الانتظار جوّه خطوة موجودة: الشيب بيوصفه، ومفيش سطر راحة تاني على الصفحة
+        if found:
+            s = s[:s.index(found[0])] + s[s.index(found[0]) + len(found[0]):]
+            changed = True
+        s2 = set_total_time(s, rid)
+        if s2 != s:
+            changed = True
+        if changed:
+            if WRITE:
+                p.write_text(s2, encoding="utf-8")
+            return "changed"
+        return "ok"
     if len(found) == 1:
         # السطر موجود بنص مختلف: بنستبدله في مكانه
         if found[0] != line:
@@ -117,6 +131,10 @@ def apply_data():
                 if rec.get("rest") != v[0] or rec.get("restKind") != v[1]:
                     rec["rest"] = v[0]
                     rec["restKind"] = v[1]
+                    changed += 1
+                chip = rest.chip_text(rec.get("id"))
+                if chip and rec.get("crest") != chip:
+                    rec["crest"] = chip
                     changed += 1
         body = json.dumps(arr, ensure_ascii=False, separators=(",", ":"))
         out = txt[:start] + body + txt[start + end:]
