@@ -711,7 +711,17 @@ def servedtreecheck():
     """
     tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files"],
                              capture_output=True, text=True).stdout.split()
-    for rel in tracked:
+    # الملفات المتتبَّعة مش كل اللي بيتقدّم: أي ملف بيتكتب في مجلد النشر وما اتكومّتش
+    # (مولَّد، أو أداة كتبته) بيتقدّم برضه وما بيظهرش في git ls-files.
+    served = list(tracked)
+    pub = ROOT / "docs"
+    if pub.exists():
+        for f in sorted(pub.rglob("*")):
+            if f.is_file():
+                rel = f.relative_to(pub).as_posix()
+                if rel not in served:
+                    served.append(rel)
+    for rel in served:
         if rel in SERVED_ALLOWED_PATH:
             continue
         name = rel.rsplit("/", 1)[-1]
