@@ -15,7 +15,7 @@ import json, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 A = ROOT / "audit"
-FILES = ["srcqty.json", "srcserves.json", "sources.json"]
+FILES = ["srcqty.json", "srcserves.json", "sources.json", "citations.json"]
 QUEUED = A / "queued.json"
 
 

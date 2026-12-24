@@ -693,46 +693,47 @@ def metacheck():
             fails.append(f"{page.parent.name}: description tags out of date (meta/og/twitter/ld)")
 
 
-# امتدادات بتتقدّم للزائر فعلاً. py و md موجودين لأن الشجرة نفسها فيها أدوات البناء
-# والـspecs والـREADME، وهي مش أسرار، بس أي ملف شغل جديد (ملاحظة، إثبات، نسخة) لسه بيقع
-# على قاعدة النقطة في أول الاسم.
-SERVED_ALLOWED_EXT = {".html", ".css", ".js", ".json", ".jpg", ".jpeg", ".webp", ".png",
-                      ".svg", ".xml", ".txt", ".ico", ".woff", ".woff2", ".py", ".md"}
-SERVED_ALLOWED_DOT = {".nojekyll", ".gitignore"}
-SERVED_ALLOWED_PATH = {"README.md", ".githooks/pre-push"}
+# جرد صريح للي الموقع بيقدّمه فعلاً، ملف بنوع: صفحات HTML، وصور، وأصول، وبيانات الصفحات
+# (data.js وcatalog.js امتدادهم .js)، وrobots وsitemap و.nojekyll. أي حاجة تانية بتفشل
+# مهما كان اسمها أو امتدادها، لأن كل اللي في مجلد النشر بيتقدّم للعامة بلا فلتر.
+SERVED_HTML_EXT = {".html"}
+SERVED_ASSET_EXT = {".css", ".js", ".jpg", ".jpeg", ".webp", ".png", ".svg", ".ico",
+                    ".woff", ".woff2"}
+SERVED_EXACT = {"robots.txt", "sitemap.xml", ".nojekyll", ".gitignore"}
 
 
 def servedtreecheck():
-    """كل ملف متتبَّع في الشجرة بيتقدّم للزائر، فمفيش ملف شغل يفضل فيها.
+    """كل ملف في مجلد النشر بيتقدّم للزائر، فالجرد لازم يكون بالاسم مش بالنوع.
 
-    .nojekyll معناه إن جيت‌هاب بيديز مابيفلترش حاجة، فأي ملف شغل (ملاحظة، إثبات، نسخة، لوج)
-    بيتقدّم على النت. الفحص بيمشي على الملفات المتتبَّعة (اللي فعلاً بتتنشر)، ويمنع أي ملف
-    بيبدأ بنقطة غير المسموح، وأي امتداد مش من نوع بيتعرض.
+    الفحص بيمشي على ملفات git المتتبَّعة، وبعدها على مجلد النشر نفسه كما هو وقت النشر
+    (بما فيه أي ملف مولَّد أو غير متتبَّع). المسموح: صفحات HTML، وأصول بامتدادات معروفة،
+    وثلاثة ملفات بأسمائها. غير كده بيفشل، عشان ملف شغل زي notes.txt أو proof.json ما يعدّيش.
     """
-    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files"],
-                             capture_output=True, text=True).stdout.split()
-    # الملفات المتتبَّعة مش كل اللي بيتقدّم: أي ملف بيتكتب في مجلد النشر وما اتكومّتش
-    # (مولَّد، أو أداة كتبته) بيتقدّم برضه وما بيظهرش في git ls-files.
-    served = list(tracked)
+    # مجلد النشر هو اللي بيتقدّم. ملفات الأدوات والـspecs بره docs مش منشورة (اتأكدنا
+    # إن /tools/ و/specs/ بيرجعوا 404)، فالجرد بيتحكم في docs/ بالاسم.
+    tracked = [r for r in subprocess.run(["git", "-C", str(ROOT), "ls-files"],
+                                         capture_output=True, text=True).stdout.split()
+               if r.startswith("docs/")]
+    served = [(r[len("docs/"):], r) for r in tracked]
+    for rel in subprocess.run(["git", "-C", str(ROOT), "ls-files"],
+                              capture_output=True, text=True).stdout.split():
+        if "/" not in rel and rel.startswith(".") and rel not in SERVED_EXACT:
+            fails.append("served tree: %s is a dotfile at the repo root" % rel)
     pub = ROOT / "docs"
     if pub.exists():
         for f in sorted(pub.rglob("*")):
             if f.is_file():
                 rel = f.relative_to(pub).as_posix()
-                if rel not in served:
-                    served.append(rel)
-    for rel in served:
-        if rel in SERVED_ALLOWED_PATH:
+                if rel not in tracked:
+                    served.append((rel, "docs/" + rel))
+    for rel, where in served:
+        if rel in SERVED_EXACT or rel.rsplit("/", 1)[-1] in SERVED_EXACT:
             continue
-        name = rel.rsplit("/", 1)[-1]
-        if name in SERVED_ALLOWED_DOT:
+        ext = ("." + rel.rsplit(".", 1)[-1].lower()) if "." in rel.rsplit("/", 1)[-1] else ""
+        if ext in SERVED_HTML_EXT or ext in SERVED_ASSET_EXT:
             continue
-        if name.startswith("."):
-            fails.append("served tree: %s is a dotfile and everything here is public" % rel)
-            continue
-        ext = ("." + name.rsplit(".", 1)[-1].lower()) if "." in name else ""
-        if ext not in SERVED_ALLOWED_EXT:
-            fails.append("served tree: %s has type %r, which is not a served file type" % (rel, ext))
+        fails.append("served tree: %s (%s) is not in the inventory of what the site serves"
+                     % (rel, where))
 
 
 def cardtimecheck():
