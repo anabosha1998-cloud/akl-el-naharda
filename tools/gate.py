@@ -1351,6 +1351,32 @@ def _numeric_gap_hits(entries, pages_root):
     return lines, bad
 
 
+def sectioncheck():
+    """الليد بيقول منطقة، والداتا المنظمة لازم تقول مطبخ — مش فئة.
+
+    الصفحة اللي ليدها «عماني» وrecipeCuisine «أكلات تراثية» بتقول حاجتين مختلفين في نفس الصفحة،
+    والجيت مابيمسكهاش لو القسم مش سعودي.
+    """
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import fix_section as fs
+    bad = []
+    for page in sorted(ROOT.glob("r/*/index.html")):
+        rid = page.parent.name
+        text = page.read_text(encoding="utf-8")
+        region = fs.lead_region(text)
+        cuisine = fs.REGION_CUISINE.get(region)
+        if not cuisine:
+            continue
+        m = re.search(r'"recipeCuisine":"([^"]*)"', text)
+        cur = m.group(1) if m else ""
+        if cur in fs.NO_CUISINE:
+            bad.append("%s: lead says «%s» but recipeCuisine is «%s»" % (rid, region, cur))
+    for b in bad:
+        fails.append("section: %s" % b)
+    if not bad:
+        print("section: every page whose lead names a region carries a cuisine, not a category")
+
+
 def sitemaplastmodcheck():
     """A sitemap date must be the page's last real content change, not the generator's clock.
 
@@ -1880,6 +1906,7 @@ if __name__ == "__main__":
         sourceseepcheck()
         sitemaplastmodcheck()
         yieldcheck()
+        sectioncheck()
         cardtimecheck()
         servedtreecheck()
         hubcheck()
