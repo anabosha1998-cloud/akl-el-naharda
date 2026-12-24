@@ -123,7 +123,7 @@ if __name__ == "__main__":
     c = Counter()
     # فحص أول: لو أي صفحة فيها سطرين، بنقف قبل أي كتابة
     pre = []
-    for rid in rest.REST:
+    for rid in rest.pages_with_rest():
         fp = ROOT / "r" / rid / "index.html"
         if not fp.exists():
             continue
@@ -135,7 +135,7 @@ if __name__ == "__main__":
         print("nothing written.")
         sys.exit(1)
     dup = []
-    for rid in rest.REST:
+    for rid in rest.pages_with_rest():
         r = apply_page(rid)
         c[r] += 1
         if r == "duplicate":

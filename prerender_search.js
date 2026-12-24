@@ -17,6 +17,14 @@ global.window = {};
 eval(fs.readFileSync(path.join(ROOT, 'assets/data.js'), 'utf8'));
 const R = global.window.RECIPES;
 const dishMark = '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 18h28a14 14 0 0 1-28 0Zm8-5q-2-3 0-7m6 7q-2-3 0-8m6 8q-2-3 0-7m-14 25h16" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const minsTxt = t => {
+  const m = /^(\d+)\s*دقيقة$/.exec(String(t).trim());
+  if (!m) return t;
+  const n = +m[1];
+  if (n >= 3 && n <= 10) return n + ' دقائق';
+  if (n === 2) return 'دقيقتين';
+  return n + ' دقيقة';
+};
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 let cards = '';
@@ -25,7 +33,7 @@ for (const r of R) {
     + '<a class="rcard" href="../r/' + r.id + '/" style="--c:' + r.color + '">'
     + '<span class="rcard-emoji" aria-hidden="true">' + dishMark + '</span>'
     + '<span class="rcard-body"><b class="rcard-title">' + esc(r.t) + '</b>'
-    + '<span class="rcard-meta"><span>⏱ ' + (r.ctime || r.time + ' دقيقة') + '</span>' + (r.crest ? '<span>' + r.crest + '</span>' : '') + '</span>'
+    + '<span class="rcard-meta"><span>⏱ ' + minsTxt(r.ctime || r.time + ' دقيقة') + '</span>' + (r.crest ? '<span>' + r.crest + '</span>' : '') + '</span>'
     + '<span class="rcard-cuis">' + esc(r.cname) + '</span></span></a>'
     + '<button class="fav-btn" type="button" data-fav="' + r.id + '" aria-label="أضيفي للمفضلة" aria-pressed="false">♡</button>'
     + '</div>';

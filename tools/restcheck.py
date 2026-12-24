@@ -17,7 +17,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import rest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FACTS_MIN = re.compile(r'<ul class="facts">\s*<li><b><bdi>(\d+)</bdi></b><span>دقيقة</span>')
+FACTS_MIN = re.compile(r'<ul class="facts">\s*<li><b><bdi>(\d+)</bdi></b><span>(?:دقيقة|دقائق)</span>')
 TOTAL = re.compile(r'"totalTime":"PT(\d+)M"')
 
 
@@ -31,6 +31,24 @@ def recipe_ld(s):
             if isinstance(node, dict) and node.get("@type") == "Recipe":
                 return node
     return None
+
+
+def selftest():
+    """التعميم اللي بيعدّ الانتظار مرتين لازم يفشل، والانتظار المتتابع لازم يتجمع."""
+    ok = True
+    if rest.total_minutes("qursan", 100) != 100:
+        print("FAIL selftest: an overlapping wait was added to the total (got %r, expected 100)"
+              % rest.total_minutes("qursan", 100))
+        ok = False
+    seq = next((k for k in rest.REST if k not in getattr(rest, "REST_INSIDE", {})), None)
+    if seq:
+        base = 30
+        if rest.total_minutes(seq, base) != base + rest.REST[seq][0]:
+            print("FAIL selftest: a sequential wait did not add to the total for %s" % seq)
+            ok = False
+    if ok:
+        print("selftest: an overlapping wait is not added, a sequential wait still adds")
+    return ok
 
 
 def page_failures(rid, s):
@@ -56,10 +74,9 @@ def page_failures(rid, s):
         return fails
     got = ld.get("totalTime")
     if rest.rest_inside(rid):
-        # الراحة جوّه خطوة متوقّتة: الوقت الكلي = الشغل، وأي زيادة معناها إنها اتحسبت مرتين
         if got != "PT%dM" % active:
-            fails.append("%s: the rest happens inside an already-timed step, so totalTime must be PT%dM, not %s"
-                         % (rid, active, got))
+            fails.append("%s: the rest happens inside an already-timed step (%s), so totalTime must be PT%dM, not %s"
+                         % (rid, rest.REST_INSIDE.get(rid) or "spec", active, got))
         return fails
     if got != "PT%dM" % want:
         fails.append("%s: totalTime is %s, but the page's %d minutes plus its rest is PT%dM"
@@ -68,20 +85,16 @@ def page_failures(rid, s):
 
 
 def selftest():
-    """حالتين: راحة جوّه خطوة (ماينفعش تتضاف)، وراحة بعد الخطوات (لازم تتضاف)."""
+    """راحة جوّه خطوة ماينفعش تتضاف، وراحة بعد الخطوات لازم تتضاف."""
     ok = True
     page = ('<ul class="facts"><li><b><bdi>100</bdi></b><span>دقيقة</span></li></ul>'
             '<p class="rest-line">+ نص ساعة راحة عجين</p>'
             '<script type="application/ld+json">{"@type":"Recipe","totalTime":"%s"}</script>')
-    inside_double = page % "PT130M"
-    inside_right = page % "PT100M"
-    seq_page = page.replace("100</bdi>", "180</bdi>")
-    seq_right = seq_page % "PT900M"
-    seq_short = seq_page % "PT180M"
-    cases = [("rest inside a timed step counted twice", "qursan", inside_double, True),
-             ("rest inside a timed step counted once", "qursan", inside_right, False),
-             ("a sequential wait still adds", "harees-saudi", seq_right, False),
-             ("a sequential wait left out", "harees-saudi", seq_short, True)]
+    seq = page.replace("100</bdi>", "180</bdi>")
+    cases = [("rest inside a timed step counted twice", "qursan", page % "PT130M", True),
+             ("rest inside a timed step counted once", "qursan", page % "PT100M", False),
+             ("a sequential wait still adds", "harees-saudi", seq % "PT900M", False),
+             ("a sequential wait left out", "harees-saudi", seq % "PT180M", True)]
     for name, rid, txt, should_fail in cases:
         got = page_failures(rid, txt)
         failed = bool(got)
