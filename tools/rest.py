@@ -4,18 +4,37 @@
 كل قيمة هنا مأخوذة من خطوة مكتوبة في الصفحة، والحد الأدنى لو الخطوة بتقول مدى (4 لـ 6 ساعات = 4).
 الصفحات اللي بتقول «ليلة كاملة» أو «طول الليل» بس مش موجودة هنا، لأن كده هيبقى تقدير.
 """
+import json
+import pathlib
+
 # id: (دقائق، نوع الانتظار) — النوع بيحدد لفظ الشيب: تلاجة / تتبيلة / نقع / ثقل
 # انتظار بيحصل جوّه خطوة تانية مش بعدها: مابيتزودش على الوقت الكلي ومابيتحطلوش شيب.
 # الحالة: قرصان — نص ساعة راحة العجين بتحصل وانت مستنية المرق ساعة، فإضافتها = عدّ مزدوج.
 REST_INSIDE = {
-    "masoub": "التقديم",       # 25 دقيقة تلاجة بتحصل جوّه خطوة التقديم — الوقت الظاهر 105 بيشملها
     "qursan": "المرق",
 }
 
+# الـspec هو مصدر الحقيقة لو حمل الحقول: دقايق الراحة ونوعها والخطوة اللي جواها.
+# الخريطة فوق بتفضل للصفحات القديمة اللي ملهاش spec.
+SPEC_DIR = pathlib.Path(__file__).resolve().parent.parent / "specs"
+
+
+def spec_rest(rid):
+    """(دقايق، نوع، جوّه خطوة إيه؟) من الـspec، أو None لو مش موجود."""
+    f = SPEC_DIR / ("spec_%s.json" % rid)
+    if not f.exists():
+        return None
+    try:
+        d = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    rec = d[0] if isinstance(d, list) and d else d
+    if not isinstance(rec, dict) or not rec.get("rest"):
+        return None
+    return (int(rec["rest"]), rec.get("restKind") or "نقع", bool(rec.get("rest_inside")))
+
 
 REST = {
-    "masoub": (25, "تلاجة"),
-    "mandi-lahm": (60, "تتبيل"),   # «سيبيها ساعة في التلاجة» — والأرز بينقع في نفس الساعة
     # تبريد وتتماسك بعد الشغل
     "eshta-baladi": (300, "تلاجة"),        # «حطيه في التلاجة 5 ساعات أو طول الليل»
     "tiramisu": (360, "تلاجة"),            # «سيبها 6 ساعات»
@@ -117,29 +136,45 @@ RANGE_TEXT = {
 }
 
 
+def rest_inside(rid):
+    """الراحة بتحصل جوّه خطوة متوقّتة بالفعل؟ الـspec بيقول اسم الخطوة، والخريطة القديمة بتقول آه."""
+    sr = spec_rest(rid)
+    if sr is not None:
+        return sr[2]
+    return rid in REST_INSIDE
+
+
+def rest_minutes(rid):
+    """(دقايق، نوع) من الـspec لو موجود، وإلا من الخريطة."""
+    sr = spec_rest(rid)
+    if sr is not None:
+        return sr[0], sr[1]
+    v = REST.get(rid)
+    return (v[0], v[1]) if v else (None, None)
+
+
 def total_minutes(rid, active_min):
     """الوقت الكلي المسنود: زمن الشغل الظاهر على الصفحة + فترة الانتظار (الحد الأدنى لو مدى).
 
     ده أقل وقت ممكن تعدي من أول الوصفة لحد الأكل، مش تقدير: الاتنين مكتوبين في الصفحة.
+    والراحة اللي جوّه خطوة متوقّتة مش بتتضاف تاني.
     """
-    if rid in REST_INSIDE:
+    if not isinstance(active_min, int):
         return active_min
-    v = REST.get(rid)
-    if not v or not isinstance(active_min, int):
+    if rest_inside(rid):
         return active_min
-    return active_min + v[0]
-
-
-MIN_TEXT = {25: "25 دقيقة"}
+    mins, _ = rest_minutes(rid)
+    if mins is None:
+        return active_min
+    return active_min + mins
 
 
 def chip_text(rid):
     """نص الشيب الزيادة، أو None لو مفيش قيمة مسنودة."""
-    v = REST.get(rid)
-    if not v:
+    mins, kind = rest_minutes(rid)
+    if mins is None:
         return None
-    mins, kind = v
-    span = RANGE_TEXT.get(rid) or MIN_TEXT.get(mins) or hours_text(mins)
+    span = RANGE_TEXT.get(rid) or hours_text(mins)
     word = {
         "تلاجة": "في التلاجة",
         "تتبيلة": "في التتبيلة",
@@ -155,3 +190,18 @@ def chip_text(rid):
     if q:
         out = "%s %s" % (out, q)
     return out
+
+
+def pages_with_rest():
+    """كل الصفحات اللي ليها انتظار: من الخريطة، أو من الخريطة المتداخلة، أو من الـspec."""
+    ids = set(REST) | set(REST_INSIDE)
+    if SPEC_DIR.exists():
+        for f in SPEC_DIR.glob("spec_*.json"):
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            rec = d[0] if isinstance(d, list) and d else d
+            if isinstance(rec, dict) and rec.get("rest"):
+                ids.add(rec.get("id") or f.stem.replace("spec_", ""))
+    return sorted(ids)

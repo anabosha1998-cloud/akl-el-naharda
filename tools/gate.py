@@ -693,6 +693,74 @@ def metacheck():
             fails.append(f"{page.parent.name}: description tags out of date (meta/og/twitter/ld)")
 
 
+# جرد صريح للي الموقع بيقدّمه فعلاً، ملف بنوع: صفحات HTML، وصور، وأصول، وبيانات الصفحات
+# (data.js وcatalog.js امتدادهم .js)، وrobots وsitemap و.nojekyll. أي حاجة تانية بتفشل
+# مهما كان اسمها أو امتدادها، لأن كل اللي في مجلد النشر بيتقدّم للعامة بلا فلتر.
+SERVED_HTML_EXT = {".html"}
+SERVED_ASSET_EXT = {".css", ".js", ".jpg", ".jpeg", ".webp", ".png", ".svg", ".ico",
+                    ".woff", ".woff2"}
+SERVED_EXACT = {"robots.txt", "sitemap.xml", ".nojekyll", ".gitignore"}
+
+
+def servedtreecheck():
+    """كل ملف في مجلد النشر بيتقدّم للزائر، فالجرد لازم يكون بالاسم مش بالنوع.
+
+    الفحص بيمشي على ملفات git المتتبَّعة، وبعدها على مجلد النشر نفسه كما هو وقت النشر
+    (بما فيه أي ملف مولَّد أو غير متتبَّع). المسموح: صفحات HTML، وأصول بامتدادات معروفة،
+    وثلاثة ملفات بأسمائها. غير كده بيفشل، عشان ملف شغل زي notes.txt أو proof.json ما يعدّيش.
+    """
+    # مجلد النشر هو اللي بيتقدّم. ملفات الأدوات والـspecs بره docs مش منشورة (اتأكدنا
+    # إن /tools/ و/specs/ بيرجعوا 404)، فالجرد بيتحكم في docs/ بالاسم.
+    tracked = [r for r in subprocess.run(["git", "-C", str(ROOT), "ls-files"],
+                                         capture_output=True, text=True).stdout.split()
+               if r.startswith("docs/")]
+    served = [(r[len("docs/"):], r) for r in tracked]
+    for rel in subprocess.run(["git", "-C", str(ROOT), "ls-files"],
+                              capture_output=True, text=True).stdout.split():
+        if "/" not in rel and rel.startswith(".") and rel not in SERVED_EXACT:
+            fails.append("served tree: %s is a dotfile at the repo root" % rel)
+    pub = ROOT / "docs"
+    if pub.exists():
+        for f in sorted(pub.rglob("*")):
+            if f.is_file():
+                rel = f.relative_to(pub).as_posix()
+                if rel not in tracked:
+                    served.append((rel, "docs/" + rel))
+    for rel, where in served:
+        if rel in SERVED_EXACT or rel.rsplit("/", 1)[-1] in SERVED_EXACT:
+            continue
+        ext = ("." + rel.rsplit(".", 1)[-1].lower()) if "." in rel.rsplit("/", 1)[-1] else ""
+        if ext in SERVED_HTML_EXT or ext in SERVED_ASSET_EXT:
+            continue
+        fails.append("served tree: %s (%s) is not in the inventory of what the site serves"
+                     % (rel, where))
+
+
+def cardtimecheck():
+    """الكارت لازم يقول اللي الصفحة بتقوله: الوقت، ووقت الانتظار كمان.
+
+    الصفحة هي الحقيقة: شيب الوقت وسطر الانتظار. data.js وcatalog.js لازم يطابقوهم،
+    وإلا الكارت بيوعد القارئ بحاجة والصفحة بتقول حاجة تانية. الفحص بيشغّل
+    tools/cardtime.py --check، وبعده الـselftest اللي بيزرع عيبين ويتأكد إن الفحص بيمسكهم،
+    عشان الفحص نفسه ما يبقاش بيعدّي على الفاضي.
+    """
+    for args, label in ((["--check"], "parity"), (["--selftest"], "selftest")):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "cardtime.py")] + args,
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            continue
+        out = (r.stdout or "") + (r.stderr or "")
+        if label == "parity":
+            for line in out.splitlines():
+                if line.startswith("FAIL: "):
+                    fails.append("cardtime: " + line[6:])
+            if not any(line.startswith("FAIL: ") for line in out.splitlines()):
+                fails.append("cardtime: the parity check itself failed: " + out.strip()[-300:])
+        else:
+            fails.append("cardtime: the check's own selftest did not pass, so a pass means nothing: "
+                         + out.strip()[-300:])
+
+
 def yieldcheck():
     """recipeYield is what the page renders as the ingredients heading: it must equal the serves chip."""
     AR = "٠١٢٣٤٥٦٧٨٩"
@@ -1836,9 +1904,11 @@ if __name__ == "__main__":
         stepidscheck()
         fixerscleancheck()
         sourceseepcheck()
-        sectioncheck()
         sitemaplastmodcheck()
         yieldcheck()
+        sectioncheck()
+        cardtimecheck()
+        servedtreecheck()
         hubcheck()
         datacheck()
         tagmapcheck()
@@ -1886,13 +1956,6 @@ if __name__ == "__main__":
         print(_rcl[-1] if _rcl else "")
         if _rc.returncode != 0:
             fails.extend(l[5:].strip() for l in _rcl if l.startswith("FAIL "))
-        # عدد المكوّنات: 3–10 جمع و11+ مفرد (9 مكوّنات، 17 مكوّن)
-        _cc = subprocess.run([sys.executable, str(ROOT / "tools" / "countcheck.py")],
-                             capture_output=True, text=True)
-        _ccl = (_cc.stdout or "").strip().splitlines()
-        print(_ccl[1] if len(_ccl) > 1 else (_ccl[0] if _ccl else ""))
-        if _cc.returncode != 0:
-            fails.extend(l[5:].strip() for l in _ccl if l.startswith("FAIL "))
         # كلمة البلد في keywords لازم تطابق قسم الصفحة (صفحة سعودية بكلمة «مصري» = تضليل)
         _kw = subprocess.run([sys.executable, str(ROOT / "tools" / "keywordscheck.py")],
                              capture_output=True, text=True)

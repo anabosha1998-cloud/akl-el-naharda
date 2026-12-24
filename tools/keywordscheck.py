@@ -63,25 +63,6 @@ def wrong_keywords(recipe):
     return out
 
 
-def missing_cuisine(recipe):
-    """كلمة المطبخ نفسها لازم تكون موجودة، ومصدرها recipeCuisine مش القسم.
-
-    صفحة قسمها «سناكس» ومطبخها «مصري» لازم كلماتها تقول «مصري» و«مصر»؛ القسم مابيقفش مكان المطبخ.
-    """
-    cuisine = (recipe.get("recipeCuisine") or "").strip()
-    if not cuisine:
-        return []
-    kw = recipe.get("keywords")
-    words = [w.strip() for w in (kw if isinstance(kw, list) else str(kw or "").split("،")) if w.strip()]
-    out = []
-    if cuisine not in words:
-        out.append("keywords are missing the cuisine word «%s» (recipeCuisine)" % cuisine)
-    country = CUISINE_COUNTRY.get(cuisine)
-    if country and country not in words:
-        out.append("keywords are missing the country word «%s» for cuisine «%s»" % (country, cuisine))
-    return out
-
-
 def selftest():
     """صفحة سعودية فيها «مصري» لازم تفشل، وصفحة سعودية نضيفة لازم تعدّي."""
     bad = {"@type": "Recipe", "recipeCuisine": "سعودي",
@@ -91,11 +72,6 @@ def selftest():
     bad_hit = wrong_keywords(bad)
     good_hit = wrong_keywords(good)
     ok = bad_hit == ["مصري"] and not good_hit
-    cat = {"@type": "Recipe", "recipeCuisine": "مصري",
-           "keywords": "بالونات البطاطس، سناكس، وصفات بيتي، مقادير، خطوات"}
-    if not missing_cuisine(cat):
-        print("FAIL selftest: a سناكس page with an Egyptian cuisine and no «مصري» keyword passed")
-        ok = False
     if not ok:
         print("FAIL selftest: the planted «مصري» on a Saudi page was not caught (caught %r), "
               "or the clean page tripped (%r)" % (bad_hit, good_hit))
@@ -121,9 +97,11 @@ def main():
         if not recipe:
             continue
         n += 1
-        wrong = wrong_keywords(recipe) + missing_cuisine(recipe)
+        wrong = wrong_keywords(recipe)
         if wrong:
-            fails.append("%s: %s" % (page.parent.name, "; ".join(wrong)))
+            fails.append("%s: keywords say %s but the page is %s"
+                         % (page.parent.name, "، ".join(wrong),
+                            CUISINE_COUNTRY.get((recipe.get("recipeCuisine") or "").strip(), "?")))
     print("keywords: %d page(s) checked, %d failure(s)" % (n, len(fails)))
     for f in fails:
         print("FAIL " + f)

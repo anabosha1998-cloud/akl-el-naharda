@@ -51,54 +51,75 @@ def selftest():
     return ok
 
 
+def page_failures(rid, s):
+    """مشاكل صفحة واحدة: سطر الراحة مقابل totalTime المسنود."""
+    fails = []
+    lines = re.findall(r'<p class="rest-line">.*?</p>', s, re.S)
+    if not lines:
+        return fails
+    if len(lines) > 1:
+        fails.append("%s: %d rest lines on the page" % (rid, len(lines)))
+    m = FACTS_MIN.search(s)
+    if not m:
+        fails.append("%s: rest line but no visible minutes to add it to" % rid)
+        return fails
+    active = int(m.group(1))
+    want = rest.total_minutes(rid, active)
+    if want is None:
+        fails.append("%s: rest line but the page is not in the rest map, so the total cannot be derived" % rid)
+        return fails
+    ld = recipe_ld(s)
+    if not ld:
+        fails.append("%s: no Recipe JSON-LD" % rid)
+        return fails
+    got = ld.get("totalTime")
+    if rest.rest_inside(rid):
+        if got != "PT%dM" % active:
+            fails.append("%s: the rest happens inside an already-timed step (%s), so totalTime must be PT%dM, not %s"
+                         % (rid, rest.REST_INSIDE.get(rid) or "spec", active, got))
+        return fails
+    if got != "PT%dM" % want:
+        fails.append("%s: totalTime is %s, but the page's %d minutes plus its rest is PT%dM"
+                     % (rid, got, active, want))
+    return fails
+
+
+def selftest():
+    """راحة جوّه خطوة ماينفعش تتضاف، وراحة بعد الخطوات لازم تتضاف."""
+    ok = True
+    page = ('<ul class="facts"><li><b><bdi>100</bdi></b><span>دقيقة</span></li></ul>'
+            '<p class="rest-line">+ نص ساعة راحة عجين</p>'
+            '<script type="application/ld+json">{"@type":"Recipe","totalTime":"%s"}</script>')
+    seq = page.replace("100</bdi>", "180</bdi>")
+    cases = [("rest inside a timed step counted twice", "qursan", page % "PT130M", True),
+             ("rest inside a timed step counted once", "qursan", page % "PT100M", False),
+             ("a sequential wait still adds", "harees-saudi", seq % "PT900M", False),
+             ("a sequential wait left out", "harees-saudi", seq % "PT180M", True)]
+    for name, rid, txt, should_fail in cases:
+        got = page_failures(rid, txt)
+        failed = bool(got)
+        print("%s (%s): %s" % ("PASS" if failed == should_fail else "FAIL", name,
+                               got[0] if got else "no failure"))
+        ok = ok and failed == should_fail
+    return 0 if ok else 1
+
+
 def main():
+    if "--selftest" in sys.argv:
+        sys.exit(selftest())
     fails, n = [], 0
     for p in sorted((ROOT / "r").glob("*/index.html")):
         rid = p.parent.name
         s = p.read_text(encoding="utf-8")
-        lines = re.findall(r'<p class="rest-line">.*?</p>', s, re.S)
-        if rid in getattr(rest, "REST_INSIDE", {}):
-            # انتظار جوّه خطوة تانية: ممنوع شيب، والمجموع = زمن الشغل
-            if lines:
-                fails.append("%s: wait happens inside another step, so it must not carry a rest chip" % rid)
-            continue
-        if not lines:
+        if not re.search(r'<p class="rest-line">', s):
             continue
         n += 1
-        if len(lines) > 1:
-            fails.append("%s: %d rest lines on the page" % (rid, len(lines)))
-        m = FACTS_MIN.search(s)
-        if not m:
-            fails.append("%s: rest line but no visible minutes to add it to" % rid)
-            continue
-        active = int(m.group(1))
-        want = rest.total_minutes(rid, active)
-        if want is None:
-            fails.append("%s: rest line but the page is not in the rest map, so the total cannot be derived" % rid)
-            continue
-        ld = recipe_ld(s)
-        if not ld:
-            fails.append("%s: no Recipe JSON-LD" % rid)
-            continue
-        got = ld.get("totalTime")
-        if not got:
-            fails.append("%s: rest line but Recipe totalTime is missing (expected PT%dM = %d + %d)"
-                         % (rid, want, active, want - active))
-            continue
-        mo = TOTAL.fullmatch('"totalTime":"%s"' % got) if isinstance(got, str) else None
-        if not mo:
-            fails.append("%s: Recipe totalTime is %r, not a PT<n>M duration" % (rid, got))
-            continue
-        if int(mo.group(1)) != want:
-            fails.append("%s: Recipe totalTime PT%sM does not include the rest (expected PT%dM = %d + %d)"
-                         % (rid, mo.group(1), want, active, want - active))
-    if not selftest():
-        fails.append("restcheck selftest failed")
+        fails.extend(page_failures(rid, s))
+    print("restcheck: %d page(s) with a rest line, %d failure(s)" % (n, len(fails)))
     for f in fails:
-        print("FAIL rest: %s" % f)
-    print("restcheck: %d page(s) with a rest line checked, %d failure(s)" % (n, len(fails)))
-    return 1 if fails else 0
+        print("FAIL: %s" % f)
+    sys.exit(1 if fails else 0)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

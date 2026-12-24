@@ -16,7 +16,7 @@ import rest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WRITE = "--write" in sys.argv
 LINE = '<p class="rest-line">%s</p>'
-FACTS_MIN = re.compile(r'<ul class="facts">\s*<li><b><bdi>(\d+)</bdi></b><span>(?:دقيقة|دقائق)</span>')
+FACTS_MIN = re.compile(r'<ul class="facts">\s*<li><b><bdi>(\d+)</bdi></b><span>دقيقة</span>')
 
 
 def visible_minutes(s):
@@ -72,47 +72,26 @@ def apply_page(rid):
         # صفحات لسه ما اتبنتش: القيمة محفوظة في الخريطة، والشيب بيتحط لما الصفحة تيجي
         return "no-page"
     s = p.read_text(encoding="utf-8")
+    before = s  # التغيير بيتقاس على اللي كان في الملف، مش على النص بعد ما اتعدّل
     text = rest.chip_text(rid)
     if not text:
         return "no-value"
-    inside = rid in getattr(rest, "REST_INSIDE", {})
     line = LINE % text
     found = re.findall(r'<p class="rest-line">.*?</p>', s, re.S)
     if len(found) > 1:
         # سطرين = خطأ. بنرفض نكتب بدل ما نصلّحه بصمت أو نضيف تالت.
         return "duplicate"
-    # لازم نتتبّع تغيير السطر نفسه، مش نقارن s2 بـ s بعد ما السطر دخل في s:
-    # لو totalTime مضبوط أصلًا، set_total_time بترجّع النص زي ما هو، والمقارنة
-    # القديمة كانت بتقول «ok» وتسيب السطر مش مكتوب في الملف.
-    changed = False
-    if inside:
-        # الانتظار جوّه خطوة موجودة: الشيب بيوصفه، ومفيش سطر راحة تاني على الصفحة
-        if found:
-            s = s[:s.index(found[0])] + s[s.index(found[0]) + len(found[0]):]
-            changed = True
-        s2 = set_total_time(s, rid)
-        if s2 != s:
-            changed = True
-        if changed:
-            if WRITE:
-                p.write_text(s2, encoding="utf-8")
-            return "changed"
-        return "ok"
     if len(found) == 1:
         # السطر موجود بنص مختلف: بنستبدله في مكانه
         if found[0] != line:
             s = s[:s.index(found[0])] + line + s[s.index(found[0]) + len(found[0]):]
-            changed = True
     else:
         m = re.search(r'<ul class="facts">.*?</ul>', s, re.S)
         if not m:
             return "no-facts"
         s = s[:m.end()] + "\n  " + line + s[m.end():]
-        changed = True
     s2 = set_total_time(s, rid)
-    if s2 != s:
-        changed = True
-    if changed:
+    if s2 != before:
         if WRITE:
             p.write_text(s2, encoding="utf-8")
         return "changed"
@@ -132,10 +111,6 @@ def apply_data():
                     rec["rest"] = v[0]
                     rec["restKind"] = v[1]
                     changed += 1
-                chip = rest.chip_text(rec.get("id"))
-                if chip and rec.get("crest") != chip:
-                    rec["crest"] = chip
-                    changed += 1
         body = json.dumps(arr, ensure_ascii=False, separators=(",", ":"))
         out = txt[:start] + body + txt[start + end:]
         if WRITE and out != txt:
@@ -148,7 +123,7 @@ if __name__ == "__main__":
     c = Counter()
     # فحص أول: لو أي صفحة فيها سطرين، بنقف قبل أي كتابة
     pre = []
-    for rid in rest.REST:
+    for rid in rest.pages_with_rest():
         fp = ROOT / "r" / rid / "index.html"
         if not fp.exists():
             continue
@@ -160,7 +135,7 @@ if __name__ == "__main__":
         print("nothing written.")
         sys.exit(1)
     dup = []
-    for rid in rest.REST:
+    for rid in rest.pages_with_rest():
         r = apply_page(rid)
         c[r] += 1
         if r == "duplicate":

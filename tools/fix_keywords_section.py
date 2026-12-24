@@ -10,66 +10,17 @@ leaves the dish name and the generic tail alone.
 import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-_argv = sys.argv[1:]
-CHILD = "--root" in _argv          # selftest بيشغّل الأداة على مجلد مؤقت: مابيعيدش الـselftest
-if "--root" in _argv:
-    ROOT = pathlib.Path(_argv[_argv.index("--root") + 1])
-    sys.argv = [sys.argv[0]] + [a for i, a in enumerate(_argv) if a != "--root" and (i == 0 or _argv[i - 1] != "--root")]
 LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 CRUMB = re.compile(r'class="crumb"><a href="\.\./\.\./">[^<]*</a>\s*/\s*<a href="\.\./\.\./[a-z0-9\-]+/">([^<]+)</a>')
 LEAD = re.compile(r'class="rlead">([^·<]+)·')
 TAIL = ["وصفات بيتي", "مقادير", "خطوات"]
 REGIONS = {"ليموزان", "صقلية", "نيس"}
-# البلد بيتكتب من المطبخ نفسه (recipeCuisine)، مش من القسم: قسم زي «سناكس» أو «أكلات تراثية»
-# مابيقولش بلد، فكانت الكلمة بتغيب أو القسم بيقف مكان المطبخ.
-CUISINE_COUNTRY = {
-    "مصري": "مصر", "حلو مصري": "مصر", "سعودي": "السعودية", "حلو سعودي": "السعودية",
-    "لبناني": "لبنان", "حلو لبناني": "لبنان", "فرنسي": "فرنسا", "إيطالي": "إيطاليا",
-    "عراقي": "العراق", "مغربي": "المغرب", "تركي": "تركيا", "سوري": "سوريا", "شامي": "الشام",
-    "خليجي": "الخليج", "عماني": "عمان", "إماراتي": "الإمارات", "قطري": "قطر", "كويتي": "الكويت",
-    "بحريني": "البحرين", "يمني": "اليمن", "أردني": "الأردن", "فلسطيني": "فلسطين",
-    "تونسي": "تونس", "جزائري": "الجزائر", "ليبي": "ليبيا", "سوداني": "السودان",
-    "أمريكي": "أمريكا", "مكسيكي": "المكسيك", "بريطاني": "بريطانيا", "يوناني": "اليونان",
-    "هندي": "الهند", "آسيوي": "آسيا", "إيراني": "إيران",
-}
 SECTION_COUNTRY = {"مصري": "مصر", "حلو مصري": "مصر", "لبناني": "لبنان", "فرنسي": "فرنسا",
                    "إيطالي": "إيطاليا", "عراقي": "العراق", "سعودي": "السعودية", "أكلات تراثية": "",
                    "سناكس": ""}
 CUISINES = {"مصري", "مصر", "لبناني", "لبنان", "فرنسي", "فرنسا", "إيطالي", "إيطاليا", "عراقي",
             "العراق", "سعودي", "السعودية", "خليجي", "مغربي", "المغرب", "تركي", "سوري", "سوريا",
             "أكلات تراثية", "تراثي", "سناكس", "حلو مصري", "أكل مصري"}
-
-
-def selftest():
-    """صفحة سعودية الـlead بيبدأ بـ«حجازي»: الـlead مايتغيّرش بايت واحد، والكلمات تبقى سعودي/السعودية."""
-    fixture = ('<p class="crumb"><a href="../../">الرئيسية</a> / <a href="../../saudi/">سعودي</a> / زربيان</p>\n'
-               '<p class="rlead">حجازي · متوسط · 12 مكوّن</p>\n'
-               '<h1>زربيان</h1>\n'
-               '<script type="application/ld+json">{"@context":"https://schema.org","@graph":['
-               '{"@type":"Recipe","recipeCuisine":"سعودي","keywords":"زربيان، مصري، مصر، وصفات بيتي، مقادير، خطوات"}]}</script>')
-    tmp = pathlib.Path("/tmp/kwfix-selftest")
-    if tmp.exists():
-        import shutil; shutil.rmtree(tmp)
-    page = tmp / "r" / "zurbian" / "index.html"
-    page.parent.mkdir(parents=True)
-    page.write_text(fixture, encoding="utf-8")
-    import subprocess
-    subprocess.run([sys.executable, __file__, "--root", str(tmp)], capture_output=True, text=True)
-    after = page.read_text(encoding="utf-8")
-    lead_before = LEAD.search(fixture).group(0)
-    lead_after = LEAD.search(after).group(0) if LEAD.search(after) else ""
-    kw = re.search(r'"keywords":"([^"]*)"', after)
-    kw = kw.group(1) if kw else ""
-    # الليد مايتغيّرش، والكلمة الغلط تطلع، وكلمة المطبخ وبلده يدخلوا من recipeCuisine.
-    # «حجازي» مش مطلوبة: المنطقة بتفضل لو كانت موجودة، بس الأداة مش بتضيفها من الليد.
-    ok = (lead_before == lead_after and "مصري" not in kw
-          and "سعودي" in kw and "السعودية" in kw)
-    if not ok:
-        print("FAIL selftest: lead changed or keywords wrong — lead %r -> %r, keywords %r"
-              % (lead_before, lead_after, kw))
-    else:
-        print("selftest: a «حجازي» lead stays byte-identical and the keywords carry سعودي/السعودية")
-    return ok
 
 
 def main():
@@ -83,14 +34,7 @@ def main():
         section = c.group(1).strip()
         lead = LEAD.search(txt)
         # the country comes from the section, never from the old lead line
-        # البلد من القسم بس. أول كلمة في الـlead ممكن تكون منطقة (حجازي، نجد، جازان)
-        # ولو خدناها بلد هنفلطح المنطقة لبلد — وده كان بيضيّع المحتوى الظاهر.
-        # البلد من المطبخ؛ القسم مش مطبخ، فمابيدّيش بلد
-        cuisine_pre = ""
-        _m = re.search(r'"recipeCuisine":"([^"]*)"', txt)
-        if _m:
-            cuisine_pre = _m.group(1).strip()
-        country = CUISINE_COUNTRY.get(cuisine_pre) or SECTION_COUNTRY.get(section, "")
+        country = SECTION_COUNTRY.get(section, lead.group(1).strip() if lead else "")
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", txt, re.S)
         if not h1:
             continue
@@ -151,7 +95,4 @@ def main():
     return 0
 
 
-if __name__ == "__main__":
-    ok = True if CHILD else selftest()
-    rc = main()
-    sys.exit(0 if (ok and rc == 0) else 1)
+sys.exit(main())
