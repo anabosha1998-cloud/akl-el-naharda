@@ -72,6 +72,7 @@ def apply_page(rid):
         # صفحات لسه ما اتبنتش: القيمة محفوظة في الخريطة، والشيب بيتحط لما الصفحة تيجي
         return "no-page"
     s = p.read_text(encoding="utf-8")
+    before = s  # التغيير بيتقاس على اللي كان في الملف، مش على النص بعد ما اتعدّل
     text = rest.chip_text(rid)
     if not text:
         return "no-value"
@@ -90,7 +91,7 @@ def apply_page(rid):
             return "no-facts"
         s = s[:m.end()] + "\n  " + line + s[m.end():]
     s2 = set_total_time(s, rid)
-    if s2 != s:
+    if s2 != before:
         if WRITE:
             p.write_text(s2, encoding="utf-8")
         return "changed"
