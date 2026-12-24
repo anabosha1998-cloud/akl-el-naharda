@@ -7,15 +7,20 @@
 
     python3 tools/searchcards.py           # فرق بس
     python3 tools/searchcards.py --write    # يكتب search/index.html و docs/search/index.html
+    python3 tools/searchcards.py --check    # كل وصفة في data.js لها كارت واحد هنا، ومفيش كارت لوصفة مش موجودة
+    python3 tools/searchcards.py --selftest # يمسح كارت ويتأكد إن الفحص بيمسكه
 """
 import json
 import pathlib
 import re
+import shutil
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WRITE = "--write" in sys.argv
 META = re.compile(r'(<span class="rcard-meta">)(.*?)(</span>\s*<span class="rcard-cuis">)', re.S)
+CARD = re.compile(r'<div class="rcard-wrap" data-id="([^"]+)">')
 
 
 def records():
@@ -33,7 +38,84 @@ def want_meta(rec):
     return "".join(bits)
 
 
+def card_ids(path):
+    if not path.exists():
+        return None
+    return CARD.findall(path.read_text(encoding="utf-8"))
+
+
+def check_page(path, by_id):
+    """كل وصفة في data.js لها كارت واحد هنا بالظبط، ومفيش كارت لوصفة اتشالت.
+
+    الصفحة بتتولد من data.js، فمفيش سبب إن كارت يغيب أو يتكرر. الفحص ده اللي كان ناقص:
+    مسح كارت الكشري من search/index.html كان بيعدي البوابة كلها.
+    """
+    ids = card_ids(path)
+    if ids is None:
+        print("FAIL: %s does not exist" % path)
+        return 1
+    missing = [i for i in by_id if i not in ids]
+    extra = [i for i in ids if i not in by_id]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if missing or extra or dup:
+        print("FAIL: %s carries %d card(s) for %d recipe(s) in data.js" % (path, len(ids), len(by_id)))
+        for i in missing[:5]:
+            print("FAIL:   no card for %s" % i)
+        for i in extra[:5]:
+            print("FAIL:   card for %s, not in data.js" % i)
+        for i in dup[:5]:
+            print("FAIL:   %d cards for %s" % (ids.count(i), i))
+        return 1
+    print("searchcards: %d card(s) for %d recipe(s) in %s" % (len(ids), len(by_id), path))
+    return 0
+
+
+def check():
+    by_id = records()
+    rc = 0
+    for rel in ("search/index.html", "docs/search/index.html"):
+        p = ROOT / rel
+        if p.exists():
+            rc |= check_page(p, by_id)
+    return rc
+
+
+def selftest():
+    """يزرع العيب اللي عدى البوابة: كارت وصفة متمسوح من الصفحة."""
+    src = ROOT / "search" / "index.html"
+    if not src.exists():
+        print("selftest: search/index.html is not in this tree")
+        return 2
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="searchcards-selftest-"))
+    try:
+        by_id = records()
+        rid = next(iter(by_id))
+        text = src.read_text(encoding="utf-8")
+        page = tmp / "index.html"
+        ok = True
+        page.write_text(text, encoding="utf-8")
+        if check_page(page, by_id) != 0:
+            print("selftest FAIL: an intact page was reported short")
+            ok = False
+        gone = text.replace('<div class="rcard-wrap" data-id="%s">' % rid, '<div class="rcard-wrap">', 1)
+        if gone == text:
+            print("selftest: could not find the %s card to remove" % rid)
+            return 2
+        page.write_text(gone, encoding="utf-8")
+        if check_page(page, by_id) == 0:
+            print("selftest FAIL: a page missing the %s card passed the check" % rid)
+            ok = False
+        print("selftest:", "PASS" if ok else "FAIL")
+        return 0 if ok else 1
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
+    if "--selftest" in sys.argv:
+        return selftest()
+    if "--check" in sys.argv:
+        return check()
     by_id = records()
     changed = 0
     total = 0
@@ -67,7 +149,8 @@ def main():
         if WRITE and h2 != h:
             p.write_text(h2, encoding="utf-8")
     print("searchcards: %d card(s) checked, %d changed" % (total, changed))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

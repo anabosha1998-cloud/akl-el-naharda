@@ -785,6 +785,29 @@ def planlistcheck():
                          + out.strip()[-300:])
 
 
+def searchcardcheck():
+    """كروت صفحة البحث: كل وصفة في data.js لها كارت واحد، ومفيش كارت لوصفة اتشالت.
+
+    الصفحة بتتولد من data.js في hubsync، بس مفيش حاجة كانت بتعدّ الكروت، فمسح كارت الكشري
+    من search/index.html عدّى البوابة كلها. الفحص بيقارن الكروت بالوصفات في الاتجاهين.
+    """
+    for args, label in ((["--check"], "parity"), (["--selftest"], "selftest")):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "searchcards.py")] + args,
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            continue
+        out = (r.stdout or "") + (r.stderr or "")
+        if label == "parity":
+            for line in out.splitlines():
+                if line.startswith("FAIL: "):
+                    fails.append("search cards: " + line[6:])
+            if not any(line.startswith("FAIL: ") for line in out.splitlines()):
+                fails.append("search cards: the check itself failed: " + out.strip()[-300:])
+        else:
+            fails.append("search cards: the check's own selftest did not pass, so a pass means nothing: "
+                         + out.strip()[-300:])
+
+
 def yieldcheck():
     """recipeYield is what the page renders as the ingredients heading: it must equal the serves chip."""
     AR = "٠١٢٣٤٥٦٧٨٩"
@@ -1933,6 +1956,7 @@ if __name__ == "__main__":
         sectioncheck()
         cardtimecheck()
         planlistcheck()
+        searchcardcheck()
         servedtreecheck()
         hubcheck()
         datacheck()
