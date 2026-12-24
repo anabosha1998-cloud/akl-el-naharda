@@ -1,66 +1,46 @@
 #!/usr/bin/env python3
-"""One source for a recipe's section: data.js.
+"""recipeCuisine من منطقة الليد، والليد مايتلمسش.
 
-The visible breadcrumb, the country in the lead line, the JSON-LD recipeCuisine and the keywords all
-come from the recipe's section slug in data.js, so a page cannot say one thing in its breadcrumb and
-another in its structured data.
+الصفحة بتحكي منطقتها في أول حقل من الليد (نجدي، حجازي، جازاني، عماني، منسف أردني...). والداتا
+المنظمة لازم تقول نفس المطبخ. الأداة دي بتقرا الليد وبتصلّح recipeCuisine بس: مابتكتبش الليد،
+ومابتغيّرش القسم، ومابتلمسش الكلمات المفتاحية — دول عند tools/fix_keywords_section.py.
 
     python3 tools/fix_section.py [--dry-run]
+    python3 tools/fix_section.py --selftest
 """
 import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "assets/data.js"
 LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
-CRUMB = re.compile(r'(<p class="crumb">.*?</p>)', re.S)
-CRUMB_LINK = re.compile(r'(<a href="\.\./\.\./)([a-z0-9\-]+)(/">)([^<]+)(</a>)')
-LEAD = re.compile(r'(class="rlead">)([^·<]+)(·)')
-TAIL = ["وصفات بيتي", "مقادير", "خطوات"]
-SECTIONS = {
-    "masry": ("مصري", "مصر"),
-    "helw": ("حلو مصري", "مصر"),
-    "lubnani": ("لبناني", "لبنان"),
-    "faransi": ("فرنسي", "فرنسا"),
-    "italy": ("إيطالي", "إيطاليا"),
-    "iraqi": ("عراقي", "العراق"),
-    "saudi": ("سعودي", "السعودية"),
-    "saudi-helw": ("حلو سعودي", "السعودية"),
-    "turath": ("أكلات تراثية", ""),
-    "snacks": ("سناكس", ""),
+LEAD = re.compile(r'class="rlead">([^<]*)<')
+
+# المنطقة (أو البلد) زي ما بتظهر في أول حقل من الليد -> المطبخ اللي بيتكتب في recipeCuisine
+REGION_CUISINE = {
+    # السعودية ومناطقها
+    "السعودية": "سعودي", "سعودي": "سعودي", "نجد": "سعودي", "نجدي": "سعودي", "قصيم": "سعودي",
+    "حجازي": "سعودي", "حجاز": "سعودي", "جازان": "سعودي", "جازاني": "سعودي", "نجران": "سعودي",
+    "نجراني": "سعودي", "جنوبي": "سعودي", "تهامة": "سعودي", "عسير": "سعودي", "عسيري": "سعودي",
+    "باحة": "سعودي", "باحي": "سعودي", "حائل": "سعودي", "شرقي": "سعودي", "شمالي": "سعودي",
+    "شرق السعودية": "سعودي", "غرب السعودية": "سعودي", "شمال السعودية": "سعودي", "جنوب السعودية": "سعودي",
+    # الخليج والعالم العربي
+    "عماني": "عماني", "عمان": "عماني", "إماراتي": "إماراتي", "قطري": "قطري", "كويتي": "كويتي",
+    "بحريني": "بحريني", "خليجي": "خليجي", "الخليج": "خليجي", "يمني": "يمني", "أردني": "أردني", "فلسطيني": "فلسطيني",
+    "سوري": "سوري", "شامي": "شامي", "لبناني": "لبناني", "لبنان": "لبناني", "عراقي": "عراقي",
+    "العراق": "عراقي", "مصري": "مصري", "مصر": "مصري", "الصعيد": "مصري", "الصعيد وأسوان": "مصري",
+    "أسوان": "مصري", "النوبة": "مصري", "صعيدي": "مصري", "الصعيد": "مصري",
+    "إسكندراني": "مصري", "دمياط": "مصري", "سيناء": "مصري", "حلو سعودي": "سعودي", "حلو مصري": "مصري", "أكل مصري": "مصري",
+    "مغربي": "مغربي", "المغرب": "مغربي", "تونسي": "تونسي", "جزائري": "جزائري", "ليبي": "ليبي",
+    "تركي": "تركي", "تركيا": "تركي", "إيراني": "إيراني",
+    # أوروبا وأمريكا
+    "فرنسي": "فرنسي", "فرنسا": "فرنسي", "ليموزان": "فرنسي", "نيس": "فرنسي",
+    "إيطالي": "إيطالي", "إيطاليا": "إيطالي", "صقلية": "إيطالي",
+    "أمريكي": "أمريكي", "مكسيكي": "مكسيكي", "بريطاني": "بريطاني", "يوناني": "يوناني",
+    "هندي": "هندي", "آسيوي": "آسيوي",
 }
-# A region is more precise than its country and is not drift: these pages keep their own label.
+# أقسام بتسمّي فئة مش مطبخ؛ لو الليد مافيهوش منطقة معروفة، الصفحة بتتساب زي ما هي
+NO_CUISINE = {"سناكس", "أكلات تراثية", "تراثي", "حلو", "حلويات"}
 DIFFS = {"سهل", "متوسط", "صعب"}
-REGION = {"clafoutis": "ليموزان", "pasta-norma": "صقلية", "salade-nicoise": "نيس"}
-EGYPT_LEADS = {"مصر", "مصري", "الصعيد", "الصعيد وأسوان", "النوبة", "أسوان"}
-# country words that may sit in a lead line; a section with no country keeps none of them
-COUNTRIES = EGYPT_LEADS | {"لبنان", "لبناني", "فرنسا", "فرنسي", "إيطاليا", "إيطالي", "العراق", "عراقي",
-                         "السعودية", "سعودي", "سوريا", "سوري", "تركيا", "تركي", "المغرب", "مغربي",
-                         "خليجي", "حلو مصري", "أكل مصري"}
-# A category section (سناكس، أكلات تراثية) names no country, but recipeCuisine must still be a real
-# cuisine, so each dish in those sections carries its own. Anything missing here is left alone and
-# reported, never guessed.
-CATEGORY_CUISINE = {
-    # أكلات تراثية
-    "fatta-lahma": "مصري", "feteer-meshaltet": "مصري", "reqaq-lahma": "مصري",
-    "maqluba": "شامي", "couscous": "مغربي", "harees": "خليجي",
-    "makbous-omani": "عماني", "shuwa-omani": "عماني", "mansaf": "أردني", "musakhan": "فلسطيني",
-    "mataziz": "سعودي", "zurbian": "سعودي", "raqsh": "سعودي", "maghash": "سعودي",
-    # سناكس
-    "batates-tawabel": "مصري", "batates-maqlia-mtabla": "مصري", "fishar-karamel": "مصري",
-    "fishar-shokolata": "مصري", "fishar-shokolata-bayda": "مصري", "makarona-maqlia": "مصري",
-    "hommos-mohammas": "مصري", "shibsi-bayti": "مصري", "korat-batates-jebna": "مصري",
-    "qushur-batates": "مصري", "fishar-zebda-malh": "مصري", "fishar-jebna": "مصري",
-    "fishar-shata-lemon": "مصري", "fishar-asal-qirfa": "مصري", "kettle-corn": "أمريكي",
-    "sheeriya-moqarmasha": "مصري", "tortilla-chips": "مكسيكي", "foul-moqarmash": "مصري",
-    "tirmis-mmallah": "مصري", "asabe3-mozzarella": "إيطالي", "nagets-dajaj": "أمريكي",
-    "popcorn-chicken": "أمريكي", "batates-bil-jebna": "مصري", "korat-shokolata": "مصري",
-    "cake-kob": "أمريكي", "cookies-shofan": "أمريكي", "sodani-asal": "مصري",
-}
-CUISINES = {"مصري", "مصر", "لبناني", "لبنان", "فرنسي", "فرنسا", "إيطالي", "إيطاليا", "عراقي",
-            "العراق", "سعودي", "السعودية", "خليجي", "مغربي", "المغرب", "تركي", "سوري", "سوريا",
-            "أكلات تراثية", "تراثي", "سناكس", "حلو مصري", "أكل مصري",
-            "شامي", "مكسيكي", "أمريكي", "عماني", "أردني", "فلسطيني",
-            "ليموزان", "صقلية", "نيس"}
 
 
 def recipes():
@@ -70,118 +50,109 @@ def recipes():
     return {r["id"]: r for r in arr}
 
 
+def lead_region(text):
+    """أول حقل في الليد، بعد استبعاد الصعوبة لو الليد بيبدأ بيها."""
+    m = LEAD.search(text)
+    if not m:
+        return ""
+    parts = [p.strip() for p in m.group(1).split("·")]
+    for p in parts:
+        if p and p not in DIFFS:
+            return p
+    return ""
+
+
+def fix_text(text, rid, known):
+    """بيرجّع (النص الجديد، اسم المطبخ، اتغيّر ولا لأ) — الليد مايتغيّرش هنا أبدًا."""
+    region = lead_region(text)
+    cuisine = REGION_CUISINE.get(region)
+    if not cuisine:
+        if region and region not in NO_CUISINE:
+            return text, "", False, "region %r has no cuisine in the map" % region
+        return text, "", False, ""
+    changed = False
+
+    def fixld(mm):
+        nonlocal changed
+        try:
+            data = json.loads(mm.group(2))
+        except Exception:
+            return mm.group(0)
+        graph = data.get("@graph")
+        if not isinstance(graph, list):
+            return mm.group(0)
+        for node in graph:
+            types = node.get("@type")
+            types = types if isinstance(types, list) else [types]
+            cur = node.get("recipeCuisine")
+            # بنصلّح بس اللي الداتا فيه فئة مش مطبخ (أكلات تراثية/سناكس) — مش بنعيد تسمية مطبخ قايم
+            if "Recipe" in types and cur in NO_CUISINE and cur != cuisine:
+                node["recipeCuisine"] = cuisine
+                changed = True
+        if not changed:
+            return mm.group(0)
+        return mm.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + mm.group(3)
+
+    new = LD.sub(fixld, text, count=1)
+    return new, cuisine, changed, ""
+
+
 def main():
     dry = "--dry-run" in sys.argv
-    by_id = recipes()
-    changes = []
+    known = recipes()
+    fixed = same = 0
     for page in sorted(ROOT.glob("r/*/index.html")):
         rid = page.parent.name
-        rec = by_id.get(rid)
-        if not rec:
-            continue
-        slug = rec.get("slug") or ""
-        if slug not in SECTIONS:
-            continue
-        label, country = SECTIONS[slug]
-        cuisine = label if country else CATEGORY_CUISINE.get(rid)
-        if not cuisine:
-            print("   ! %s (%s) has no cuisine in CATEGORY_CUISINE - left alone" % (rid, slug))
-            continue
-        txt = page.read_text(encoding="utf-8")
-        new = txt
-        def crumb(m):
-            return CRUMB_LINK.sub(lambda k: k.group(1) + slug + k.group(3) + label + k.group(5), m.group(1), count=1)
-        new = CRUMB.sub(crumb, new, count=1)
-
-        def lead(m):
-            cur = m.group(2).strip()
-            if slug in ("masry", "helw"):
-                # an Egyptian page keeps whatever Egyptian label it carries: مصر، حلو مصري، صعيدي، النوبة
-                return m.group(0)
-            # a category section shows its own label (سناكس، أكلات تراثية); a country section its country;
-            # a dish with a named region shows the region, which is more precise than the country.
-            region = REGION.get(rid)
-            if region:
-                ok = {region}
-                want = region
-            elif country:
-                ok = {country, label}
-                want = country
-            else:
-                ok = {label}
-                want = label
-            if cur in ok:
-                return m.group(0)
-            if cur in DIFFS:
-                # the line starts with the difficulty: put the label in front, keep the difficulty
-                return m.group(1) + want + " · " + cur + " " + m.group(3)
-            return m.group(1) + want + " " + m.group(3)
-        new = LEAD.sub(lead, new, count=1)
-        # spacing around the separator, so a rewritten lead reads like the rest of the site
-        def tidy(m):
-            body = re.sub(r'\s*·\s*', ' · ', m.group(2)).strip()
-            body = re.sub(r'^(·\s*)+', '', body)
-            return m.group(1) + body
-        new = re.sub(r'(class="rlead">)([^<]*)', tidy, new, count=1)
-
-        def addiff(m):
-            parts = [q.strip() for q in m.group(2).split("·")]
-            if len(parts) == 2 and rec.get("diff"):
-                parts.insert(1, rec["diff"])  # difficulty comes from data.js like everything else
-            return m.group(1) + " · ".join(parts)
-        new = re.sub(r'(class="rlead">)([^<]*)', addiff, new, count=1)
-        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", new, re.S)
-        dish = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else rec.get("t", "")
-
-        def fixld(mm):
-            try:
-                data = json.loads(mm.group(2))
-            except Exception:
-                return mm.group(0)
-            graph = data.get("@graph")
-            if not isinstance(graph, list):
-                return mm.group(0)
-            changed = False
-            for node in graph:
-                types = node.get("@type")
-                types = types if isinstance(types, list) else [types]
-                cur_cu = node.get("recipeCuisine")
-                if "Recipe" in types and cur_cu != cuisine:
-                    node["recipeCuisine"] = cuisine
-                    changed = True
-                kw = node.get("keywords")
-                if isinstance(kw, str):
-                    words = [w.strip() for w in kw.split("،") if w.strip()]
-                    kept = []
-                    for w in words:
-                        if w in CUISINES or w in TAIL or w == dish or w in kept or w in dish:
-                            continue
-                        kept.append(w)
-                    head = [dish, label] + ([country] if country else [cuisine])
-                    region = REGION.get(rid)
-                    if region and region not in head:
-                        head.append(region)
-                    want = head + TAIL
-                    for w in kept:
-                        if w not in want:
-                            want.append(w)
-                    newkw = "، ".join(want)
-                    if newkw != kw:
-                        node["keywords"] = newkw
-                        changed = True
-            if not changed:
-                return mm.group(0)
-            return mm.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + mm.group(3)
-
-        new = LD.sub(fixld, new)
-        if new != txt:
-            changes.append((rid, slug, label, country))
+        text = page.read_text(encoding="utf-8")
+        new, cuisine, changed, note = fix_text(text, rid, known)
+        if note:
+            print("   ! %s %s" % (rid, note))
+        if changed:
             if not dry:
                 page.write_text(new, encoding="utf-8")
-    print("section: %d page(s) brought into line%s" % (len(changes), " (dry run)" if dry else ""))
-    for rid, slug, label, country in changes[:10]:
-        print("   %s -> %s (%s / %s)" % (rid, slug, label, country))
-    return 0
+            print("   %s recipeCuisine -> %s" % (rid, cuisine))
+            fixed += 1
+        else:
+            same += 1
+    print("section: %d page(s) brought into line, %d already right%s"
+          % (fixed, same, " (dry run)" if dry else ""))
 
 
-sys.exit(main())
+def selftest():
+    """الليد بيتسيب زي ما هو، وrecipeCuisine بيتكتب من المنطقة، والأقسام الفئوية ماتتلمسش."""
+    bad = []
+    fixture = ('<p class="rlead">حجازي · متوسط · 12 مكوّن</p>'
+               '<script type="application/ld+json">{"@graph":[{"@type":"Recipe",'
+               '"recipeCuisine":"أكلات تراثية","keywords":"زربيان"}]}</script>')
+    new, cuisine, changed, _ = fix_text(fixture, "zurbian", {})
+    if not changed or cuisine != "سعودي":
+        bad.append("حجازي did not become سعودي (got %r, changed=%s)" % (cuisine, changed))
+    if '<p class="rlead">حجازي · متوسط · 12 مكوّن</p>' not in new:
+        bad.append("the lead was touched")
+    if '"recipeCuisine":"سعودي"' not in new:
+        bad.append("recipeCuisine was not written")
+    cat = '<p class="rlead">أكلات تراثية · متوسط · 9 مكوّنات</p><script type="application/ld+json">{"@graph":[]}</script>'
+    _, c2, ch2, _ = fix_text(cat, "harees", {})
+    if ch2:
+        bad.append("a category lead was rewritten")
+    dessert = ('<p class="rlead">مصري · سهل · 7 مكوّنات</p>'
+               '<script type="application/ld+json">{"@graph":[{"@type":"Recipe","recipeCuisine":"حلو مصري"}]}</script>')
+    _, c4, ch4, _ = fix_text(dessert, "basbousa", {})
+    if ch4:
+        bad.append("a real cuisine label was renamed (%r)" % c4)
+    heritage = ('<p class="rlead">أردني · متوسط · 12 مكوّن</p>'
+                '<script type="application/ld+json">{"@graph":[{"@type":"Recipe","recipeCuisine":"أكلات تراثية"}]}</script>')
+    _, c3, ch3, _ = fix_text(heritage, "mansaf", {})
+    if not ch3 or c3 != "أردني":
+        bad.append("أردني did not become أردني in recipeCuisine (got %r)" % c3)
+    for b in bad:
+        print("FAIL section selftest: %s" % b)
+    if not bad:
+        print("section selftest: recipeCuisine follows the lead's region and the lead is never touched")
+    return not bad
+
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        sys.exit(0 if selftest() else 1)
+    main()
