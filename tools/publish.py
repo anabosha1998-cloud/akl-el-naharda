@@ -3,11 +3,46 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOKEN_FILE="/home/sandbox/.vault/github-pat-akl-el-naharda-5c48ce/password"
 if not os.path.exists(TOKEN_FILE):
     sys.exit("vault file not visible in this box")
-# pre-publish gate: links, pages, sitemap and json-ld must all resolve before anything is pushed
-g=subprocess.run([sys.executable,str(ROOT/"tools/gate.py")],capture_output=True,text=True)
-print(g.stdout.strip())
-if g.returncode!=0:
-    sys.exit("gate FAILED locally, nothing pushed")
+
+# What the fixers below would change, printed and recorded before they run. A tree that needs a
+# fixer run is telling us something - a commit bypassed the pipeline or a tool never ran - so the
+# report never fails the publish. It is the record; the gate after the fixers is the decision.
+DRIFT_CHECKS = [
+    ("cardtime.py", "--check"),
+    ("planlist.py", "--check"),
+    ("searchcards.py", "--check"),
+    ("ingsync.py", "--check"),
+    ("tipsync.py", "--check"),
+    ("syncdata_from_pages.py", "--check"),
+    ("slimcatalog.py", "--check"),
+    ("sitemaplastmod.py", "--check"),
+    ("deploy_docs.py", "--check"),
+]
+
+
+def drift_report():
+    lines = ["publish drift report %s" % time.strftime("%Y-%m-%d %H:%M:%S")]
+    for tool, arg in DRIFT_CHECKS:
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / tool), arg],
+                           capture_output=True, text=True, cwd=str(ROOT))
+        out = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()
+        if r.returncode == 0:
+            lines.append("  %-26s clean   %s" % (tool, out[-1] if out else ""))
+        else:
+            detail = [l for l in out if l.startswith("FAIL")] or out[-3:]
+            lines.append("  %-26s DRIFT   %s" % (tool, detail[0] if detail else ""))
+            for d in detail[1:4]:
+                lines.append("  %-26s         %s" % ("", d))
+    print("drift before the fixers:")
+    print("\n".join(lines[1:]))
+    try:
+        with (ROOT / ".git" / "publish-drift.log").open("a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n\n")
+    except OSError as e:
+        print("drift report: could not be recorded (%s)" % e)
+
+
+drift_report()
 # one cache key per asset across every page, computed from the asset's own bytes
 st = subprocess.run([sys.executable, str(ROOT / "tools/stamp_assets.py")], capture_output=True, text=True, cwd=str(ROOT))
 print(st.stdout.strip() or st.stderr.strip()[-300:])
@@ -43,6 +78,15 @@ dc = subprocess.run([sys.executable, str(ROOT / "tools/deploy_docs.py"), "--chec
 print(dc.stdout.strip().splitlines()[-1] if dc.stdout.strip() else dc.stderr[-200:])
 if dc.returncode != 0:
     sys.exit("docs mirror is stale, nothing pushed")
+
+# the gate runs after the fixers, never before them: they are idempotent normalisers over
+# generated output, so a tree that is merely behind is brought up to date and then judged.
+# What the gate still stops is everything the fixers cannot repair.
+# pre-publish gate: links, pages, sitemap and json-ld must all resolve before anything is pushed
+g=subprocess.run([sys.executable,str(ROOT/"tools/gate.py")],capture_output=True,text=True)
+print(g.stdout.strip())
+if g.returncode!=0:
+    sys.exit("gate FAILED locally, nothing pushed")
 
 # the page-level gate: canonical/og:url/og:image per page, directory links, menu sections
 pf=subprocess.run([sys.executable,str(ROOT/"preflight.py")],capture_output=True,text=True,cwd=str(ROOT))
