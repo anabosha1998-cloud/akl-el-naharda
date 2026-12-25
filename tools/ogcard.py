@@ -28,10 +28,10 @@ HTML = """<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
   .wrap {{ position:relative; width:1200px; height:630px; }}
   .head {{ position:absolute; top:34px; left:34px; right:34px; height:70px; }}
   .tag {{ position:absolute; left:0; top:6px; border:3px solid #D7442B; border-radius:40px;
-          padding:8px 26px; color:#D7442B; font-size:27px; font-weight:700; white-space:nowrap; }}
+          padding:6px 22px; color:#D7442B; font-size:24px; font-weight:700; white-space:nowrap; }}
   .brand {{ position:absolute; right:0; top:10px; display:flex; align-items:center; gap:14px; color:#D7442B; white-space:nowrap; }}
-  .brand b {{ font-size:30px; font-weight:800; }}
-  .dot {{ width:52px; height:52px; border-radius:50%; background:#D7442B;
+  .brand b {{ font-size:27px; font-weight:800; }}
+  .dot {{ width:46px; height:46px; border-radius:50%; background:#D7442B;
           display:flex; align-items:center; justify-content:center; }}
   .dot i {{ width:20px; height:20px; border-radius:50%; background:#FFF7EC; }}
   .rule {{ position:absolute; top:132px; left:34px; right:34px; height:12px;
