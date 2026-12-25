@@ -96,7 +96,12 @@
   {
    "i": 22,
    "id": "margooga-lahm-emirati",
-   "sum": 95
+   "sum": 150
+  },
+  {
+   "i": 23,
+   "id": "margooga-dajaj-emirati",
+   "sum": 110
   }
  ],
  "dropped": [
@@ -123,9 +128,65 @@
   }
  ],
  "counts": {
-  "built": 19,
+  "built": 20,
   "dropped": 3,
-  "processed": 22
+  "processed": 23
  },
- "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب."
+ "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
+ "time_audit": {
+  "rule": "الوقت المعروض = الوقت الفعلي للطبق. المرحلة الحقيقية اللي المصدر سايبها من غير وقت بتتوقّت؛ اللي مالهاش مرحلة ناقصة بتفضل على رقمها.",
+  "retimed": {
+   "margooga-lahm-emirati": {
+    "before": 95,
+    "after": 150,
+    "headline": 150
+   },
+   "arsiya-emirati": {
+    "before": 68,
+    "after": 85,
+    "headline": 100,
+    "gap": "15 دقيقة فرق في عنوان المصدر، مفيش مرحلة ناقصة"
+   },
+   "jasheed-emirati": {
+    "before": 49,
+    "after": 62,
+    "headline": 70,
+    "gap": "8 دقايق فرق عنوان"
+   },
+   "machboos-samak": {
+    "before": 41,
+    "after": 47,
+    "headline": 55,
+    "gap": "8 دقايق فرق عنوان"
+   },
+   "margooga-dajaj-emirati": {
+    "before": 73,
+    "after": 110,
+    "headline": 110
+   }
+  },
+  "left_short_on_purpose": {
+   "balaleet-emirati": {
+    "time": 22,
+    "headline": 30,
+    "why": "كل خطوة في المصدر موقوتة عندنا؛ مفيش مرحلة ناقصة"
+   },
+   "khabeesa-emirati": {
+    "time": 23,
+    "headline": 30,
+    "why": "نفس الحالة"
+   }
+  },
+  "over_headline": {
+   "machboos-dajaj": {
+    "time": 72,
+    "headline": 70
+   },
+   "sago-emirati": {
+    "time": 47,
+    "headline": 45,
+    "note": "27 شغل + 20 نقع"
+   }
+  }
+ }
 }
