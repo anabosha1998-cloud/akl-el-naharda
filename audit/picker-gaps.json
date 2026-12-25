@@ -1,0 +1,133 @@
+{
+ "note": "مكوّنات في صفحات إماراتي مش لاقية ليبل مطابق في قائمة المكوّنات (PANTRY). مفيش حاجة اتضافت ومفيش تاج اتشال من صفحة عشانها. القرار للمالك لما التشغيل يخلص.",
+ "generated": "2026-12-25",
+ "surface": "specs/spec_*emirati*.json (17 صفحة) مقابل PANTRY في assets/catalog.js (176 مدخل)",
+ "no_label_at_all": [
+  {
+   "ingredient": "حبوب ساقو",
+   "pages": [
+    "sago-emirati"
+   ],
+   "count": 1,
+   "note": "مفيش مدخل ساقو في القائمة؛ الصفحة اتبنت من غير تاج ساقو."
+  },
+  {
+   "ingredient": "حليب بودرة",
+   "pages": [
+    "khubz-mahla-emirati"
+   ],
+   "count": 1,
+   "note": "القائمة فيها «لبن» للحليب السايل، ومفيش مدخل للحليب البودرة."
+  }
+ ],
+ "label_exists_under_another_name": [
+  {
+   "ingredient": "هيل",
+   "label": "حبهان",
+   "tag": "cardamom",
+   "count": 9,
+   "pages": [
+    "arsiya-emirati",
+    "aseeda-emirati",
+    "balaleet-emirati",
+    "khabeesa-emirati",
+    "khubz-jabab-emirati",
+    "khubz-khameer-emirati",
+    "khubz-mahla-emirati",
+    "luqaimat-emirati",
+    "sago-emirati"
+   ]
+  },
+  {
+   "ingredient": "سمن بلدي",
+   "label": "سمنة",
+   "tag": "ghee",
+   "count": 4,
+   "pages": [
+    "jasheed-emirati",
+    "khubz-jabab-emirati",
+    "khubz-khameer-emirati",
+    "maleh-emirati"
+   ]
+  },
+  {
+   "ingredient": "بزار",
+   "label": "بهارات",
+   "tag": "spice",
+   "count": 2,
+   "pages": [
+    "jasheed-emirati",
+    "maleh-emirati"
+   ]
+  },
+  {
+   "ingredient": "فلفل أخضر حار",
+   "label": "فلفل حار",
+   "tag": "chili",
+   "count": 2,
+   "pages": [
+    "jasheed-emirati",
+    "maleh-emirati"
+   ]
+  },
+  {
+   "ingredient": "رز مصري",
+   "label": "أرز",
+   "tag": "rice",
+   "count": 1,
+   "pages": [
+    "arsiya-emirati"
+   ]
+  },
+  {
+   "ingredient": "رز بسمتي",
+   "label": "أرز",
+   "tag": "rice",
+   "count": 1,
+   "pages": [
+    "maleh-emirati"
+   ]
+  },
+  {
+   "ingredient": "دجاجة",
+   "label": "فراخ",
+   "tag": "chicken",
+   "count": 1,
+   "pages": [
+    "arsiya-emirati"
+   ]
+  },
+  {
+   "ingredient": "لحم غنم",
+   "label": "لحمة ضاني",
+   "tag": "lamb",
+   "count": 1,
+   "pages": [
+    "harees-emirati"
+   ]
+  },
+  {
+   "ingredient": "شعيرية رفيعة",
+   "label": "شعرية",
+   "tag": "vermicelli",
+   "count": 1,
+   "pages": [
+    "balaleet-emirati"
+   ]
+  },
+  {
+   "ingredient": "حب هريس",
+   "label": "قمح/جريش",
+   "tag": "wheat",
+   "count": 1,
+   "pages": [
+    "harees-emirati"
+   ]
+  }
+ ],
+ "summary": {
+  "pages_checked": 17,
+  "no_label_at_all": 2,
+  "label_under_another_name": 10
+ }
+}

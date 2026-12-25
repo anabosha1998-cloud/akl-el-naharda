@@ -1,0 +1,19 @@
+{
+  "note": "صفحات حيّة من غير سجل مصدر: مطلوب مراجعة قبل أي قرار. مفيش تغيير على الصفحات دي هنا.",
+  "entries": [
+    {
+      "page": "madrouba-samak",
+      "url": "https://anabosha1998-ncloud.github.io/akl-el-naharda/r/madrouba-samak/",
+      "title": "مضروبة السمك",
+      "raised": "2026-12-25",
+      "raised_by": "main",
+      "status": "open",
+      "missing": [
+        "no spec file in specs/",
+        "no entry in audit/source-log.json"
+      ],
+      "why": "الصفحة حيّة ومفهرسة، ومقاديرها مطابقة لوصفة إ-11 الإماراتية على ميراث، لكن recipeCuisine مكتوب «عراقي» والكلمات المفتاحية «عراقي، العراق». مضروبة موجودة فعلاً في المطبخ العراقي كمان، فمش ينفع نغيّر النسبة لمجرد تشابه المقادير. القرار بتاع هل الصفحة تفضل ولا لأ قرار المالك.",
+      "decision_owner": "user"
+    }
+  ]
+}
