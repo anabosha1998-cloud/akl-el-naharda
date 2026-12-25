@@ -112,6 +112,11 @@
    "i": 25,
    "id": "salona-dajaj-emirati",
    "sum": 57
+  },
+  {
+   "i": 27,
+   "id": "biryani-dajaj-emirati",
+   "sum": 80
   }
  ],
  "dropped": [
@@ -145,9 +150,9 @@
   }
  ],
  "counts": {
-  "built": 22,
+  "built": 23,
   "dropped": 4,
-  "processed": 26
+  "processed": 27
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
