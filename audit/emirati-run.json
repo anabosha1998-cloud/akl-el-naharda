@@ -122,6 +122,11 @@
    "i": 28,
    "id": "biryani-lahm-emirati",
    "sum": 140
+  },
+  {
+   "i": 29,
+   "id": "aish-mahmar-emirati",
+   "sum": 36
   }
  ],
  "dropped": [
@@ -155,9 +160,9 @@
   }
  ],
  "counts": {
-  "built": 24,
+  "built": 25,
   "dropped": 4,
-  "processed": 28
+  "processed": 29
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
