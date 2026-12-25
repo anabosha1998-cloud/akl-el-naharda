@@ -102,6 +102,11 @@
    "i": 23,
    "id": "margooga-dajaj-emirati",
    "sum": 110
+  },
+  {
+   "i": 24,
+   "id": "salona-samak-emirati",
+   "sum": 40
   }
  ],
  "dropped": [
@@ -128,9 +133,9 @@
   }
  ],
  "counts": {
-  "built": 20,
+  "built": 21,
   "dropped": 3,
-  "processed": 23
+  "processed": 24
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
