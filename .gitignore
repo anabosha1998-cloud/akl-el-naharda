@@ -21,3 +21,4 @@ __pycache__/
 !audit/numeric-gaps.json
 !audit/sourcing-review.json
 !audit/picker-gaps.json
+!audit/emirati-run.json

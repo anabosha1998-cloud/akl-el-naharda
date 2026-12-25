@@ -1,0 +1,131 @@
+{
+ "note": "سجل تشغيل الصفحات الإماراتية: اللي اتبنى واللي اترمى لأنه مكرر، والصفحة اللي اتصادم معاها. مصدر الطلب: audit/emirati-queue.json (66 وصفة).",
+ "generated": "2026-12-25",
+ "queue_size": 66,
+ "built": [
+  {
+   "i": 1,
+   "id": "machboos-dajaj",
+   "sum": 72
+  },
+  {
+   "i": 2,
+   "id": "machboos-lahm",
+   "sum": 110
+  },
+  {
+   "i": 3,
+   "id": "machboos-samak",
+   "sum": 41
+  },
+  {
+   "i": 4,
+   "id": "harees-emirati",
+   "sum": 220
+  },
+  {
+   "i": 6,
+   "id": "balaleet-emirati",
+   "sum": 22
+  },
+  {
+   "i": 7,
+   "id": "luqaimat-emirati",
+   "sum": 80
+  },
+  {
+   "i": 8,
+   "id": "khabeesa-emirati",
+   "sum": 23
+  },
+  {
+   "i": 9,
+   "id": "aseeda-emirati",
+   "sum": 40
+  },
+  {
+   "i": 10,
+   "id": "arsiya-emirati",
+   "sum": 68
+  },
+  {
+   "i": 12,
+   "id": "jasheed-emirati",
+   "sum": 49
+  },
+  {
+   "i": 13,
+   "id": "maleh-emirati",
+   "sum": 63
+  },
+  {
+   "i": 14,
+   "id": "khubz-riqaq-emirati",
+   "sum": 25
+  },
+  {
+   "i": 15,
+   "id": "khubz-khameer-emirati",
+   "sum": 50
+  },
+  {
+   "i": 16,
+   "id": "khubz-jabab-emirati",
+   "sum": 30
+  },
+  {
+   "i": 17,
+   "id": "khubz-mahla-emirati",
+   "sum": 20
+  },
+  {
+   "i": 18,
+   "id": "sago-emirati",
+   "sum": 27
+  },
+  {
+   "i": 19,
+   "id": "batheeth-emirati",
+   "sum": 25
+  },
+  {
+   "i": 20,
+   "id": "farni-emirati",
+   "sum": 24
+  },
+  {
+   "i": 22,
+   "id": "margooga-lahm-emirati",
+   "sum": 95
+  }
+ ],
+ "dropped": [
+  {
+   "i": 5,
+   "name": "الثريد",
+   "collided_with": "thareed-emarati",
+   "why": "نفس الطبق، والصفحة موجودة أصلاً؛ اتنقلت لقسم إماراتي في مكانها بدل ما تتبني من جديد (commit 5c491f1dd9).",
+   "action": "moved-section"
+  },
+  {
+   "i": 11,
+   "name": "المضروبة",
+   "collided_with": "madrouba-samak",
+   "why": "نفس المقادير بالحرف (600 جم سمك، كوب رز مصري، بصل، 2 طماطم، 3 ثوم، ½ كركم، ملعقة بهارات، 5 أكواب ميّة، ملعقتين زيت) ونفس الطريقة. الصفحة موجودة ومتسابة زي ما هي بقرار المالك، ومسجّلة في audit/sourcing-review.json.",
+   "action": "skipped"
+  },
+  {
+   "i": 21,
+   "name": "المهلبية",
+   "collided_with": "mahlabeya",
+   "why": "نفس النشا (5 ملاعق) ونفس السكر (½ كوب) ونفس التقنية والتلاجة ساعتين؛ الفرق هيل مضاف وتبديل الزبدة/القشطة بالفستق.",
+   "action": "skipped"
+  }
+ ],
+ "counts": {
+  "built": 19,
+  "dropped": 3,
+  "processed": 22
+ },
+ "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب."
+}
