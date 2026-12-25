@@ -103,6 +103,9 @@ def hours_text(mins):
         hh = int(h)
         # 3-10 جمع، و11+ مفرد: «4 ساعات» و«48 ساعة»
         return "%s ساعات" % num(hh) if 3 <= hh <= 10 else "%s ساعة" % num(hh)
+    if mins < 60:
+        # انتظار أقل من ساعة بيتكتب دقايق، مش كسر ساعة («0.2 ساعة»)
+        return "%s دقايق" % num(mins)
     return "%s ساعة" % num(round(h, 1))
 
 
