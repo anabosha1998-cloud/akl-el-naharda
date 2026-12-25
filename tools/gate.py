@@ -795,7 +795,7 @@ def yieldcheck():
 
 def hubcheck():
     """One page, one hub: no page listed in two sections, and the cards must add up to data.js."""
-    SECS = ["masry", "helw", "snacks", "italy", "faransi", "lubnani", "iraqi", "turath", "saudi", "saudi-helw"]
+    SECS = ["masry", "helw", "snacks", "italy", "faransi", "lubnani", "iraqi", "turath", "saudi", "saudi-helw", "emirati"]
     seen = {}
     total = 0
     for sec in SECS:
@@ -1824,7 +1824,7 @@ def sitemapcheck():
         indexed = ('name="robots" content="noindex' not in h) and (pid not in aliases)
         if indexed and u not in locs:
             fails.append("sitemap: %s is missing" % u)
-    for sec in ("masry","helw","snacks","italy","faransi","lubnani","iraqi","turath","saudi","saudi-helw","badayel","boaqy","hiyal","advertise"):
+    for sec in ("masry","helw","snacks","italy","faransi","lubnani","iraqi","turath","saudi","saudi-helw","emirati","badayel","boaqy","hiyal","advertise"):
         u = base + sec + "/"
         if (ROOT / sec / "index.html").exists() and u not in locs:
             fails.append("sitemap: hub %s is missing" % u)

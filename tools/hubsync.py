@@ -1,7 +1,7 @@
 """Rebuild hub cards, ItemList and recipe counters from data.js; sync index/search totals."""
 import json, re, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SECS = ["masry","helw","snacks","italy","faransi","lubnani","iraqi","turath","saudi","saudi-helw"]
+SECS = ["masry","helw","snacks","italy","faransi","lubnani","iraqi","turath","saudi","saudi-helw","emirati"]
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
 
 def rcard(r):
@@ -68,3 +68,9 @@ if home.exists():
     print('home counters from data:', sum(counts.values()), 'across', len(counts), 'sections')
 
 print('total',total)
+
+# كروت صفحة البحث بتتولد من نفس البيانات، وإلا بتفضل بالوقت القديم بعد أي تعديل
+import subprocess as _sp, sys as _sys
+_r = _sp.run([_sys.executable, str(ROOT / 'tools' / 'searchcards.py'), '--write'],
+             capture_output=True, text=True)
+print(_r.stdout.strip() or _r.stderr.strip())

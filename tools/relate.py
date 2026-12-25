@@ -8,6 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # closest neighbours, in order, for a thin section
 NEIGHBOURS = {
     "saudi":   ["saudi-helw", "lubnani", "iraqi", "masry"],
+    "emirati": ["saudi", "saudi-helw", "lubnani", "iraqi"],
     "saudi-helw": ["helw", "saudi", "lubnani"],
     "lubnani": ["saudi", "iraqi", "masry"],
     "iraqi":   ["saudi", "lubnani", "masry"],
@@ -28,7 +29,7 @@ DOUGHY = {"خبز", "معجنات", "عجين", "فطير", "مخبوزات", "�
 RARE_CAP = 10
 # النوع ده بيصلّح عيب في الأقسام العربية بس (جنوبي بيشاور أرز، عجين بيشاور أي حاجة).
 # الأقسام الأجنبية (إيطالي/فرنسي) سايبينها على ترتيب القسم، لأن النوع ما بيحسّنهاش.
-ARABIC_SLUGS = {"masry", "helw", "saudi", "saudi-helw", "lubnani", "iraqi", "turath"}          # النوع يعتبر قليل لو عدد أفراده في القسم 10 أو أقل
+ARABIC_SLUGS = {"masry", "helw", "saudi", "saudi-helw", "emirati", "lubnani", "iraqi", "turath"}          # النوع يعتبر قليل لو عدد أفراده في القسم 10 أو أقل
 SWEET = {"حلو", "حلويات", "تحلية", "حلى"}
 
 

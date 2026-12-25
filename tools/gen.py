@@ -11,6 +11,7 @@ CUISINE_COUNTRY = {"مصري": ("مصري", "مصر"), "حلو مصري": ("حل
                    "لبناني": ("لبناني", "لبنان"), "فرنسي": ("فرنسي", "فرنسا"),
                    "إيطالي": ("إيطالي", "إيطاليا"), "عراقي": ("عراقي", "العراق"),
                    "سعودي": ("سعودي", "السعودية"), "حلو سعودي": ("حلو سعودي", "السعودية"),
+                   "إماراتي": ("إماراتي", "الإمارات"),
                    "أكلات تراثية": ("", ""), "سناكس": ("", "")}
 
 
@@ -77,8 +78,6 @@ def page(rec, related):
     rid = rec["id"]
     rec["ings"] = [t if len(t) == 3 else (t[0], t[1], None) for t in rec["ings"]]
     n_ing = len(rec["ings"])
-    # القاعدة العربية: 3–10 جمع (مكوّنات)، و11 وأكثر مفرد (مكوّن)
-    n_word = "مكوّنات" if 3 <= n_ing <= 10 else "مكوّن"
     _cnt, _adj = _metamod.count_phrase(n_ing)
     desc = "%s بالمقادير والخطوات: %s، %s. %s %s." % (
         rec["t"], _metamod.phrase(rec["time"], 'دقيقة'), serve_phrase(rec["serves"]), _cnt, _adj)
@@ -135,14 +134,14 @@ def page(rec, related):
   <header class="rhead">
     <div>
       <h1>%s</h1>
-      <p class="rlead">%s · %s · %d %s</p>
+      <p class="rlead">%s · %s · %d مكوّن</p>
       %s
     </div>
   </header>
   <ul class="facts">
     <li><b><bdi>%d</bdi></b><span>دقيقة</span></li>
     <li><b><bdi>%s</bdi></b><span>%s</span></li>
-    <li><b><bdi>%d</bdi></b><span>%s</span></li>
+    <li><b><bdi>%d</bdi></b><span>مكوّن</span></li>
   </ul>
   <nav class="recipe-jumps" aria-label="التنقل داخل الوصفة">
     <a href="#ingredients">المقادير</a>
@@ -184,8 +183,8 @@ def page(rec, related):
     </div>
   </section>
 </article>
-</main>''' % (rec["color"], rec["cpage"], rec["cname"], rec["t"], rec["t"], rec["region"], rec["diff"], n_ing, n_word, about,
-               rec["time"], serve_chip(rec["serves"])[0], serve_chip(rec["serves"])[1], n_ing, n_word,
+</main>''' % (rec["color"], rec["cpage"], rec["cname"], rec["t"], rec["t"], rec["region"], rec["diff"], n_ing, about,
+               rec["time"], serve_chip(rec["serves"])[0], serve_chip(rec["serves"])[1], n_ing,
                rid, rid, rid, serve_phrase(rec["serves"]), ings_html(rec["ings"]), steps_html(rec["steps"]),
                rec["tip"], rid, rid, "\n".join(related))
 
