@@ -7,6 +7,19 @@ opens `tools/publish.py`.
 It lives in `tools/` rather than the repo root because `deploy_docs.py` treats every root file that
 is not `README.md` as a site file: a root `.md` here would be mirrored into `docs/` and served.
 
+## Landing state
+
+The branch bases on 55bc328. main has moved since: e13e264 carries the keyword work and the dates
+for the 57 pages it touched, and it changes no file this branch changes, so the landing is a merge
+and not a fast-forward. Verified on a copy of the branch with e13e264 merged in:
+
+    python3 tools/gate.py                    # local gate: PASS (0 failures)
+    python3 tools/deploy_docs.py --check     # 1198 site file(s) identical to the tree
+    python3 tools/planlist.py --check        # 501 option(s) match data.js
+    python3 tools/sitemaplastmod.py --check  # every lastmod matches the page's own history
+
+The gate takes about 57 seconds there, so give the window room for it.
+
 ## The eleven commits, in order
 
 | # | commit | one line |
