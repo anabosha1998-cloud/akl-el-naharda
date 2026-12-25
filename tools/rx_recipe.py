@@ -142,11 +142,11 @@ def schema(html, rec, published, modified):
     graph = d.get("@graph")
     if not isinstance(graph, list):
         return html, False
-    org = {"@type": "Organization", "@id": BASE + "#org", "name": "ناكل إيه النهاردة", "url": BASE,
+    org = {"@type": "Organization", "@id": BASE + "#org", "name": "حلة وملح", "url": BASE,
            "logo": {"@type": "ImageObject", "url": BASE + "assets/img/icon-192.png",
                     "width": 192, "height": 192}}
-    site = {"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": "ناكل إيه النهاردة",
-            "alternateName": "ناكل ايه النهارده", "inLanguage": "ar",
+    site = {"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": "حلة وملح",
+            "inLanguage": "ar",
             "publisher": {"@id": BASE + "#org"},
             "potentialAction": {"@type": "SearchAction",
                                 "target": {"@type": "EntryPoint",
@@ -166,7 +166,7 @@ def schema(html, rec, published, modified):
         else:
             n.pop("suitableForDiet", None)
         if "author" not in n:
-            n["author"] = {"@type": "Organization", "name": "ناكل إيه النهاردة", "url": BASE}
+            n["author"] = {"@type": "Organization", "name": "حلة وملح", "url": BASE}
     d["@graph"] = graph
     body = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
     return html[:m.start(1)] + "\n" + body + "\n" + html[m.end(1):], True

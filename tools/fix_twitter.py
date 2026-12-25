@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The three Twitter fields are copies of the Open Graph ones, so a stale template cannot survive.
 
-A page built from the duqqa template kept «دقة — ناكل إيه النهاردة» and «10 دقائق» in twitter:title and
+A page built from the duqqa template kept «دقة — حلة وملح» and «10 دقائق» in twitter:title and
 twitter:description while og:title and og:description were already correct. This copies og:title,
 og:description and og:image into the matching twitter fields on every page and fails loudly if any
 page is still out of parity afterwards.

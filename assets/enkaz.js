@@ -1106,7 +1106,7 @@
           if (cur) state.skip.push(cur.getAttribute('data-id'));
           swap(render);
         } else if (what === 'share') {
-          var url = location.href, title = 'مطبخ الإنقاذ — ناكل إيه النهاردة';
+          var url = location.href, title = 'مطبخ الإنقاذ — حلة وملح';
           if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); }
           else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { toast('اتنسخ اللينك'); }, function () { toast('مش قادر أنسخ اللينك'); }); }
           else { toast('انسخي اللينك من فوق'); }

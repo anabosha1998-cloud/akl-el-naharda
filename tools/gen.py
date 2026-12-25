@@ -87,12 +87,12 @@ def page(rec, related):
     # own identity for every generated page: canonical, og:url and og:image
     d = d.replace(BASE + "r/duqqa/", url).replace(BASE + "r/koshari/", url)
     d = d.replace("assets/og/duqqa.jpg", "assets/og/%s.jpg" % rid).replace("assets/og/koshari.jpg", "assets/og/%s.jpg" % rid)
-    d = re.sub(r"<title>[^<]*</title>", "<title>%s — ناكل إيه النهاردة</title>" % rec["t"], d, count=1)
+    d = re.sub(r"<title>[^<]*</title>", "<title>%s — حلة وملح</title>" % rec["t"], d, count=1)
     d = re.sub(r'(<meta name="description" content=")[^"]+(")', lambda m: m.group(1) + desc + m.group(2), d, count=1)
     d = d.replace(BASE + "r/koshari/", url)
     d = d.replace(BASE + "assets/og/koshari.jpg", img)
     d = re.sub(r'(<meta property="og:title" content=")[^"]+(")',
-               lambda m: m.group(1) + rec["t"] + " — ناكل إيه النهاردة" + m.group(2), d, count=1)
+               lambda m: m.group(1) + rec["t"] + " — حلة وملح" + m.group(2), d, count=1)
     d = re.sub(r'(<meta property="og:description" content=")[^"]+(")',
                lambda m: m.group(1) + "%d دقيقة · %s. المقادير والخطوات كاملة." % (
                    rec["time"], serve_txt(rec["serves"])) + m.group(2), d, count=1)
@@ -103,8 +103,8 @@ def page(rec, related):
             {"@type": "Recipe", "@id": url + "#recipe", "name": rec["t"], "url": url,
              "mainEntityOfPage": {"@type": "WebPage", "@id": url}, "inLanguage": "ar",
              "description": desc, "image": [img],
-             "author": {"@type": "Organization", "name": "ناكل إيه النهاردة", "url": BASE},
-             "publisher": {"@type": "Organization", "@id": BASE + "#org", "name": "ناكل إيه النهاردة", "url": BASE,
+             "author": {"@type": "Organization", "name": "حلة وملح", "url": BASE},
+             "publisher": {"@type": "Organization", "@id": BASE + "#org", "name": "حلة وملح", "url": BASE,
                            "logo": {"@type": "ImageObject", "url": BASE + "assets/img/icon-192.png",
                                     "width": 192, "height": 192}},
              "recipeCuisine": rec["cname"],

@@ -1,4 +1,4 @@
-/* ناكل إيه النهاردة — منطق الموقع */
+/* حلة وملح — منطق الموقع */
 (function () {
   function serveTxt(s) { return typeof s === 'number' ? s + ' أفراد' : String(s); }
   'use strict';
@@ -112,7 +112,7 @@
     if (have.length) {
       lines.push('', 'غالبًا عندك في البيت: ' + have.join('، '));
     }
-    lines.push('', 'من موقع ناكل إيه النهاردة');
+    lines.push('', 'من موقع حلة وملح');
     var text = lines.join('\n');
     var copied = 'قائمة المشتريات اتنسخت ✓';
     if (navigator.share) {
