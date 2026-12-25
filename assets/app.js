@@ -368,7 +368,7 @@
       if (!q) { suggest.hidden = true; return; }
       var hits = [];
       PANTRY.forEach(function (p) {
-        var hay = norm(p.t + ' ' + p.tags.join(' '));
+        var hay = norm(p.t + ' ' + (p.alt || []).join(' ') + ' ' + p.tags.join(' '));
         if (hay.indexOf(q) > -1) hits.push(p);
       });
       hits = hits.slice(0, 8);
