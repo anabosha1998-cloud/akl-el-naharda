@@ -147,6 +147,11 @@
    "i": 35,
    "id": "machboos-hamour-emirati",
    "sum": 65
+  },
+  {
+   "i": 38,
+   "id": "samak-mashwi-tatbeela-emirati",
+   "sum": 51
   }
  ],
  "dropped": [
@@ -185,9 +190,9 @@
   }
  ],
  "counts": {
-  "built": 29,
+  "built": 30,
   "dropped": 5,
-  "processed": 34
+  "processed": 35
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
