@@ -152,6 +152,11 @@
    "i": 38,
    "id": "samak-mashwi-tatbeela-emirati",
    "sum": 51
+  },
+  {
+   "i": 39,
+   "id": "samak-maqli-bil-baharat-emirati",
+   "sum": 33
   }
  ],
  "dropped": [
@@ -190,9 +195,9 @@
   }
  ],
  "counts": {
-  "built": 30,
+  "built": 31,
   "dropped": 5,
-  "processed": 35
+  "processed": 36
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
