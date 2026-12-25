@@ -761,6 +761,53 @@ def cardtimecheck():
                          + out.strip()[-300:])
 
 
+def planlistcheck():
+    """اللستة اللي الوصفات بتتختار منها في /planner/ لازم تطابق data.js.
+
+    planlist.py بيبني الـdatalist من data.js، بس مفيش حاجة كانت بتعدّ الخيارات مقابل الوصفات،
+    فكل دفعة بتسيبه ورا الكتالوج: 485 خيار مقابل 501 وصفة، والوصفة اللي مش في اللستة محدش يقدر
+    يختارها في الخطة. الفحص ده بيمنع الدفعة من إنها تعدّي وهي سايبة اللستة قديمة.
+    """
+    for args, label in ((["--check"], "parity"), (["--selftest"], "selftest")):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "planlist.py")] + args,
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            continue
+        out = (r.stdout or "") + (r.stderr or "")
+        if label == "parity":
+            for line in out.splitlines():
+                if line.startswith("FAIL: "):
+                    fails.append("planlist: " + line[6:])
+            if not any(line.startswith("FAIL: ") for line in out.splitlines()):
+                fails.append("planlist: the check itself failed: " + out.strip()[-300:])
+        else:
+            fails.append("planlist: the check's own selftest did not pass, so a pass means nothing: "
+                         + out.strip()[-300:])
+
+
+def searchcardcheck():
+    """كروت صفحة البحث: كل وصفة في data.js لها كارت واحد، ومفيش كارت لوصفة اتشالت.
+
+    الصفحة بتتولد من data.js في hubsync، بس مفيش حاجة كانت بتعدّ الكروت، فمسح كارت الكشري
+    من search/index.html عدّى البوابة كلها. الفحص بيقارن الكروت بالوصفات في الاتجاهين.
+    """
+    for args, label in ((["--check"], "parity"), (["--selftest"], "selftest")):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "searchcards.py")] + args,
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            continue
+        out = (r.stdout or "") + (r.stderr or "")
+        if label == "parity":
+            for line in out.splitlines():
+                if line.startswith("FAIL: "):
+                    fails.append("search cards: " + line[6:])
+            if not any(line.startswith("FAIL: ") for line in out.splitlines()):
+                fails.append("search cards: the check itself failed: " + out.strip()[-300:])
+        else:
+            fails.append("search cards: the check's own selftest did not pass, so a pass means nothing: "
+                         + out.strip()[-300:])
+
+
 def yieldcheck():
     """recipeYield is what the page renders as the ingredients heading: it must equal the serves chip."""
     AR = "٠١٢٣٤٥٦٧٨٩"
@@ -1908,6 +1955,8 @@ if __name__ == "__main__":
         yieldcheck()
         sectioncheck()
         cardtimecheck()
+        planlistcheck()
+        searchcardcheck()
         servedtreecheck()
         hubcheck()
         datacheck()
@@ -1956,6 +2005,14 @@ if __name__ == "__main__":
         print(_rcl[-1] if _rcl else "")
         if _rc.returncode != 0:
             fails.extend(l[5:].strip() for l in _rcl if l.startswith("FAIL "))
+        # والفحص نفسه لازم يبقى مسنود: راحة جوّه خطوة مش بتتضاف مرتين، وراحة بعد الخطوات بتتضاف
+        _rs = subprocess.run([sys.executable, str(ROOT / "tools" / "restcheck.py"), "--selftest"],
+                             capture_output=True, text=True)
+        _rsl = (_rs.stdout or "").strip().splitlines()
+        print(_rsl[-1] if _rsl else "")
+        if _rs.returncode != 0:
+            fails.append("restcheck: the check's own selftest did not pass, so a pass means nothing: "
+                         + ((_rs.stdout or "") + (_rs.stderr or "")).strip()[-300:])
         # كلمة البلد في keywords لازم تطابق قسم الصفحة (صفحة سعودية بكلمة «مصري» = تضليل)
         _kw = subprocess.run([sys.executable, str(ROOT / "tools" / "keywordscheck.py")],
                              capture_output=True, text=True)

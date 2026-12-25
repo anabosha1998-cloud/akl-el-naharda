@@ -6,13 +6,17 @@ stop being downloadable while every public URL keeps its exact path and bytes. T
 copy: same files, same names, same structure, so sitemap, canonical and share URLs cannot drift.
 
     python3 tools/deploy_docs.py [--dry-run] [--check]
+    python3 tools/deploy_docs.py --selftest
 
---check verifies the mirror is already identical and prunes nothing (used by the gate).
+--check verifies the mirror is already identical and prunes nothing (used by the gate). Identical
+means both directions: a file published under docs/ that the tree does not have is served to the
+reader all the same, so --check fails on it instead of only mentioning it.
 """
 import filecmp
 import pathlib
 import shutil
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
@@ -25,12 +29,12 @@ EXCLUDE_TOP = {".git", ".github", ".githooks", "docs", "tools", "audit", "node_m
 EXCLUDE_FILES = {"README.md", ".gitignore", ".nojekyll", "preflight.py", "prerender_search.js"}
 
 
-def site_files():
+def site_files(root=ROOT):
     out = []
-    for path in ROOT.rglob("*"):
+    for path in root.rglob("*"):
         if not path.is_file():
             continue
-        rel = path.relative_to(ROOT)
+        rel = path.relative_to(root)
         if rel.parts[0] in EXCLUDE_TOP:
             continue
         if len(rel.parts) == 1:
@@ -42,22 +46,22 @@ def site_files():
     return out
 
 
-def main():
-    dry = "--dry-run" in sys.argv
-    check = "--check" in sys.argv
-    want = set(site_files())
+def mirror(root=ROOT, check=False, dry=False):
+    out = root / "docs"
+    want = set(site_files(root))
     copied = changed = pruned = 0
 
-    have = {p.relative_to(OUT) for p in OUT.rglob("*") if p.is_file()} if OUT.exists() else set()
+    have = {p.relative_to(out) for p in out.rglob("*") if p.is_file()} if out.exists() else set()
     have.discard(pathlib.Path(".nojekyll"))  # Pages needs it inside the served folder
-    for rel in sorted(have - want):
+    extra = sorted(have - want)
+    for rel in extra:
         if check:
             print("docs: %s is published but not a site file" % rel)
         else:
-            (OUT / rel).unlink()
+            (out / rel).unlink()
             pruned += 1
     for rel in sorted(want):
-        src, dst = ROOT / rel, OUT / rel
+        src, dst = root / rel, out / rel
         same = dst.exists() and filecmp.cmp(src, dst, shallow=False)
         if same:
             continue
@@ -70,16 +74,63 @@ def main():
             shutil.copy2(src, dst)
         copied += 1
     if not dry and not check:
-        (OUT / ".nojekyll").write_text("", encoding="utf-8")
+        (out / ".nojekyll").write_text("", encoding="utf-8")
     if check:
-        if changed or pruned:
-            print("docs mirror is out of date: %d file(s)" % (changed + pruned))
+        if changed or extra:
+            print("docs mirror is out of date: %d file(s) (%d stale, %d published but not a site file)"
+                  % (changed + len(extra), changed, len(extra)))
             return 1
         print("docs mirror: %d site file(s) identical to the tree" % len(want))
         return 0
     print("docs mirror: %d file(s) published, %d refreshed, %d removed%s"
           % (len(want), copied, pruned, " (dry run)" if dry else ""))
     return 0
+
+
+def selftest():
+    """Plant the defect the audit proved: files inside docs/ that the tree does not have.
+
+    The old --check printed "published but not a site file" and returned 0 anyway, so the gate, the
+    pre-push hook and publish.py all read a mirror carrying a page the tree never had as identical.
+    """
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="deploy-docs-selftest-"))
+    try:
+        (tmp / "r" / "dish").mkdir(parents=True)
+        (tmp / "index.html").write_text("home", encoding="utf-8")
+        (tmp / "r" / "dish" / "index.html").write_text("dish", encoding="utf-8")
+        (tmp / "tools").mkdir()
+        (tmp / "tools" / "gate.py").write_text("# build tool, never served", encoding="utf-8")
+        (tmp / "docs" / "r" / "dish").mkdir(parents=True)
+        shutil.copy(tmp / "index.html", tmp / "docs" / "index.html")
+        shutil.copy(tmp / "r" / "dish" / "index.html", tmp / "docs" / "r" / "dish" / "index.html")
+        (tmp / "docs" / ".nojekyll").write_text("", encoding="utf-8")
+        ok = True
+        if mirror(tmp, check=True) != 0:
+            print("selftest FAIL: an identical mirror was reported out of date")
+            ok = False
+        for rel in ("notes.txt", "r/retired-dish/index.html"):
+            planted = tmp / "docs" / rel
+            planted.parent.mkdir(parents=True, exist_ok=True)
+            planted.write_text("not a site file", encoding="utf-8")
+            if mirror(tmp, check=True) == 0:
+                print("selftest FAIL: --check passed with docs/%s published" % rel)
+                ok = False
+            if mirror(tmp) != 0 or planted.exists():
+                print("selftest FAIL: write mode did not prune docs/%s" % rel)
+                ok = False
+            if mirror(tmp, check=True) != 0:
+                print("selftest FAIL: --check still fails after docs/%s was pruned" % rel)
+                ok = False
+        print("selftest:", "PASS" if ok else "FAIL")
+        return 0 if ok else 1
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def main():
+    if "--selftest" in sys.argv:
+        return selftest()
+    return mirror(ROOT, check="--check" in sys.argv, dry="--dry-run" in sys.argv)
 
 
 sys.exit(main())

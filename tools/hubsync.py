@@ -74,3 +74,6 @@ import subprocess as _sp, sys as _sys
 _r = _sp.run([_sys.executable, str(ROOT / 'tools' / 'searchcards.py'), '--write'],
              capture_output=True, text=True)
 print(_r.stdout.strip() or _r.stderr.strip())
+# a crashed rebuild used to be printed as text and the publish carried on with the old cards
+if _r.returncode != 0:
+    _sys.exit('hubsync: the search-card rebuild FAILED (exit %d), nothing published' % _r.returncode)
