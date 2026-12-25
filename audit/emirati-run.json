@@ -127,6 +127,11 @@
    "i": 29,
    "id": "aish-mahmar-emirati",
    "sum": 36
+  },
+  {
+   "i": 30,
+   "id": "aish-abyad-samn-emirati",
+   "sum": 37
   }
  ],
  "dropped": [
@@ -160,9 +165,9 @@
   }
  ],
  "counts": {
-  "built": 25,
+  "built": 26,
   "dropped": 4,
-  "processed": 29
+  "processed": 30
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
