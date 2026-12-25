@@ -23,7 +23,7 @@ CUISINE_COUNTRY = {
     "مغربي": "المغرب", "تركي": "تركيا", "سوري": "سوريا",
     "هندي": "الهند", "باكستاني": "باكستان", "يمني": "اليمن",
     "إماراتي": "الإمارات", "كويتي": "الكويت", "قطري": "قطر",
-    "بحريني": "البحرين", "عماني": "عمان", "أردني": "الأردن",
+    "بحريني": "البحرين", "عماني": "عُمان", "أردني": "الأردن",
     "فلسطيني": "فلسطين", "تونسي": "تونس", "جزائري": "الجزائر",
     "سوداني": "السودان", "يوناني": "اليونان", "إسباني": "إسبانيا",
     "أمريكي": "أمريكا", "مكسيكي": "المكسيك", "صيني": "الصين",
@@ -40,7 +40,7 @@ MARKER.update({"مصر": "مصر", "السعودية": "السعودية", "لب
                "إيطاليا": "إيطاليا", "العراق": "العراق", "المغرب": "المغرب", "تركيا": "تركيا",
                "سوريا": "سوريا", "الهند": "الهند", "باكستان": "باكستان", "اليمن": "اليمن",
                "الإمارات": "الإمارات", "الكويت": "الكويت", "قطر": "قطر", "البحرين": "البحرين",
-               "عمان": "عمان", "الأردن": "الأردن", "فلسطين": "فلسطين", "تونس": "تونس",
+               "عُمان": "عُمان", "عمان": "عُمان", "الأردن": "الأردن", "فلسطين": "فلسطين", "تونس": "تونس",
                "الجزائر": "الجزائر", "السودان": "السودان", "اليونان": "اليونان",
                "إسبانيا": "إسبانيا", "أمريكا": "أمريكا", "المكسيك": "المكسيك", "الصين": "الصين",
                "اليابان": "اليابان", "تايلاند": "تايلاند", "كوريا": "كوريا"})
@@ -63,6 +63,39 @@ def wrong_keywords(recipe):
     return out
 
 
+REGIONAL_CUISINES = {"خليجي", "شامي", "آسيوي"}  # مطبخ إقليمي: كلمة المطبخ كفاية، ومفيش بلد مطلوب
+
+
+def missing_cuisine(recipe):
+    """كلمة المطبخ نفسها لازم تكون موجودة، ومصدرها recipeCuisine مش القسم.
+
+    صفحة قسمها «سناكس» ومطبخها «مصري» لازم كلماتها تقول «مصري» و«مصر»؛ القسم مابيقفش مكان المطبخ.
+    """
+    cuisine = (recipe.get("recipeCuisine") or "").strip()
+    if not cuisine:
+        return []
+    kw = recipe.get("keywords")
+    words = [w.strip() for w in (kw if isinstance(kw, list) else str(kw or "").split("،")) if w.strip()]
+    out = []
+    if cuisine not in words:
+        out.append("keywords are missing the cuisine word «%s» (recipeCuisine)" % cuisine)
+    country = "" if cuisine in REGIONAL_CUISINES else CUISINE_COUNTRY.get(cuisine)
+    if country and country not in words:
+        out.append("keywords are missing the country word «%s» for cuisine «%s»" % (country, cuisine))
+    return out
+
+
+def regional_country(recipe):
+    """مطبخ إقليمي (خليجي، شامي) مابياخدش بلد: أي كلمة بلد في keywords بتبقى غلط."""
+    cuisine = (recipe.get("recipeCuisine") or "").strip()
+    if cuisine not in REGIONAL_CUISINES:
+        return []
+    kw = recipe.get("keywords")
+    words = [w.strip() for w in (kw if isinstance(kw, list) else str(kw or "").split("،")) if w.strip()]
+    return ["regional cuisine «%s» carries a country word «%s»" % (cuisine, w)
+            for w in words if MARKER.get(w) and w != cuisine]
+
+
 def selftest():
     """صفحة سعودية فيها «مصري» لازم تفشل، وصفحة سعودية نضيفة لازم تعدّي."""
     bad = {"@type": "Recipe", "recipeCuisine": "سعودي",
@@ -72,6 +105,11 @@ def selftest():
     bad_hit = wrong_keywords(bad)
     good_hit = wrong_keywords(good)
     ok = bad_hit == ["مصري"] and not good_hit
+    cat = {"@type": "Recipe", "recipeCuisine": "مصري",
+           "keywords": "بالونات البطاطس، سناكس، وصفات بيتي، مقادير، خطوات"}
+    if not missing_cuisine(cat):
+        print("FAIL selftest: a سناكس page with an Egyptian cuisine and no «مصري» keyword passed")
+        ok = False
     if not ok:
         print("FAIL selftest: the planted «مصري» on a Saudi page was not caught (caught %r), "
               "or the clean page tripped (%r)" % (bad_hit, good_hit))
@@ -97,11 +135,9 @@ def main():
         if not recipe:
             continue
         n += 1
-        wrong = wrong_keywords(recipe)
+        wrong = wrong_keywords(recipe) + missing_cuisine(recipe) + regional_country(recipe)
         if wrong:
-            fails.append("%s: keywords say %s but the page is %s"
-                         % (page.parent.name, "، ".join(wrong),
-                            CUISINE_COUNTRY.get((recipe.get("recipeCuisine") or "").strip(), "?")))
+            fails.append("%s: %s" % (page.parent.name, "; ".join(wrong)))
     print("keywords: %d page(s) checked, %d failure(s)" % (n, len(fails)))
     for f in fails:
         print("FAIL " + f)
