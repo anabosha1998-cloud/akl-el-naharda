@@ -36,21 +36,21 @@ HTML = """<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
   .dot i {{ width:20px; height:20px; border-radius:50%; background:#FFF7EC; }}
   .rule {{ position:absolute; top:132px; left:34px; right:34px; height:12px;
            border-radius:6px; background:#F7D9C8; }}
-  .title {{ position:absolute; top:230px; right:60px; left:60px; text-align:center; white-space:nowrap;
+  .title {{ position:absolute; top:230px; right:80px; left:80px; text-align:right; white-space:nowrap;
             font-size:{tsize}px; font-weight:900; color:#2B2118; line-height:1.1; }}
-  .meta {{ position:absolute; top:390px; right:80px; left:80px; text-align:center;
+  .meta {{ position:absolute; top:392px; right:80px; left:80px; text-align:right;
            font-size:30px; font-weight:600; color:#8A7B6C; white-space:nowrap; }}
   .chip {{ position:absolute; top:452px; right:80px; background:{color}; color:#FFF7EC;
            border-radius:16px; padding:12px 30px; font-size:28px; font-weight:800; }}
 </style></head><body><div class="wrap">
   <div class="head">
     <div class="tag">اكل بيتي، مقادير مظبوطة</div>
-    <div class="brand"><b>ناكل إيه النهاردة</b><span class="dot"><i></i></span></div>
+    <div class="brand"><span class="dot"><i></i></span><b>ناكل إيه النهاردة</b></div>
   </div>
   <div class="rule"></div>
   <div class="title">{title}</div>
   <div class="meta">{meta}</div>
-  <div class="chip">{cuisine}</div>
+  {chip}
 </div></body></html>"""
 
 
@@ -75,8 +75,9 @@ def card(rec, outdir=OUT):
     title = rec["t"]
     tsize = max(54, min(96, int(1040 / (0.54 * max(1, len(title))))))
     meta = "%s، %s" % (rec.get("ctime") or ("%d دقيقة" % rec["time"]), serves_txt(rec["serves"]))
-    html = HTML.format(font=FONT, tsize=tsize, title=title, meta=meta,
-                       cuisine=rec["cname"], color=rec.get("color", "#D7442B"))
+    chip = '<div class="chip">%s</div>' % rec["cname"] if rec.get("cname") else ""
+    html = HTML.format(font=FONT, tsize=tsize, title=title, meta=meta, chip=chip,
+                       color=rec.get("color", "#D7442B"))
     png = outdir / ("%s.png" % rec["id"])
     return render(html, png)
 
@@ -90,8 +91,8 @@ def serves_txt(n):
 def section(slug, title, color, meta="", outdir=OUT):
     outdir.mkdir(parents=True, exist_ok=True)
     rec = {"id": slug, "t": title, "cname": title.split()[-1] if False else "", "color": color}
-    html = HTML.format(font=FONT, tsize=96 if len(title) <= 22 else 80, title=title,
-                       meta=meta, cuisine="", color=color)
+    html = HTML.format(font=FONT, tsize=max(54, min(96, int(1040 / (0.54 * max(1, len(title)))))),
+                       title=title, meta=meta, chip="", color=color)
     png = outdir / ("%s.png" % slug)
     return render(html, png)
 
