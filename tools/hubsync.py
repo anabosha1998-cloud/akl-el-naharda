@@ -36,7 +36,7 @@ for sec in SECS:
     j=k-6
     h=h[:i]+'<div class="rlist">\n'+"\n".join(rcard(r) for r in recs_sec)+'\n'+h[j:]
     # counters in text
-    h=re.sub(r'(\d+)\s+وصفا(?:ة|ت)', lambda m: str(len(recs_sec))+' وصفة', h)
+    h=re.sub(r'(\d+)\s+وصف(?:ة|ات)', lambda m: str(len(recs_sec))+' وصفة', h)
     # json-ld ItemList
     m=re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
     d=json.loads(m.group(1))
@@ -51,7 +51,7 @@ for rel in ('index.html','search/index.html'):
     p=ROOT/rel
     if not p.exists(): continue
     h=p.read_text(encoding='utf-8')
-    h=re.sub(r'(\d+)\s+وصفا(?:ة|ت)', lambda m: str(total)+' وصفة', h)
+    h=re.sub(r'(\d+)\s+وصف(?:ة|ات)', lambda m: str(total)+' وصفة', h)
     p.write_text(h,encoding='utf-8')
 
 # عدادات الصفحة الرئيسية وكروت الأقسام من نفس البيانات اللي بتغذي ItemList
