@@ -187,6 +187,11 @@
    "i": 48,
    "id": "kharouf-mahshi-bil-ruz-emirati",
    "sum": 255
+  },
+  {
+   "i": 49,
+   "id": "fareed-laham-emirati",
+   "sum": 118
   }
  ],
  "dropped": [
@@ -237,12 +242,17 @@
    "i": 43,
    "name": "هامور بالفرن",
    "collided_with": "samak-shari-bil-forn-emirati"
+  },
+  {
+   "i": 50,
+   "name": "فريد الدجاج",
+   "collided_with": "fareed-laham-emirati"
   }
  ],
  "counts": {
-  "built": 37,
-  "dropped": 8,
-  "processed": 45
+  "built": 38,
+  "dropped": 9,
+  "processed": 47
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
