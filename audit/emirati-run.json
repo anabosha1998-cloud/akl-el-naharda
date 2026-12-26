@@ -247,12 +247,28 @@
    "i": 50,
    "name": "فريد الدجاج",
    "collided_with": "fareed-laham-emirati"
+  },
+  {
+   "i": 51,
+   "name": "مضروبة الدجاج",
+   "collided_with": "madrouba-samak",
+   "handled": "جملة في صفحة المضروبة (بإذن Main)"
+  },
+  {
+   "i": 52,
+   "name": "هريس الدجاج",
+   "collided_with": "harees-emirati"
+  },
+  {
+   "i": 53,
+   "name": "هريس اللحم بالسمن",
+   "collided_with": "harees-emirati"
   }
  ],
  "counts": {
   "built": 38,
-  "dropped": 9,
-  "processed": 47
+  "dropped": 12,
+  "processed": 50
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
