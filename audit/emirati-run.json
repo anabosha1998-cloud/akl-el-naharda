@@ -1,406 +1,386 @@
 {
- "note": "سجل تشغيل الصفحات الإماراتية: اللي اتبنى واللي اترمى لأنه مكرر، والصفحة اللي اتصادم معاها. مصدر الطلب: audit/emirati-queue.json (66 وصفة).",
- "generated": "2026-12-25",
  "queue_size": 66,
  "built": [
   {
-   "i": 1,
+   "pos": 1,
+   "src": 1,
    "id": "machboos-dajaj",
    "sum": 72
   },
   {
-   "i": 2,
+   "pos": 2,
+   "src": 2,
    "id": "machboos-lahm",
    "sum": 110
   },
   {
-   "i": 3,
+   "pos": 3,
+   "src": 3,
    "id": "machboos-samak",
    "sum": 41
   },
   {
-   "i": 4,
+   "pos": 4,
+   "src": 4,
    "id": "harees-emirati",
    "sum": 220
   },
   {
-   "i": 6,
+   "pos": 6,
+   "src": 6,
    "id": "balaleet-emirati",
    "sum": 22
   },
   {
-   "i": 7,
+   "pos": 7,
+   "src": 7,
    "id": "luqaimat-emirati",
    "sum": 80
   },
   {
-   "i": 8,
+   "pos": 8,
+   "src": 8,
    "id": "khabeesa-emirati",
    "sum": 23
   },
   {
-   "i": 9,
+   "pos": 9,
+   "src": 9,
    "id": "aseeda-emirati",
    "sum": 40
   },
   {
-   "i": 10,
+   "pos": 10,
+   "src": 10,
    "id": "arsiya-emirati",
    "sum": 68
   },
   {
-   "i": 12,
+   "pos": 12,
+   "src": 12,
    "id": "jasheed-emirati",
    "sum": 49
   },
   {
-   "i": 13,
+   "pos": 13,
+   "src": 13,
    "id": "maleh-emirati",
    "sum": 63
   },
   {
-   "i": 14,
+   "pos": 14,
+   "src": 14,
    "id": "khubz-riqaq-emirati",
    "sum": 25
   },
   {
-   "i": 15,
+   "pos": 15,
+   "src": 15,
    "id": "khubz-khameer-emirati",
    "sum": 50
   },
   {
-   "i": 16,
+   "pos": 16,
+   "src": 16,
    "id": "khubz-jabab-emirati",
    "sum": 30
   },
   {
-   "i": 17,
+   "pos": 17,
+   "src": 17,
    "id": "khubz-mahla-emirati",
    "sum": 20
   },
   {
-   "i": 18,
+   "pos": 18,
+   "src": 18,
    "id": "sago-emirati",
    "sum": 27
   },
   {
-   "i": 19,
+   "pos": 19,
+   "src": 19,
    "id": "batheeth-emirati",
    "sum": 25
   },
   {
-   "i": 20,
+   "pos": 20,
+   "src": 20,
    "id": "farni-emirati",
    "sum": 24
   },
   {
-   "i": 22,
+   "pos": 22,
+   "src": 22,
    "id": "margooga-lahm-emirati",
    "sum": 150
   },
   {
-   "i": 23,
+   "pos": 23,
+   "src": 23,
    "id": "margooga-dajaj-emirati",
    "sum": 110
   },
   {
-   "i": 24,
+   "pos": 24,
+   "src": 24,
    "id": "salona-samak-emirati",
    "sum": 40
   },
   {
-   "i": 25,
+   "pos": 25,
+   "src": 25,
    "id": "salona-dajaj-emirati",
    "sum": 57
   },
   {
-   "i": 27,
+   "pos": 27,
+   "src": 27,
    "id": "biryani-dajaj-emirati",
    "sum": 80
   },
   {
-   "i": 28,
+   "pos": 28,
+   "src": 28,
    "id": "biryani-lahm-emirati",
    "sum": 140
   },
   {
-   "i": 29,
+   "pos": 29,
+   "src": 29,
    "id": "aish-mahmar-emirati",
    "sum": 36
   },
   {
-   "i": 30,
+   "pos": 30,
+   "src": 30,
    "id": "aish-abyad-samn-emirati",
    "sum": 37
   },
   {
-   "i": 32,
+   "pos": 32,
+   "src": 32,
    "id": "aish-bil-zaafaran-emirati",
    "sum": 39
   },
   {
-   "i": 34,
+   "pos": 33,
+   "src": 34,
    "id": "machboos-kanad-emirati",
    "sum": 75
   },
   {
-   "i": 35,
+   "pos": 34,
+   "src": 35,
    "id": "machboos-hamour-emirati",
    "sum": 65
   },
   {
-   "i": 38,
+   "pos": 35,
+   "src": 38,
    "id": "samak-mashwi-tatbeela-emirati",
    "sum": 51
   },
   {
-   "i": 39,
+   "pos": 36,
+   "src": 39,
    "id": "samak-maqli-bil-baharat-emirati",
    "sum": 33
   },
   {
-   "i": 41,
+   "pos": 38,
+   "src": 41,
    "id": "samak-shari-bil-forn-emirati",
    "sum": 70
   },
   {
-   "i": 44,
+   "pos": 41,
+   "src": 44,
    "id": "marag-laham-bil-khudar-emirati",
    "sum": 143
   },
   {
-   "i": 45,
+   "pos": 42,
+   "src": 45,
    "id": "laham-nashif-emirati",
    "sum": 96
   },
   {
-   "i": 46,
+   "pos": 43,
+   "src": 46,
    "id": "dajaj-nashif-emirati",
    "sum": 63
   },
   {
-   "i": 47,
+   "pos": 44,
+   "src": 47,
    "id": "ouzi-emirati",
    "sum": 219
   },
   {
-   "i": 48,
+   "pos": 45,
+   "src": 48,
    "id": "kharouf-mahshi-bil-ruz-emirati",
    "sum": 255
   },
   {
-   "i": 49,
+   "pos": 46,
+   "src": 49,
    "id": "fareed-laham-emirati",
    "sum": 118
   },
   {
-   "i": 67,
+   "pos": 64,
+   "src": 67,
    "id": "qahwa-arabiya-emirati",
    "sum": 17
   },
   {
-   "i": 68,
+   "pos": 65,
+   "src": 68,
    "id": "shai-karak-emirati",
    "sum": 13
   },
   {
-   "i": 69,
+   "pos": 66,
+   "src": 69,
    "id": "shai-zaafaran-emirati",
    "sum": 12
   }
  ],
  "dropped": [
   {
-   "i": 5,
+   "pos": 5,
    "name": "الثريد",
-   "collided_with": "thareed-emarati",
-   "why": "نفس الطبق، والصفحة موجودة أصلاً؛ اتنقلت لقسم إماراتي في مكانها بدل ما تتبني من جديد (commit 5c491f1dd9).",
-   "action": "moved-section"
+   "collided_with": "thareed-emarati"
   },
   {
-   "i": 11,
+   "pos": 11,
    "name": "المضروبة",
-   "collided_with": "madrouba-samak",
-   "why": "نفس المقادير بالحرف (600 جم سمك، كوب رز مصري، بصل، 2 طماطم، 3 ثوم، ½ كركم، ملعقة بهارات، 5 أكواب ميّة، ملعقتين زيت) ونفس الطريقة. الصفحة موجودة ومتسابة زي ما هي بقرار المالك، ومسجّلة في audit/sourcing-review.json.",
-   "action": "skipped"
+   "collided_with": "madrouba-samak"
   },
   {
-   "i": 21,
+   "pos": 21,
    "name": "المهلبية",
-   "collided_with": "mahlabeya",
-   "why": "نفس النشا (5 ملاعق) ونفس السكر (½ كوب) ونفس التقنية والتلاجة ساعتين؛ الفرق هيل مضاف وتبديل الزبدة/القشطة بالفستق.",
-   "action": "skipped"
+   "collided_with": "mahlabeya"
   },
   {
-   "i": 26,
+   "pos": 26,
    "name": "صالونة اللحم",
-   "collided_with": "salona-lahm",
-   "why": "نفس الطبق بنفس الطريقة: تشويح بصل، لحم، طماطم ومعجون وبهارات، ميّة، طهي هادي، وبعدها جزر وبطاطس ثم كوسا. النسب قريبة (700 جم لحم و4 أكواب ميّة هنا مقابل 500 جم و1–1.25 لتر هناك)، والاختلافات (بصلتين بدل واحدة، من غير لومي وثوم، سلق أطول) تنويعات جوه الطبق مش طريقة تانية.",
-   "action": "skipped"
+   "collided_with": "salona-lahm"
   },
   {
-   "i": 31,
+   "pos": 31,
    "name": "عيش مشخول",
    "collided_with": "aish-abyad-samn-emirati"
   },
   {
-   "i": 40,
+   "pos": 37,
    "name": "سمك صافي مشوي",
    "collided_with": "samak-mashwi-tatbeela-emirati"
   },
   {
-   "i": 42,
+   "pos": 39,
    "name": "كنعد مشوي",
    "collided_with": "samak-mashwi-tatbeela-emirati"
   },
   {
-   "i": 43,
+   "pos": 40,
    "name": "هامور بالفرن",
    "collided_with": "samak-shari-bil-forn-emirati"
   },
   {
-   "i": 50,
+   "pos": 47,
    "name": "فريد الدجاج",
    "collided_with": "fareed-laham-emirati"
   },
   {
-   "i": 50,
-   "name": "رقاق بالجبن",
-   "collided_with": "khubz-riqaq-emirati"
-  },
-  {
-   "i": 51,
+   "pos": 48,
    "name": "مضروبة الدجاج",
    "collided_with": "madrouba-samak",
    "handled": "جملة في صفحة المضروبة (بإذن Main)"
   },
   {
-   "i": 51,
-   "name": "رقاق بالبيض",
-   "collided_with": "khubz-riqaq-emirati"
+   "pos": 49,
+   "name": "مضروبة السمك",
+   "collided_with": "madrouba-samak",
+   "handled": "مكرر مع الترتيب 11 (المضروبة) في نفس الطابور"
   },
   {
-   "i": 52,
+   "pos": 50,
    "name": "هريس الدجاج",
    "collided_with": "harees-emirati"
   },
   {
-   "i": 52,
-   "name": "رقاق بالعسل",
-   "collided_with": "khubz-riqaq-emirati"
-  },
-  {
-   "i": 53,
+   "pos": 51,
    "name": "هريس اللحم بالسمن",
    "collided_with": "harees-emirati"
   },
   {
-   "i": 53,
+   "pos": 52,
+   "name": "رقاق بالجبن",
+   "collided_with": "khubz-riqaq-emirati"
+  },
+  {
+   "pos": 53,
+   "name": "رقاق بالبيض",
+   "collided_with": "khubz-riqaq-emirati"
+  },
+  {
+   "pos": 54,
+   "name": "رقاق بالعسل",
+   "collided_with": "khubz-riqaq-emirati"
+  },
+  {
+   "pos": 55,
    "name": "جباب بالدبس",
    "collided_with": "khubz-jabab-emirati"
   },
   {
-   "i": 54,
+   "pos": 56,
    "name": "خمير بالتمر",
    "collided_with": "khubz-khameer-emirati"
   },
   {
-   "i": 55,
+   "pos": 57,
    "name": "بلاليط بالزعفران",
    "collided_with": "balaleet-emirati"
   },
   {
-   "i": 56,
+   "pos": 58,
    "name": "بلاليط بالبيض",
    "collided_with": "balaleet-emirati"
   },
   {
-   "i": 57,
+   "pos": 59,
    "name": "لقيمات بدبس التمر",
    "collided_with": "luqaimat-emirati"
   },
   {
-   "i": 58,
+   "pos": 60,
    "name": "لقيمات بالعسل",
    "collided_with": "luqaimat-emirati"
   },
   {
-   "i": 59,
+   "pos": 61,
    "name": "خبيص بالزعفران",
    "collided_with": "khabeesa-emirati"
   },
   {
-   "i": 60,
+   "pos": 62,
    "name": "بثيث بالتمر",
    "collided_with": "batheeth-emirati"
   },
   {
-   "i": 63,
+   "pos": 63,
    "name": "تمر محشي بالمكسرات",
    "collided_with": "tamr-mahshi-ain-gamal"
   }
  ],
  "counts": {
   "built": 41,
-  "dropped": 24,
-  "processed": 65
+  "dropped": 25,
+  "processed": 66
  },
- "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
- "time_audit": {
-  "rule": "الوقت المعروض = الوقت الفعلي للطبق. المرحلة الحقيقية اللي المصدر سايبها من غير وقت بتتوقّت؛ اللي مالهاش مرحلة ناقصة بتفضل على رقمها.",
-  "retimed": {
-   "margooga-lahm-emirati": {
-    "before": 95,
-    "after": 150,
-    "headline": 150
-   },
-   "arsiya-emirati": {
-    "before": 68,
-    "after": 85,
-    "headline": 100,
-    "gap": "15 دقيقة فرق في عنوان المصدر، مفيش مرحلة ناقصة"
-   },
-   "jasheed-emirati": {
-    "before": 49,
-    "after": 62,
-    "headline": 70,
-    "gap": "8 دقايق فرق عنوان"
-   },
-   "machboos-samak": {
-    "before": 41,
-    "after": 47,
-    "headline": 55,
-    "gap": "8 دقايق فرق عنوان"
-   },
-   "margooga-dajaj-emirati": {
-    "before": 73,
-    "after": 110,
-    "headline": 110
-   }
-  },
-  "left_short_on_purpose": {
-   "balaleet-emirati": {
-    "time": 22,
-    "headline": 30,
-    "why": "كل خطوة في المصدر موقوتة عندنا؛ مفيش مرحلة ناقصة"
-   },
-   "khabeesa-emirati": {
-    "time": 23,
-    "headline": 30,
-    "why": "نفس الحالة"
-   }
-  },
-  "over_headline": {
-   "machboos-dajaj": {
-    "time": 72,
-    "headline": 70
-   },
-   "sago-emirati": {
-    "time": 47,
-    "headline": 45,
-    "note": "27 شغل + 20 نقع"
-   }
-  }
- },
- "numbering_note": "من مجبوس الكنعد ورايح رقم الصفحة في المصدر = ترتيبها في الطابور + 1: كنعد ترتيب 33 ورقم المصدر إ-34، والهامور ترتيب 34 ورقم المصدر إ-35. مفيش صفحة إ-33 في دليل وصفات المصدر."
+ "missing_positions": []
 }
