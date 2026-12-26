@@ -159,3 +159,9 @@ a reorder breaks one. They are dependencies, not preferences:
   real one and the date step pushed a temporary branch and posted a commit status before refusing
   to touch main. Nothing landed, but the lesson is the rule: commit the stub, or run the copy with
   no credentials, or with no network. A proof that can push is a rehearsal.
+
+## ملاحظة للي بعدي: ملفات اللِدجر مش في الشجرة
+
+`make_gate_record.py` محتاج أربع ملفات شغّالة مش متتبَّعة: `sources.json`، `derived.json`، `hacks.json`، `audit-verdicts.json`. مكانها الأصلي هو نسخة النشر، وبتوصل مع الحزم (`/downloads/*.tarball`)، مش مع الريبو.
+
+لو السجل (`audit/gate-record.json`) بقى قديم بعد تعديل في `audit/srcqty.json` أو `citations.json` أو `srcserves.json`، متولّدوش من غير الأربعة — الأداة بترفض وده صح، لأن الكتابة من غيرهم بتستبدل المدخلات المتتبَّعة بمدخلات فاضية. رجّع الأربعة من أحدث حزمة لِدجر، وبعدها شغّل `make_gate_record.py`، وبعدها البوابة.
