@@ -202,6 +202,11 @@
    "i": 68,
    "id": "shai-karak-emirati",
    "sum": 13
+  },
+  {
+   "i": 69,
+   "id": "shai-zaafaran-emirati",
+   "sum": 12
   }
  ],
  "dropped": [
@@ -336,9 +341,9 @@
   }
  ],
  "counts": {
-  "built": 40,
+  "built": 41,
   "dropped": 24,
-  "processed": 64
+  "processed": 65
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
