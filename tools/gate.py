@@ -1228,10 +1228,11 @@ def assetstampcheck(root=None):
     """
     root = pathlib.Path(root or ROOT)
     adir = root / "assets"
+    DATA_ASSETS = {"data.js", "catalog.js"}  # من غير توكن: بتتغير مع كل وصفة
     keys = {}
     if adir.is_dir():
         for f in sorted(adir.iterdir()):
-            if f.is_file() and f.suffix in (".js", ".css"):
+            if f.is_file() and f.suffix in (".js", ".css") and f.name not in DATA_ASSETS:
                 keys[f.name] = hashlib.md5(f.read_bytes()).hexdigest()[:8]
     if not keys:
         fails.append("stamp: no local assets found under assets/")
@@ -1249,8 +1250,13 @@ def assetstampcheck(root=None):
         for whole, name, _q, tok in refs:
             use[name] = use.get(name, 0) + 1
             want = keys.get(name)
-            if want is None:
+            if want is None and name not in DATA_ASSETS:
                 bad.append("%s: %s is not a local asset file" % (page.relative_to(root), name))
+            elif name in DATA_ASSETS:
+                # ملفات البيانات من غير توكن: التوكن عليها بيخلي أي تغيير بيانات يلمس كل صفحة
+                if tok:
+                    bad.append("%s: %s carries a token (%s) — data files ship unstamped"
+                               % (page.relative_to(root), name, tok))
             elif not tok:
                 bad.append("%s: %s has no token" % (page.relative_to(root), name))
             elif tok != want:
