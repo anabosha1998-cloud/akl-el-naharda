@@ -44,7 +44,9 @@ def og_image_exists(url):
         return False
     return (ROOT / url[len(BASE):]).is_file()
 
-pages = sorted(p for p in ROOT.rglob("*.html") if "docs" not in p.parts)
+# specs/ وtools/ مدخلات بناء ومش بتتنشر (deploy_docs بيستثنيهم)، فمش صفحات موقع
+pages = sorted(p for p in ROOT.rglob("*.html")
+               if "docs" not in p.parts and "specs" not in p.parts and "tools" not in p.parts)
 for page in pages:
     name = page.relative_to(ROOT).as_posix()
     h = page.read_text(encoding="utf-8")
