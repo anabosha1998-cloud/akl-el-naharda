@@ -177,6 +177,11 @@
    "i": 46,
    "id": "dajaj-nashif-emirati",
    "sum": 63
+  },
+  {
+   "i": 47,
+   "id": "ouzi-emirati",
+   "sum": 219
   }
  ],
  "dropped": [
@@ -230,9 +235,9 @@
   }
  ],
  "counts": {
-  "built": 35,
+  "built": 36,
   "dropped": 8,
-  "processed": 43
+  "processed": 44
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
