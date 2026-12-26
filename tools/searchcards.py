@@ -17,6 +17,9 @@ import shutil
 import sys
 import tempfile
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from relate import mins_txt   # قاعدة الجمع واحدة في الموقع كله
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WRITE = "--write" in sys.argv
 META = re.compile(r'(<span class="rcard-meta">)(.*?)(</span>\s*<span class="rcard-cuis">)', re.S)
@@ -31,7 +34,8 @@ def records():
 
 
 def want_meta(rec):
-    bits = ['<span>⏱ %s</span>' % (rec.get("ctime") or "%s دقيقة" % rec.get("time"))]
+    _m = rec.get("ctime") or "%s دقيقة" % rec.get("time")
+    bits = ['<span>⏱ %s</span>' % mins_txt(_m)]
     crest = rec.get("crest")
     if crest:
         bits.append("<span>%s</span>" % crest)
