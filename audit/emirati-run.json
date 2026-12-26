@@ -197,12 +197,17 @@
    "i": 31,
    "name": "عيش مشخول",
    "collided_with": "aish-abyad-samn-emirati"
+  },
+  {
+   "i": 40,
+   "name": "سمك صافي مشوي",
+   "collided_with": "samak-mashwi-tatbeela-emirati"
   }
  ],
  "counts": {
   "built": 32,
-  "dropped": 5,
-  "processed": 37
+  "dropped": 6,
+  "processed": 38
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
