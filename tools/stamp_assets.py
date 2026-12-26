@@ -13,9 +13,14 @@ import hashlib, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSET_DIR = ROOT / "assets"
 
+# ملفات البيانات بتتغير مع كل وصفة جديدة، فتوكن على كل صفحة معناه إن أي تغيير بيانات
+# بيلمس الموقع كله. GitHub Pages بيرجع ETag/Last-Modified والمتصفح بيعمل revalidate،
+# فالملفات دي بتتحمل من غير ?v= عشان الصفحات ما تتلمسش لما البيانات تتغير.
+DATA_ASSETS = {"data.js", "catalog.js"}
+
 keys = {}
 for f in sorted(ASSET_DIR.iterdir()):
-    if f.is_file() and f.suffix in (".js", ".css"):
+    if f.is_file() and f.suffix in (".js", ".css") and f.name not in DATA_ASSETS:
         keys[f.name] = hashlib.md5(f.read_bytes()).hexdigest()[:8]
 
 changed = 0
@@ -25,6 +30,9 @@ for page in sorted(ROOT.rglob("*.html")):
     for name, key in keys.items():
         pat = re.compile(r'((?:src|href)="[^"]*?assets/' + re.escape(name) + r')(\?v=[0-9a-z]*)?(")')
         new = pat.sub(lambda m, k=key: m.group(1) + "?v=" + k + m.group(3), new)
+    for name in DATA_ASSETS:
+        pat = re.compile(r'((?:src|href)="[^"]*?assets/' + re.escape(name) + r')(\?v=[0-9a-z]*)?(")')
+        new = pat.sub(lambda m: m.group(1) + m.group(3), new)
     if new != txt:
         page.write_text(new, encoding="utf-8")
         changed += 1
