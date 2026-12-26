@@ -202,12 +202,22 @@
    "i": 40,
    "name": "سمك صافي مشوي",
    "collided_with": "samak-mashwi-tatbeela-emirati"
+  },
+  {
+   "i": 42,
+   "name": "كنعد مشوي",
+   "collided_with": "samak-mashwi-tatbeela-emirati"
+  },
+  {
+   "i": 43,
+   "name": "هامور بالفرن",
+   "collided_with": "samak-shari-bil-forn-emirati"
   }
  ],
  "counts": {
   "built": 32,
-  "dropped": 6,
-  "processed": 38
+  "dropped": 8,
+  "processed": 40
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
