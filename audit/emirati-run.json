@@ -259,10 +259,20 @@
    "collided_with": "fareed-laham-emirati"
   },
   {
+   "i": 50,
+   "name": "رقاق بالجبن",
+   "collided_with": "khubz-riqaq-emirati"
+  },
+  {
    "i": 51,
    "name": "مضروبة الدجاج",
    "collided_with": "madrouba-samak",
    "handled": "جملة في صفحة المضروبة (بإذن Main)"
+  },
+  {
+   "i": 51,
+   "name": "رقاق بالبيض",
+   "collided_with": "khubz-riqaq-emirati"
   },
   {
    "i": 52,
@@ -270,15 +280,65 @@
    "collided_with": "harees-emirati"
   },
   {
+   "i": 52,
+   "name": "رقاق بالعسل",
+   "collided_with": "khubz-riqaq-emirati"
+  },
+  {
    "i": 53,
    "name": "هريس اللحم بالسمن",
    "collided_with": "harees-emirati"
+  },
+  {
+   "i": 53,
+   "name": "جباب بالدبس",
+   "collided_with": "khubz-jabab-emirati"
+  },
+  {
+   "i": 54,
+   "name": "خمير بالتمر",
+   "collided_with": "khubz-khameer-emirati"
+  },
+  {
+   "i": 55,
+   "name": "بلاليط بالزعفران",
+   "collided_with": "balaleet-emirati"
+  },
+  {
+   "i": 56,
+   "name": "بلاليط بالبيض",
+   "collided_with": "balaleet-emirati"
+  },
+  {
+   "i": 57,
+   "name": "لقيمات بدبس التمر",
+   "collided_with": "luqaimat-emirati"
+  },
+  {
+   "i": 58,
+   "name": "لقيمات بالعسل",
+   "collided_with": "luqaimat-emirati"
+  },
+  {
+   "i": 59,
+   "name": "خبيص بالزعفران",
+   "collided_with": "khabeesa-emirati"
+  },
+  {
+   "i": 60,
+   "name": "بثيث بالتمر",
+   "collided_with": "batheeth-emirati"
+  },
+  {
+   "i": 63,
+   "name": "تمر محشي بالمكسرات",
+   "collided_with": "tamr-mahshi-ain-gamal"
   }
  ],
  "counts": {
   "built": 40,
-  "dropped": 12,
-  "processed": 52
+  "dropped": 24,
+  "processed": 64
  },
  "pending_from_queue": "إ-23 مرقوقة الدجاج وطالع؛ المتوقع إنه يتصادم مع صفحات المرقوق الموجودة زي إ-22 أو يتخطى حسب الطريقة والنسب.",
  "time_audit": {
