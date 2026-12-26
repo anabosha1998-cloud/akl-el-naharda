@@ -41,6 +41,10 @@ def rows(vis):
 def check(vis,pid=''):
     dish=[v for kk,v in STUF.items() if kk in pid]
     R=rows(vis); cap=0.0; kinds=[]
+    # محشي اللحمة (كتف أو فخذ غنم مفرود) مش محشي خضار: البصل اللي جوّه حشوة
+    # مش الوعاء، فما ينفعش يتحسب سعة
+    if any(re.search(r'غنم|كتف|فخذ|خروف', n) for q_, n in R):
+        return None
     for k,f in CAP.items():
         if dish and k not in dish: continue
         for q,n in R:

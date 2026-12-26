@@ -94,8 +94,8 @@ def hours_text(mins):
     if mins == 30:
         return "نص ساعة"
     if mins < 60:
-        # أقل من ساعة بتتكتب دقايق: «20 دقيقة» مش «0.3 ساعة»
-        return "%s دقيقة" % num(mins)
+        # أقل من ساعة بتتكتب دقايق: «20 دقيقة» مش «0.3 ساعة»، و3-10 بياخدوا «دقائق»
+        return "%s دقائق" % num(mins) if 3 <= mins <= 10 else "%s دقيقة" % num(mins)
     if mins == 90:
         return "ساعة ونص"
     if h == 2:
