@@ -315,6 +315,7 @@
   var CUISINES = [
     { id: 'egy', label: 'مصري' },
     { id: 'saudi', label: 'سعودي' },
+    { id: 'emirati', label: 'إماراتي' },
     { id: 'iraqi', label: 'عراقي' },
     { id: 'shami', label: 'شامي' },
     { id: 'any', label: 'أي حاجة' }
@@ -328,7 +329,7 @@
     'سعودي': 'saudi', 'حلو سعودي': 'saudi',
     'عراقي': 'iraqi',
     'لبناني': 'shami', 'شامي': 'shami', 'شام': 'shami', 'سوري': 'shami', 'فلسطيني': 'shami', 'أردني': 'shami',
-    'خليجي': 'gulf', 'يمني': 'gulf', 'عماني': 'gulf', 'إماراتي': 'gulf', 'قطري': 'gulf', 'كويتي': 'gulf', 'بحريني': 'gulf',
+    'خليجي': 'gulf', 'يمني': 'gulf', 'عماني': 'gulf', 'إماراتي': 'emirati', 'قطري': 'gulf', 'كويتي': 'gulf', 'بحريني': 'gulf',
     'مغربي': 'other', 'تونسي': 'other', 'تركي': 'other', 'فرنسي': 'other', 'إيطالي': 'other', 'هندي': 'other',
     'صيني': 'other', 'ياباني': 'other', 'كوري': 'other', 'مكسيكي': 'other', 'يوناني': 'other', 'أمريكي': 'other',
     'إسباني': 'other', 'روسي': 'other', 'ألماني': 'other', 'إنجليزي': 'other', 'تايلاندي': 'other', 'فيتنامي': 'other'
