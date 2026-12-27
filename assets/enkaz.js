@@ -173,6 +173,13 @@
     return prev[n];
   }
 
+  /* كلمة من عنوان طبق: التخمين بالمكوّنات مش مفيد هنا، والاسم الكامل هو المسار المدعوم */
+  function dishWordCount(w) {
+    var k = norm(w).replace(/^(و|ال)/, '');
+    var hits = titleWords[k] || null;
+    return hits ? hits.length : 0;
+  }
+
   function suggestionsFor(w) {
     var out = [], i, k, d, t;
     var base = norm(w).replace(/^و/, '');
@@ -676,7 +683,9 @@
       var hasUnk = st.unknown && st.unknown.length;
       return '<div class="enk-empty"><h3>' + (hasUnk ? 'مش عارفين حاجة من اللي كتبتيه' : 'مفيش مكوّن في اللي كتبتيه') + '</h3>' +
         '<p>' + (hasUnk
-          ? 'الكلمات دي مش في القاموس اللي عندنا، فمش عارفين ندوّر بيها. جرّبي كلمة أبسط زي مكرونة، بيض، أو فراخ.'
+          ? (st.unknown.some(function (w) { return dishWordCount(w); })
+             ? 'اللي كتبتيه اسم طبق عندنا، بس مش الاسم الكامل. اكتبي اسم الطبق كامل زي «مجبوس دجاج» أو «هريس سعودي»، أو اكتبي المكوّنات اللي عندك.'
+             : 'الكلمات دي مش في القاموس اللي عندنا، فمش عارفين ندوّر بيها. جرّبي كلمة أبسط زي مكرونة، بيض، أو فراخ.')
           : 'اكتبي المكوّنات اللي عندك في البيت، زي مكرونة وبيض وطماطم.') + '</p>' +
         '<p class="enk-hintline">ولو لسه، <a href="../nafsi/">جرّبي «نفسي في إيه؟»</a> أو <a href="../search/">دوّري بالاسم</a>.</p></div>';
     }
@@ -940,10 +949,16 @@
     chipsBox.innerHTML = h;
     chipsBox.hidden = !h;
     if (unkBox) {
+      /* اتعرّف على اسم الطبق: كلمات اسمه مش «مش عارفين» */
+      if (state.dish) {
+        var _dt = norm(state.dish.t);
+        state.unknown = state.unknown.filter(function (w) { return _dt.indexOf(norm(w).replace(/^(و|ال)/, '')) < 0; });
+      }
       if (state.unknown.length) {
         var sugHtml = '';
         state.unknown.forEach(function (w) {
           var raw = w.replace(/^و/, '');
+          if (dishWordCount(raw)) return;   /* اسم طبق: منعرضش تخمين مكوّنات مالوش علاقة */
           var sug = suggestionsFor(raw);
           if (!sug.length) return;
           sugHtml += '<u class="enk-sugrow" data-word="' + esc(raw) + '"><i>يمكن تقصدي:</i>' +
@@ -953,7 +968,7 @@
             }).join('') + '</u>';
         });
         unkBox.innerHTML = '<b>مش عارفين:</b> ' + state.unknown.map(function (w) { return '<span>' + esc(w.replace(/^و/, '')) + '</span>'; }).join(' ') +
-          (sugHtml || '<em>لو دي حاجة عندك فعلاً، اكتبيها لوحدها أو بكلمة تانية قريبة منها.</em>');
+          (sugHtml || '<em>مش عارفينها كمكوّن. لو هي اسم طبق، اكتبي اسمه كامل زي «مجبوس دجاج»، أو اكتبي المكوّنات اللي عندك.</em>');
         unkBox.hidden = false;
       } else {
         unkBox.innerHTML = '';
