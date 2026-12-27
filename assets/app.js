@@ -1,6 +1,13 @@
 /* حلة وملح — منطق الموقع */
 (function () {
-  function serveTxt(s) { return typeof s === 'number' ? s + ' أفراد' : String(s); }
+  function serveTxt(s) {
+    var n = Number(s);
+    if (!isFinite(n) || n <= 0) return String(s);
+    if (n === 1) return 'فرد واحد';
+    if (n === 2) return 'فردين';
+    if (n >= 3 && n <= 10) return n + ' أفراد';
+    return n + ' فرد';
+  }
   'use strict';
   var R = window.RECIPES || [];
   var PANTRY = window.PANTRY || [];
