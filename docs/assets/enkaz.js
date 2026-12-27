@@ -284,6 +284,14 @@
         if (out.unknown.indexOf(shown) < 0) out.unknown.push(shown);
       }
     }
+    /* اتعرّف على اسم طبق: كلمات اسمه جزء منه، مش «مش عارفين» */
+    if (out.dish && out.unknown.length) {
+      var _t = norm(out.dish.t);
+      out.unknown = out.unknown.filter(function (w) {
+        var k = norm(w).replace(/^(و|ال)/, '');
+        return _t.indexOf(k) < 0 && _t.indexOf(norm(w)) < 0;
+      });
+    }
     return out;
   }
 
