@@ -1228,11 +1228,15 @@ def assetstampcheck(root=None):
     """
     root = pathlib.Path(root or ROOT)
     adir = root / "assets"
-    DATA_ASSETS = {"data.js", "catalog.js"}  # من غير توكن: بتتغير مع كل وصفة
+    # الملفين مش زي بعض: catalog.js متسجّل في ٦٠٩ صفحة، فتوكن عليه بيخلي أي تغيير بيانات
+    # يلمس الموقع كله. data.js متسجّل في صفحة واحدة بس (search/index.html)، فالتوكن عليه
+    # بيكلّف ملف واحد وبيخلّي البحث يشوف البيانات الجديدة فورًا بدل ما يستنى كاش ٦٠٠ ثانية.
+    UNSTAMPED = {"catalog.js"}
+    STAMPED_DATA = {"data.js"}
     keys = {}
     if adir.is_dir():
         for f in sorted(adir.iterdir()):
-            if f.is_file() and f.suffix in (".js", ".css") and f.name not in DATA_ASSETS:
+            if f.is_file() and f.suffix in (".js", ".css") and f.name not in UNSTAMPED and f.name not in STAMPED_DATA:
                 keys[f.name] = hashlib.md5(f.read_bytes()).hexdigest()[:8]
     if not keys:
         fails.append("stamp: no local assets found under assets/")
@@ -1250,19 +1254,30 @@ def assetstampcheck(root=None):
         for whole, name, _q, tok in refs:
             use[name] = use.get(name, 0) + 1
             want = keys.get(name)
-            if want is None and name not in DATA_ASSETS:
+            if want is None and name not in UNSTAMPED and name not in STAMPED_DATA:
                 bad.append("%s: %s is not a local asset file" % (page.relative_to(root), name))
-            elif name in DATA_ASSETS:
-                # ملفات البيانات من غير توكن: التوكن عليها بيخلي أي تغيير بيانات يلمس كل صفحة
+            elif name in UNSTAMPED:
+                # catalog.js من غير توكن: التوكن عليه بيخلي أي تغيير بيانات يلمس ٦٠٩ صفحة
                 if tok:
-                    bad.append("%s: %s carries a token (%s) — data files ship unstamped"
+                    bad.append("%s: %s carries a token (%s) — catalog.js ships unstamped"
                                % (page.relative_to(root), name, tok))
+            elif name in STAMPED_DATA:
+                # data.js لازم توكن مطابق للملف نفسه: من غيره البحث بيقدم بيانات قديمة ٦٠٠ ثانية
+                want_tok = hashlib.md5((adir / name).read_bytes()).hexdigest()[:8]
+                if not tok:
+                    bad.append("%s: %s has no token — the page would serve cached data for up to 600s"
+                               % (page.relative_to(root), name))
+                elif tok != want_tok:
+                    bad.append("%s: %s?v=%s != %s (stale data token)"
+                               % (page.relative_to(root), name, tok, want_tok))
             elif not tok:
                 bad.append("%s: %s has no token" % (page.relative_to(root), name))
             elif tok != want:
                 bad.append("%s: %s?v=%s != %s" % (page.relative_to(root), name, tok, want))
+    data_tok = hashlib.md5((adir / "data.js").read_bytes()).hexdigest()[:8] if (adir / "data.js").is_file() else "?"
     print("stamp: %d page(s), %d asset(s): %s" % (
-        pages, len(use), ", ".join("%s=%s on %d" % (n, keys.get(n, "?"), c) for n, c in sorted(use.items()))))
+        pages, len(use), ", ".join("%s=%s on %d" % (n, keys.get(n, data_tok if n in STAMPED_DATA else "?"), c)
+                                   for n, c in sorted(use.items()))))
     for b in bad[:8]:
         fails.append("stamp: " + b)
     if bad:

@@ -16,7 +16,10 @@ ASSET_DIR = ROOT / "assets"
 # ملفات البيانات بتتغير مع كل وصفة جديدة، فتوكن على كل صفحة معناه إن أي تغيير بيانات
 # بيلمس الموقع كله. GitHub Pages بيرجع ETag/Last-Modified والمتصفح بيعمل revalidate،
 # فالملفات دي بتتحمل من غير ?v= عشان الصفحات ما تتلمسش لما البيانات تتغير.
-DATA_ASSETS = {"data.js", "catalog.js"}
+# catalog.js بيتغير مع كل وصفة ومتسجّل في ٦٠٩ صفحة، فبيفضل من غير توكن.
+# data.js متسجّل في صفحة واحدة (search/index.html)، فبياخد توكن زي أي أصل تاني
+# عشان البحث ما يقدمش بيانات قديمة من الكاش.
+DATA_ASSETS = {"catalog.js"}
 
 keys = {}
 for f in sorted(ASSET_DIR.iterdir()):

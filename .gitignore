@@ -19,3 +19,4 @@ __pycache__/
 !audit/withdrawn.json
 !audit/recipe-cuisine.json
 !audit/numeric-gaps.json
+!audit/review-items.json

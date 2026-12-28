@@ -184,6 +184,13 @@ if __name__ == "__main__":
     print(sd.stdout.strip().splitlines()[-1] if sd.stdout.strip() else sd.stderr[-200:])
     if sd.returncode != 0:
         sys.exit("data.js could not be synced from the pages, nothing pushed")
+
+    # data.js بيتغيّر لحد هنا (cardtime وmetacheck وsyncdata بيكتبوا فيه)، والتوكن لازم يطابق
+    # الملف النهائي، فبنعيد الختم بعد ما البيانات تستقر — الختم بيكتب ?v= من md5 الملف نفسه.
+    st2 = subprocess.run([sys.executable, str(ROOT / "tools/stamp_assets.py")], capture_output=True, text=True, cwd=str(ROOT))
+    print(st2.stdout.strip() or st2.stderr.strip()[-200:])
+    if st2.returncode != 0:
+        sys.exit("stamp (after data.js settled) FAILED, nothing pushed")
     dc = subprocess.run([sys.executable, str(ROOT / "tools/deploy_docs.py"), "--check"], capture_output=True, text=True, cwd=str(ROOT))
     print(dc.stdout.strip().splitlines()[-1] if dc.stdout.strip() else dc.stderr[-200:])
     if dc.returncode != 0:
