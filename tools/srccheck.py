@@ -22,6 +22,15 @@ def norm(s):
     s = s.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ة', 'ه').replace('ى', 'ي')
     return s
 
+# حروف بتتكتب بشكلين في نفس الكلمة العربية (سيّاديّة / صيادية، بسطرمة / بسترمة): بنوحّدها
+# قبل المقارنة، عشان الفحص ما يفشلش على رسم الكلمة بدل معناها
+_FOLD = str.maketrans({'ص': 'س', 'ط': 'ت', 'ض': 'د', 'ظ': 'ذ', 'ث': 'ت'})
+
+
+def fold(w):
+    return w.translate(_FOLD)
+
+
 def skel(w):
     return re.sub(r'[اويىهء]', '', w)
 
@@ -33,9 +42,9 @@ def toks(s):
             continue
         if w.startswith('و') and len(w) > 4: w = w[1:]   # و = "and", not part of the dish word
         if w.startswith('بال') and len(w) > 5: out.append(w[3:])
-        elif w.startswith('ال') and len(w) > 4: out.append(w[2:])
+        elif w.startswith('ال') and len(w) > 3: out.append(w[2:])
         else: out.append(w)
-    return out
+    return [fold(x) for x in out]
 
 def page_title(rid):
     t = (ROOT / 'r' / rid / 'index.html').read_text(encoding='utf-8')
