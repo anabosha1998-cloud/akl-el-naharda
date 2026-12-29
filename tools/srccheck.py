@@ -111,6 +111,23 @@ if not REG.exists():
           "no page was checked.")
     sys.exit(1)
 reg = json.loads(REG.read_text(encoding='utf-8'))
+# الخريطة نسخة واحدة خاصة، والمانيفست المتعقَّب بيقول إن اللي معاك هي الصح: لو اتغيّر رابط أو
+# ناقصت صفحة، الفحص بيقف بدل ما يعدّي على خريطة قديمة ويبان كأنه فحص
+import hashlib as _hl
+_MAN = ROOT / "audit" / "source-manifest.json"
+if not _MAN.exists():
+    print("srccheck: FAIL — audit/source-manifest.json is missing, so the source map cannot be "
+          "verified against anything. This is a missing input, not a source failure.")
+    sys.exit(1)
+_man = json.loads(_MAN.read_text(encoding="utf-8")).get("entries", {})
+_bad = sorted(p for p, u in reg.items() if (_man.get(p) or {}).get("sha256") != _hl.sha256(u.encode()).hexdigest())
+_missing = sorted(set(_man) - set(reg))
+if _bad or _missing:
+    print("srccheck: FAIL — the source map does not match the tracked manifest: %d changed, %d missing "
+          "(%s). A stale or partial map would pass on the wrong thing, so nothing was checked."
+          % (len(_bad), len(_missing), ", ".join((_bad + _missing)[:8])))
+    sys.exit(1)
+print("srccheck: map matches the manifest (%d pages)" % len(reg))
 with ThreadPoolExecutor(max_workers=4) as ex:
     rows = list(ex.map(check, sorted(reg.items())))
 bad = [r for r in rows if r[1].startswith('FAIL')]

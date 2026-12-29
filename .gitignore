@@ -16,6 +16,7 @@ __pycache__/
 !audit/check-exceptions.json
 !audit/doneness-baseline.json
 !audit/source-log.json
+!audit/source-manifest.json
 !audit/withdrawn.json
 !audit/recipe-cuisine.json
 !audit/numeric-gaps.json
