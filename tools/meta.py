@@ -121,7 +121,9 @@ def tail(tm,sv,n,rest=None,rest_in=False):
     # الراحة اللي جوّه خطوة متوقّتة محسوبة أصلاً في الوقت الظاهر، فبنقول «منها» مش «+»
     # (زي المعصوب: 105 دقيقة، منها 25 دقيقة في التلاجة). اللي برّه الخطوات بتتضاف بـ«+».
     _j = '، منها ' if rest_in else ' + '
-    tm_meta = phrase(tm,'دقيقة') + (_j + rest if rest else '') if tm else None
+    # الشيب نفسه بقى بيبدأ بـ«منها» أو «+»، فبنشيل البادئة قبل ما نركّب الجملة (كانت بتطلع «منها منها»)
+    _rest_txt = re.sub(r'^(?:منها|\+)\s+', '', rest) if rest else rest
+    tm_meta = phrase(tm,'دقيقة') + (_j + _rest_txt if _rest_txt else '') if tm else None
     if tm and sv:
         mins=phrase(tm,'دقيقة'); ppl=phrase(sv,'فرد')
         return (f'{tm_meta}، {ppl}. {cnt} {adj}.',
