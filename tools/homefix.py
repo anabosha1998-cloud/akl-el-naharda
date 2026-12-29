@@ -99,7 +99,16 @@ def main():
     total = len(recs)
     sections = len(re.findall(r'<a class="ccard" href="[a-z\-]+/"', home))
     # الأرقام في نص القارئ غربية في الموقع كله (زي الشيبات والكروت)، فالعدّاد كمان
-    label = "%s وصفة في %s أقسام" % (total, sections)
+    # «قسم» بيتصرّف مع العدد زي أي اسم في الموقع: 1 قسم، 2 قسمين، 3–10 أقسام، 11+ قسمًا
+    if sections == 1:
+        sw = "قسم"
+    elif sections == 2:
+        sw = "قسمين"
+    elif 3 <= sections <= 10:
+        sw = "أقسام"
+    else:
+        sw = "قسمًا"
+    label = "%s وصفة في %s %s" % (total, sections, sw)
     if '<p class="htotal">' in home:
         new_home = re.sub(r'(<p class="htotal">)[^<]*(</p>)', lambda mm: mm.group(1) + label + mm.group(2), home, count=1)
         if new_home != home:

@@ -114,11 +114,14 @@ def values(pid, vis):
             sv = rs.strip()
     return tm, sv, n
 
-def tail(tm,sv,n,rest=None):
+def tail(tm,sv,n,rest=None,rest_in=False):
     """ذيل الوصف وog من الخانات اللي الصفحة بتعرضها فعلًا. الشكل بيتغيّر مع اللي موجود."""
     cnt,adj=count_phrase(n)
-    # وقت الراحة بيتكتب في وصف الصفحة بس (og بيفضل قصير): «45 دقيقة + 48 لـ 72 ساعة تحت الثقل»
-    tm_meta = phrase(tm,'دقيقة') + (' + ' + rest if rest else '') if tm else None
+    # وقت الراحة بيتكتب في وصف الصفحة بس (og بيفضل قصير).
+    # الراحة اللي جوّه خطوة متوقّتة محسوبة أصلاً في الوقت الظاهر، فبنقول «منها» مش «+»
+    # (زي المعصوب: 105 دقيقة، منها 25 دقيقة في التلاجة). اللي برّه الخطوات بتتضاف بـ«+».
+    _j = '، منها ' if rest_in else ' + '
+    tm_meta = phrase(tm,'دقيقة') + (_j + rest if rest else '') if tm else None
     if tm and sv:
         mins=phrase(tm,'دقيقة'); ppl=phrase(sv,'فرد')
         return (f'{tm_meta}، {ppl}. {cnt} {adj}.',
@@ -146,9 +149,16 @@ def fix(p,write=False):
     if not f: return 'skip'
     tm,sv,n=f
     rest=rest_text(vis)
+    rest_in=False
+    if rest:
+        try:
+            import rest as _restmod
+            rest_in=bool(_restmod.rest_inside(p.parent.name))
+        except Exception:
+            rest_in=False
     head=f'{title} بالمقادير والخطوات: '
-    meta=head+tail(tm,sv,n,rest)[0]
-    og=tail(tm,sv,n,rest)[1]
+    meta=head+tail(tm,sv,n,rest,rest_in)[0]
+    og=tail(tm,sv,n,rest,rest_in)[1]
     # المقارنة على النص مش على الشكل: إعادة تسلسل JSON-LD بتغيّر التنسيق بس، ومينفعش
     # ده يتعدّى «تغيير» ويكتب 431 صفحة من غير أي فرق مقروء.
     cur_meta=re.search(r'<meta name="description" content="([^"]*)"',s)
