@@ -88,7 +88,15 @@ def kinds(rec):
 
 
 def pick(rec, pool_by_id, all_recs):
-    """Same section, then neighbour sections, then the Egyptian trio, then anything."""
+    """Same section, then neighbour sections, then the Egyptian trio, then anything.
+
+    لو السبيك سمّى كروت «جرّبي كمان» بنفسه، دي بتكسب — عشان إعادة التوليد ماتستبدلش اختيار
+    محرّر باختيار آلي."""
+    _want = [i for i in (rec.get("related") or []) if i and i != rec["id"]]
+    if _want:
+        _explicit = [pool_by_id[i] for i in _want if i in pool_by_id][:WANT]
+        if _explicit:
+            return _explicit
     tags = set(rec.get("ingTags") or [])
     chosen, seen = [], {rec["id"]}
 

@@ -9,19 +9,27 @@ TPL = (ROOT / "r/duqqa/index.html").read_text()
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
 # البلد في كلمات الوصفة بيجي من قسم الوصفة نفسها، مش من قيمة ثابتة
 # cuisine -> (الصفة اللي بتتكتب في keywords، البلد)
-CUISINE_COUNTRY = {"مصري": ("مصري", "مصر"), "حلو مصري": ("حلو مصري", "مصر"),
+CUISINE_COUNTRY = {"أردني": ("أردني", "الأردن"), "فلسطيني": ("فلسطيني", "فلسطين"),
+                   "سوري": ("سوري", "سوريا"), "يمني": ("يمني", "اليمن"),
+                   "كويتي": ("كويتي", "الكويت"), "قطري": ("قطري", "قطر"),
+                   "بحريني": ("بحريني", "البحرين"), "عماني": ("عماني", "عُمان"),
+                   "سوداني": ("سوداني", "السودان"), "مغربي": ("مغربي", "المغرب"),
+                   "تونسي": ("تونسي", "تونس"), "جزائري": ("جزائري", "الجزائر"),
+                   "تركي": ("تركي", "تركيا"),
+                   "مصري": ("مصري", "مصر"), "حلو مصري": ("حلو مصري", "مصر"),
                    "لبناني": ("لبناني", "لبنان"), "فرنسي": ("فرنسي", "فرنسا"),
                    "إيطالي": ("إيطالي", "إيطاليا"), "عراقي": ("عراقي", "العراق"),
                    "سعودي": ("سعودي", "السعودية"), "حلو سعودي": ("حلو سعودي", "السعودية"),
                    "أكلات تراثية": ("", ""), "سناكس": ("", "")}
 
 
-def _keywords(rec):
+def _keywords(rec, cuisine=None):
     """كلمات الوصفة: الاسم، صفة القسم، البلد، ثم المناطق والحشو — من غير تكرار.
 
     البلد بيجي من قسم الوصفة نفسها، فصفحة سعودية مايطلعش منها «مصري» أبداً.
     """
-    adj, country = CUISINE_COUNTRY.get(rec["cname"], (rec["cname"], ""))
+    _c = cuisine or rec["cname"]
+    adj, country = CUISINE_COUNTRY.get(_c, (_c, ""))
     region = rec.get("region") or ""
     # «مصري» على قسم «حلو مصري» مش منطقة، والبلد والصفة بيغطّوها أصلاً
     if region and (region in adj or region in country or region in (rec.get("t") or "")):
@@ -108,6 +116,7 @@ def page(rec, related):
     # تاريخ النشر الحقيقي مش في الجِت (أول كوميت لكل صفحة 27 ديسمبر)، فبنقراه من الصفحة
     # اللي بنعيد توليدها ونحافظ عليه — ومنه بنكتب سطر «آخر تحديث» اللي القارئ بيشوفه
     _prev = None
+    _cuisine = rec["cname"]
     _rupd = ""
     _page = (pathlib.Path("/tmp/proof") / rid / "index.html") if PROOF else (ROOT / "r" / rid / "index.html")
     if _page.exists():
@@ -115,6 +124,10 @@ def page(rec, related):
         _m = re.search(r'"datePublished":"([^"]+)"', _old_html)
         _prev = _m.group(1) if _m else None
         # سطر «آخر تحديث» هو آخر تعديل، مش تاريخ النشر: بناخده من الصفحة زي ما هو
+        # المطبخ اللي على الصفحة هو الحقيقة: صفحات «أكلات تراثية» بتقول مطبخها الحقيقي (أردني، فلسطيني)
+        _m = re.search(r'"recipeCuisine":"([^"]+)"', _old_html)
+        if _m:
+            _cuisine = _m.group(1)
         _m = re.search(r'<p class="rupd">([^<]*)</p>', _old_html)
         if _m:
             _rupd = '<p class="rupd">%s</p>\n      ' % _m.group(1)
@@ -148,8 +161,8 @@ def page(rec, related):
              "publisher": {"@type": "Organization", "@id": BASE + "#org", "name": "حلة وملح", "url": BASE,
                            "logo": {"@type": "ImageObject", "url": BASE + "assets/img/icon-192.png",
                                     "width": 192, "height": 192}},
-             "recipeCuisine": rec["cname"],
-             "keywords": _keywords(rec),
+             "recipeCuisine": _cuisine,
+             "keywords": _keywords(rec, _cuisine),
              "recipeYield": str(rec["serves"]),
              "recipeIngredient": ["%s %s%s" % (q, n, (" (%s)" % sub) if sub else "") for q, n, sub in rec["ings"]],
              "recipeInstructions": [{"@type": "HowToStep", "position": i + 1, "text": s}
@@ -271,8 +284,13 @@ def page(rec, related):
     return out, desc
 
 
-def related_for(rec, pool):
-    picks = [p for p in pool if p["id"] != rec["id"]][:3]
+def related_for(rec, pool, by_id=None):
+    # اختيار محرّر في السبيك بيكسب: الصفحة اللي ليها كروت مختارة بتفضل زي ما هي
+    _want = [i for i in (rec.get("related") or []) if i and i != rec["id"]]
+    if _want and by_id:
+        picks = [by_id[i] for i in _want if i in by_id][:3]
+    else:
+        picks = [p for p in pool if p["id"] != rec["id"]][:3]
     cards = [rcard(p["id"], p["t"], p["time"], p["serves"], p["cname"], p.get("color", "#D7442B")) for p in picks]
     # a recipe page sits at r/<id>/, one level deeper than a hub
     return [c.replace('href="../r/', 'href="../../r/') for c in cards]
@@ -300,7 +318,7 @@ _rel = _iu.module_from_spec(_spec); _spec.loader.exec_module(_rel)
 refused = 0
 for rec in R:
     pool = _rel.pick(rec, by_id, existing)
-    out, desc = page(rec, related_for(rec, pool))
+    out, desc = page(rec, related_for(rec, pool, by_id))
     if out is None:
         refused += 1
         continue
