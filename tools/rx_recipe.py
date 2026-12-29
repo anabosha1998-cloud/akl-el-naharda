@@ -211,8 +211,12 @@ def main():
 
         html = JUMP_RE.sub(lambda _m: jumps_html(bool(prep)), html, count=1)
 
+        # تاريخ النشر اللي على الصفحة هو الحقيقة: الجِت هنا shallow وكل الملفات أول كوميت
+        # فيها 27 ديسمبر، فالطبع من الجِت بيمسح تواريخ النشر الحقيقية
+        _m = re.search(r'"datePublished":"([^"]+)"', html)
         pub = first.get("r/%s/index.html" % rid)
-        published = (datetime.datetime.fromtimestamp(pub).date().isoformat() if pub else modified)
+        published = (_m.group(1) if _m else
+                     (datetime.datetime.fromtimestamp(pub).date().isoformat() if pub else modified))
         stamp = "%d %s %d" % (today.day, AR_MONTHS[today.month - 1], today.year)
         rupd = '\n      <p class="rupd">آخر تحديث %s</p>' % stamp
         html = RUPD_RE.sub("", html)

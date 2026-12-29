@@ -1,7 +1,9 @@
-import json, re, pathlib, html, sys
+import json, re, pathlib, html, sys, datetime
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import rest as _restmod
 import meta as _metamod
+import guide as _guidemod
+import rx_recipe as _rxmod
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TPL = (ROOT / "r/duqqa/index.html").read_text()
 BASE = "https://anabosha1998-cloud.github.io/akl-el-naharda/"
@@ -20,7 +22,11 @@ def _keywords(rec):
     البلد بيجي من قسم الوصفة نفسها، فصفحة سعودية مايطلعش منها «مصري» أبداً.
     """
     adj, country = CUISINE_COUNTRY.get(rec["cname"], (rec["cname"], ""))
-    words = [rec["t"], adj, country, "وصفات بيتي", "مقادير", "خطوات", rec.get("region") or ""]
+    region = rec.get("region") or ""
+    # «مصري» على قسم «حلو مصري» مش منطقة، والبلد والصفة بيغطّوها أصلاً
+    if region and (region in adj or region in country):
+        region = ""
+    words = [rec["t"], adj, country, "وصفات بيتي", "مقادير", "خطوات", region]
     return "، ".join(dict.fromkeys([w for w in words if w]))
 # refuse to build a dish the site already has, before anything is written
 import subprocess
@@ -29,6 +35,17 @@ if subprocess.run([sys.executable, str(ROOT / "tools/collide.py")] + sys.argv[1:
 R = json.loads(pathlib.Path(sys.argv[1]).read_text())
 for _r in R: _r["ings"] = [tuple(x) for x in _r["ings"]]
 PROOF = "--proof" in sys.argv
+# الحراسة الافتراضية: إعادة توليد بتغيّر نص القارئ بترفض الصفحة، والسماح محتاج علم صريح
+ACCEPT = "--accept-text-change" in sys.argv
+
+
+def _reader(html):
+    """اللي القارئ بيشوفه: نص الصفحة بعد شيل السكربتات والاستايل، ووصف الميتا."""
+    metas = re.findall(r'<meta (?:name|property)="(?:description|og:title|og:description|'
+                       r'twitter:title|twitter:description)" content="([^"]*)"', html)
+    h = re.sub(r'<script.*?</script>', ' ', html, flags=re.S)
+    h = re.sub(r'<style.*?</style>', ' ', h, flags=re.S)
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h)).strip(), metas
 def ings_html(ings):
     out = []
     for q, n, sub in ings:
@@ -41,7 +58,7 @@ def ings_html(ings):
 
 def serve_txt(serves):
     """«6 أفراد» for a people count, or the source's own text yield («20 قطعة», «12–14 فطير»)."""
-    return "%d أفراد" % serves if isinstance(serves, int) else str(serves)
+    return ("%d %s" % (serves, _metamod.wanted(serves, "فرد"))) if isinstance(serves, int) else str(serves)
 
 
 def serve_phrase(serves):
@@ -52,7 +69,7 @@ def serve_phrase(serves):
 def serve_chip(serves):
     """Number and unit as the page's fact chip shows them."""
     if isinstance(serves, int):
-        return serves, "أفراد"
+        return serves, _metamod.wanted(serves, "فرد")
     parts = str(serves).split(None, 1)
     return parts[0], (parts[1] if len(parts) > 1 else "")
 
@@ -67,10 +84,12 @@ def rcard(rid, title, time, serves, cname, color="#D7442B"):
             '  <span class="rcard-body">\n'
             '    <b class="rcard-title">%s</b>\n'
             '    <span class="rcard-meta">\n'
-            '      <span>%d دقيقة</span>\n      <span>الكمية: %s</span>\n'
+            '      <span>%d دقيقة</span>\n      <span>الكمية: %s</span>\n%s'
             '    </span>\n    <span class="rcard-cuis">%s</span>\n  </span>\n'
             '  <button class="fav-btn" data-fav="%s" aria-label="أضيفي للمفضلة" type="button">♡</button>\n</a>' %
-            (rid, color, title, time, serve_txt(serves), cname, rid))
+            (rid, color, title, time, serve_txt(serves),
+             ('      <span>%s</span>\n' % _restmod.card_rest_text(rid)) if _restmod.card_rest_text(rid) else "",
+             cname, rid))
 
 
 def page(rec, related):
@@ -78,10 +97,27 @@ def page(rec, related):
     rec["ings"] = [t if len(t) == 3 else (t[0], t[1], None) for t in rec["ings"]]
     n_ing = len(rec["ings"])
     _cnt, _adj = _metamod.count_phrase(n_ing)
-    desc = "%s بالمقادير والخطوات: %s، %s. %s %s." % (
-        rec["t"], _metamod.phrase(rec["time"], 'دقيقة'), serve_phrase(rec["serves"]), _cnt, _adj)
+    # سطر الراحة جزء من الوقت الحقيقي، والوصف بيقوله: «90 دقيقة + ساعة في التتبيلة، 4 أفراد»
+    _rest = _restmod.card_rest_text(rid)
+    desc = "%s بالمقادير والخطوات: %s%s، %s. %s %s." % (
+        rec["t"], _metamod.phrase(rec["time"], 'دقيقة'), (" " + _rest) if _rest else "",
+        serve_phrase(rec["serves"]), _cnt, _adj)
     url = BASE + "r/%s/" % rid
     img = BASE + "assets/og/%s.jpg" % rid
+
+    # تاريخ النشر الحقيقي مش في الجِت (أول كوميت لكل صفحة 27 ديسمبر)، فبنقراه من الصفحة
+    # اللي بنعيد توليدها ونحافظ عليه — ومنه بنكتب سطر «آخر تحديث» اللي القارئ بيشوفه
+    _prev = None
+    _rupd = ""
+    _page = (pathlib.Path("/tmp/proof") / rid / "index.html") if PROOF else (ROOT / "r" / rid / "index.html")
+    if _page.exists():
+        _old_html = _page.read_text(encoding="utf-8")
+        _m = re.search(r'"datePublished":"([^"]+)"', _old_html)
+        _prev = _m.group(1) if _m else None
+        # سطر «آخر تحديث» هو آخر تعديل، مش تاريخ النشر: بناخده من الصفحة زي ما هو
+        _m = re.search(r'<p class="rupd">([^<]*)</p>', _old_html)
+        if _m:
+            _rupd = '<p class="rupd">%s</p>\n      ' % _m.group(1)
 
     d = TPL
     # own identity for every generated page: canonical, og:url and og:image
@@ -93,9 +129,14 @@ def page(rec, related):
     d = d.replace(BASE + "assets/og/koshari.jpg", img)
     d = re.sub(r'(<meta property="og:title" content=")[^"]+(")',
                lambda m: m.group(1) + rec["t"] + " — حلة وملح" + m.group(2), d, count=1)
+    _ogd = "%d دقيقة · %s. المقادير والخطوات كاملة." % (rec["time"], serve_txt(rec["serves"]))
     d = re.sub(r'(<meta property="og:description" content=")[^"]+(")',
-               lambda m: m.group(1) + "%d دقيقة · %s. المقادير والخطوات كاملة." % (
-                   rec["time"], serve_txt(rec["serves"])) + m.group(2), d, count=1)
+               lambda m: m.group(1) + _ogd + m.group(2), d, count=1)
+    # تويتر بيطابق og بالحرف (البوابة بتفحص الاتنين)، فبنكتبه هنا بدل ما نستنى fix_twitter
+    d = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")',
+               lambda m: m.group(1) + rec["t"] + " — حلة وملح" + m.group(2), d, count=1)
+    d = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")',
+               lambda m: m.group(1) + _ogd + m.group(2), d, count=1)
 
     ld = {
         "@context": "https://schema.org",
@@ -122,6 +163,9 @@ def page(rec, related):
                 {"@type": "ListItem", "position": 2, "name": rec["cname"], "item": BASE + rec["cpage"] + "/"},
                 {"@type": "ListItem", "position": 3, "name": rec["t"], "item": url}]},
         ]}
+    if _prev:
+        ld["@graph"][0]["datePublished"] = _prev
+
     d = re.sub(r'<script type="application/ld\+json">.*?</script>',
                '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + '\n</script>',
                d, count=1, flags=re.S)
@@ -133,16 +177,16 @@ def page(rec, related):
   <header class="rhead">
     <div>
       <h1>%s</h1>
-      <p class="rlead">%s · %s · %d مكوّن</p>
-      %s
+      <p class="rlead">%s · %s · %d %s</p>
+      %s%s
     </div>
   </header>
   <ul class="facts">
     <li><b><bdi>%d</bdi></b><span>دقيقة</span></li>
     <li><b><bdi>%s</bdi></b><span>%s</span></li>
-    <li><b><bdi>%d</bdi></b><span>مكوّن</span></li>
+    <li><b><bdi>%d</bdi></b><span>%s</span></li>
   </ul>
-  <nav class="recipe-jumps" aria-label="التنقل داخل الوصفة">
+%s  <nav class="recipe-jumps" aria-label="التنقل داخل الوصفة">
     <a href="#ingredients">المقادير</a>
     <a href="#steps">الخطوات</a>
     <a href="#recipe-tip">نصيحة المطبخ</a>
@@ -182,13 +226,43 @@ def page(rec, related):
     </div>
   </section>
 </article>
-</main>''' % (rec["color"], rec["cpage"], rec["cname"], rec["t"], rec["t"], rec["region"], rec["diff"], n_ing, about,
+</main>''' % (rec["color"], rec["cpage"], rec["cname"], rec["t"], rec["t"], rec["region"], rec["diff"], n_ing,
+               _metamod.wanted(n_ing, 'مكوّن'), _rupd, about,
                rec["time"], serve_chip(rec["serves"])[0], serve_chip(rec["serves"])[1], n_ing,
+               _metamod.wanted(n_ing, 'مكوّن'),
+               ('  <p class="rest-line">%s</p>\n' % _rest) if _rest else "",
                rid, rid, rid, serve_phrase(rec["serves"]), ings_html(rec["ings"]), steps_html(rec["steps"]),
                rec["tip"], rid, rid, "\n".join(related))
 
     d = re.sub(r'<main id="main".*?</main>', lambda m: main, d, count=1, flags=re.S)
+
+    # الكارتين اللي الصفحة لازم تحملهم: «قبل ما تبدأي» و«إزاي تحفظي الباقي»، بنفس الدوال اللي
+    # rx_recipe بيكتبهم بيها (نفس المدخلات من الصفحة نفسها، ونفس الماركب). من غيرهم أي إعادة
+    # توليد بتمسح كارت الحفظ وترجّع نص خطوات أقدم.
+    _b = _guidemod.blocks(rec, _rxmod.page_ings(d), _rxmod.page_steps(d))
+    _prep = _rxmod.prep_html(_b)
+    _keep = _rxmod.keep_html(_b)
+    if _prep:
+        _m = re.search(r'(\n?[ \t]*<div class="actions">.*?</div>\n)', d, re.S)
+        if _m:
+            d = d[:_m.end(1)] + _prep + d[_m.end(1):]
+    _m = re.search(r'(\n?[ \t]*<section class="tip" id="recipe-tip">.*?</section>\n)', d, re.S)
+    if _m:
+        d = d[:_m.end(1)] + _keep + d[_m.end(1):]
+    d = _rxmod.JUMP_RE.sub(lambda _x: _rxmod.jumps_html(bool(_prep)), d, count=1)
+
     out = (pathlib.Path("/tmp/proof")/rid/"index.html") if PROOF else (ROOT / "r" / rid / "index.html")
+    if not PROOF and not ACCEPT and out.exists():
+        _old, _new = _reader(out.read_text(encoding="utf-8")), _reader(d)
+        if _old != _new:
+            _what = []
+            if _old[0] != _new[0]:
+                _what.append("نص القارئ")
+            if _old[1] != _new[1]:
+                _what.append("وصف الميتا")
+            print("guard: %s مرفوضة — %s هيتغيّر. للمراجعة: --proof، وللسماح: --accept-text-change"
+                  % (rid, " و".join(_what)))
+            return None, desc
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(d)
     return out, desc
@@ -220,15 +294,22 @@ new_objs = []
 import importlib.util as _iu
 _spec = _iu.spec_from_file_location("relate", ROOT / "tools/relate.py")
 _rel = _iu.module_from_spec(_spec); _spec.loader.exec_module(_rel)
+refused = 0
 for rec in R:
     pool = _rel.pick(rec, by_id, existing)
     out, desc = page(rec, related_for(rec, pool))
+    if out is None:
+        refused += 1
+        continue
     print("wrote", out, len(desc))
     new_objs.append({"id": rec["id"], "t": rec["t"], "c": rec["cpage"], "cname": rec["cname"], "slug": rec["cpage"],
                      "color": rec["color"], "e": "🍛", "time": rec["time"], "serves": rec["serves"],
                      "diff": rec["diff"], "tags": rec["tags"],
                      "ingTags": rec["ingTags"], "ings": [("%s %s" % (q, n)).strip() for q, n, _ in rec["ings"]],
                      "steps": rec["steps"], "tip": rec.get("tip", "")})
+
+if refused:
+    sys.exit("guard: %d page(s) refused — no reader text was changed; the site is untouched for them" % refused)
 
 if not PROOF:
     have = {e["id"] for e in existing}

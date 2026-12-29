@@ -25,6 +25,7 @@ FIXERS = [
     ("fix_ingsub.py", []),
     ("homefix.py", []),
     ("analytics.py", []),
+    ("cardtime.py", ["--write"]),
     ("sitemaplastmod.py", ["--write"]),
     ("fix_plurals.py", []),
     ("deploy_docs.py", []),
