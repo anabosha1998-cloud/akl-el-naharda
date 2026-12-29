@@ -564,6 +564,9 @@ def local():
     # 74 مئوية (165 فهرنهايت) في نصها الظاهر. الغياب فشل، مش بس الرقم الغلط.
     _poultry = re.compile(r"دجاج|فراخ|ديك رومي|قوانص|كبد فراخ|كبدة فراخ|"
                           r"حمام(?!\s*م(?:يّة|ية|اء))|بط(?:ة|تين|تان)")  # حمام ميّة = water bath, مش طير
+    # مرقة أو مكعب مرقة أو شوربة فراخ/دجاج توابل، مش دواجن بتتطبخ: مفيش معيار حرارة على مكعب
+    # مرقة. الاستثناء محصور في التركيبات دي بالظبط، فـ«فراخ» لوحدها تفضل في النطاق
+    _stock = re.compile(r"(?:مكعب(?:ين|ات)?\s+)?(?:مرقة|مرق|شوربة)\s+(?:فراخ|دجاج)(?:\s+فوري(?:ة)?)?")
     for p3 in sorted(ROOT.glob("r/*/index.html")):
         t3 = p3.read_text(encoding="utf-8")
         v3 = re.sub(r"<script.*?</script>", "", t3, flags=re.S)
@@ -571,8 +574,8 @@ def local():
         ol3 = re.search(r'<ol[^>]*steps[^>]*>(.*?)</ol>', v3, re.S)
         if not ul3 or not ol3:
             continue
-        names = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<li[^>]*>(.*?)</li>", ul3.group(1), re.S)]
-        steps3 = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<li[^>]*>(.*?)</li>", ol3.group(1), re.S)]
+        names = [_stock.sub(" ", re.sub(r"<[^>]+>", " ", x)) for x in re.findall(r"<li[^>]*>(.*?)</li>", ul3.group(1), re.S)]
+        steps3 = [_stock.sub(" ", re.sub(r"<[^>]+>", " ", x)) for x in re.findall(r"<li[^>]*>(.*?)</li>", ol3.group(1), re.S)]
         if not any(_poultry.search(x) for x in names) or not any(_poultry.search(x) for x in steps3):
             continue
         if not re.search(r"74\s*(?:°|درجة)", v3):
