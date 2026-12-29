@@ -185,6 +185,12 @@ def page_diffs():
 
 
 def main():
+    # النسخة الضحلة بتقرا كل ملف كأنه اتغيّر في نفس اليوم، وبتكتب تواريخ معقولة الشكل وغلط.
+    # الأداة بترفض تشتغل بدل ما تنتج تاريخ من تاريخ ناقص.
+    if not history_available():
+        print("sitemaplastmod: لا يمكن حساب التواريخ — النسخة دي shallow ومفيهاش تاريخ كامل. "
+              "شغّل `git fetch --unshallow` أو استخدم كلون كامل. مفيش أي تاريخ اتكتب.")
+        return 1
     per = history()
     xml = SM.read_text(encoding="utf-8")
     blobs = [b for v in per.values() for _, b in v]
