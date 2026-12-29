@@ -24,7 +24,7 @@ def _keywords(rec):
     adj, country = CUISINE_COUNTRY.get(rec["cname"], (rec["cname"], ""))
     region = rec.get("region") or ""
     # «مصري» على قسم «حلو مصري» مش منطقة، والبلد والصفة بيغطّوها أصلاً
-    if region and (region in adj or region in country):
+    if region and (region in adj or region in country or region in (rec.get("t") or "")):
         region = ""
     words = [rec["t"], adj, country, "وصفات بيتي", "مقادير", "خطوات", region]
     return "، ".join(dict.fromkeys([w for w in words if w]))
