@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does each page's recorded source actually name the dish?
 
-For every recipe id in /tmp/site/audit/sources.json that has a live page: fetch the URL,
+For every recipe id in audit/sources.json (the untracked, private page→url map) that has a live page: fetch the URL,
 require a 200, then require the dish name from the page title to appear in the
 source's own title (or its first h1/h2). This is the check for the failure that
 produced most of the quantity audit: a page citing a source for a different dish.
@@ -104,9 +104,11 @@ def check(item):
     return rid, f'ok ({len(hit)}/{len(want)} dish words)', dish
 
 if not REG.exists():
-    print("srccheck: FAIL — audit/sources.json is missing from this checkout, so no source could be checked "
-          "against the dish it is cited for. It is tracked in git: restore it with `git checkout -- audit/`. "
-          "This is a missing input, not a source failure.")
+    print("srccheck: cannot run here — audit/sources.json (the page→source-url map) is deliberately NOT "
+          "tracked: this repository is public and the urls stay in the publishing clone's working copy "
+          "(see the note in audit/citations.json). Copy audit/sources.json into this checkout, or run the "
+          "pipeline in the clone that already has it. This is a missing input, not a source failure, and "
+          "no page was checked.")
     sys.exit(1)
 reg = json.loads(REG.read_text(encoding='utf-8'))
 with ThreadPoolExecutor(max_workers=4) as ex:
