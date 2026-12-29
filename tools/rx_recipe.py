@@ -74,7 +74,7 @@ def prep_html(b):
     كل بند تحت «جهّزي بدري» فعل بيفتكر قبلها بوقت (نقع، تخمير، سلق مسبق). الملاحظات المنفية
     («العدس مش محتاج نقع») ليها عنوانها الخاص عشان ما تتناقضش مع العنوان.
     """
-    if not b["tools"] and not b["prep"] and not b.get("notes"):
+    if not b["tools"] and not b["prep"] and not b.get("notes") and not b.get("notes_plain"):
         return ""
     rows = []
     if b["tools"]:
@@ -82,6 +82,9 @@ def prep_html(b):
     for i, line in enumerate(b["prep"]):
         label = "<b>جهّزي بدري:</b> " if i == 0 else ""
         rows.append("      <li>%s%s</li>" % (label, line))
+    # ملاحظة مكتوبة في السبيك بتتكتب زي ما هي (زي تحذير اللبن الخام) — من غير لافتة
+    for line in b.get("notes_plain") or []:
+        rows.append("      <li>%s</li>" % line)
     for i, line in enumerate(b.get("notes") or []):
         label = "<b>خد بالك:</b> " if i == 0 else ""
         rows.append("      <li>%s%s</li>" % (label, line))
@@ -190,6 +193,15 @@ def main():
             continue
         html = old = page.read_text(encoding="utf-8")
         b = guide.blocks(rec, page_ings(html), page_steps(html))
+        # ملاحظة السبيك (زي تحذير اللبن الخام) لازم تفضل في الكارت لو الملف بيعيد بناءه
+        _sp = ROOT / "specs" / ("spec_%s.json" % rid)
+        if _sp.exists():
+            try:
+                _sn = (json.loads(_sp.read_text(encoding="utf-8"))[0].get("notes") or [])
+                if _sn:
+                    b["notes_plain"] = list(_sn)
+            except Exception:
+                pass
         prep = prep_html(b)
         keep = keep_html(b)
 

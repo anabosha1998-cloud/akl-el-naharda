@@ -240,6 +240,9 @@ def page(rec, related):
     # rx_recipe بيكتبهم بيها (نفس المدخلات من الصفحة نفسها، ونفس الماركب). من غيرهم أي إعادة
     # توليد بتمسح كارت الحفظ وترجّع نص خطوات أقدم.
     _b = _guidemod.blocks(rec, _rxmod.page_ings(d), _rxmod.page_steps(d))
+    # ملاحظة مكتوبة في السبيك (زي تحذير اللبن الخام) بتتكتب في الكارت قبل الملاحظات المشتقة
+    if rec.get("notes"):
+        _b["notes_plain"] = list(rec["notes"])
     _prep = _rxmod.prep_html(_b)
     _keep = _rxmod.keep_html(_b)
     if _prep:
