@@ -85,6 +85,8 @@ def check(item):
     if not (ROOT / 'r' / rid / 'index.html').exists():
         return rid, 'skip (no page)', ''
     dish = page_title(rid)
+    if rid in _EXC:
+        return rid, 'ok (accepted: %s)' % _EXC[rid].get("reason", "")[:70], dish
     want = toks(dish)
     try:
         got, err = src_title(url)
@@ -120,6 +122,14 @@ if not REG.exists():
           "no page was checked.")
     sys.exit(1)
 reg = json.loads(REG.read_text(encoding='utf-8'))
+# استثناءات مسجّلة: عنوان المصدر بيسمّي نفس الطبق باسم مختلف. كل استثناء ليه سبب وتاريخ،
+# وبيتطبع في التقرير — مش بيتشال من الفحص في السكوت
+try:
+    _EXC = {e["page"]: e for e in json.loads((ROOT / "audit" / "check-exceptions.json")
+                                             .read_text(encoding="utf-8")).get("exceptions", [])
+            if e.get("check") == "srccheck"}
+except Exception:
+    _EXC = {}
 # الخريطة نسخة واحدة خاصة، والمانيفست المتعقَّب بيقول إن اللي معاك هي الصح: لو اتغيّر رابط أو
 # ناقصت صفحة، الفحص بيقف بدل ما يعدّي على خريطة قديمة ويبان كأنه فحص
 import hashlib as _hl
