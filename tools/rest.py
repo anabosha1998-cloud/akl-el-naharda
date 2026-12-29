@@ -191,7 +191,8 @@ def chip_text(rid):
     }.get(kind)
     if not word:
         return None
-    out = "+ %s %s" % (span, word)
+    # الراحة اللي بتحصل جوّه خطوة متوقّتة أصلًا مش وقت زيادة: «منها»، مش «+»
+    out = ("منها %s %s" if rest_inside(rid) else "+ %s %s") % (span, word)
     q = QUALIFIER.get(rid)
     if q:
         out = "%s %s" % (out, q)
