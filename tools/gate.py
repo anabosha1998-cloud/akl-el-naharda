@@ -1909,6 +1909,8 @@ if __name__ == "__main__":
         print("prove-preserve:", "FAIL" if fails else "PASS")
         sys.exit(1 if fails else 0)
     mode = "live" if "--live" in sys.argv else "local"
+    # غطاء فحص المصادر: بيتطبع في سطر الملخص، لأن PASS من غير مصادر مش PASS كامل
+    _src = "not run (live mode)"
     n = live() if mode == "live" else None
     if mode == "local":
         if not inputscheck():
@@ -2026,9 +2028,31 @@ if __name__ == "__main__":
                          % (_pages, ids, len(_al), len(_info)))
     else:
         print(f"live: {n} urls fetched")
+    # فحص المصادر جوه البوابة، مش أداة بتتفتكر: الخريطة مش متعقّبة (الريبو عام)، فلو مش موجودة
+    # البوابة بتعلنها في سطر الملخص بدل ما تطبع PASS كأن المصادر اتفحصت
+    if mode == "local":
+        if (ROOT / "audit" / "sources.json").exists():
+            _sc = subprocess.run([sys.executable, str(ROOT / "tools" / "srccheck.py")],
+                                 capture_output=True, text=True)
+            _scl = (_sc.stdout or "").strip().splitlines()
+            for _l in _scl:
+                if _l.startswith("sources checked:") or _l.startswith("srccheck:"):
+                    print(_l)
+            _src = "checked"
+            if _sc.returncode != 0:
+                fails.append("srccheck: the source map does not pass — %s"
+                             % next((l for l in _scl if l.startswith("sources checked:")),
+                                    "no summary line"))
+        else:
+            _src = "absent"
+            print("sources: NOT CHECKED — audit/sources.json is not in this checkout (it is untracked by "
+                  "design, so a clean clone never has it). This gate run says nothing about the sources.")
     for w in warns[:10]:
         print("warn:", w)
     for f in fails[:40]:
         print("FAIL:", f)
-    print(f"{mode} gate: {'FAIL' if fails else 'PASS'} ({len(fails)} failures)")
+    _srcline = {"checked": "sources checked",
+                "absent": "SOURCES NOT CHECKED (no audit/sources.json in this checkout)",
+                }.get(_src, "sources %s" % _src)
+    print(f"{mode} gate: {'FAIL' if fails else 'PASS'} ({len(fails)} failures) · {_srcline}")
     sys.exit(1 if fails else 0)
