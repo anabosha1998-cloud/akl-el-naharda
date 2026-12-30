@@ -8,7 +8,7 @@ produced most of the quantity audit: a page citing a source for a different dish
 
 Exit 1 on any mismatch, dead URL, or unreachable source.
 """
-import json, pathlib, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
+import datetime, json, pathlib, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -80,6 +80,39 @@ def src_title(url, tries=3):
             if i < tries-1: time.sleep(3+i*3)
     raise last
 
+# ---- تحقق خارجي مسجّل: صفحات بترد 404/403 على شبكة السيرفر وبتتقرا من مسار تاني --------
+# مش إعفاء: الصف بيتجدد من برّه كل نافذة، ولو رابطه اتغيّر أو عدّى ٧ أيام من غير تجديد بيرجع FAIL.
+# الفحص هنا بيقرا الشهادة وبيتحقق منها، ومش بيحاول يجيبها بنفسه لأن شبكة السيرفر مش شايفة الصفحة.
+VERIFIED = ROOT / "audit" / "browser-verified.json"
+FRESH_DAYS = 7
+
+
+def _verified(rid, url):
+    """(ok, note) — الصف بيتقبل بس لو نفس الرابط ومتجدد خلال ٧ أيام وفيه مين عمل التحقق وامتى."""
+    try:
+        rows = json.loads(VERIFIED.read_text(encoding="utf-8")).get("rows", {})
+    except Exception:
+        return False, "مفيش ملف تحقق خارجي (audit/browser-verified.json)"
+    row = rows.get(rid)
+    if not row:
+        return False, "مفيش تحقق خارجي مسجّل للصفحة دي"
+    if row.get("url") != url:
+        return False, "الرابط في صف التحقق مختلف عن الرابط الحالي"
+    stamp = row.get("verified_at") or ""
+    try:
+        when = datetime.datetime.fromisoformat(stamp)
+    except Exception:
+        return False, "تاريخ التحقق مش مقروء (%r)" % stamp
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=datetime.timezone.utc)
+    age = datetime.datetime.now(datetime.timezone.utc) - when
+    if age > datetime.timedelta(days=FRESH_DAYS):
+        return False, "التحقق أقدم من %d أيام (%s)" % (FRESH_DAYS, stamp)
+    if not row.get("verified_by"):
+        return False, "الصف مش بيقول مين عمل التحقق"
+    return True, "%s · %s · %s حرف" % (row["verified_by"], stamp, row.get("length", "?"))
+
+
 def check(item):
     rid, url = item
     if not (ROOT / 'r' / rid / 'index.html').exists():
@@ -91,9 +124,14 @@ def check(item):
     try:
         got, err = src_title(url)
     except urllib.error.HTTPError as e:
-        if e.code in (401, 403, 429, 502, 503, 504):
-            # the site refused us or is throttling this box right now: not proof the source is gone
-            return rid, f'warn blocked (HTTP {e.code}, could not verify the title)', dish
+        if e.code in (401, 403, 404, 429, 502, 503, 504):
+            # شبكة السيرفر مش شايفة الصفحة: بنقبل بس شهادة تحقق خارجي متجددة، ومش بنعدّي على العمى
+            ok, note = _verified(rid, url)
+            if ok:
+                return rid, f'warn blocked (HTTP {e.code} للشبكة، متأكد خارجيًا: {note})', dish
+            if e.code == 404:
+                return rid, f'FAIL HTTP 404 ({note})', dish
+            return rid, f'warn blocked (HTTP {e.code}, could not verify the title) — {note}', dish
         return rid, f'FAIL HTTP {e.code}', dish
     except urllib.error.URLError as e:
         if 'name or service not known' in str(getattr(e, 'reason', '')) or 'Name or service' in str(getattr(e, 'reason', '')):
