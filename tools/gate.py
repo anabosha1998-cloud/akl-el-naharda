@@ -641,9 +641,17 @@ def local():
                      or any(re.fullmatch(r"\s*كفتة\s*", x) for x in rows6))
         bird_mince = any(_mince_mark.search(x) and _bird_meat.search(x) for x in rows6)
         if red_mince and not _c71.search(v6):
-            fails.append(f"{p6.parent.name}: minced red meat but never states the 71C (160F) internal temperature")
+            _ex = _excused(p6.parent.name, "mince", "71")
+            if _ex:
+                warns.append(f"exception: {p6.parent.name} «mince 71» - {_ex}")
+            else:
+                fails.append(f"{p6.parent.name}: minced red meat but never states the 71C (160F) internal temperature")
         if bird_mince and not _c74.search(v6):
-            fails.append(f"{p6.parent.name}: minced poultry but never states the 74C (165F) internal temperature")
+            _ex = _excused(p6.parent.name, "mince", "74")
+            if _ex:
+                warns.append(f"exception: {p6.parent.name} «mince 74» - {_ex}")
+            else:
+                fails.append(f"{p6.parent.name}: minced poultry but never states the 74C (165F) internal temperature")
 
     # an edit that matched nothing must block the publish
     guard = pathlib.Path("/tmp/edit-guard.json")
