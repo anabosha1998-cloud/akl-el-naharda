@@ -618,6 +618,33 @@ def local():
         if not re.search(r"74\s*(?:°|درجة)", t):
             fails.append(f"{p2.parent.name}: poultry offal page does not state 74C")
 
+    # اللحمة المفرومة ليها رقمها: 71 مئوية (160 فهرنهايت) للحمة البقر أو الضاني المفرومة،
+    # و74 للفراخ المفرومة. الغياب فشل مش بس الرقم الغلط. الرقم لازم يبقى في النص الظاهر
+    # (مش في JSON-LD ولا في الشيبس)، وبيتقبل بالصيغ اللي بنكتب بيها فعلاً: 71°م، 71 مئوية، ٧١°م.
+    _mince_mark = re.compile(r"مفروم|مفرمة|كفتة|سجق|برجر|بفتيك")
+    _red_meat = re.compile(r"لحم|لحمة|ضاني|ضأن|بقر|بقري|عجل|جاموس")
+    _bird_meat = re.compile(r"فراخ|دجاج|ديك رومي|بط(?:ة|تين|تان)")
+    _c71 = re.compile(r"(?<![\d٠-٩])[٧7][١1]\s*(?:°|درجة)")
+    _c74 = re.compile(r"(?<![\d٠-٩])[٧7][٤4]\s*(?:°|درجة)")
+    for p6 in sorted(ROOT.glob("r/*/index.html")):
+        t6 = p6.read_text(encoding="utf-8")
+        t6 = re.sub(r'<h2>جرّبي كمان</h2>.*?</section>', '', t6, flags=re.S)  # neighbours are other pages
+        v6 = re.sub(r"<script.*?</script>", "", t6, flags=re.S)
+        ul6 = re.search(r'<ul class="ings">(.*?)</ul>', v6, re.S)
+        if not ul6:
+            continue
+        # مرق مكوّن سايل مش بروتين الصفحة، و«بقدونس مفروم» مش لحمة مفرومة: الشرط إن كلمة
+        # التفرير وكلمة النوع يبقوا في نفس صف المكوّن
+        rows6 = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r"<li[^>]*>(.*?)</li>", ul6.group(1), re.S)]
+        rows6 = [x for x in rows6 if "مرق" not in x]
+        red_mince = (any(_mince_mark.search(x) and _red_meat.search(x) for x in rows6)
+                     or any(re.fullmatch(r"\s*كفتة\s*", x) for x in rows6))
+        bird_mince = any(_mince_mark.search(x) and _bird_meat.search(x) for x in rows6)
+        if red_mince and not _c71.search(v6):
+            fails.append(f"{p6.parent.name}: minced red meat but never states the 71C (160F) internal temperature")
+        if bird_mince and not _c74.search(v6):
+            fails.append(f"{p6.parent.name}: minced poultry but never states the 74C (165F) internal temperature")
+
     # an edit that matched nothing must block the publish
     guard = pathlib.Path("/tmp/edit-guard.json")
     if guard.exists():
