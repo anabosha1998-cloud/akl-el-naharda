@@ -292,8 +292,8 @@ KEEP = {
 
 SPECIAL = {
     "rice": [
-        "في التلاجة: يوم واحد، وبحد أقصى يومين.",
-        "الرز المطبوخ برّديه بسرعة في صينية مفرودة بدل ما تسيبيه في الحلة.",
+        "في التلاجة: يوم واحد بس، متعديش ٢٤ ساعة.",
+        "الرز المطبوخ برّديه بسرعة في صينية مفرودة بدل ما تسيبيه في الحلة — خلال ساعة.",
         "في الفريزر: الرز المطبوخ ينفع شهر، وده أحسن من إنه يقعد في التلاجة.",
         "التسخين: على البخار أو في الميكروويف مع شوية مية، ولازم يسخن لآخره.",
     ],
@@ -392,6 +392,15 @@ INGREDIENT_ONLY = re.compile(r"الخميرة|العجين|العجينة|الق
 FREEZER_UNSOURCED = {
     "fatayer-sabanekh", "kubba-mosul", "kubba-halab", "donuts-nutella",
 }
+
+# استثناءات كارت الحفظ: بيانات في audit/keep-card-exceptions.json، مش منطق في الكود.
+# أي معرّف فيها بياخد السطور المكتوبة معاه بالحرف، والبوابة بتراجع تاريخ الانتهاء.
+_KEEP_EXC_PATH = pathlib.Path(__file__).resolve().parent.parent / "audit" / "keep-card-exceptions.json"
+KEEP_CARD_HOLDS = {}
+try:
+    KEEP_CARD_HOLDS = {h["id"]: h for h in json.loads(_KEEP_EXC_PATH.read_text(encoding="utf-8")).get("holds", [])}
+except (OSError, ValueError, KeyError):
+    KEEP_CARD_HOLDS = {}
 
 RECIPE_KEEP = {
     # كاهي وقيمر: حلو قيمر — مفيش فريزر ومفيش تسخين
@@ -595,7 +604,9 @@ def blocks(rec, ing_texts=None, step_texts=None):
             and re.search(r"فرن|اخبزي", steps_s):
         cls = "pastry"
     prot = _prot(rec, ings_s)
-    if cls in SPECIAL:
+    if rec["id"] in KEEP_CARD_HOLDS:
+        keep = list(KEEP_CARD_HOLDS[rec["id"]]["lines"])
+    elif cls in SPECIAL:
         keep = list(SPECIAL[cls])
     else:
         freezer, reheat = KEEP[cls]

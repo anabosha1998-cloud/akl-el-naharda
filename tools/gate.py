@@ -8,7 +8,7 @@ non-200.
 
 Exit code 1 on any failure, so a batch is never called done on a broken link.
 """
-import hashlib, json, pathlib, re, subprocess, sys, urllib.request, urllib.error
+import datetime, hashlib, json, pathlib, re, subprocess, sys, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -2065,6 +2065,25 @@ if __name__ == "__main__":
         print(f"live: {n} urls fetched")
     # فحص المصادر جوه البوابة، مش أداة بتتفتكر: الخريطة مش متعقّبة (الريبو عام)، فلو مش موجودة
     # البوابة بتعلنها في سطر الملخص بدل ما تطبع PASS كأن المصادر اتفحصت
+    # استثناءات كارت الحفظ: لازم يكون لها تاريخ انتهاء، والبوابة تفشل لو التاريخ عدّى
+    _exc = ROOT / "audit" / "keep-card-exceptions.json"
+    if _exc.exists():
+        try:
+            _holds = json.loads(_exc.read_text(encoding="utf-8")).get("holds", [])
+        except ValueError:
+            _holds = []
+            fails.append("keep-card exceptions: audit/keep-card-exceptions.json is not valid json")
+        _today = datetime.date.today()
+        for _h in _holds:
+            try:
+                _rb = datetime.date.fromisoformat(str(_h.get("remove_by", "")))
+            except ValueError:
+                fails.append("keep-card exception %s: remove_by missing or not yyyy-mm-dd" % _h.get("id"))
+                continue
+            if _rb < _today:
+                fails.append("keep-card exception %s expired on %s and is still in the tree — decide it and remove it"
+                             % (_h.get("id"), _rb))
+        print("keep-card exceptions: %d active (all inside their remove_by date)" % len(_holds))
     if mode == "local":
         if (ROOT / "audit" / "sources.json").exists():
             _sc = subprocess.run([sys.executable, str(ROOT / "tools" / "srccheck.py")],
