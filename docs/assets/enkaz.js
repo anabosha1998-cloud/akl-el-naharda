@@ -980,13 +980,18 @@
     }
   }
 
-  function commit(text, rerender) {
+  /* مصدر واحد للحالة: الكتابة والرابط بيمشوا من هنا، فمفيش فرق بينهم */
+  function applyText(text) {
     state.text = text;
     var p = parse(text), inf = infer(text);
     state.tags = p.tags; state.without = p.without; state.unknown = p.unknown; state.dish = p.dish; state.words = p.words || [];
     state.wantsSoup = /شورب|شوربه|مرق/.test(String(text || ''));
     state.time = inf.time; state.mood = inf.mood; state.budget = inf.budget;
     state.skip = [];
+  }
+
+  function commit(text, rerender) {
+    applyText(text);
     drawChips();
     if (rerender !== false) render();
     save();
@@ -1061,9 +1066,7 @@
       var el2 = document.querySelector('.enk-dial input[name="' + n + '"][value="' + state[n] + '"]');
       if (el2) el2.checked = true;
     });
-    var p = parse(state.text), inf0 = infer(state.text);
-    state.tags = p.tags; state.without = p.without; state.unknown = p.unknown;
-    state.time = inf0.time; state.mood = inf0.mood; state.budget = inf0.budget;
+    applyText(state.text);
     drawChips();
     render();
 
